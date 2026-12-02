@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.187',
+    datum: '2026-12-02',
+    titel: 'Nieuwe prenten voor Ruben, Daan, Bram en B-12',
+    tekst: 'Ontdek Rubens fossiel, zoek met detective Daan naar de gele fiets, ontmoet dino Bram en muis Mo of lach mee met robot B-12. Alle vier de verhalen hebben een nieuwe prent op elke bladzijde. Hun kleurplaten staan bij Kleurplaten.',
+  },
+  {
     versie: '0.186',
     datum: '2026-11-27',
     titel: 'Vier nieuwe reeksen verhaalprenten',

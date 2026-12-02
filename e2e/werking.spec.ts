@@ -120,6 +120,9 @@ test('Eigen prenten: verhalen, puzzelstukken en aantikbare kleurvlakken', async 
     ...['rode-vlieger', 'juf-fien'].flatMap((reeks) => Array.from({ length: 6 }, (_, i) => `${reeks}-${i + 1}`)),
     ...['rex-dinorace', 'bertha-auto'].flatMap((reeks) => Array.from({ length: 8 }, (_, i) => `${reeks}-${i + 1}`)),
     'rode-vlieger', 'fien-leest-voor', 'rex-en-zijn-beker', 'bertha-de-blauwe-auto',
+    ...['ruben-bot', 'bram-dino', 'robot-b12'].flatMap((reeks) => Array.from({ length: 7 }, (_, i) => `${reeks}-${i + 1}`)),
+    ...Array.from({ length: 8 }, (_, i) => `daan-fiets-${i + 1}`),
+    'rubens-fossiel', 'de-gele-fiets', 'bram-en-mo', 'lachende-robot',
     'dirk-kleur', 'dirk-bakkerij', 'dirk-water', 'pip-plons', 'mo-water', 'maanraket',
   ]
   for (const naam of prenten) {
@@ -135,7 +138,8 @@ test('Eigen prenten: verhalen, puzzelstukken en aantikbare kleurvlakken', async 
     [12, 'pip-school-1'], [13, 'tilda-tovert-1'], [14, 'mo-zonnebloem-1'], [16, 'dirk-hik-1'],
     [15, 'paard-danst-1'], [17, 'oude-kast-1'], [18, 'eekhoorns-ruilen-1'],
     [19, 'rode-vlieger-1'], [20, 'juf-fien-1'], [21, 'rex-dinorace-1'], [22, 'bertha-auto-1'],
-    [23, 'missie-maan-1'], [30, 'dirk-vulkaan-1'],
+    [23, 'missie-maan-1'], [24, 'ruben-bot-1'], [25, 'daan-fiets-1'], [26, 'bram-dino-1'],
+    [27, 'robot-b12-1'], [30, 'dirk-vulkaan-1'],
   ]
   for (const [nr, beeld] of eerstePrenten) {
     await naar(page, `/kind/feline/verhaal/${nr}`)
@@ -189,6 +193,10 @@ test('Eigen prenten: verhalen, puzzelstukken en aantikbare kleurvlakken', async 
     { naam: 'Juf Fien leest voor', inkt: 'fien-leest-voor', x: 160, y: 84 },
     { naam: 'Rex en zijn beker', inkt: 'rex-en-zijn-beker', x: 158, y: 206 },
     { naam: 'Bertha de blauwe auto', inkt: 'bertha-de-blauwe-auto', x: 150, y: 175 },
+    { naam: 'Rubens fossiel', inkt: 'rubens-fossiel', x: 300, y: 90 },
+    { naam: 'De gele fiets', inkt: 'de-gele-fiets', x: 88, y: 220 },
+    { naam: 'Bram en Mo', inkt: 'bram-en-mo', x: 207, y: 205 },
+    { naam: 'De lachende robot', inkt: 'lachende-robot', x: 308, y: 81 },
   ]
   for (const { naam, inkt, x, y } of kleurplaten) {
     await naar(page, '/kind/feline/kleurplaten')

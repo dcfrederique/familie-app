@@ -11,7 +11,8 @@
         "decor": "klas",
         "figuren": [
           "robot"
-        ]
+        ],
+        "beeld": "robot-b12-1.webp"
       }
     },
     {
@@ -22,7 +23,8 @@
           "jongen",
           "robot",
           "meisje"
-        ]
+        ],
+        "beeld": "robot-b12-2.webp"
       }
     },
     {
@@ -32,7 +34,8 @@
         "figuren": [
           "meisje",
           "robot"
-        ]
+        ],
+        "beeld": "robot-b12-3.webp"
       }
     },
     {
@@ -43,7 +46,8 @@
           "robot",
           "taart",
           "jongen"
-        ]
+        ],
+        "beeld": "robot-b12-4.webp"
       }
     },
     {
@@ -52,7 +56,8 @@
         "decor": "feest",
         "figuren": [
           "robot:blaft"
-        ]
+        ],
+        "beeld": "robot-b12-5.webp"
       }
     },
     {
@@ -61,7 +66,8 @@
         "decor": "feest",
         "figuren": [
           "robot:lacht"
-        ]
+        ],
+        "beeld": "robot-b12-6.webp"
       }
     },
     {
@@ -72,7 +78,8 @@
           "jongen",
           "robot:lacht",
           "meisje"
-        ]
+        ],
+        "beeld": "robot-b12-7.webp"
       }
     }
   ]

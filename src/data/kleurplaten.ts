@@ -1,6 +1,10 @@
 // Kleurplaten als data: elke plaat bestaat uit vlakken die je met één tik inkleurt (viewBox 400 × 300).
 // Vlakken liggen op elkaar in deze volgorde; lijnen zijn alleen versiering en kleur je niet in. Eigen ontwerp.
 
+import rubensFossiel from './kleurplaten/rubens-fossiel.json'
+import deGeleFiets from './kleurplaten/de-gele-fiets.json'
+import bramEnMo from './kleurplaten/bram-en-mo.json'
+import lachendeRobot from './kleurplaten/lachende-robot.json'
 import rodeVlieger from './kleurplaten/rode-vlieger.json'
 import fienLeestVoor from './kleurplaten/fien-leest-voor.json'
 import rexEnZijnBeker from './kleurplaten/rex-en-zijn-beker.json'
@@ -71,6 +75,10 @@ export const kleurplaten: Kleurplaat[] = [
   fienLeestVoor,
   rexEnZijnBeker,
   berthaDeBlauweAuto,
+  rubensFossiel,
+  deGeleFiets,
+  bramEnMo,
+  lachendeRobot,
   {
     sleutel: 'dino', titel: 'Dino in de zon',
     vlakken: [

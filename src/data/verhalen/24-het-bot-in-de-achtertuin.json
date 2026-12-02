@@ -12,7 +12,8 @@
         "figuren": [
           "jongen",
           "bot"
-        ]
+        ],
+        "beeld": "ruben-bot-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
           "jongen",
           "bot",
           "boek"
-        ]
+        ],
+        "beeld": "ruben-bot-2.webp"
       }
     },
     {
@@ -34,7 +36,8 @@
           "onderzoekster",
           "bot",
           "jongen"
-        ]
+        ],
+        "beeld": "ruben-bot-3.webp"
       }
     },
     {
@@ -45,7 +48,8 @@
           "onderzoekster",
           "kip",
           "jongen"
-        ]
+        ],
+        "beeld": "ruben-bot-4.webp"
       }
     },
     {
@@ -56,7 +60,8 @@
           "skelet",
           "onderzoekster",
           "jongen"
-        ]
+        ],
+        "beeld": "ruben-bot-5.webp"
       }
     },
     {
@@ -66,7 +71,8 @@
         "figuren": [
           "jongen",
           "onderzoekster"
-        ]
+        ],
+        "beeld": "ruben-bot-6.webp"
       }
     },
     {
@@ -76,7 +82,8 @@
         "figuren": [
           "jongen",
           "schelp"
-        ]
+        ],
+        "beeld": "ruben-bot-7.webp"
       }
     }
   ]

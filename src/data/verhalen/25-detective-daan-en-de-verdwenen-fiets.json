@@ -12,7 +12,8 @@
         "figuren": [
           "buurvrouw",
           "daan"
-        ]
+        ],
+        "beeld": "daan-fiets-1.webp"
       }
     },
     {
@@ -22,7 +23,8 @@
         "figuren": [
           "daan",
           "sporen"
-        ]
+        ],
+        "beeld": "daan-fiets-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
           "struik",
           "handschoen",
           "daan"
-        ]
+        ],
+        "beeld": "daan-fiets-3.webp"
       }
     },
     {
@@ -43,7 +46,8 @@
         "figuren": [
           "opa",
           "daan"
-        ]
+        ],
+        "beeld": "daan-fiets-4.webp"
       }
     },
     {
@@ -54,7 +58,8 @@
           "daan",
           "meisje",
           "fiets:geel"
-        ]
+        ],
+        "beeld": "daan-fiets-5.webp"
       }
     },
     {
@@ -65,7 +70,8 @@
           "meisje",
           "fiets:geel",
           "daan"
-        ]
+        ],
+        "beeld": "daan-fiets-6.webp"
       }
     },
     {
@@ -77,7 +83,8 @@
           "meisje",
           "fiets:geel",
           "daan"
-        ]
+        ],
+        "beeld": "daan-fiets-7.webp"
       }
     },
     {
@@ -88,7 +95,8 @@
           "buurvrouw",
           "meisje",
           "daan"
-        ]
+        ],
+        "beeld": "daan-fiets-8.webp"
       }
     }
   ]
