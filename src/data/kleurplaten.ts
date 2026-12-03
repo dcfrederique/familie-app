@@ -1,6 +1,14 @@
 // Kleurplaten als data: elke plaat bestaat uit vlakken die je met één tik inkleurt (viewBox 400 × 300).
 // Vlakken liggen op elkaar in deze volgorde; lijnen zijn alleen versiering en kleur je niet in. Eigen ontwerp.
 
+import lichtOpZee from './kleurplaten/licht-op-zee.json'
+import hutInDeEik from './kleurplaten/hut-in-de-eik.json'
+import boeMetLampion from './kleurplaten/boe-met-lampion.json'
+import sterrenlampion from './kleurplaten/sterrenlampion.json'
+import siepsHerfstketting from './kleurplaten/sieps-herfstketting.json'
+import daanZoektSporen from './kleurplaten/daan-zoekt-sporen.json'
+import bramsSchoen from './kleurplaten/brams-schoen.json'
+import lottesKerstboom from './kleurplaten/lottes-kerstboom.json'
 import rubensFossiel from './kleurplaten/rubens-fossiel.json'
 import deGeleFiets from './kleurplaten/de-gele-fiets.json'
 import bramEnMo from './kleurplaten/bram-en-mo.json'
@@ -75,6 +83,14 @@ export const kleurplaten: Kleurplaat[] = [
   fienLeestVoor,
   rexEnZijnBeker,
   berthaDeBlauweAuto,
+  lichtOpZee,
+  hutInDeEik,
+  boeMetLampion,
+  sterrenlampion,
+  siepsHerfstketting,
+  daanZoektSporen,
+  bramsSchoen,
+  lottesKerstboom,
   rubensFossiel,
   deGeleFiets,
   bramEnMo,

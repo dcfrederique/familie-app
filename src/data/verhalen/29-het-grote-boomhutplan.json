@@ -14,7 +14,8 @@
           "meisje",
           "daan",
           "boom"
-        ]
+        ],
+        "beeld": "boomhutplan-1.webp"
       }
     },
     {
@@ -25,7 +26,8 @@
           "opa",
           "planken",
           "meisje"
-        ]
+        ],
+        "beeld": "boomhutplan-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
         "figuren": [
           "daan",
           "planken"
-        ]
+        ],
+        "beeld": "boomhutplan-3.webp"
       }
     },
     {
@@ -46,7 +49,8 @@
           "jongen",
           "meisje",
           "daan"
-        ]
+        ],
+        "beeld": "boomhutplan-4.webp"
       }
     },
     {
@@ -57,7 +61,8 @@
           "meisje",
           "daan",
           "jongen"
-        ]
+        ],
+        "beeld": "boomhutplan-5.webp"
       }
     },
     {
@@ -68,7 +73,8 @@
           "boomhut:half",
           "jongen",
           "meisje"
-        ]
+        ],
+        "beeld": "boomhutplan-6.webp"
       }
     },
     {
@@ -78,7 +84,8 @@
         "figuren": [
           "boomhut",
           "jongen"
-        ]
+        ],
+        "beeld": "boomhutplan-7.webp"
       }
     },
     {
@@ -90,7 +97,8 @@
           "jongen",
           "meisje",
           "daan"
-        ]
+        ],
+        "beeld": "boomhutplan-8.webp"
       }
     }
   ]

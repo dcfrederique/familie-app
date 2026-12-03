@@ -13,7 +13,8 @@
           "vuurtoren",
           "wachter",
           "jongen"
-        ]
+        ],
+        "beeld": "tom-vuurtoren-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "vuurtoren",
           "boot"
-        ]
+        ],
+        "beeld": "tom-vuurtoren-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
         "figuren": [
           "vuurtoren:uit",
           "boot"
-        ]
+        ],
+        "beeld": "tom-vuurtoren-3.webp"
       }
     },
     {
@@ -44,7 +47,8 @@
           "wachter",
           "jongen",
           "zaklamp"
-        ]
+        ],
+        "beeld": "tom-vuurtoren-4.webp"
       }
     },
     {
@@ -54,7 +58,8 @@
         "figuren": [
           "jongen",
           "zaklamp"
-        ]
+        ],
+        "beeld": "tom-vuurtoren-5.webp"
       }
     },
     {
@@ -64,7 +69,8 @@
         "figuren": [
           "wachter",
           "jongen"
-        ]
+        ],
+        "beeld": "tom-vuurtoren-6.webp"
       }
     },
     {
@@ -74,7 +80,8 @@
         "figuren": [
           "vuurtoren",
           "boot"
-        ]
+        ],
+        "beeld": "tom-vuurtoren-7.webp"
       }
     },
     {
@@ -85,7 +92,8 @@
           "wachter",
           "jongen",
           "vis"
-        ]
+        ],
+        "beeld": "tom-vuurtoren-8.webp"
       }
     }
   ]

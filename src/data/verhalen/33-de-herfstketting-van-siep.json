@@ -13,7 +13,8 @@
           "eekhoorn",
           "boom",
           "noot"
-        ]
+        ],
+        "beeld": "siep-herfstketting-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "eekhoorn",
           "struik"
-        ]
+        ],
+        "beeld": "siep-herfstketting-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
         "figuren": [
           "eekhoorn",
           "noot"
-        ]
+        ],
+        "beeld": "siep-herfstketting-3.webp"
       }
     },
     {
@@ -43,7 +46,8 @@
         "figuren": [
           "eekhoorn",
           "konijn"
-        ]
+        ],
+        "beeld": "siep-herfstketting-4.webp"
       }
     },
     {
@@ -54,7 +58,8 @@
           "konijn",
           "eekhoorn",
           "struik"
-        ]
+        ],
+        "beeld": "siep-herfstketting-5.webp"
       }
     },
     {
@@ -65,7 +70,8 @@
           "eekhoorn",
           "konijn",
           "noot"
-        ]
+        ],
+        "beeld": "siep-herfstketting-6.webp"
       }
     },
     {
@@ -76,7 +82,8 @@
           "eekhoorn",
           "konijn",
           "boom"
-        ]
+        ],
+        "beeld": "siep-herfstketting-7.webp"
       }
     },
     {
@@ -87,7 +94,8 @@
           "eekhoorn",
           "konijn",
           "struik"
-        ]
+        ],
+        "beeld": "siep-herfstketting-8.webp"
       }
     },
     {
@@ -98,7 +106,8 @@
           "beer",
           "eekhoorn",
           "konijn"
-        ]
+        ],
+        "beeld": "siep-herfstketting-9.webp"
       }
     },
     {
@@ -110,7 +119,8 @@
           "eekhoorn",
           "konijn",
           "boom"
-        ]
+        ],
+        "beeld": "siep-herfstketting-10.webp"
       }
     }
   ]

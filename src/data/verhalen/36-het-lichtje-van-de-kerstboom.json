@@ -12,7 +12,8 @@
         "figuren": [
           "konijn",
           "boom"
-        ]
+        ],
+        "beeld": "lotte-kerstboom-1.webp"
       }
     },
     {
@@ -22,7 +23,8 @@
         "figuren": [
           "konijn",
           "boom"
-        ]
+        ],
+        "beeld": "lotte-kerstboom-2.webp"
       }
     },
     {
@@ -32,7 +34,8 @@
         "figuren": [
           "eekhoorn",
           "konijn"
-        ]
+        ],
+        "beeld": "lotte-kerstboom-3.webp"
       }
     },
     {
@@ -43,7 +46,8 @@
           "konijn",
           "eekhoorn",
           "boom"
-        ]
+        ],
+        "beeld": "lotte-kerstboom-4.webp"
       }
     },
     {
@@ -53,7 +57,8 @@
         "figuren": [
           "konijn",
           "boom"
-        ]
+        ],
+        "beeld": "lotte-kerstboom-5.webp"
       }
     },
     {
@@ -64,7 +69,8 @@
           "beer",
           "konijn",
           "eekhoorn"
-        ]
+        ],
+        "beeld": "lotte-kerstboom-6.webp"
       }
     },
     {
@@ -74,7 +80,8 @@
         "figuren": [
           "beer",
           "eekhoorn"
-        ]
+        ],
+        "beeld": "lotte-kerstboom-7.webp"
       }
     },
     {
@@ -85,7 +92,8 @@
           "konijn",
           "boom",
           "sterren"
-        ]
+        ],
+        "beeld": "lotte-kerstboom-8.webp"
       }
     },
     {
@@ -97,7 +105,8 @@
           "konijn",
           "eekhoorn",
           "sterren"
-        ]
+        ],
+        "beeld": "lotte-kerstboom-9.webp"
       }
     },
     {
@@ -109,7 +118,8 @@
           "konijn",
           "eekhoorn",
           "boom"
-        ]
+        ],
+        "beeld": "lotte-kerstboom-10.webp"
       }
     }
   ]

@@ -13,7 +13,8 @@
           "noor",
           "jongen",
           "pompoen"
-        ]
+        ],
+        "beeld": "boe-spookje-1.webp"
       }
     },
     {
@@ -25,7 +26,8 @@
           "noor",
           "jongen",
           "pompoen"
-        ]
+        ],
+        "beeld": "boe-spookje-2.webp"
       }
     },
     {
@@ -36,7 +38,8 @@
           "jongen",
           "noor",
           "pompoen:lantaarn"
-        ]
+        ],
+        "beeld": "boe-spookje-3.webp"
       }
     },
     {
@@ -48,7 +51,8 @@
           "jongen",
           "hond",
           "lampion"
-        ]
+        ],
+        "beeld": "boe-spookje-4.webp"
       }
     },
     {
@@ -59,7 +63,8 @@
           "noor",
           "jongen",
           "spookje"
-        ]
+        ],
+        "beeld": "boe-spookje-5.webp"
       }
     },
     {
@@ -70,7 +75,8 @@
           "noor",
           "jongen",
           "spookje:lampion"
-        ]
+        ],
+        "beeld": "boe-spookje-6.webp"
       }
     },
     {
@@ -80,7 +86,8 @@
         "figuren": [
           "hond",
           "spookje"
-        ]
+        ],
+        "beeld": "boe-spookje-7.webp"
       }
     },
     {
@@ -92,7 +99,8 @@
           "noor",
           "jongen",
           "spookje"
-        ]
+        ],
+        "beeld": "boe-spookje-8.webp"
       }
     },
     {
@@ -102,7 +110,8 @@
         "figuren": [
           "spookje",
           "noor"
-        ]
+        ],
+        "beeld": "boe-spookje-9.webp"
       }
     },
     {
@@ -114,7 +123,8 @@
           "jongen",
           "spookje:lampion",
           "hond"
-        ]
+        ],
+        "beeld": "boe-spookje-10.webp"
       }
     },
     {
@@ -127,7 +137,8 @@
           "jongen",
           "spookje",
           "pompoen:lantaarn"
-        ]
+        ],
+        "beeld": "boe-spookje-11.webp"
       }
     }
   ]

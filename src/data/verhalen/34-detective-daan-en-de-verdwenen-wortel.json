@@ -14,7 +14,8 @@
           "noor",
           "schoen",
           "wortel"
-        ]
+        ],
+        "beeld": "daan-wortel-1.webp"
       }
     },
     {
@@ -25,7 +26,8 @@
           "daan",
           "maan",
           "ster"
-        ]
+        ],
+        "beeld": "daan-wortel-2.webp"
       }
     },
     {
@@ -36,7 +38,8 @@
           "daan",
           "noor",
           "schoen"
-        ]
+        ],
+        "beeld": "daan-wortel-3.webp"
       }
     },
     {
@@ -48,7 +51,8 @@
           "noor",
           "sporen",
           "kruimels"
-        ]
+        ],
+        "beeld": "daan-wortel-4.webp"
       }
     },
     {
@@ -59,7 +63,8 @@
           "daan",
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "daan-wortel-5.webp"
       }
     },
     {
@@ -69,7 +74,8 @@
         "figuren": [
           "daan",
           "paard"
-        ]
+        ],
+        "beeld": "daan-wortel-6.webp"
       }
     },
     {
@@ -80,7 +86,8 @@
           "daan",
           "noor",
           "tekening"
-        ]
+        ],
+        "beeld": "daan-wortel-7.webp"
       }
     },
     {
@@ -91,7 +98,8 @@
           "daan",
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "daan-wortel-8.webp"
       }
     }
   ]

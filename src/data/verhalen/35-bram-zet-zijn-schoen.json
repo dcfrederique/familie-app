@@ -12,7 +12,8 @@
         "figuren": [
           "beer",
           "schoen"
-        ]
+        ],
+        "beeld": "bram-schoen-1.webp"
       }
     },
     {
@@ -22,7 +23,8 @@
         "figuren": [
           "beer",
           "konijn"
-        ]
+        ],
+        "beeld": "bram-schoen-2.webp"
       }
     },
     {
@@ -32,7 +34,8 @@
         "figuren": [
           "beer",
           "tekening"
-        ]
+        ],
+        "beeld": "bram-schoen-3.webp"
       }
     },
     {
@@ -43,7 +46,8 @@
           "eekhoorn",
           "beer",
           "wortel"
-        ]
+        ],
+        "beeld": "bram-schoen-4.webp"
       }
     },
     {
@@ -55,7 +59,8 @@
           "schoen",
           "tekening",
           "wortel"
-        ]
+        ],
+        "beeld": "bram-schoen-5.webp"
       }
     },
     {
@@ -64,7 +69,8 @@
         "decor": "bos-avond",
         "figuren": [
           "beer"
-        ]
+        ],
+        "beeld": "bram-schoen-6.webp"
       }
     },
     {
@@ -74,7 +80,8 @@
         "figuren": [
           "beer",
           "schoen"
-        ]
+        ],
+        "beeld": "bram-schoen-7.webp"
       }
     },
     {
@@ -85,7 +92,8 @@
           "beer",
           "konijn",
           "eekhoorn"
-        ]
+        ],
+        "beeld": "bram-schoen-8.webp"
       }
     },
     {
@@ -96,7 +104,8 @@
           "beer",
           "konijn",
           "eekhoorn"
-        ]
+        ],
+        "beeld": "bram-schoen-9.webp"
       }
     },
     {
@@ -108,7 +117,8 @@
           "konijn",
           "eekhoorn",
           "boom"
-        ]
+        ],
+        "beeld": "bram-schoen-10.webp"
       }
     }
   ]

@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.188',
+    datum: '2026-12-03',
+    titel: 'Acht verhalen met nieuwe prenten en kleurplaten',
+    tekst: 'Beklim de vuurtoren met Tom, bouw een boomhut of ga met Boe en de lampionnen op pad. Ook Sieps herfstketting, Daans verdwenen wortel, Brams schoen en Lottes kerstboom hebben op elke bladzijde een eigen prent. Bij Kleurplaten vind je voor elk verhaal een tekening om zelf in te kleuren.',
+  },
+  {
     versie: '0.187',
     datum: '2026-12-02',
     titel: 'Nieuwe prenten voor Ruben, Daan, Bram en B-12',

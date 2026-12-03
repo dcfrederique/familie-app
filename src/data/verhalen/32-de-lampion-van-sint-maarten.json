@@ -13,7 +13,8 @@
           "opa",
           "noor",
           "jongen"
-        ]
+        ],
+        "beeld": "sint-maarten-1.webp"
       }
     },
     {
@@ -24,7 +25,8 @@
           "noor",
           "jongen",
           "opa"
-        ]
+        ],
+        "beeld": "sint-maarten-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
           "jongen",
           "noor",
           "lampion"
-        ]
+        ],
+        "beeld": "sint-maarten-3.webp"
       }
     },
     {
@@ -47,7 +50,8 @@
           "jongen",
           "hond",
           "lampion"
-        ]
+        ],
+        "beeld": "sint-maarten-4.webp"
       }
     },
     {
@@ -58,7 +62,8 @@
           "noor",
           "jongen",
           "lampion"
-        ]
+        ],
+        "beeld": "sint-maarten-5.webp"
       }
     },
     {
@@ -69,7 +74,8 @@
           "jongen",
           "noor",
           "lampion"
-        ]
+        ],
+        "beeld": "sint-maarten-6.webp"
       }
     },
     {
@@ -81,7 +87,8 @@
           "noor",
           "jongen",
           "lampion"
-        ]
+        ],
+        "beeld": "sint-maarten-7.webp"
       }
     },
     {
@@ -94,7 +101,8 @@
           "jongen",
           "meisje",
           "hond"
-        ]
+        ],
+        "beeld": "sint-maarten-8.webp"
       }
     },
     {
@@ -107,7 +115,8 @@
           "jongen",
           "meisje",
           "lampion"
-        ]
+        ],
+        "beeld": "sint-maarten-9.webp"
       }
     },
     {
@@ -121,7 +130,8 @@
           "meisje",
           "hond",
           "lampion"
-        ]
+        ],
+        "beeld": "sint-maarten-10.webp"
       }
     }
   ]
