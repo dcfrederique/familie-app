@@ -11,7 +11,8 @@
         "decor": "sneeuwbos",
         "figuren": [
           "pip"
-        ]
+        ],
+        "beeld": "pip-sneeuwman-1.webp"
       }
     },
     {
@@ -22,7 +23,8 @@
           "noor",
           "daan",
           "pip"
-        ]
+        ],
+        "beeld": "pip-sneeuwman-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
           "noor",
           "daan",
           "pip"
-        ]
+        ],
+        "beeld": "pip-sneeuwman-3.webp"
       }
     },
     {
@@ -44,7 +47,8 @@
           "daan",
           "noor",
           "pip"
-        ]
+        ],
+        "beeld": "pip-sneeuwman-4.webp"
       }
     },
     {
@@ -54,7 +58,8 @@
         "figuren": [
           "pip",
           "noor"
-        ]
+        ],
+        "beeld": "pip-sneeuwman-5.webp"
       }
     },
     {
@@ -65,7 +70,8 @@
           "noor",
           "daan",
           "pip"
-        ]
+        ],
+        "beeld": "pip-sneeuwman-6.webp"
       }
     },
     {
@@ -76,7 +82,8 @@
           "pip",
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "pip-sneeuwman-7.webp"
       }
     },
     {
@@ -87,8 +94,10 @@
           "pip",
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "pip-sneeuwman-8.webp"
       }
     }
-  ]
+  ],
+  "puzzelBladzijde": 4
 }

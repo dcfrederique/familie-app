@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.189',
+    datum: '2026-12-04',
+    titel: 'Van sneeuwman tot stoomboot',
+    tekst: 'Bouw een sneeuwman met Pip, verken het kussendoolhof van opa of zwaai naar de stoomboot met Noor. De acht verhalen van Pip en de sneeuwman tot Het patchworkpakje hebben op elke bladzijde een prent. Bij Puzzels kun je een scène uit elk verhaal leggen. Bij Kleurplaten vind je acht bijpassende tekeningen.',
+  },
+  {
     versie: '0.188',
     datum: '2026-12-03',
     titel: 'Acht verhalen met nieuwe prenten en kleurplaten',

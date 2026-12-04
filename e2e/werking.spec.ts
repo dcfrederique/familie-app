@@ -147,6 +147,14 @@ test('Eigen prenten: verhalen, puzzelstukken en aantikbare kleurvlakken', async 
     [34, 'daan-wortel-1'],
     [35, 'bram-schoen-1'],
     [36, 'lotte-kerstboom-1'],
+    [37, 'pip-sneeuwman-1'],
+    [38, 'lotte-kostuum-1'],
+    [39, 'opa-doolhof-1'],
+    [40, 'bram-winterslaap-1'],
+    [41, 'ganzen-vijver-1'],
+    [42, 'wachten-stoomboot-1'],
+    [43, 'liedje-buurvrouw-1'],
+    [44, 'daan-patchwork-1'],
     [27, 'robot-b12-1'], [30, 'dirk-vulkaan-1'],
   ]
   for (const [nr, beeld] of eerstePrenten) {
@@ -209,6 +217,14 @@ test('Eigen prenten: verhalen, puzzelstukken en aantikbare kleurvlakken', async 
     { naam: 'Daan zoekt sporen', inkt: 'daan-zoekt-sporen', x: 200, y: 145 },
     { naam: 'Bram poetst zijn schoen', inkt: 'brams-schoen', x: 200, y: 145 },
     { naam: 'Lottes kerstboom', inkt: 'lottes-kerstboom', x: 200, y: 145 },
+    { naam: 'Pips sneeuwvriend', inkt: 'pips-sneeuwvriend', x: 200, y: 145 },
+    { naam: 'Lotte de herfstkoningin', inkt: 'herfstkoningin', x: 200, y: 145 },
+    { naam: 'Het kussendoolhof', inkt: 'kussendoolhof', x: 200, y: 145 },
+    { naam: 'Brams bladerbed', inkt: 'brams-bladerbed', x: 200, y: 145 },
+    { naam: 'Een gans aan de vijver', inkt: 'gans-aan-de-vijver', x: 200, y: 145 },
+    { naam: 'De boot van de Sint', inkt: 'boot-van-de-sint', x: 200, y: 145 },
+    { naam: 'Lampionnen bij Els', inkt: 'lampionnen-bij-els', x: 200, y: 145 },
+    { naam: 'Het pakje met Tijs', inkt: 'pakje-met-tijs', x: 200, y: 145 },
     { naam: 'Rubens fossiel', inkt: 'rubens-fossiel', x: 300, y: 90 },
     { naam: 'De gele fiets', inkt: 'de-gele-fiets', x: 88, y: 220 },
     { naam: 'Bram en Mo', inkt: 'bram-en-mo', x: 207, y: 205 },
@@ -236,6 +252,27 @@ test('Eigen prenten: verhalen, puzzelstukken en aantikbare kleurvlakken', async 
     await page.getByRole('button', { name: 'Ongedaan maken' }).click()
     await expect(ongekleurd).toHaveCount(vlakken)
   }
+})
+
+test.describe('Gsm met aanraakscherm', () => {
+  test.use({ hasTouch: true })
+
+  test('De sneeuwman van Pip als puzzel op een liggende gsm', async ({ page }) => {
+    await startAls(page, 'feline')
+    await doorWelkomstpad(page)
+    await page.setViewportSize({ width: 800, height: 390 })
+    await naar(page, '/kind/feline/puzzel')
+    const pip = page.getByRole('button', { name: 'Pip en de sneeuwman', exact: true })
+    const verder = page.getByRole('navigation', { name: 'Meer puzzels' }).getByRole('button', { name: 'Volgende bladzijde' })
+    while (!(await pip.isVisible()) && await verder.isEnabled()) await verder.click()
+    // De kaart beweegt zachtjes. Tik op haar zichtbare midden zoals op het toestel.
+    await expect(pip).toBeInViewport()
+    const kaart = await pip.boundingBox()
+    if (!kaart) throw new Error('De puzzelkaart heeft geen positie')
+    await page.touchscreen.tap(kaart.x + kaart.width / 2, kaart.y + kaart.height / 2)
+    await expect(page.locator('#puzzel-beeld image')).toHaveAttribute('href', '/prenten/pip-sneeuwman-4.webp')
+    await expect(page.locator('.puzzel-stuk use')).toHaveCount(4)
+  })
 })
 
 async function doorWelkomstpad(page: Page) {

@@ -12,7 +12,8 @@
         "figuren": [
           "konijn",
           "pompoen"
-        ]
+        ],
+        "beeld": "lotte-kostuum-1.webp"
       }
     },
     {
@@ -22,7 +23,8 @@
         "figuren": [
           "eekhoorn",
           "konijn"
-        ]
+        ],
+        "beeld": "lotte-kostuum-2.webp"
       }
     },
     {
@@ -32,7 +34,8 @@
         "figuren": [
           "konijn",
           "doos"
-        ]
+        ],
+        "beeld": "lotte-kostuum-3.webp"
       }
     },
     {
@@ -43,7 +46,8 @@
           "beer",
           "konijn",
           "lampion"
-        ]
+        ],
+        "beeld": "lotte-kostuum-4.webp"
       }
     },
     {
@@ -54,7 +58,8 @@
           "konijn",
           "beer",
           "eekhoorn"
-        ]
+        ],
+        "beeld": "lotte-kostuum-5.webp"
       }
     },
     {
@@ -66,7 +71,8 @@
           "eekhoorn",
           "beer",
           "ster"
-        ]
+        ],
+        "beeld": "lotte-kostuum-6.webp"
       }
     },
     {
@@ -79,7 +85,8 @@
           "eekhoorn",
           "lampion",
           "pompoen"
-        ]
+        ],
+        "beeld": "lotte-kostuum-7.webp"
       }
     },
     {
@@ -92,8 +99,10 @@
           "eekhoorn",
           "maan",
           "sterren"
-        ]
+        ],
+        "beeld": "lotte-kostuum-8.webp"
       }
     }
-  ]
+  ],
+  "puzzelBladzijde": 6
 }

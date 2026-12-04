@@ -12,7 +12,8 @@
         "figuren": [
           "eend",
           "kikker"
-        ]
+        ],
+        "beeld": "ganzen-vijver-1.webp"
       }
     },
     {
@@ -22,7 +23,8 @@
         "figuren": [
           "eend*3",
           "wolk"
-        ]
+        ],
+        "beeld": "ganzen-vijver-2.webp"
       }
     },
     {
@@ -32,7 +34,8 @@
         "figuren": [
           "eend",
           "kikker"
-        ]
+        ],
+        "beeld": "ganzen-vijver-3.webp"
       }
     },
     {
@@ -41,7 +44,8 @@
         "decor": "vijver",
         "figuren": [
           "eend:zwemt*4"
-        ]
+        ],
+        "beeld": "ganzen-vijver-4.webp"
       }
     },
     {
@@ -51,7 +55,8 @@
         "figuren": [
           "eend",
           "konijn"
-        ]
+        ],
+        "beeld": "ganzen-vijver-5.webp"
       }
     },
     {
@@ -61,7 +66,8 @@
         "figuren": [
           "eend*3",
           "konijn"
-        ]
+        ],
+        "beeld": "ganzen-vijver-6.webp"
       }
     },
     {
@@ -70,7 +76,8 @@
         "decor": "lucht",
         "figuren": [
           "eend*3"
-        ]
+        ],
+        "beeld": "ganzen-vijver-7.webp"
       }
     },
     {
@@ -81,8 +88,10 @@
           "eend",
           "kikker",
           "konijn"
-        ]
+        ],
+        "beeld": "ganzen-vijver-8.webp"
       }
     }
-  ]
+  ],
+  "puzzelBladzijde": 4
 }

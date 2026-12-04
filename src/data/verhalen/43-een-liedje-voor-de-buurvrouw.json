@@ -12,7 +12,8 @@
         "figuren": [
           "noor",
           "jongen"
-        ]
+        ],
+        "beeld": "liedje-buurvrouw-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
           "noor",
           "jongen",
           "hond"
-        ]
+        ],
+        "beeld": "liedje-buurvrouw-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
         "figuren": [
           "noor",
           "jongen"
-        ]
+        ],
+        "beeld": "liedje-buurvrouw-3.webp"
       }
     },
     {
@@ -43,7 +46,8 @@
         "figuren": [
           "noor",
           "jongen"
-        ]
+        ],
+        "beeld": "liedje-buurvrouw-4.webp"
       }
     },
     {
@@ -52,7 +56,8 @@
         "decor": "huis",
         "figuren": [
           "buurvrouw"
-        ]
+        ],
+        "beeld": "liedje-buurvrouw-5.webp"
       }
     },
     {
@@ -63,7 +68,8 @@
           "noor",
           "jongen",
           "buurvrouw"
-        ]
+        ],
+        "beeld": "liedje-buurvrouw-6.webp"
       }
     },
     {
@@ -74,7 +80,8 @@
           "buurvrouw",
           "noor",
           "hond"
-        ]
+        ],
+        "beeld": "liedje-buurvrouw-7.webp"
       }
     },
     {
@@ -85,8 +92,10 @@
           "noor",
           "jongen",
           "hond"
-        ]
+        ],
+        "beeld": "liedje-buurvrouw-8.webp"
       }
     }
-  ]
+  ],
+  "puzzelBladzijde": 6
 }

@@ -9,6 +9,14 @@ import siepsHerfstketting from './kleurplaten/sieps-herfstketting.json'
 import daanZoektSporen from './kleurplaten/daan-zoekt-sporen.json'
 import bramsSchoen from './kleurplaten/brams-schoen.json'
 import lottesKerstboom from './kleurplaten/lottes-kerstboom.json'
+import pipsSneeuwvriend from './kleurplaten/pips-sneeuwvriend.json'
+import herfstkoningin from './kleurplaten/herfstkoningin.json'
+import kussendoolhof from './kleurplaten/kussendoolhof.json'
+import bramsBladerbed from './kleurplaten/brams-bladerbed.json'
+import gansAanDeVijver from './kleurplaten/gans-aan-de-vijver.json'
+import bootVanDeSint from './kleurplaten/boot-van-de-sint.json'
+import lampionnenBijEls from './kleurplaten/lampionnen-bij-els.json'
+import pakjeMetTijs from './kleurplaten/pakje-met-tijs.json'
 import rubensFossiel from './kleurplaten/rubens-fossiel.json'
 import deGeleFiets from './kleurplaten/de-gele-fiets.json'
 import bramEnMo from './kleurplaten/bram-en-mo.json'
@@ -91,6 +99,14 @@ export const kleurplaten: Kleurplaat[] = [
   daanZoektSporen,
   bramsSchoen,
   lottesKerstboom,
+  pipsSneeuwvriend,
+  herfstkoningin,
+  kussendoolhof,
+  bramsBladerbed,
+  gansAanDeVijver,
+  bootVanDeSint,
+  lampionnenBijEls,
+  pakjeMetTijs,
   rubensFossiel,
   deGeleFiets,
   bramEnMo,

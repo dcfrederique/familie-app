@@ -13,7 +13,8 @@
           "beer",
           "eekhoorn",
           "boom"
-        ]
+        ],
+        "beeld": "bram-winterslaap-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "beer",
           "eekhoorn"
-        ]
+        ],
+        "beeld": "bram-winterslaap-2.webp"
       }
     },
     {
@@ -34,7 +36,8 @@
           "konijn",
           "eekhoorn",
           "beer"
-        ]
+        ],
+        "beeld": "bram-winterslaap-3.webp"
       }
     },
     {
@@ -45,7 +48,8 @@
           "eekhoorn",
           "konijn",
           "struik"
-        ]
+        ],
+        "beeld": "bram-winterslaap-4.webp"
       }
     },
     {
@@ -56,7 +60,8 @@
           "beer",
           "konijn",
           "noot"
-        ]
+        ],
+        "beeld": "bram-winterslaap-5.webp"
       }
     },
     {
@@ -67,7 +72,8 @@
           "beer",
           "eekhoorn",
           "konijn"
-        ]
+        ],
+        "beeld": "bram-winterslaap-6.webp"
       }
     },
     {
@@ -78,7 +84,8 @@
           "beer",
           "eekhoorn",
           "konijn"
-        ]
+        ],
+        "beeld": "bram-winterslaap-7.webp"
       }
     },
     {
@@ -89,8 +96,10 @@
           "eekhoorn",
           "konijn",
           "sterren"
-        ]
+        ],
+        "beeld": "bram-winterslaap-8.webp"
       }
     }
-  ]
+  ],
+  "puzzelBladzijde": 6
 }

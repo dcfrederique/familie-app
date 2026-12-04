@@ -11,7 +11,8 @@
         "decor": "kamer",
         "figuren": [
           "daan"
-        ]
+        ],
+        "beeld": "daan-patchwork-1.webp"
       }
     },
     {
@@ -20,7 +21,8 @@
         "decor": "kamer",
         "figuren": [
           "daan"
-        ]
+        ],
+        "beeld": "daan-patchwork-2.webp"
       }
     },
     {
@@ -30,7 +32,8 @@
         "figuren": [
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "daan-patchwork-3.webp"
       }
     },
     {
@@ -40,7 +43,8 @@
         "figuren": [
           "noor",
           "hond"
-        ]
+        ],
+        "beeld": "daan-patchwork-4.webp"
       }
     },
     {
@@ -50,7 +54,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "daan-patchwork-5.webp"
       }
     },
     {
@@ -60,7 +65,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "daan-patchwork-6.webp"
       }
     },
     {
@@ -70,7 +76,8 @@
         "figuren": [
           "daan",
           "hond"
-        ]
+        ],
+        "beeld": "daan-patchwork-7.webp"
       }
     },
     {
@@ -81,8 +88,10 @@
           "daan",
           "noor",
           "hond"
-        ]
+        ],
+        "beeld": "daan-patchwork-8.webp"
       }
     }
-  ]
+  ],
+  "puzzelBladzijde": 7
 }

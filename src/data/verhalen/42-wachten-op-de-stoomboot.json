@@ -12,7 +12,8 @@
         "figuren": [
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "wachten-stoomboot-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
           "noor",
           "opa",
           "hond"
-        ]
+        ],
+        "beeld": "wachten-stoomboot-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
         "figuren": [
           "noor",
           "jongen"
-        ]
+        ],
+        "beeld": "wachten-stoomboot-3.webp"
       }
     },
     {
@@ -44,7 +47,8 @@
           "noor",
           "jongen",
           "wolk"
-        ]
+        ],
+        "beeld": "wachten-stoomboot-4.webp"
       }
     },
     {
@@ -55,7 +59,8 @@
           "hond",
           "noor",
           "jongen"
-        ]
+        ],
+        "beeld": "wachten-stoomboot-5.webp"
       }
     },
     {
@@ -66,7 +71,8 @@
           "opa",
           "noor",
           "jongen"
-        ]
+        ],
+        "beeld": "wachten-stoomboot-6.webp"
       }
     },
     {
@@ -76,7 +82,8 @@
         "figuren": [
           "wolk",
           "zon"
-        ]
+        ],
+        "beeld": "wachten-stoomboot-7.webp"
       }
     },
     {
@@ -87,8 +94,10 @@
           "noor",
           "jongen",
           "opa"
-        ]
+        ],
+        "beeld": "wachten-stoomboot-8.webp"
       }
     }
-  ]
+  ],
+  "puzzelBladzijde": 7
 }

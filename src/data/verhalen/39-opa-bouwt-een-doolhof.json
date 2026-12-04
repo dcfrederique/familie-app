@@ -13,7 +13,8 @@
           "daan",
           "noor",
           "regen"
-        ]
+        ],
+        "beeld": "opa-doolhof-1.webp"
       }
     },
     {
@@ -24,7 +25,8 @@
           "daan",
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "opa-doolhof-2.webp"
       }
     },
     {
@@ -36,7 +38,8 @@
           "daan",
           "noor",
           "doos"
-        ]
+        ],
+        "beeld": "opa-doolhof-3.webp"
       }
     },
     {
@@ -47,7 +50,8 @@
           "noor",
           "eekhoorn",
           "noot"
-        ]
+        ],
+        "beeld": "opa-doolhof-4.webp"
       }
     },
     {
@@ -57,7 +61,8 @@
         "figuren": [
           "daan",
           "eekhoorn"
-        ]
+        ],
+        "beeld": "opa-doolhof-5.webp"
       }
     },
     {
@@ -68,7 +73,8 @@
           "daan",
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "opa-doolhof-6.webp"
       }
     },
     {
@@ -79,7 +85,8 @@
           "eekhoorn",
           "noot",
           "doos"
-        ]
+        ],
+        "beeld": "opa-doolhof-7.webp"
       }
     },
     {
@@ -91,8 +98,10 @@
           "noor",
           "opa",
           "regen"
-        ]
+        ],
+        "beeld": "opa-doolhof-8.webp"
       }
     }
-  ]
+  ],
+  "puzzelBladzijde": 3
 }
