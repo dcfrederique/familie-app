@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.190',
+    datum: '2026-12-06',
+    titel: 'Kleuren in de tuin',
+    tekst: 'Bij Kleurplaten staan drie nieuwe tekeningen klaar. Geef de slak een kleurrijk huisje, kies een kleur voor de gieter of kleur de pompoen in de kruiwagen.',
+  },
+  {
     versie: '0.189',
     datum: '2026-12-04',
     titel: 'Van sneeuwman tot stoomboot',

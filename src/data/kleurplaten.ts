@@ -1,6 +1,7 @@
 // Kleurplaten als data: elke plaat bestaat uit vlakken die je met één tik inkleurt (viewBox 400 × 300).
 // Vlakken liggen op elkaar in deze volgorde; lijnen zijn alleen versiering en kleur je niet in. Eigen ontwerp.
 
+import { tuinplaten } from './tuinplaten.ts'
 import lichtOpZee from './kleurplaten/licht-op-zee.json'
 import hutInDeEik from './kleurplaten/hut-in-de-eik.json'
 import boeMetLampion from './kleurplaten/boe-met-lampion.json'
@@ -69,6 +70,7 @@ const ster = (x: number, y: number, r: number): Vlak => ({
 })
 
 export const kleurplaten: Kleurplaat[] = [
+  ...tuinplaten,
   dirkSterren,
   dirkBakkerij,
   dirkWater,
