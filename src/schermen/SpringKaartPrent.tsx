@@ -80,6 +80,17 @@ export function Grond({ w }: { w: KaartWereld }) {
         {[0.3, 0.38, 0.46, 0.54, 0.62].map((f, i) => <path key={i} d={`M${x} ${H * f}H${x + b}`} stroke="#E8C766" strokeWidth="2" opacity=".25" />)}
       </g>
     )
+    case 'kerstdorp': return (
+      <g>
+        <rect x={x} y="0" width={b} height={H} fill="#E4EEF7" />
+        {vlekken('#F4F8FC', 9)}
+        {/* Slingers met rode en gouden lichtjes */}
+        {[0.22, 0.52, 0.8].map((f, i) => <path key={i} d={`M${x} ${H * f}Q${x + b * 0.25} ${H * f + 28} ${x + b * 0.5} ${H * f}T${x + b} ${H * f}`} stroke="#2E7D32" strokeWidth="3" fill="none" opacity=".45" />)}
+        {Array.from({ length: Math.floor(b / 34) }, (_, i) => (
+          <circle key={i} cx={x + ((i * 53) % b)} cy={16 + ((i * 97) % (H - 32))} r="3.6" fill={i % 2 ? '#E53935' : '#F2C530'} opacity=".7" />
+        ))}
+      </g>
+    )
     case 'daken': return (
       <g>
         <rect x={x} y="0" width={b} height={H} fill="#C8664C" />
@@ -475,6 +486,33 @@ export function Versiersel({ v }: { v: Versiersel }) {
       <path d="M-26 -4L26 -4L30 -40H-30Z" fill="#FFFDF5" stroke="#8A5A33" strokeWidth="2.5" strokeLinejoin="round" />
       <path d="M-22 -30H24M-22 -24H24M-22 -18H24M-22 -12H24" stroke="#8A8574" strokeWidth="1.4" />
       <circle cx="-10" cy="-16" r="3.5" fill="#222" /><path d="M-7 -16V-30" stroke="#222" strokeWidth="2" /><circle cx="8" cy="-22" r="3.5" fill="#222" /><path d="M11 -22V-34" stroke="#222" strokeWidth="2" />
+    </>} />
+    case 'kerstplein': return <Stuk v={v} kind={<>
+      <ellipse cx="0" cy="44" rx="34" ry="6" fill="rgba(0,0,0,.18)" />
+      <rect x="-5" y="30" width="10" height="14" fill="#6B4226" />
+      <path d="M0 -42L-26 -6H-14L-32 18H-16L-36 36H36L16 18H32L14 -6H26Z" fill="#2E7D32" stroke="#1F5E27" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M-18 20Q0 8 18 20M-12 2Q0 -6 12 2" stroke="#F2C530" strokeWidth="2.5" fill="none" />
+      <circle cx="-10" cy="26" r="3.5" fill="#E53935" /><circle cx="12" cy="10" r="3.5" fill="#2F80C9" /><circle cx="-4" cy="-2" r="3" fill="#E53935" />
+      <path d="M0 -58l4 9l10 1l-8 7l3 10l-9-6l-9 6l3-10l-8-7l10-1z" fill="#F2C530" stroke="#B08A00" strokeWidth="1.5" strokeLinejoin="round" className="k-glinster" style={d} />
+    </>} />
+    case 'kersthuisje': return <Stuk v={v} kind={<>
+      <ellipse cx="0" cy="40" rx="34" ry="6" fill="rgba(0,0,0,.18)" />
+      <rect x="-28" y="-6" width="56" height="44" fill="#A8693A" stroke="#6E4A28" strokeWidth="2" />
+      <path d="M-34 -4L0 -32L34 -4Z" fill="#B23A3A" stroke="#7A1F27" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M-30 -6Q-15 -16 0 -8Q15 -16 30 -6L34 -4L0 -32L-34 -4Z" fill="#FFFFFF" opacity=".9" />
+      <rect x="-20" y="6" width="14" height="14" fill="#FFE27A" stroke="#6E4A28" strokeWidth="2" /><rect x="6" y="6" width="14" height="14" fill="#FFE27A" stroke="#6E4A28" strokeWidth="2" />
+      <path d="M-13 6V20M-20 13H-6M13 6V20M6 13H20" stroke="#6E4A28" strokeWidth="1.5" />
+      <rect x="-6" y="22" width="12" height="16" fill="#6E4A28" />
+      <rect x="14" y="-30" width="8" height="14" fill="#8E2A20" />
+      <path d="M18 -34q6-8 0-16" stroke="#C9C2B8" strokeWidth="5" fill="none" strokeLinecap="round" className="k-wieg" style={d} />
+    </>} />
+    case 'kerstkraam': return <Stuk v={v} kind={<>
+      <ellipse cx="0" cy="40" rx="32" ry="5" fill="rgba(0,0,0,.18)" />
+      <rect x="-26" y="2" width="52" height="38" fill="#C98A4B" stroke="#8A5A33" strokeWidth="2" />
+      <rect x="-30" y="-8" width="60" height="14" fill="#FFFFFF" /><path d="M-30 -8h12v14h-12zM-6 -8h12v14h-12zM18 -8h12v14h-12z" fill="#E53935" />
+      <path d="M-26 -8L0 -26L26 -8Z" fill="#B23A3A" stroke="#7A1F27" strokeWidth="2" strokeLinejoin="round" />
+      <rect x="-20" y="14" width="40" height="8" fill="#8A5A33" /><circle cx="-10" cy="10" r="4" fill="#F2C530" /><circle cx="2" cy="10" r="4" fill="#E53935" /><circle cx="13" cy="10" r="4" fill="#2E9B4A" />
+      <circle cx="-22" cy="-22" r="3" fill="#F2C530" className="k-glinster" style={d} /><circle cx="22" cy="-22" r="3" fill="#E53935" className="k-glinster" style={d} />
     </>} />
     case 'noot': return <Stuk v={v} kind={<g className="k-knik" style={d}><ellipse cx="-3" cy="6" rx="6" ry="4.5" fill="#F2C530" transform="rotate(-20 -3 6)" /><path d="M2 5V-12L9 -8" stroke="#F2C530" strokeWidth="3" fill="none" strokeLinecap="round" /></g>} />
     case 'tandwieltje': return <Stuk v={v} kind={<g><circle r="10" fill="none" stroke="#C9971A" strokeWidth="5" strokeDasharray="4 3" /><circle r="6" fill="#E8C766" /><circle r="2" fill="#8E2F3B" /></g>} />

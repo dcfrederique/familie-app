@@ -650,3 +650,21 @@ test('blaadjes en vlokjes: een blaadje zetten op een gloeiend vakje', async ({ p
   // Daarna antwoordt de computer en gloeit het bord weer voor het kind.
   await expect(page.locator('.oms-vak.gloed').first()).toBeVisible()
 })
+
+test('dammen met kerstballen: een bal kiezen en op een gloeiend vakje zetten', async ({ page }) => {
+  await startAls(page, 'luca')
+  await doorWelkomstpad(page)
+  await naar(page, '/kind/luca/dammen')
+  await page.getByRole('button', { name: 'Makkelijk' }).click()
+  const bord = page.getByRole('img', { name: 'Het bord met rode en gouden kerstballen' })
+  await expect(bord).toBeVisible()
+  const doos = await bord.boundingBox()
+  expect(doos).not.toBeNull()
+  const vak = doos!.width / 6
+  // Op 6 × 6 staat een rode bal op rij 4, kolom 1: tik erop, dan gloeien de vakjes waar hij heen mag.
+  await page.mouse.click(doos!.x + vak * 1.5, doos!.y + vak * 4.5)
+  await expect(page.locator('.dam-vak.gloed')).toHaveCount(2)
+  await page.mouse.click(doos!.x + vak * 0.5, doos!.y + vak * 3.5)
+  // De computer antwoordt, daarna is het weer de beurt van het kind en gloeien er ballen.
+  await expect(page.locator('.dam-stuk.gloed').first()).toBeVisible({ timeout: 8000 })
+})

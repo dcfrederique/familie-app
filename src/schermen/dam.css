@@ -1,0 +1,60 @@
+/* Dammen met kerstballen: het bord (vierkant) met rode en gouden kerstballen; alles schaalt mee met de hoogte (geen scrollen). */
+.dam { display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 1dvh, 10px); width: 100%; }
+.dam-balk { display: flex; align-items: center; gap: 22px; min-height: 48px; font-weight: 700; flex-wrap: wrap; justify-content: center; }
+.dam-teller { display: flex; gap: 6px; }
+.dam-teller span { width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
+.dam-teller .af { background: var(--gold); }
+.dam-teller .nu { background: var(--kid); }
+.dam-stand { display: flex; gap: 14px; font-size: 26px; }
+.dam-stand span { display: inline-flex; align-items: center; gap: 6px; padding: 2px 12px; border-radius: 999px; background: var(--card, rgba(255,255,255,.7)); border: 2px solid var(--line); }
+.dam-stand .voor { border-color: var(--gold); }
+.dam-klein { width: 30px; height: 30px; }
+.dam-slaap { font-size: 26px; }
+.dam-tip-knop { flex: none; white-space: nowrap; min-height: 64px; font-size: 17px; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; }
+.dam-tafel { --cel: min(calc(54dvh / var(--n)), calc(70vw / var(--n)), 100px); position: relative; padding: 6px; border-radius: 12px; border: 4px solid #6B4A26; background: #3F6B3A; box-sizing: content-box; user-select: none; transition: box-shadow .4s ease; }
+.dam-tafel.klaar { border-color: #D9A441; box-shadow: 0 0 0 4px rgb(217 164 65 / .3), 0 0 24px rgb(217 164 65 / .5); }
+.dam-bord { display: block; width: calc(var(--n) * var(--cel)); height: calc(var(--n) * var(--cel)); touch-action: none; cursor: pointer; }
+.dam-vak.licht { fill: #EAF3DA; }
+.dam-vak.donker { fill: #6F9C5A; }
+.dam-vak.gekozen { fill: #B7D98F; }
+.dam-vak.gloed { fill: #F3E7A6; animation: dam-gloed 1.6s ease-in-out infinite; }
+.dam-vak.tip { fill: #FFD966; animation: dam-gloed .6s ease-in-out infinite; }
+.dam-vak.fout { fill: #F2B5A8; }
+.dam-stuk { transform-box: fill-box; transform-origin: center; pointer-events: none; }
+.dam-stuk.gloed .dam-bal circle:first-child { filter: drop-shadow(0 0 .08px #FFF4B0) drop-shadow(0 0 .12px #FFF4B0); }
+.dam-stuk.gloed { animation: dam-hup 1.4s ease-in-out infinite; }
+.dam-stuk.op { transform: scale(1.14); }
+.dam-stuk.aan { animation: dam-pop .3s ease-out; }
+.dam-stuk.wiebel { animation: dam-wiebel .5s ease-in-out infinite; }
+.dam-val { transform-box: fill-box; transform-origin: center; animation: dam-val .45s ease-in forwards; pointer-events: none; }
+.dam-eind { display: grid; justify-items: center; gap: 16px; }
+.dam-feest { display: flex; gap: 8px; }
+.dam-feest svg { width: clamp(44px, 9dvh, 80px); height: clamp(44px, 9dvh, 80px); }
+.dam-pluimen { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; max-width: 360px; font-size: 28px; color: var(--line); }
+.dam-pluimen .aan { color: var(--gold); }
+@keyframes dam-gloed { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes dam-hup { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes dam-pop { 0% { transform: scale(1.3); } 100% { transform: scale(1); } }
+@keyframes dam-wiebel { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes dam-val { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(.2) translateY(.6px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dam-vak.gloed, .dam-vak.tip, .dam-stuk.gloed, .dam-stuk.aan, .dam-stuk.wiebel, .dam-val { animation: none; }
+  .dam-val { display: none; }
+}
+@media (orientation: portrait) {
+  .dam-tafel { --cel: min(calc((100dvh - 420px) / var(--n)), calc(88vw / var(--n)), 100px); }
+}
+@media (orientation: landscape) and (min-height: 501px) and (max-height: 700px) {
+  .dam-tafel { --cel: min(calc(44dvh / var(--n)), 72px); }
+  .dam-tip-knop { min-height: 56px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .dam { gap: 2px; }
+  .dam-balk { min-height: 28px; gap: 12px; }
+  .dam-teller span { width: 10px; height: 10px; }
+  .dam-stand { font-size: 18px; gap: 8px; }
+  .dam-klein { width: 20px; height: 20px; }
+  .dam-slaap { font-size: 18px; }
+  .dam-tafel { --cel: min(calc((100dvh - 236px) / var(--n)), 56px); padding: 3px; border-width: 3px; }
+  .dam-tip-knop { min-height: 44px; font-size: 14px; padding: 0 8px; }
+}

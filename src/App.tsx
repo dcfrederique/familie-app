@@ -42,6 +42,7 @@ import Pakjesrij from './schermen/Pakjesrij.tsx'
 import Gelijkplaatje from './schermen/Gelijkplaatje.tsx'
 import Linten from './schermen/Linten.tsx'
 import Omsluiten from './schermen/Omsluiten.tsx'
+import Dammen from './schermen/Dammen.tsx'
 import Snoeppotjes from './schermen/Snoeppotjes.tsx'
 import Nim from './schermen/Nim.tsx'
 import Glijden from './schermen/Glijden.tsx'
@@ -195,6 +196,7 @@ export default function App() {
         <Route path="gelijkplaatje" element={<Gelijkplaatje />} />
         <Route path="linten" element={<Linten />} />
         <Route path="omsluiten" element={<Omsluiten />} />
+        <Route path="dammen" element={<Dammen />} />
         <Route path="glijden" element={<Glijden />} />
         <Route path="verfmengen" element={<VerfMengen />} />
         <Route path="eenlijn" element={<EenLijn />} />

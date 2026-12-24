@@ -19,6 +19,7 @@ const levelAchtergronden: Record<string, string> = {
   regenboogeiland: 'regenboogeiland',
   sterrenpad: 'sterrenpad',
   bromwolk: 'bromwolk',
+  kerstplein: 'lichtjesbos',
 }
 
 const wereldTerreinen: Record<string, string> = {
@@ -34,6 +35,7 @@ const wereldPoorten: Record<string, string> = {
   speelgoedland: 'speelgoed',
   dakenstad: 'speelgoed',
   speeldoos: 'speelgoed',
+  kerstdorp: 'sneeuw',
 }
 
 export function springBeeldUrls(level: SpringLevelInfo) {

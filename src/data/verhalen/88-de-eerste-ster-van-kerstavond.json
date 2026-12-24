@@ -1,0 +1,78 @@
+{
+  "nr": 88,
+  "titel": "De eerste ster van Kerstavond",
+  "reeks": "grote-ogen",
+  "leeftijd": 6,
+  "thema": "Kerstavond, geduld en samen de eerste ster zoeken",
+  "bladzijden": [
+    {
+      "tekst": "Het is Kerstavond. Noor en Daan kunnen bijna niet stilzitten. Alles is klaar. De boom staat te stralen, de tafel is gedekt en het hele huis ruikt naar kaneel. Maar het is nog lang geen avond. \"Wanneer mogen we eten?\" vraagt Daan voor de derde keer. Opa lacht. \"Bij ons begint het feest met de eerste ster,\" zegt hij. \"Zo is het altijd geweest.\"",
+      "prent": {
+        "decor": "kamer",
+        "figuren": [
+          "noor",
+          "daan",
+          "opa"
+        ]
+      }
+    },
+    {
+      "tekst": "\"Maar hoe weten we wanneer die er is?\" vraagt Noor. \"Dan gaan we buiten kijken,\" zegt opa. Hij pakt drie sjaals, drie mutsen en een thermos met warme appelsap. Daan trekt zijn laarzen aan. Noor knoopt haar jas helemaal dicht. In de gang tikt de klok heel traag, tik, tak, tik, tak.",
+      "prent": {
+        "decor": "keuken",
+        "figuren": [
+          "noor",
+          "daan",
+          "opa"
+        ]
+      }
+    },
+    {
+      "tekst": "Buiten is het stil. Er vallen een paar zachte vlokjes. Daan steekt zijn tong uit en vangt er een. In alle ramen van de straat staan kaarsjes en lichtjes. De lucht is nog grijsblauw, zoals een oude sok. \"Ik zie niks,\" zegt Daan. \"Geduld,\" zegt opa. \"Een ster komt niet als je roept. Hij komt als het donker wordt.\"",
+      "prent": {
+        "decor": "straat",
+        "figuren": [
+          "noor",
+          "daan",
+          "opa"
+        ]
+      }
+    },
+    {
+      "tekst": "Aan de overkant gaat een deur open. Het is de buurvrouw, in haar groene jas. Ze heeft een mandje met koekjes in haar hand. \"Zoeken jullie de eerste ster?\" vraagt ze. \"Mag ik meekijken? Alleen is het zo stil.\" Noor knikt. \"Ja, kom maar.\" Ze staan met z'n vijven op een rij, zo dicht naast elkaar dat hun sjaals elkaar raken. Daan telt de daken. Noor telt de schoorstenen. De buurvrouw deelt de koekjes uit.",
+      "prent": {
+        "decor": "straat",
+        "figuren": [
+          "noor",
+          "daan",
+          "buurvrouw"
+        ]
+      }
+    },
+    {
+      "tekst": "De lucht wordt donkerblauw. Eén voor één gaan de straatlantaarns aan. Dan ziet Noor iets boven het dak van de bakker. Een klein, helder puntje dat niet beweegt. Het is geen vliegtuig en geen lamp. \"Daar!\" fluistert ze. Iedereen kijkt omhoog. \"De eerste ster!\" zegt opa zacht. Niemand zegt nog iets. Het is alsof de hele straat even adem inhoudt.",
+      "prent": {
+        "decor": "nacht",
+        "figuren": [
+          "noor",
+          "daan",
+          "opa",
+          "buurvrouw",
+          "ster"
+        ]
+      }
+    },
+    {
+      "tekst": "Binnen steekt opa de kaarsen aan. De buurvrouw schuift mee aan tafel en er is een stoel te weinig, dus Daan haalt er snel een uit de gang. \"Nu mag het feest beginnen,\" zegt opa. Daan kijkt rond, naar de kaarsen, de boom en de volle borden. \"Ik wou dat het elke dag Kerstavond was,\" zegt hij. Noor schudt haar hoofd en lacht. \"Dan zouden we nooit meer de eerste ster zoeken. En dat was het mooiste.\" Buiten schijnt de ster boven de daken, heel rustig, tot ze allemaal slapen.",
+      "prent": {
+        "decor": "kamer",
+        "figuren": [
+          "noor",
+          "daan",
+          "opa",
+          "buurvrouw"
+        ]
+      }
+    }
+  ]
+}

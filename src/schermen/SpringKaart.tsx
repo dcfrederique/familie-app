@@ -27,6 +27,7 @@ const wereldKleur: Record<WereldStijl, { pad: string; rand: string }> = {
   herfst: { pad: '#F6E3B4', rand: '#B7793A' },
   daken: { pad: '#F3E2C6', rand: '#8E2A20' },
   speeldoos: { pad: '#F7E2A3', rand: '#B9892B' },
+  kerstdorp: { pad: '#F7E2A3', rand: '#B23A3A' },
 }
 
 /** Klein prentje van de stijl van een level, voor in het plekje en op de knop Volgend level. */

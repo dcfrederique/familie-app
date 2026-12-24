@@ -16,7 +16,7 @@ export type SpringLevel = string
 /** Hoe een level eruitziet: lucht, grond en achtergrond (springenVeld.ts tekent elke stijl). */
 export type SpringStijl = 'weide' | 'bos' | 'wolken' | 'strand' | 'sneeuw'
 /** Hoe een wereld eruitziet op de landkaart (Springen.tsx tekent elke kleur). */
-export type WereldStijl = 'groen' | 'zand' | 'sneeuw' | 'snoep' | 'hemel' | 'nacht' | 'speelgoed' | 'herfst' | 'daken' | 'speeldoos'
+export type WereldStijl = 'groen' | 'zand' | 'sneeuw' | 'snoep' | 'hemel' | 'nacht' | 'speelgoed' | 'herfst' | 'daken' | 'speeldoos' | 'kerstdorp'
 
 export interface SpringWereld {
   id: string
@@ -55,6 +55,7 @@ export const springWerelden: SpringWereld[] = [
   { id: 'paddenstoelenbos', naam: 'Paddenstoelenbos', stijl: 'herfst' },
   { id: 'dakenstad', naam: 'Dakenstad', stijl: 'daken' },
   { id: 'speeldoos', naam: 'De Speeldoos', stijl: 'speeldoos' },
+  { id: 'kerstdorp', naam: 'Het Kerstdorp', stijl: 'kerstdorp' },
 ]
 
 /** Alle levels in speelvolgorde; nieuwe levels komen achteraan (bij de laatste wereld). */
@@ -1087,6 +1088,23 @@ export const springLevelLijst: SpringLevelInfo[] = [
       '  P   o o o   e   o   o       C   o o o o   o o    ^    B    ^       H  ',
       '####################  ##################################################',
       '####################~~##################################################',
+    ],
+  },
+  {
+    id: 'kerstplein', wereld: 'kerstdorp', stijl: 'sneeuw',
+    naam: 'Het kerstplein', beestje: 'slak', fruit: 'aardbei', snelheid: 1,
+    kaart: [
+      '                                                                                                          ',
+      '                                                                                                          ',
+      '                                                                                                          ',
+      '                                                                                  *****                   ',
+      '                                                                                  =====                   ',
+      '                                                   ooo                                                    ',
+      '                                        oo        =====                                                   ',
+      '       * *                                 ##                                                             ',
+      '  P   o o o     e                 e   C   ####                    e   C             ^     o o o o o o   H ',
+      '########################  ##################################  ############   #############################',
+      '########################~~##################################~~############~~~#############################',
     ],
   },
 ]

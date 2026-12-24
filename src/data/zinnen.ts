@@ -103,6 +103,8 @@ export const zin = {
   lintenKlaar: 'Alle pakjes hangen aan een lint!',
   omsluitenUitleg: 'Zet een blaadje op een gloeiend vakje. Zo draaien de vlokjes om naar jouw kant.',
   omsluitenKlaar: 'Mooi gespeeld!',
+  dammenUitleg: 'Tik een rode bal. Tik dan een gloeiend vakje. Spring over de gouden ballen en pak ze allemaal.',
+  dammenKlaar: 'Mooi gespeeld!',
   ontwarrenUitleg: 'Sleep de lampjes. Laat geen draden over elkaar liggen.',
   ontwarrenKlaar: 'Alle lampjes branden!',
   lichtstraalKlaar: 'Alle pakjes gloeien!',

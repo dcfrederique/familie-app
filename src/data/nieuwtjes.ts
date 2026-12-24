@@ -19,6 +19,16 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.191',
+    datum: '2026-12-24',
+    titel: 'Dammen met kerstballen, De eerste ster van Kerstavond en Het Kerstdorp',
+    tekst: 'Nieuw verhaal "De eerste ster van Kerstavond" (6 jaar) en kleurplaat "Het kerstmaal", meteen beschikbaar. Nieuw spelletje Dammen met kerstballen: dammen tegen de computer met rode en gouden kerstballen; springen is verplicht en wie de overkant haalt krijgt een ster op zijn kop. Makkelijk is een klein bord van 6 × 6 waarbij de ballen die mogen gloeien. Middel is twee rondes op 6 × 6 met gloed en drie Tips. Moeilijk is een echte damstrijd voor Luca: drie rondes op het volle bord van 8 × 8 met 12 ballen per kant tegen een computer die 4, 6 en 8 zetten vooruit rekent, zonder gloed of Tip, met pluimen per ronde. Er zijn ook zes nieuwe stukken. Springland: De Speeldoos is vol, dus begint een nieuwe wereld, Het Kerstdorp, met het zachte level Het kerstplein.',
+    verhaal: 'De eerste ster van Kerstavond',
+    spel: { naam: 'Dammen met kerstballen', prijs: 30 },
+    stukken: ['Geweitje (figuurtje, 15)', 'Rendiertrui (figuurtje, 20)', 'Sterrenstok (figuurtje, 15)', 'Kerststal (huis, 25)', 'Kaarsenpad (huis, 20)', 'Kerstkrans (huis, 20)'],
+    open: 'Het spelletje en de zes stukken staan klaar om vrij te geven in Kinderen → Winkelaanbod. Het level Het kerstplein gaat open door de Bromspringpop te verslaan; de rest van Het Kerstdorp volgt op latere nachten.',
+  },
+  {
     versie: '0.190',
     datum: '2026-12-06',
     titel: 'Kleuren in de tuin',
