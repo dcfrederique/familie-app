@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.192',
+    datum: '2026-12-24',
+    titel: 'Dammen met kerstballen: zie meteen wie voor staat',
+    tekst: 'In Dammen met kerstballen krijgt de stand van wie voor staat een warm goudkleurig bolletje dat zacht groter wordt, zoals bij Blaadjes en vlokjes. Het nieuwe spelletje, het spelmenu met de nieuwe prenten en de Springland-kaart met Het Kerstdorp passen zonder scrollen op elke tablet en op een liggende gsm.',
+  },
+  {
     versie: '0.191',
     datum: '2026-12-24',
     titel: 'Dammen met kerstballen, De eerste ster van Kerstavond en Het Kerstdorp',

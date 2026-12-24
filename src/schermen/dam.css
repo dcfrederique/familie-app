@@ -8,6 +8,9 @@
 .dam-stand { display: flex; gap: 14px; font-size: 26px; }
 .dam-stand span { display: inline-flex; align-items: center; gap: 6px; padding: 2px 12px; border-radius: 999px; background: var(--card, rgba(255,255,255,.7)); border: 2px solid var(--line); }
 .dam-stand .voor { border-color: var(--gold); }
+/* Detail: wie voor staat, krijgt een warm goudkleurig bolletje dat zacht groter wordt (zoals bij Blaadjes en vlokjes). */
+.dam-stand span { transition: scale .25s ease, background-color .25s ease; }
+.dam-stand .voor { background: #FFF3C4; color: #3A2A00; scale: 1.08; }
 .dam-klein { width: 30px; height: 30px; }
 .dam-slaap { font-size: 26px; }
 .dam-tip-knop { flex: none; white-space: nowrap; min-height: 64px; font-size: 17px; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; }
@@ -40,6 +43,7 @@
 @media (prefers-reduced-motion: reduce) {
   .dam-vak.gloed, .dam-vak.tip, .dam-stuk.gloed, .dam-stuk.aan, .dam-stuk.wiebel, .dam-val { animation: none; }
   .dam-val { display: none; }
+  .dam-stand span { transition: none; }
 }
 @media (orientation: portrait) {
   .dam-tafel { --cel: min(calc((100dvh - 420px) / var(--n)), calc(88vw / var(--n)), 100px); }
