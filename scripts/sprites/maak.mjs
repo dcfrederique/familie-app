@@ -3,7 +3,7 @@
 // De sleutel staat nooit in de code. Uitvoer: prototypes/springland-sprites/bron/<opdracht>.png
 //
 // Omgeving:
-//   OPDRACHT  alles | held | delen | poses | wereld | grond (komma's mogen: "held,poses")
+//   OPDRACHT  alles | held | delen | poses | wereld | bomen | grond | dingen (komma's mogen: "held,poses")
 //   MODEL     standaard gpt-image-2.6-sunburst (fijn detail); gpt-image-2.6-flare is sneller
 //   HELD      bestandsnaam van het hoofdpersonage dat als voorbeeld dient (standaard held.png)
 //   EXTRA     extra zin die achter elke opdracht komt (om bij te sturen)
@@ -30,6 +30,10 @@ const FIGUUR = 'The hero is an original friendly little toy robot, built from ch
   'a wind-up key on the back, and a long red knitted scarf whose tail trails behind. Tiny scratches and worn edges make it feel like a real, loved toy. ' +
   'Completely original design: no studs or knobs on top of the pieces, no cylindrical minifigure head, no claw-shaped minifigure hands, no resemblance to any existing toy brand or film robot.';
 
+const WERELD = STIJL.replace('Original character art', 'Original level art').replace(' big expressive eyes.', '') + '\n' +
+  'The reference image shows the hero. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. ' +
+  'The world is an enchanted forest handmade from toys and craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Cosy, magical, friendly for young children.';
+
 const OPDRACHTEN = {
   held: {
     soort: 'maak', size: '1024x1536', background: 'transparent',
@@ -55,17 +59,31 @@ const OPDRACHTEN = {
       'same scale, evenly spaced, nothing overlapping, fully transparent background: 1) standing idle, 2) running mid-stride, leaning forward with the ' +
       'scarf flying back, 3) jumping upwards with one knee up and one arm reaching up, 4) falling with both arms up and legs dangling. No text.'
   },
+  // De wereld: een knutselbos. De robot dient alleen als voorbeeld voor de schilderstijl.
   wereld: {
-    soort: 'maak', size: '2560x1440', background: 'opaque',
-    prompt: `${STIJL.replace('Original character art', 'Background art')}\nA wide background painting for one level: an enchanted forest at sunset. ` +
-      'Violet and pink sky, a warm low sun glowing near the horizon, layered silhouettes of round purple trees and pine trees with soft atmospheric depth, ' +
-      'a few glowing fireflies. Calm and magical, friendly for young children. No characters, no platforms, no ground in the foreground, no text.'
+    soort: 'bewerk', size: '2048x1152', background: 'opaque',
+    prompt: `${WERELD}\nPaint the FAR BACKGROUND of the level: a wide, dreamy view with a soft glowing late-afternoon sky in turquoise, pale gold and a hint of pink, ` +
+      'cotton-wool clouds hanging on thin threads, distant rounded hills of layered felt with stitched seams, hazy far-away trees. Low contrast and slightly hazy ' +
+      'so that a bright orange character stands out in front. No characters, no foreground ground, no platforms, no text.'
+  },
+  bomen: {
+    soort: 'bewerk', size: '2048x1024', background: 'transparent',
+    prompt: `${WERELD}\nPaint a MIDDLE LAYER for parallax scrolling: a row of five different whimsical trees and bushes standing side by side on the bottom edge: carved wooden trunks, ` +
+      'round crowns of teal and blue-green felt, knitted wool and patchwork fabric with buttons and stitches. Cool muted teal, blue-green and violet colours, slightly hazy. ' +
+      'All trees are complete and none is cut off at the left, right or top edge. Fully transparent background, no ground, no characters, no text, no glow.'
   },
   grond: {
-    soort: 'maak', size: '2048x768', background: 'transparent',
-    prompt: `${STIJL.replace('Original character art', 'Level art')}\nA ground platform piece for the same game seen exactly from the side: a thick, ` +
-      'lush grass top with small pink and white flowers over rich purple-brown soil with pebbles and a few roots, straight top edge, ' +
-      'horizontally seamless so it can be repeated left and right, flat cut at the bottom. Fully transparent background above the grass. No text.'
+    soort: 'bewerk', size: '2048x768', background: 'transparent',
+    prompt: `${WERELD}\nPaint ONE long GROUND STRIP seen exactly from the side, filling the full width from the left edge to the right edge and continuing beyond both edges: ` +
+      'a thick lush top layer of bright green felt and wool grass with a perfectly straight horizontal top line, stitched along its hanging scalloped edge, over a body of warm ' +
+      'brown wooden planks and patchwork fabric with a few buttons and stitches. The body continues evenly to the bottom edge. No flowers. Transparent above the grass. No characters, no text.'
+  },
+  dingen: {
+    soort: 'bewerk', size: '2048x1536', background: 'transparent',
+    prompt: `${WERELD}\nPaint a SHEET OF SEPARATE GAME OBJECTS, exactly from the side, with wide empty space between them (nothing touches), on a fully transparent background, in a neat grid: ` +
+      '1) a wide floating island with a straight flat top of green felt grass and a rounded underside of wooden planks and patchwork, hanging threads below; ' +
+      '2) a bouncy mushroom with a wide red velvet cushion cap with cream fabric dots and a short wooden stem on a metal spring; 3) a square wooden toy crate block with rounded corners, without letters; ' +
+      '4) a round teal wool bush; 5) a tall felt flower with a button heart; 6) a small group of three felt flowers; 7) a tuft of woollen grass; 8) a glowing golden star-shaped button. No labels, no text, no characters.'
   }
 };
 
@@ -111,7 +129,7 @@ async function maak(naam) {
 
 await mkdir(MAP, { recursive: true });
 const gevraagd = (process.env.OPDRACHT || 'alles').split(',').map((s) => s.trim()).filter(Boolean);
-const lijst = gevraagd.includes('alles') ? ['held', 'delen', 'poses', 'wereld', 'grond'] : gevraagd;
+const lijst = gevraagd.includes('alles') ? ['held', 'delen', 'wereld', 'bomen', 'grond', 'dingen'] : gevraagd;
 let fouten = 0;
 for (const naam of lijst) {
   try { await maak(naam); } catch (e) { fouten++; console.error(String(e.message || e)); if (naam === 'held') break; }
