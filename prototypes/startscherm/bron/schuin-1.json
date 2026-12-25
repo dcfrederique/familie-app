@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original character art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe first reference is the paper-puppet parts sheet of a toy boy in front view. The second reference is the parts sheet of a toy robot that walks and jumps to the RIGHT in a side-scrolling game. Paint a new cut-out animation parts sheet of exactly THE BOY from the first reference (same face, colours, outline and painting style), turned to walk to the RIGHT and jointed like the robot of the second reference, with the same limb lengths and thickness as the robot parts. The heads are in friendly THREE-QUARTER VIEW turned to the right: both big eyes visible, nose pointing right, one ear visible at the left side. The body parts are in side view facing right. All at one consistent scale, fully transparent background, wide empty space between the parts (nothing touches or overlaps). Every part is complete with its own outline and rounded extra material at the joints so that it can rotate without gaps. No teal ball joints, nothing of the robot itself. Neat grid of three rows:\nRow 1, three heads of identical size, shape and angle, completely BALD, without neck: 1) eyes open, gentle smile; 2) eyes open, mouth open in a happy cheer; 3) eyes closed, calm smile; and 4) the short tousled blond-brown hair as one separate wig piece in the same three-quarter view, fitting exactly on these heads.\nRow 2: 5) torso in the plain light grey T-shirt with a short neck, side view, WITHOUT any sleeve, arm, head or legs; 6) the upper arm covered by a loose light grey short sleeve with rounded shoulder, a bit of bare skin and the elbow at the bottom, straight down; 7) the bare forearm with elbow and relaxed small hand, straight down; 8) the hips and seat of the blue jeans with belt line, side view, without legs.\nRow 3: 9) the thigh in blue jeans with rounded hip and knee, straight down; 10) the lower leg in blue jeans with rounded knee and rolled-up cuff, straight down, without shoe; 11) one chunky red sneaker in side view with the toe pointing right. No labels, no text.",
+  "verbruik": {
+    "input_tokens": 3491,
+    "input_tokens_details": {
+      "image_tokens": 2904,
+      "text_tokens": 587
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 5714
+  },
+  "gemaakt": "2026-12-25T10:21:58.810Z"
+}
