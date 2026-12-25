@@ -701,8 +701,13 @@ function klaarzetten() {             // een keer na het laden: gloed, donkere ko
   struikWaas = nieuw(260, 230, x => { x.filter = 'blur(5px)'; x.drawImage(beeld.dingen, sx * .5, sy * .5, sw * .5, sh * .5, 20, 20, 220, 194); x.filter = 'none'; x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(16,44,56,.55)'; x.fillRect(0, 0, 260, 230); });
 }
 
+let scherp = 2, traagT = 0;           // op een trage tablet tekent het spel iets minder scherp, zodat het vlot blijft
+function tempoBewaken(dt) {
+  traagT = klem(traagT + (dt > .024 ? dt : -dt * .5), 0, 2);
+  if (traagT > 1.2 && dpr > 1) { scherp = Math.max(1, dpr - .34); traagT = 0; maat(); }
+}
 function maat() {
-  dpr = Math.min(window.devicePixelRatio || 1, 2); cssW = innerWidth; cssH = innerHeight;
+  dpr = Math.min(window.devicePixelRatio || 1, scherp); cssW = innerWidth; cssH = innerHeight;
   doek.width = Math.round(cssW * dpr); doek.height = Math.round(cssH * dpr);
   schaal(); c.imageSmoothingQuality = 'high';
 }
@@ -921,7 +926,7 @@ function padStand() {
   const mid = knopR.getBoundingClientRect().left - 9;
   for (const x of padVingers.values()) { if (x < mid) l = true; else r = true; }
   inv.l = l; inv.r = r; knopL.classList.toggle('aan', l); knopR.classList.toggle('aan', r);
-  if (l || r) setTimeout(hulpWeg, 2500);
+  if (l || r) setTimeout(hulpWeg, 1200);
 }
 pad.addEventListener('pointerdown', e => { e.preventDefault(); geluidAan(); pad.setPointerCapture(e.pointerId); padVingers.set(e.pointerId, e.clientX); padStand(); });
 pad.addEventListener('pointermove', e => { if (padVingers.has(e.pointerId)) { padVingers.set(e.pointerId, e.clientX); padStand(); } });
@@ -966,6 +971,7 @@ let vorige = performance.now(), opgespaard = 0, gepauzeerd = false;
 function lus(nu) {
   let dt = Math.min(.05, (nu - vorige) / 1000); vorige = nu;
   if (!gepauzeerd) {
+    tempoBewaken(dt);
     opgespaard += dt;
     while (opgespaard >= STAP) { stap(STAP); opgespaard -= STAP; }
   }
