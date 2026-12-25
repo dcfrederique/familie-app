@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<title>De speelgoedkamer</title>
+<meta name="claude:search" content="Speelbare proef van een nieuw startscherm voor kinderen: een geschilderde speelgoedkamer waarin taken echte voorwerpen zijn die op een houten treintje gaan. Een speelgoedrobotje helpt, leren en spelen zijn hoeken van de kamer, en het licht verandert van ochtend tot nacht. Gemaakt met PixiJS, met een fps-teller om tablets te testen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#3a1f14;font:600 16px/1.3 'Baloo 2',system-ui,sans-serif;color:#fff6e3;-webkit-user-select:none;user-select:none}
+#doek{position:fixed;inset:0;touch-action:none}
+#doek canvas{display:block}
+#laden,#draai{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#3a1f14;text-align:center;padding:24px;font-size:22px;z-index:5;transition:opacity .5s}
+#laden i{display:block;width:240px;height:14px;border-radius:9px;background:#5d3422;overflow:hidden}
+#laden i b{display:block;height:100%;width:0;background:#f4b82e;border-radius:9px}
+#draai{display:none;z-index:6}
+#fps{position:fixed;left:50%;top:max(6px,env(safe-area-inset-top));transform:translateX(-50%);background:#1d0f0ae0;padding:4px 14px;border-radius:12px;font-size:15px;font-variant-numeric:tabular-nums;pointer-events:none;z-index:3}
+#proef{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:4}
+#proef>button{background:#1d0f0ad0;color:#fff6e3}
+button{font:inherit;color:#3a1f14;background:#fbe7c3;border:0;border-radius:12px;min-height:44px;padding:4px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #f4b82e;outline-offset:2px}
+button[aria-pressed=true]{background:#f4b82e}
+#paneel{position:absolute;left:0;bottom:52px;width:min(400px,calc(100vw - 20px));max-height:calc(100vh - 80px);overflow:auto;background:#2a150df2;border-radius:18px;padding:14px;display:grid;gap:10px}
+#paneel[hidden]{display:none}
+#paneel div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#paneel label{display:grid;gap:2px;font-size:15px}
+#paneel input{width:100%;height:32px;accent-color:#f4b82e}
+#paneel p{margin:0;font-size:14px;font-weight:600;color:#e6cdb0}
+</style>
+</head>
+<body>
+<div id="doek" role="img" aria-label="De speelgoedkamer: tik op een taak, de trein, leren of spelen"></div>
+<div id="laden"><span>De speelgoedkamer gaat open</span><i><b id="balk"></b></i></div>
+<div id="draai">Draai je tablet, dan gaat de kamer open.</div>
+<div id="fps" hidden></div>
+<div id="proef">
+  <div id="paneel" hidden>
+    <p>Deze knoppen horen bij de proef, niet bij het scherm van de kinderen.</p>
+    <div id="kinderen"></div>
+    <label><span id="uurtekst">Het is 10 uur</span><input id="uur" type="range" min="6" max="22" step="0.1" value="10"></label>
+    <div>
+      <button id="goed">Ouder keurt goed</button>
+      <button id="alles">Doe alle taken</button>
+      <button id="opnieuw">Opnieuw</button>
+    </div>
+    <div>
+      <button id="fpsknop" aria-pressed="false">Fps-teller</button>
+      <button id="geluid" aria-pressed="true">Geluid</button>
+      <button id="vol">Volledig scherm</button>
+    </div>
+  </div>
+  <button id="open" aria-expanded="false">Proefknoppen</button>
+</div>
+<script src="pixi.min.js"></script>
+<script src="pixi-unsafe-eval.min.js"></script>
+<script src="kamer.js"></script>
+</body>
+</html>
