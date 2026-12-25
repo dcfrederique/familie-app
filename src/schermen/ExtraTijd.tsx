@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import StukPrent from './StukPrent.tsx'
+import './kamer-schermen.css'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { kleurKlasse } from '../data/gezin.ts'
 import { vandaag } from '../lib/datum.ts'
@@ -53,12 +55,12 @@ export default function ExtraTijd() {
   }
 
   return (
-    <div className={`kind ${kleurKlasse(kind)}`}>
-      <header className="balk">
+    <div className={`kind ${kleurKlasse(kind)} kind-vol kamer-scherm kamer-spelen`}>
+      <header className="kamer-kop">
         <Link to={`/kind/${kind.id}/kiezen`} className="rond" aria-label="Terug">
           <svg className="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </Link>
-        <h1 className="display balk-titel">Extra tijd</h1>
+        <span className="kamer-titel"><StukPrent naam="wekker" className="kamer-titel-stuk" /><h1 className="display">Extra tijd</h1></span>
         <SterrenPil aantal={data?.saldo?.vrij ?? 0} />
       </header>
       <main className="kind-inhoud">

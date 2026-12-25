@@ -15,7 +15,9 @@ import { spelGeopend, spelOpenen } from '../lib/spelletjes/opslag.ts'
 import { leesVoor } from '../lib/voorlezen.ts'
 import KoopVraag from './KoopVraag.tsx'
 import { Ster, SterrenPil } from './onderdelen.tsx'
+import type { KamerStuk } from '../data/kamers.ts'
 import SpelKader from './SpelKader.tsx'
+import StukPrent from './StukPrent.tsx'
 import { ThemaNieuw, ThemaSlot, ThemaVoortgang, useThema } from './ThemaDelen.tsx'
 import { zin } from '../data/zinnen.ts'
 import Bladzijden from './Bladzijden.tsx'
@@ -28,7 +30,12 @@ const spelPrenten: Partial<Record<SpelSleutel, string>> = {
   huisdier: huisdierPrent, memory: memoryPrent, racen: racenPrent, springen: springlandPrent,
 }
 
-function spelPrent(spel: SpelInfo, maat: number) {
+// Wat al geschilderd in de kamers staat, krijgt hier dezelfde tekening.
+const spelStukken: Partial<Record<SpelSleutel, KamerStuk>> = { rekenen: 'telraam', memory: 'memory', puzzel: 'puzzel', springen: 'podium', huisdier: 'hond' }
+
+export function spelPrent(spel: SpelInfo, maat: number) {
+  const stuk = spelStukken[spel.sleutel]
+  if (stuk) return <StukPrent naam={stuk} className="spel-prent spel-stuk" />
   const prent = spelPrenten[spel.sleutel]
   return prent
     ? <img className="spel-prent" src={prent} width={maat} height={maat} decoding="async" alt="" />
@@ -41,7 +48,7 @@ const SLOT = 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2'
 // Nieuwe spelletjes koopt het kind zelf met sterren (docs/winkel.md); die gaan van het saldo af.
 export default function Spelen() {
   return (
-    <SpelKader titel="Spelen" scherm="spelen" wereldDeur terug={(id) => `/kind/${id}/kiezen`}>
+    <SpelKader titel="Spelen" kamer="spelen" stuk="spelkast" scherm="spelen" wereldDeur terug={(id) => `/kind/${id}/kiezen`}>
       {(kind) => <SpelMenu kind={kind} />}
     </SpelKader>
   )
@@ -87,7 +94,7 @@ function SpelMenu({ kind }: { kind: Gebruiker }) {
       {data && spellen.some((s) => !spelIsVrij(s, v)) && (
         <p className="spel-saldo" aria-live="polite"><SterrenPil aantal={vrij} metWoord={kind.kan_lezen} /></p>
       )}
-      <Bladzijden items={spellen} maat={{ breed: 170, hoog: 190, gap: 24, verhouding: thema ? (VERHOUDING as Record<string, number>)[thema] ?? dataThemaVan(thema)?.verhouding ?? 1 : 1 }} className="spel-menu" label="Meer spelletjes" toon={(s) => {
+      <Bladzijden items={spellen} maat={{ breed: 170, hoog: 190, gap: 24, verhouding: thema ? (VERHOUDING as Record<string, number>)[thema] ?? dataThemaVan(thema)?.verhouding ?? 1 : 1.12 }} className="spel-menu" label="Meer spelletjes" toon={(s) => {
           const i = spellen.indexOf(s)
           const prijs = spelPrijs(s, v)
           // Zolang de aankopen niet geladen zijn, staat wat iets kost nog op slot.

@@ -15,6 +15,10 @@ zoals voordien. De spelletjes zelf worden later herwerkt (Frederique).
 - Het figuurtje van voren: `src/data/blokvoor.ts` en `src/lib/figuurtje/voorpop.ts`; schuin (Springland): `src/data/blokfiguur.ts`. **Een nieuw stuk** krijgt een rij
   in allebei. Zolang een stuk in `blokvoor.ts` ontbreekt, ligt het niet in de winkel of bij de cadeautjes; wie het al had, houdt het en ziet
   een penseel in de kleerkast (`isGeschilderd`). Nog te schilderen: 49 hoeden, 49 shirts en 57 extraatjes, en 5 soorten (die blijven de oude tekening).
+- **De schermen achter de deuren** (0.199): `SpelKader` met `kamer` ('leren', 'spelen' of 'eigen') en `stuk` (het voorwerp op het titelbord) geeft een scherm de geschilderde muur,
+  het hangende bord en het prikbord; alles staat in `src/schermen/kamer-schermen.css`. Een nieuw rustig scherm hoeft dus geen eigen stijl: gebruik `--surface`, `--kid` enz.
+  en zet een nieuwe kaart in de lijst bij *Papieren kaarten*. Spelletjes hebben (nog) geen `kamer` en houden hun themakop. De onderbalk toont zich alleen rechtop.
+- **Thema**: de prent van het gekozen thema (`themaIllustratie`) is het uitzicht door het raam, en het feest na een oefening is dat van het thema.
 - Een kind dat niet leest hoort de naam bij elke tik; het heeft grotere kaartjes en geen woorden.
 
 Hieronder staat hoe het concept groeide in de proef.

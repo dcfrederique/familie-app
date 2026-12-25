@@ -21,7 +21,7 @@ const titels: Record<Gereedschap, string> = { pen: 'Pen', potlood: 'Potlood', st
 
 export default function TekenScherm() {
   return (
-    <SpelKader titel="Zelf tekenen" terug={(id) => `/kind/${id}/kleurplaten`}>
+    <SpelKader titel="Zelf tekenen" kamer="leren" stuk="ezel" terug={(id) => `/kind/${id}/kleurplaten`}>
       {(kind) => <Tekenen kind={kind} />}
     </SpelKader>
   )

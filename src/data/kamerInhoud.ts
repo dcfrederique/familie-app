@@ -1,4 +1,5 @@
 // Wat er in elke kamer staat voor dit kind (docs/startscherm-kamer.md): van de gegevens van de app naar wat de kamers tonen.
+import { themaIllustratie } from './themaIllustraties.ts'
 import type { DingInfo, KamerStaat } from '../lib/kamers/kamers.ts'
 import type { KaartInfo } from '../lib/kamers/bord.ts'
 import type { Maaltijd, Taak } from '../lib/bron/types.ts'
@@ -63,7 +64,7 @@ export function eigenSpullen(g: KamerGegevens): KaartInfo[] {
 export function kamerStaat(kind: Gebruiker, gegevens: KamerGegevens | null): KamerStaat {
   const g = gegevens ?? leegGegevens
   return {
-    naam: kind.naam, leest: kind.kan_lezen, figuurtje: figuurtjeVan(kind), geladen: !!gegevens, sterren: g.sterren, taken: kaartjes(g.taken),
+    naam: kind.naam, leest: kind.kan_lezen, figuurtje: figuurtjeVan(kind), uitzicht: kind.thema ? themaIllustratie(kind.thema) : null, geladen: !!gegevens, sterren: g.sterren, taken: kaartjes(g.taken),
     leren, spelen: speelkamer(kind, g), eigen: [{ id: 'winkel', naam: 'Winkel', prent: 'kraam', hoog: 250 }], spullen: eigenSpullen(g),
     berichten: g.berichten, eten: !!g.eten,
   }

@@ -20,7 +20,7 @@ export default function VerhaalScherm() {
   const { nr } = useParams()
   const verhaal = verhaalMetNr(Number(nr))
   return (
-    <SpelKader titel={verhaal?.titel ?? 'Verhaal'} terug={(id) => `/kind/${id}/verhalen`}>
+    <SpelKader titel={verhaal?.titel ?? 'Verhaal'} kamer="leren" stuk="boek" terug={(id) => `/kind/${id}/verhalen`}>
       {(kind) => verhaal ? <Lezer key={verhaal.nr} kind={kind} verhaal={verhaal} /> : <Navigate to={`/kind/${kind.id}/verhalen`} replace />}
     </SpelKader>
   )

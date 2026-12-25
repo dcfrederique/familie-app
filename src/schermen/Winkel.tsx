@@ -19,6 +19,7 @@ import Bladzijden from './Bladzijden.tsx'
 import KoopVraag from './KoopVraag.tsx'
 import PotChip from './PotChip.tsx'
 import { Ster, SterrenPil } from './onderdelen.tsx'
+import { spelPrent } from './Spelen.tsx'
 import SpelKader from './SpelKader.tsx'
 import './winkel.css'
 
@@ -43,7 +44,7 @@ interface WinkelItem {
 // (docs/winkelaanbod.md). Bereikbaar via de sterren en het winkeltje op het startscherm.
 export default function Winkel() {
   return (
-    <SpelKader titel="Winkel" terug={(id) => `/kind/${id}`} vol>
+    <SpelKader titel="Winkel" kamer="eigen" stuk="kraam" terug={(id) => `/kind/${id}`} vol>
       {(kind) => <WinkelInhoud kind={kind} />}
     </SpelKader>
   )
@@ -71,7 +72,7 @@ function WinkelInhoud({ kind }: { kind: Gebruiker }) {
   const spellen: WinkelItem[] = spelMenu.map((s) => metPrijs(aanbod, 'spel', s.sleutel, s)).filter((s) => s.prijs > 0).map((s) => ({
     sleutel: bezitSleutel('spel', s.sleutel), soort: 'spel', id: s.sleutel, naam: s.naam, prijs: spelPrijs(s, v),
     eigen: spelPrijs(s, v) === 0 || data.eigen.has(bezitSleutel('spel', s.sleutel)),
-    prent: (maat) => <svg className="ic" viewBox="0 0 24 24" width={maat} height={maat} aria-hidden="true"><path d={s.icoon} /></svg>,
+    prent: (maat) => spelPrent(s, maat),
     naar: `/kind/${kind.id}/${s.sleutel}`,
   }))
   const stukken: WinkelItem[] = zichtbareCategorieen(lezer).flatMap((c) => zichtbareStukken(c, lezer).map((s) => metPrijs(aanbod, c.id, s.id, s)).filter((s) => s.prijs > 0).map((s) => ({

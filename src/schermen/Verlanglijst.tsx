@@ -38,7 +38,7 @@ export function WensInhoud({ wens, grootte = 72 }: { wens: Wens; grootte?: numbe
 // Mijn verlanglijstje (docs/verlanglijstje.md): tot 10 wensen, geen sterren; mama en papa lezen mee.
 export default function VerlanglijstScherm() {
   return (
-    <SpelKader titel="Mijn verlanglijstje" scherm="figuurtje" terug={(id) => `/kind/${id}/ik`}>
+    <SpelKader titel="Mijn verlanglijstje" kamer="eigen" stuk="wensen" scherm="figuurtje" terug={(id) => `/kind/${id}/ik`}>
       {(kind) => <Inhoud kind={kind} />}
     </SpelKader>
   )

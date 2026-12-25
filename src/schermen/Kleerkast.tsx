@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { inAanbod, leegAanbod, metPrijs } from '../data/aanbod.ts'
 import { isGeschilderd } from '../data/blokvoor.ts'
@@ -17,6 +17,7 @@ import { Ster, SterrenPil } from './onderdelen.tsx'
 import './figuurtje.css'
 import './schermen.css'
 import './kamers.css'
+import { themaIllustratie } from '../data/themaIllustraties.ts'
 import './kleerkast.css'
 import { zin } from '../data/zinnen.ts'
 
@@ -65,6 +66,7 @@ export default function Kleerkast({ ouder = false }: { ouder?: boolean }) {
 
   if (!kind) return <Navigate to={ouder ? '/ouder' : '/kinderen'} replace />
   if (!figuurtje) return null
+  const raam = kind.thema && themaIllustratie(kind.thema)
 
   const lezer = kind.kan_lezen
   const v: Bezit = { eigen: winkel?.eigen ?? new Set<string>(), allesVrij: kind.figuurtje_alles_vrij || ouder, kanLezen: lezer }
@@ -147,7 +149,7 @@ export default function Kleerkast({ ouder = false }: { ouder?: boolean }) {
   const mijlpaalPil = winkel && !v.allesVrij && <SterrenPil aantal={vrij} />
 
   return (
-    <div className={`kind ${kleurKlasse(kind)} kamers kamers-kast`}>
+    <div className={`kind ${kleurKlasse(kind)} kamers kamers-kast`} style={raam ? { '--raam': `url(${raam})` } as CSSProperties : undefined}>
       <div className={`kleerkast${lezer ? '' : ' prenten'}`}>
         <header className="kop">
           {terugKnop}

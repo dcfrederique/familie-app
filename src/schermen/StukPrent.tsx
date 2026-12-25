@@ -13,5 +13,10 @@ const bladen: Record<KamerBlad, string> = { taken, trein, leren, knoppen, prikbo
 export default function StukPrent({ naam, className }: { naam: KamerStuk | 'ster'; className?: string }) {
   if (naam === 'ster') return <img className={className} src={ster} alt="" />
   const [blad, x, y, b, h] = kamerStukken[naam]
-  return <svg className={className} viewBox={`${x} ${y} ${b} ${h}`} aria-hidden="true"><image href={bladen[blad]} width="2048" height="1536" /></svg>
+  // Het binnenste vlak knipt de buren op het blad weg, ook als het vak een andere vorm heeft dan het stuk.
+  return (
+    <svg className={className} viewBox={`0 0 ${b} ${h}`} aria-hidden="true">
+      <svg width={b} height={h} viewBox={`${x} ${y} ${b} ${h}`}><image href={bladen[blad]} width="2048" height="1536" /></svg>
+    </svg>
+  )
 }

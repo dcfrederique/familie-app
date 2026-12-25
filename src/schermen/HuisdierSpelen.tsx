@@ -44,7 +44,7 @@ function leerTruc(kindId: string): Truc | null {
 
 export default function HuisdierSpelen() {
   return (
-    <SpelKader titel="Samen spelen" scherm="figuurtje" terug={(id) => `/kind/${id}/mijn-huisdier`}>
+    <SpelKader titel="Samen spelen" kamer="eigen" stuk="mand" scherm="figuurtje" terug={(id) => `/kind/${id}/mijn-huisdier`}>
       {(kind) => <Inhoud kind={kind} />}
     </SpelKader>
   )

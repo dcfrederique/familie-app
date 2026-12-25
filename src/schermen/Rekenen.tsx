@@ -13,7 +13,7 @@ import { ThemaFeest } from './ThemaDelen.tsx'
 
 export default function Rekenen() {
   return (
-    <SpelKader titel="Rekenen" terug={(id) => `/kind/${id}/leren`}>
+    <SpelKader titel="Rekenen" kamer="leren" stuk="telraam" terug={(id) => `/kind/${id}/leren`}>
       {(kind) => <RekenSpel kind={kind} />}
     </SpelKader>
   )

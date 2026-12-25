@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { inAanbod, leegAanbod, metPrijs } from '../data/aanbod.ts'
 import { bezitSleutel, figuurtjeVan, prijsVoor, type Bezit, type Stuk } from '../data/figuurtje.ts'
@@ -7,7 +7,7 @@ import {
   heeftHuisStuk, huisCategorie, huisVan, huisVerrassing, isHuisStukVrij, kiesHuisStuk, metHuisStuk, zichtbareHuisCategorieen,
   zichtbareHuisStukken, type Huis, type HuisCategorie, type HuisCategorieInfo,
 } from '../data/huis.ts'
-import { themaVan } from '../data/thema.ts'
+import { themaIllustratie } from '../data/themaIllustraties.ts'
 import { zin } from '../data/zinnen.ts'
 import { useGegevens } from '../lib/gegevens.ts'
 import { foutmelding, useSessie } from '../lib/sessie.tsx'
@@ -17,10 +17,12 @@ import Bladzijden, { keuzeMaat, keuzeMaatGroot } from './Bladzijden.tsx'
 import HuisPrent, { HuisKeuzePrent } from './HuisPrent.tsx'
 import KoopVraag from './KoopVraag.tsx'
 import { Ster, SterrenPil } from './onderdelen.tsx'
-import { ThemaKop } from './ThemaDelen.tsx'
+import StukPrent from './StukPrent.tsx'
 import './figuurtje.css'
 import './huis.css'
 import './schermen.css'
+import './kleerkast.css'
+import './kamer-schermen.css'
 
 // Mijn huis (docs/huis.md): links het huis met de tuin en het figuurtje voor de deur, rechts wat je kunt veranderen.
 // Werkt zoals de kleerkast: stukken op slot koopt het kind met sterren (docs/winkel.md), alleen wat de ouders in de
@@ -122,7 +124,7 @@ export default function MijnHuis() {
 
   const getoond = proef?.huis ?? huis
   const stukken = zichtbareHuisStukken(info, lezer).filter((s) => teZien(cat, s)).map((s) => tel(cat, s))
-  const thema = themaVan(kind)
+  const raam = kind.thema && themaIllustratie(kind.thema)
   const terugKnop = (
     <Link to={thuis} className="rond" aria-label="Terug zonder bewaren">
       <svg className="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 18l-6-6l6-6" /></svg>
@@ -137,17 +139,16 @@ export default function MijnHuis() {
   const titel = `Het huis van ${kind.naam}`
 
   return (
-    <div className={`kind ${kleurKlasse(kind)}${thema ? ` thema thema-${thema} thema-scherm-huis` : ''}`}>
+    <div className={`kind ${kleurKlasse(kind)} kamers-kast`} style={raam ? { '--raam': `url(${raam})` } as CSSProperties : undefined}>
       <div className={`kleerkast huisbouw${lezer ? '' : ' prenten'}`}>
-        {thema ? (
-          <ThemaKop thema={thema} scherm="huis" titel={titel} lezer={lezer} links={terugKnop} rechts={<>{voorleesKnop}{sterren}</>} />
-        ) : (
-          <header className="kop">
-            {terugKnop}
-            {lezer ? <h1 className="kop-titel display">{titel}</h1> : <>{voorleesKnop}<span style={{ flexGrow: 1 }} /></>}
-            {sterren}
-          </header>
-        )}
+        <header className="kamer-kop">
+          {terugKnop}
+          <span className="kamer-titel">
+            <StukPrent naam="huis" className="kamer-titel-stuk" />
+            <h1 className={`display${lezer ? '' : ' kamer-stil'}`}>{titel}</h1>
+          </span>
+          <span className="kamer-kop-rechts">{voorleesKnop}{sterren}</span>
+        </header>
 
         <div className="kleerkast-inhoud">
           <section className={`huis-podium${wiebel ? ' wiebel' : ''}`} key={wiebel} aria-label="Je huis">

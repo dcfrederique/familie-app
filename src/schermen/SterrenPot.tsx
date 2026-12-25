@@ -9,6 +9,7 @@ import { leesVoor } from '../lib/voorlezen.ts'
 import KindBalk from './KindBalk.tsx'
 import { Ster } from './onderdelen.tsx'
 import SpelKader from './SpelKader.tsx'
+import StukPrent from './StukPrent.tsx'
 import { ThemaFeest } from './ThemaDelen.tsx'
 import './sterrenpot.css'
 
@@ -16,7 +17,7 @@ import './sterrenpot.css'
 // Het kind doet sterren in de pot; alleen een ouder haalt ze er weer uit en tikt op Gedaan.
 export default function SterrenPotScherm() {
   return (
-    <SpelKader titel="Sterrenpot" scherm="spel" wereldDeur terug={(id) => `/kind/${id}/ik`}>
+    <SpelKader titel="Sterrenpot" kamer="eigen" stuk="varken" scherm="spel" wereldDeur terug={(id) => `/kind/${id}/ik`}>
       {(kind) => <PotInhoud kind={kind} />}
     </SpelKader>
   )
@@ -124,6 +125,7 @@ function PotInhoud({ kind }: { kind: Gebruiker }) {
       )}
       {data && toon === null && (
         <div className="pot-leeg">
+          <StukPrent naam="pot" className="pot-leeg-stuk" />
           <p className="display">{lezer ? 'Er is nog geen pot. Vraag aan mama of papa om een doel in te stellen.' : ''}</p>
         </div>
       )}

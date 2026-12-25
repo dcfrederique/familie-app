@@ -1,0 +1,214 @@
+/* De schermen achter de deuren in de stijl van de speelgoedkamers (SpelKader met `kamer`, docs/startscherm-kamer.md):
+   de geschilderde muur, een houten titelbord, een prikbord met papieren kaarten en houten knoppen. De kamers hebben hun eigen
+   licht: ze blijven gelijk in het lichte en het donkere thema. */
+.kamer-scherm, .kamers-kast {
+  --bg: #F6E2B8; --surface: #FBEBC8; --soft: #F3DDB2; --ink: #4A2414; --muted: #7A4A2C; --line: #D9B27A; --shade: #C99A5B;
+  --kid: #A8451F; --kid-tint: #FFE1A0; --on-solid: #FFFFFF; --ok: #4E8427; --ok-bg: #DDEDB8; --ok-ink: #35600F;
+  --gold: #E9A21B; --gold-bg: #FFE6A0; --gold-ink: #6B3B00; --warn: #C8553D; --warn-bg: #F9D3BE; --warn-ink: #8C2C17;
+  --papier: url('../assets/kamers/vlak-papier.webp') 36 fill / 16px / 2px stretch;
+  --creme: url('../assets/kamers/vlak-creme.webp') center / 100% 100% no-repeat;
+  --groen: url('../assets/kamers/vlak-groen.webp') center / 100% 100% no-repeat;
+  --val: drop-shadow(0 4px 3px rgb(40 14 6 / .4));
+  --rand: 30px;
+}
+.kamer-scherm { position: relative; color: var(--ink); background: #2A120C; color-scheme: light; user-select: none; -webkit-user-select: none; }
+.kamer-scherm::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(40 12 20 / .16), rgb(40 12 20 / .42)), url('../assets/kamers/kamer.webp') center / cover no-repeat, url('../assets/kamers/buiten.webp') center top / 100% 80% no-repeat; }
+.kamer-spelen.kamer-scherm::before { transform: scaleX(-1); }
+.kamer-eigen.kamer-scherm::before { background-image: linear-gradient(rgb(40 12 20 / .16), rgb(40 12 20 / .42)), url('../assets/kamers/taakkamer.webp'), url('../assets/kamers/buiten.webp'); transform: scaleX(-1); }
+.kamer-scherm > * { position: relative; }
+.kamer-scherm > .dialoog-achtergrond { position: fixed; }
+
+/* Kop: terug, het hangende titelbord, geluid of sterren. */
+.kamer-kop { width: 100%; max-width: 1180px; height: clamp(96px, 14dvh, 118px); margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.kamer-titel { align-self: stretch; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 4.4dvh 44px 4px 30px; border: 1px solid transparent;
+  border-image: url('../assets/kamers/vlak-plank.webp') 0 190 0 170 fill / 0 72px 0 66px stretch; filter: drop-shadow(0 6px 6px rgb(20 6 4 / .4)); }
+.kamer-titel h1 { margin: 0; color: #FFF3D6; font-size: clamp(22px, 3.9dvh, 34px); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 3px 0 #17403F, 0 0 5px #17403F; padding: 4px; }
+.kamer-titel-stuk { flex: none; height: clamp(44px, 7.4dvh, 66px); width: clamp(44px, 7.4dvh, 66px); filter: var(--val); }
+.kamer-scherm .rond { border: 0; background: var(--creme); color: var(--ink); box-shadow: none; filter: var(--val); }
+.kamer-kop > .rond { width: 92px; height: 66px; border-radius: 28px; }
+.kamer-scherm .rond:active { transform: translateY(3px); }
+.kamer-scherm .rond:disabled { opacity: .4; }
+.kamer-scherm .sterren-pil { background: var(--creme); color: var(--ink); box-shadow: none; padding-inline: 24px 28px; filter: var(--val); }
+.kamer-scherm .sterren-pil span { color: inherit; }
+
+/* Het prikbord. Geen filter: een venster (position: fixed) erin moet het hele scherm bedekken. */
+.kamer-scherm > .kind-inhoud { display: flex; flex-direction: column; width: calc(100% - 2 * clamp(12px, 2.6vw, 30px)); max-width: 1130px; min-height: 0; margin-bottom: clamp(8px, 2dvh, 20px); padding: var(--rand); border: 1px solid transparent;
+  border-image: url('../assets/kamers/vlak-bord.webp') 60 fill / calc(var(--rand) + 6px) / 8px stretch; border-radius: 26px; box-shadow: 0 12px 18px 6px rgb(20 6 4 / .45); }
+
+/* Papieren kaarten. */
+.kamer-scherm :is(.reken-kaart, .lezer-tekst, .winkel-kaart, .spel-knop, .hd-kaart, .hd-ei-tegel, .hd-f-kol, .pot-kaart, .pot-links, .gevoel-tegel, .reden-tegel, .vertel-knop, .gesprek-lijst, .kleur-gereedschap, .hs-tegel, .blok-knop, .verzoek, .verhaal-kaart, .wens, .thema-kaart, .klaar-dagen, .kleur-kiezer) {
+  background: none; color: var(--ink); border: 1px solid transparent; border-image: var(--papier); border-radius: 20px; box-shadow: 0 6px 9px rgb(60 22 6 / .38);
+}
+.kamer-scherm :is(.gevoel-tegel, .reden-tegel, .vertel-knop).gekozen, .kamer-scherm .hd-ei-tegel[aria-pressed="true"], .kamer-scherm .thema-kaart[aria-pressed="true"] { box-shadow: 0 0 0 6px #FFC83D, 0 0 16px 8px rgb(255 214 90 / .7); }
+.kamer-scherm .verhaal-kaart { overflow: visible; padding: 10px 10px 4px; }
+.kamer-scherm .verhaal-kaart :is(.verhaal-prent, .kleurplaat) { border-radius: 10px; }
+.kamer-scherm .lezer-prent, .kamer-scherm :is(.teken-blad, .kleur-blad, .hd-kamer, .doek, .hs-veld) { border: 8px solid #FFF6E0; border-radius: 16px; box-shadow: 0 0 0 3px #A8643A, 0 9px 12px 2px rgb(50 18 6 / .45); }
+
+/* Houten knoppen. */
+.kamer-scherm .chips { background: none; box-shadow: none; padding: 0; gap: 8px; align-self: center; justify-content: center; }
+.kamer-scherm .chip, .kamer-scherm .pot-tab, .kamer-scherm .hd-namen button { min-width: 84px; border: 0; border-radius: 26px; background: var(--creme); color: var(--ink); box-shadow: none; filter: var(--val); transform: none; }
+.kamer-scherm .chip[aria-pressed="true"], .kamer-scherm .pot-tab[aria-selected="true"], .kamer-scherm .hd-namen button[aria-pressed="true"] { background: var(--groen); color: #FFF; text-shadow: 0 2px 2px rgb(20 50 10 / .6); }
+.kamer-scherm :is(.toets, .keuze) { background: var(--creme); color: var(--ink); box-shadow: none; filter: var(--val); }
+.kamer-scherm .toets.wis, .kamer-scherm .keuze.fout { color: var(--warn); }
+.kamer-scherm .toets.ok, .kamer-scherm .keuze.goed { background: var(--groen); color: #FFF; text-shadow: 0 2px 2px rgb(20 50 10 / .6); }
+.kamer-scherm .toets.ok:disabled { opacity: 1; filter: grayscale(.55) brightness(1.1) var(--val); }
+.kamer-scherm :is(.groot-knop, .groot-knop-m, .pot-knop, .hd-groot-knop, .gesprek-verstuur, .kast-actie.klaar) { border: 0; background: var(--groen); color: #FFF; box-shadow: none; text-shadow: 0 2px 2px rgb(20 50 10 / .6); filter: var(--val); clip-path: none; transform: none; font-style: normal; }
+.kamer-scherm :is(.groot-knop, .groot-knop-m).licht { background: var(--creme); color: var(--ink); text-shadow: none; }
+.kamer-scherm :is(.groot-knop, .groot-knop-m, .pot-knop, .hd-groot-knop, .toets, .keuze, .chip):active { transform: translateY(3px); }
+.kamer-scherm :is(.groot-knop, .groot-knop-m, .pot-knop, .hd-groot-knop, .gesprek-verstuur):disabled { opacity: 1; filter: grayscale(.6) brightness(1.08) var(--val); }
+.kamer-scherm .blader-knop { background: var(--creme); width: 84px; height: 60px; border-radius: 26px; box-shadow: none; }
+.kamer-scherm .blader-stippen i { background: rgb(74 36 20 / .4); }
+.kamer-scherm .blader-stippen i.nu { background: #FFF3D6; box-shadow: 0 0 0 3px #7A3F1E; }
+
+/* De kamers hebben deuren: de onderbalk is er alleen nog als de tablet rechtop staat. */
+@media (min-aspect-ratio: 23 / 20) { .kamer-scherm .kind-balk { display: none; } }
+.kamer-scherm .kind-balk { background: none; border: 1px solid transparent; border-image: var(--papier); box-shadow: 0 5px 8px rgb(60 22 6 / .38); }
+
+/* Vensters boven een scherm. */
+.kamer-scherm .dialoog, .kamers-kast .dialoog { background: none; color: var(--ink); border: 1px solid transparent; border-radius: 0; padding: 40px 44px; border-image: url('../assets/kamers/vlak-bord.webp') 60 fill / 38px / 8px stretch; filter: drop-shadow(0 16px 22px rgb(20 6 4 / .5)); }
+.kamer-scherm .dialoog-achtergrond, .kamers-kast .dialoog-achtergrond { background: rgb(29 10 18 / .6); }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .kamer-scherm { --rand: 16px; --papier: url('../assets/kamers/vlak-papier.webp') 36 fill / 10px / 1px stretch; }
+  .kamer-kop { height: 62px; }
+  .kamer-kop > .rond { width: 70px; height: 48px; }
+  .kamer-titel { padding: 16px 34px 2px 24px; border-image-width: 0 44px 0 40px; }
+  .kamer-titel h1 { font-size: 20px; }
+  .kamer-titel-stuk { width: 34px; height: 34px; }
+  .kamer-scherm .blader-knop { width: 60px; height: 44px; }
+  .kamer-scherm .sterren-pil { height: 48px; padding-inline: 18px; }
+  .kamer-scherm .verhaal-kaart { padding: 6px 6px 0; }
+  .kamer-scherm :is(.lezer-prent, .teken-blad, .kleur-blad, .hd-kamer, .doek, .hs-veld) { border-width: 5px; }
+}
+
+/* Tekst die los op het kurk staat. */
+.kamer-scherm :is(.dag-vraag, .wens-hint, .wens-teller, .hd-vandaag, .thema-galerij-kop h2, .thema-galerij-kop p, .thema-bladstand > span, .thema-aantal, .pot-leeg p, .leeg, .huis-hint) { color: #3F1B0C; text-shadow: 0 1px 0 rgb(255 224 170 / .55); font-weight: 800; }
+.kamer-scherm .fout, .kamers-kast .fout { border-radius: 18px; }
+
+/* Leren: de kaart vult het bord. */
+.kamer-scherm .reken { flex: 1; min-height: 0; align-items: stretch; gap: clamp(10px, 1.8dvh, 18px); }
+.kamer-scherm .reken-veld { flex: 1; min-height: 0; }
+.kamer-scherm .reken-veld > .klavier, .kamer-scherm .reken-veld > .keuzes { align-self: center; }
+.kamer-scherm .reken > .reken-kaart { flex: 1 1 auto; }
+.kamer-scherm .schrijf-blad { background: rgb(255 250 232 / .75); --grijs: #CDBD9B; }
+.kamer-scherm .lezer { flex: 1; min-height: 0; align-items: center; align-content: center; }
+.kamer-scherm .lezer-tekst { min-height: min(100%, 52dvh); }
+.kamer-scherm .lezer-klaar { margin-block: auto; border-radius: 20px; }
+.kamer-scherm .lezer-balk .rond.volgende { background: var(--groen); color: #FFF; }
+.kamer-scherm .tekenen, .kamer-scherm .kleuren { flex: 1; min-height: 0; align-items: center; align-content: center; }
+.kamer-scherm .teken-knop { background: none; border-radius: 16px; }
+.kamer-scherm .teken-knop[aria-pressed='true'] { background: #FFD66E; box-shadow: 0 0 0 3px #A8643A; }
+.kamer-scherm .kleur-knop, .kamer-scherm .kleur-vak { border-color: #FFF6E0; box-shadow: 0 3px 5px rgb(40 15 5 / .45); }
+.kamer-scherm .kleur-knop[aria-pressed='true'], .kamer-scherm .kleur-vak[aria-pressed='true'] { box-shadow: 0 0 0 4px #4A2414; }
+
+/* Spelletjes en winkel. */
+.kamer-scherm .spel-tegel, .kamer-scherm .winkel-prent { background: none; box-shadow: none; color: #7A3F1E; }
+.kamer-scherm .spel-tegel { width: 54%; border-radius: 18px; }
+.kamer-scherm .spel-knop { gap: clamp(3px, .8dvh, 8px); padding: 8px; }
+.kamer-scherm .spel-knop.op-slot .spel-tegel > .spel-prent, .kamer-scherm .spel-knop.op-slot .spel-tegel > .ic { opacity: .62; }
+.kamer-scherm .spel-naam { font-size: clamp(16px, 2.6dvh, 23px); color: var(--ink) !important; }
+.kamer-scherm .spel-uitleg { font-size: 15px; line-height: 1.1; }
+.kamer-scherm .spel-stuk { filter: drop-shadow(0 4px 3px rgb(60 25 10 / .35)); width: 100%; height: 100%; }
+.kamer-scherm .winkel-prent { overflow: visible; }
+.kamer-scherm .winkel-kaart.te-koop { box-shadow: 0 0 0 4px #FFC83D, 0 6px 12px 3px rgb(60 22 6 / .38); }
+.kamer-scherm .spel-balk { background: #D9B27A; }
+.kamer-scherm .koop-prent { background: none; overflow: visible; }
+
+/* Huisdier: gekleurde pictogrammen op houten knoppen. */
+.kamer-scherm .hd-knop { background: var(--creme); color: var(--kn); box-shadow: none; filter: var(--val); }
+.kamer-scherm .hd-knop b { color: var(--ink); }
+.kamer-scherm .hd-knop:disabled { opacity: 1; filter: grayscale(.5) var(--val); }
+.kamer-scherm .hd-hoera { background: #F6E2B8; }
+
+/* Verlanglijstje, berichten en prentjes. */
+.kamer-scherm :is(.wens-tegel, .prent-tegel, .sticker) { background: none; border: 1px solid transparent; border-image: var(--papier); border-radius: 20px; box-shadow: 0 6px 9px rgb(60 22 6 / .38); overflow: visible; }
+.kamer-scherm .prent-tegel.gekozen, .kamer-scherm .wens-tegel.fav { box-shadow: 0 0 0 5px #FFC83D, 0 0 14px 7px rgb(255 214 90 / .65); }
+.kamer-scherm .wens-tegel.fav { animation: none; }
+.kamer-scherm :is(.wens-hart, .wens-weg) { background: #FFF3D6; box-shadow: 0 2px 4px rgb(60 22 6 / .4); }
+.kamer-scherm .wens-hart.aan { background: #FFC83D; }
+.kamer-scherm .vraag-stem { background: var(--creme); color: var(--ink); border-radius: 28px; filter: var(--val); }
+.kamer-scherm .gesprek-form input { background: #FFF6E0; border-color: #A8643A; }
+.kamer-scherm .praten-rij { background: none; border: 1px solid transparent; border-image: var(--papier); }
+
+/* Mijn thema. */
+.kamer-scherm .thema-galerij .thema-kaart { padding: 10px 10px 2px; background: none; }
+.kamer-scherm .thema-kaart-prent { border-radius: 8px; }
+.kamer-scherm .thema-kaart-vink { background: #5E9A2F; border-color: #FFF3D6; }
+.kamer-scherm .thema-bladeren .rond { width: 84px; height: 60px; background: var(--creme); color: var(--ink); }
+.kamer-scherm .thema-bladstippen i { background: rgb(74 36 20 / .4); }
+.kamer-scherm .thema-bladstippen i.nu { background: #FFF3D6; box-shadow: 0 0 0 2px #7A3F1E; }
+
+/* Sterrenpot en extra tijd. */
+.kamer-scherm .pot-leeg::before { content: none; }
+.pot-leeg-stuk { justify-self: center; height: 34dvh; max-width: 80%; filter: drop-shadow(0 10px 8px rgb(60 25 10 / .4)); }
+.kamer-scherm .blokken { flex: 1; width: 100%; max-width: 940px; margin: 0 auto; align-content: center; }
+.kamer-scherm .blok-knop { min-height: min(38dvh, 300px); }
+.kamer-scherm .blok-knop:disabled { opacity: .75; box-shadow: none; }
+.kamer-scherm .verzoeken-lijst { width: 100%; max-width: 940px; margin: 14px auto 0; }
+
+/* Mijn huis deelt de kast met Aankleden; het huis staat in een lijst. */
+.kamer-kop-rechts { display: flex; align-items: center; gap: 10px; }
+.kamers-kast .huisbouw { padding-top: 0; }
+.kamers-kast .huisbouw > .kamer-kop { padding: 0; max-width: none; }
+.kamers-kast .huis-podium { border: 8px solid #FFF6E0; border-radius: 18px; box-shadow: 0 0 0 4px #A8643A, 0 12px 16px 3px rgb(30 10 4 / .45); }
+.kamers-kast .huis-naar-kast { background: var(--creme); color: var(--ink); width: 76px; border-radius: 26px; box-shadow: none; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .kamer-scherm .thema-bladeren .rond { width: 60px; height: 44px; }
+  .kamer-scherm .chip { min-width: 64px; }
+  .kamer-scherm .spel-uitleg { font-size: 12px; }
+  .kamer-scherm .blok-knop { min-height: 40dvh; }
+  .kamer-scherm .thema-galerij-kop { display: none; }
+}
+.kamer-scherm .hd-kamer > .hd-groot-knop, .kamer-scherm .hd-kamer a { background: var(--groen) !important; color: #FFF !important; }
+.kamer-scherm .winkel-kaart.te-koop .winkel-prent, .kamer-scherm .spel-knop.te-koop .spel-tegel { background: none; box-shadow: none; }
+.kamer-scherm .gevoel-tegel { min-width: 0; padding: 4px; }
+.kamer-scherm .gevoel-tegel svg { max-width: 100%; }
+.kamer-scherm .hd-f .hd-knop { background: #FFE6A6; border-radius: 18px; box-shadow: 0 5px 0 #C99A5B, inset 0 0 0 3px #FFF6DC; filter: none; }
+.kamer-scherm .hs-kiezen > .hd-klein, .kamer-scherm .hs-kiezen > p, .kamer-scherm .hd-ei-voet .hd-klein { color: #3F1B0C; font-weight: 800; text-shadow: 0 1px 0 rgb(255 224 170 / .55); }
+/* Wie niet leest, ziet op het titelbord alleen het voorwerp. */
+.kamer-titel:has(> .kamer-stil) { min-width: 210px; padding-inline: 0; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .kamer-titel:has(> .kamer-stil) { min-width: 140px; }
+  .kamer-titel:has(> .kamer-stil) .kamer-titel-stuk { width: 40px; height: 40px; }
+  .kamer-scherm .wens-nieuw b { display: none; }
+  .kamer-scherm .blok-minuten { font-size: 52px; }
+}
+
+/* Kleurplaten passen altijd in het bord; het blad krimpt mee. */
+.kamer-scherm .kleur-blad .kleurplaat { max-height: calc(100dvh - clamp(96px, 14dvh, 118px) - 104px); }
+.kamer-scherm .koop-prijs, .kamers-kast .koop-prijs { color: var(--ink); }
+@media (min-height: 700px) and (orientation: landscape) { .kamer-scherm :is(.reden-ic, .vertel-knop) .ic { width: 76px; height: 76px; } }
+@media (orientation: landscape) and (max-height: 700px) and (min-width: 640px) {
+  .kamer-scherm .kleuren { grid-template-columns: minmax(0, 1fr) auto; }
+  .kamer-scherm .kleuren .kleur-gereedschap { gap: 8px; padding: 12px; }
+  .kamer-scherm .kleuren :is(.kleur-palet, .kleur-eigen) { grid-template-columns: repeat(4, 48px); gap: 8px; }
+  .kamer-scherm .kleuren .kleur-knop { width: 48px; height: 48px; }
+  .kamer-scherm .kleuren .kleur-acties .rond.groot { width: 56px; height: 52px; }
+  .kamer-scherm .kleuren .groot-knop { min-height: 54px; }
+  .kamer-scherm .kleur-kiezer { width: min(760px, 100%); padding: 14px 18px; }
+  .kamer-scherm .kleur-kiezer-kop { margin-bottom: 8px; }
+  .kamer-scherm .kleur-kiezer-raster { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+  .kamer-scherm .kleur-vak { aspect-ratio: auto; height: clamp(38px, 11.5dvh, 62px); }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .kamer-scherm .kleur-blad .kleurplaat { max-height: calc(100dvh - 118px); }
+  .kamer-scherm .kleuren :is(.kleur-palet, .kleur-eigen) { grid-template-columns: repeat(6, 44px); gap: 6px; }
+  .kamer-scherm .kleuren .kleur-knop { width: 44px; height: 44px; }
+  .kamer-scherm .kleur-kiezer-kop .rond.groot { width: 60px; height: 44px; }
+  .kamer-scherm .kleur-kiezer { padding-block: 8px; }
+  .kamer-scherm .kleur-vak { height: 40px; }
+  .kamer-scherm .dialoog, .kamers-kast .dialoog { width: auto; min-width: 420px; padding: 24px 32px; gap: 6px; border-image-width: 26px; }
+  .kamer-scherm .koop-prent, .kamers-kast .koop-prent { width: 90px; height: 90px; }
+  .kamer-scherm .dialoog h2, .kamers-kast .dialoog h2 { font-size: 24px; }
+  .kamer-scherm .koop-prijs b, .kamers-kast .koop-prijs b { font-size: 24px; }
+  .kamer-scherm .dialoog .groot-knop, .kamers-kast .dialoog .groot-knop { min-height: 56px; }
+  .kamers-kast .huis-feest-stralen { padding: 6px; max-width: 300px; }
+}
+@media (orientation: portrait) and (min-width: 600px) {
+  .kamer-scherm .kleuren .kleur-gereedschap { gap: 10px; padding: 14px; }
+  .kamer-scherm .kleuren .groot-knop { min-height: 60px; flex: none; }
+  .kamer-scherm .kleuren .kleur-acties .rond.groot { width: 72px; height: 60px; }
+  .kamer-scherm .kleur-blad .kleurplaat { max-height: calc(100dvh - 520px); }
+  .kamer-scherm .kleur-vak { aspect-ratio: auto; height: min(6.4dvh, 80px); }
+}

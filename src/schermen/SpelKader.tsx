@@ -3,17 +3,25 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { figuurtjeVan } from '../data/figuurtje.ts'
 import Figuurtje, { hoofdUitsnede } from './Figuurtje.tsx'
 import { kleurKlasse, type Gebruiker } from '../data/gezin.ts'
+import type { KamerStuk } from '../data/kamers.ts'
 import { themaVan, type ThemaScherm } from '../data/thema.ts'
 import { geluidAan, geluidBewaren } from '../lib/spelletjes/opslag.ts'
 import { useSessie } from '../lib/sessie.tsx'
 import { gebruikStem } from '../lib/voorlezen.ts'
-import { ThemaBron, ThemaFeest, ThemaKop } from './ThemaDelen.tsx'
+import StukPrent from './StukPrent.tsx'
+import { FeestBron, ThemaBron, ThemaFeest, ThemaKop } from './ThemaDelen.tsx'
 import './schermen.css'
 import './spelletjes.css'
+import './kamer-schermen.css'
 
 // Kader rond een spelletje: terugknop, titel en geluid aan of uit.
+// Met `kamer` krijgt het scherm de geschilderde stijl van de speelgoedkamers (docs/startscherm-kamer.md): een houten bord aan de muur van die kamer.
 // Met een thema (race, kasteel, tuin) krijgt de kop de prent van dat thema en kleurt het hele scherm mee.
-export default function SpelKader({ titel, terug, scherm = 'spel', vol = scherm !== 'spel', speler, wereldDeur = false, themaKiezer = false, children }: {
+export default function SpelKader({ titel, terug, scherm = 'spel', kamer, stuk, vol = !!kamer || scherm !== 'spel', speler, wereldDeur = false, themaKiezer = false, children }: {
+  /** Achter welke deur het scherm ligt: geschilderde muur, houten bord en papieren kaarten. */
+  kamer?: 'leren' | 'spelen' | 'eigen'
+  /** Het geschilderde voorwerp naast de titel, hetzelfde als in de kamer. */
+  stuk?: KamerStuk
   /** Rustige kop met het eigen figuurtje voor de themagalerij. */
   themaKiezer?: boolean
   titel: string; terug: (kindId: string) => string; scherm?: ThemaScherm
@@ -32,7 +40,7 @@ export default function SpelKader({ titel, terug, scherm = 'spel', vol = scherm 
   const [geluid, setGeluid] = useState(geluidAan)
   useEffect(() => { if (kind) gebruikStem(kind.voorleesstem) }, [kind])
   if (!kind) return <Navigate to="/kinderen" replace />
-  const thema = themaVan(kind)
+  const eigenThema = themaVan(kind), thema = kamer ? null : eigenThema
   // Wie vanuit de wereld kwam (docs/wereld.md) gaat daar ook weer naartoe, maar alleen vanaf het scherm dat de deur opent.
   const naarWereld = zoek.get('van') === 'wereld' && (wereldDeur || terug(kind.id) === `/kind/${kind.id}`)
 
@@ -51,9 +59,18 @@ export default function SpelKader({ titel, terug, scherm = 'spel', vol = scherm 
   )
 
   return (
-    <ThemaBron value={thema}>
-      <div className={`kind ${kleurKlasse(kind)}${vol ? ' kind-vol' : ''}${themaKiezer ? ' kind-thema-kiezer' : ''}${thema && !themaKiezer ? ` thema thema-${thema} thema-scherm-${scherm}` : ''}`}>
-        {themaKiezer ? (
+    <ThemaBron value={thema}><FeestBron value={eigenThema}>
+      <div className={`kind ${kleurKlasse(kind)}${vol ? ' kind-vol' : ''}${kamer ? ` kamer-scherm kamer-${kamer}` : ''}${themaKiezer ? ' kind-thema-kiezer' : ''}${thema && !themaKiezer ? ` thema thema-${thema} thema-scherm-${scherm}` : ''}`}>
+        {kamer ? (
+          <header className="kamer-kop">
+            {terugKnop}
+            <span className="kamer-titel">
+              {stuk && <StukPrent naam={stuk} className="kamer-titel-stuk" />}
+              <h1 className={`display${kind.kan_lezen ? '' : ' kamer-stil'}`}>{titel}</h1>
+            </span>
+            {geluidKnop}
+          </header>
+        ) : themaKiezer ? (
           <header className="thema-kiezer-kop">
             <Link to={`/kind/${kind.id}/figuurtje`} className="thema-kiezer-avatar met-figuurtje" aria-label="Mijn figuurtje aankleden">
               <Figuurtje figuurtje={figuurtjeVan(kind)} uitsnede={hoofdUitsnede} />
@@ -73,7 +90,7 @@ export default function SpelKader({ titel, terug, scherm = 'spel', vol = scherm 
         )}
         <main className="kind-inhoud">{children(kind)}</main>
       </div>
-    </ThemaBron>
+    </FeestBron></ThemaBron>
   )
 }
 

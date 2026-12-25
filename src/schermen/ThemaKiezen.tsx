@@ -30,7 +30,7 @@ export default function ThemaKiezen({ lezer, thema, kies, titel = 'Kies jouw wer
     <section className={`welkom-themas thema-galerij${lezer ? '' : ' thema-galerij-prenten'}`} aria-label="Kies jouw thema" aria-busy={bezig}>
       {lezer && titel && <div className="thema-galerij-kop">
         <h2 className="display">{titel}</h2>
-        <p>Tik op een thema om je app te veranderen</p>
+        <p>Je ziet het door het raam van je kamer en in de spelletjes</p>
       </div>}
       <div className="thema-kaarten">
         {zichtbaar.map((t) => {

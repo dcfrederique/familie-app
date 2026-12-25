@@ -1,6 +1,6 @@
 // De speelgoedkamers (docs/startscherm-kamer.md): de taakkamer met het prikbord, de leerkamer, de speelkamer en de eigen kamer.
 // PixiJS tekent en beweegt alles. Tikken gaat via gewone knoppen die Kamers.tsx eroverheen legt: `plekken` zegt waar ze horen.
-import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js'
+import { Application, Assets, Container, Graphics, Sprite, Texture } from 'pixi.js'
 import { lichtPerUur, peertjes, zalen, type Licht, type Zaal } from '../../data/kamers.ts'
 import type { Figuurtje } from '../../data/figuurtje.ts'
 import { inuit, kans, klem, kleurMix, maakBeweging, mix, recht, uit, veer } from './beweging.ts'
@@ -14,6 +14,8 @@ import { maakTrein } from './trein.ts'
 export interface DingInfo { id: string; naam: string; prent: Prent; hoog: number; opSlot?: boolean; bezet?: boolean }
 export interface KamerStaat {
   naam: string; leest: boolean; figuurtje: Figuurtje
+  /** Prent van het gekozen thema: dat zie je door het raam. */
+  uitzicht: string | null
   geladen: boolean; sterren: number
   taken: KaartInfo[]
   leren: DingInfo[]; spelen: DingInfo[]; eigen: DingInfo[]
@@ -48,6 +50,11 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
   // buiten: het landschap, sterren en de maan, op de plaats van het raam
   const uitzicht = new Container(), land = new Sprite(T.buiten), hemel = new Container(), maan = new Sprite(T.maan), maanGloed = licht(0xffe7a8, 120)
   uitzicht.pivot.set(798, 331); buiten.addChild(uitzicht); land.anchor.set(.5); land.position.set(798, 330); land.height = 560; land.scale.x = land.scale.y; uitzicht.addChild(land, hemel)
+  async function kijkBuiten(adres: string | null) {
+    const t = adres ? await Assets.load<Texture>(adres).catch(() => null) : T.buiten
+    if (!t || gestopt || staat.uitzicht !== adres) return
+    land.texture = t; land.height = adres ? 580 : 560; land.scale.x = land.scale.y
+  }
   const sterretjes = Array.from({ length: 26 }, () => { const s = licht(0xfff3c8, kans(3, 8)); s.position.set(kans(610, 990), kans(150, 340)); hemel.addChild(s); return { s, fase: kans(0, 6) } })
   maan.anchor.set(.5); maan.width = maan.height = 78; maan.position.set(885, 232); maanGloed.alpha = .5; maanGloed.position.copyFrom(maan.position); hemel.addChild(maanGloed, maan)
   const wand = new Sprite(T.taakkamer); wand.anchor.set(.5, 0); wand.x = 800; kamer.addChild(wand)
@@ -263,6 +270,7 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
   /** Verwerk nieuwe gegevens zonder een lopende beweging te storen. */
   async function verwerk(s: KamerStaat) {
     const oud = staat; staat = s; bezig = true
+    if (oud.uitzicht !== s.uitzicht) void kijkBuiten(s.uitzicht)
     if (JSON.stringify(oud.figuurtje) !== JSON.stringify(s.figuurtje)) await pop.kleed(s.figuurtje)
     const gelijk = zelfde(oud.taken, s.taken) && oud.geladen === s.geladen, anders = JSON.stringify([oud.leren, oud.spelen, oud.eigen, oud.spullen, oud.berichten, oud.eten, oud.naam, oud.leest]) !== JSON.stringify([s.leren, s.spelen, s.eigen, s.spullen, s.berichten, s.eten, s.naam, s.leest])
     if (!gelijk) bord.vul(s.taken)
@@ -332,6 +340,7 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
   }
   const beweeg = (e: PointerEvent) => { doelX = e.clientX / innerWidth * 2 - 1; doelY = e.clientY / innerHeight * 2 - 1 }
 
+  await kijkBuiten(staat.uitzicht)
   try { await pop.kleed(staat.figuurtje) } catch { /* dan staat er even niemand */ }
   zetUur(); inrichten(); addEventListener('pointermove', beweeg); const klok = window.setInterval(zetUur, 60_000)
   app.ticker.add((k) => { stap(Math.min(.05, k.deltaMS / 1000)); meetVlot() })

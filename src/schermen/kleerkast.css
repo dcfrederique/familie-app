@@ -1,5 +1,5 @@
 /* De kleerkast in de stijl van de speelgoedkamers: de eigen kamer als achtergrond, het figuurtje op de vloer en de kast als prikbord. */
-.kamers-kast { background: url('../assets/kamers/taakkamer.webp') center bottom / cover no-repeat, url('../assets/kamers/buiten.webp') left top / 60% 70% no-repeat; background-color: #1F5A53; user-select: none; --kid: #F2A93B; --on-solid: #4A2414; --surface: #FBEBC8; --soft: #F6E2B8; --ink: #4A2414; --muted: #7A4A2C; --line: #C99A5B; --kid-tint: #FFE6A6; color: #4A2414; overflow: auto; }
+.kamers-kast { background: url('../assets/kamers/taakkamer.webp') center bottom / cover no-repeat, var(--raam, url('../assets/kamers/buiten.webp')) left top / 60% 70% no-repeat; background-color: #1F5A53; user-select: none; --kid: #F2A93B; --on-solid: #4A2414; --surface: #FBEBC8; --soft: #F6E2B8; --ink: #4A2414; --muted: #7A4A2C; --line: #C99A5B; --kid-tint: #FFE6A6; color: #4A2414; overflow: auto; }
 .kamers-kast::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 26% 60%, rgb(255 226 160 / .35), transparent 45%), linear-gradient(rgb(30 8 20 / .12), rgb(30 8 20 / .3)); pointer-events: none; }
 .kamers-kast .kleerkast { position: relative; }
 .kamers-kast .kleerkast > .kop { min-height: 64px; }

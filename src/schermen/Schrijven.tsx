@@ -27,7 +27,7 @@ const LIJNDIKTE = { lezer: 13, kleuter: 18 }
 
 export default function Schrijven() {
   return (
-    <SpelKader titel="Schrijven" wereldDeur terug={(id) => `/kind/${id}/leren`}>
+    <SpelKader titel="Schrijven" kamer="leren" stuk="bord" wereldDeur terug={(id) => `/kind/${id}/leren`}>
       {(kind) => (kind.kan_lezen ? <VrijSchrijven kind={kind} terug={`/kind/${kind.id}/leren`} /> : <Schrijfspel kind={kind} />)}
     </SpelKader>
   )

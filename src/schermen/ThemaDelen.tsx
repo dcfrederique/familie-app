@@ -19,6 +19,9 @@ type Thema = NonNullable<Banner>
 
 const ThemaContext = createContext<Banner>(null)
 export const ThemaBron = ThemaContext.Provider
+// In de geschilderde kamers tekent het thema geen koppen en tegels meer, maar het feest op het einde blijft van het thema.
+const FeestContext = createContext<Banner>(null)
+export const FeestBron = FeestContext.Provider
 export const useThema = () => useContext(ThemaContext)
 
 const svg = (viewBox: string, inhoud: string, className?: string) => (
@@ -130,7 +133,7 @@ export function ThemaVink({ thema }: { thema: Thema }) {
 const STUKJES = 30
 /** Confetti van het thema over het hele scherm, na een spelletje, verhaal of kleurplaat. */
 export function ThemaFeest() {
-  const thema = useThema()
+  const eigen = useThema(), feest = useContext(FeestContext), thema = eigen ?? feest
   if (!thema) return null
   return (
     <div className="thema-feest" aria-hidden="true">

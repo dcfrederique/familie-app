@@ -19,7 +19,7 @@ const INKT = '#26303A'
 // Kiezen welke plaat je inkleurt.
 export function KleurplaatLijst() {
   return (
-    <SpelKader titel="Kleurplaten" scherm="kleurplaten" wereldDeur terug={(id) => `/kind/${id}/leren`}>
+    <SpelKader titel="Kleurplaten" kamer="leren" stuk="ezel" scherm="kleurplaten" wereldDeur terug={(id) => `/kind/${id}/leren`}>
       {(kind) => (
         <Bladzijden items={[null, ...kleurplaten]} maat={kaartMaat} className="kleur-raster" label="Meer kleurplaten" toon={(p) => {
             if (!p) {
@@ -49,7 +49,7 @@ export default function KleurplaatScherm() {
   const { sleutel } = useParams()
   const plaat = kleurplaten.find((p) => p.sleutel === sleutel)
   return (
-    <SpelKader titel={plaat?.titel ?? 'Kleurplaat'} terug={(id) => `/kind/${id}/kleurplaten`}>
+    <SpelKader titel={plaat?.titel ?? 'Kleurplaat'} kamer="leren" stuk="ezel" terug={(id) => `/kind/${id}/kleurplaten`}>
       {(kind) => plaat ? <Inkleuren key={plaat.sleutel} kind={kind} plaat={plaat} /> : <Navigate to={`/kind/${kind.id}/kleurplaten`} replace />}
     </SpelKader>
   )
