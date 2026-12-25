@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original art for the living home screen of a premium children's game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero, a small toy robot. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. The world is a cosy handmade toy workshop where a small toy robot lives among giant craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Magical, rich and lavish, friendly for young children.\nPaint a SHEET OF EIGHT SEPARATE OBJECTS in two rows of four, seen from the front, lavish and inviting like doors to an adventure, with wide empty space between them (nothing touches or overlaps), on a fully transparent background, in a neat grid, soft neutral daylight from the upper left, no cast shadow on the ground, no glow or halo: Row 1: 1) a big colourful wooden abacus on a sturdy stand with rows of felt and button beads; 2) a giant open pop-up storybook standing upright, with a little paper forest and castle rising from its pages; 3) a wooden easel with an empty dark green chalkboard, a piece of chalk and a sponge on its ledge; 4) an arched little wooden stage gate with red velvet curtains half open and a sunny felt meadow visible behind it. Row 2: 5) two big square felt memory cards leaning against each other, one showing a strawberry and one showing the stitched back; 6) a wooden jigsaw puzzle of a hot-air balloon with one piece lying loose beside it; 7) a big empty round glass jar with a cork lid and a stitched ribbon, transparent glass; 8) a tiny market stall with a striped red and cream awning and a few wrapped gifts on the counter. No labels, no text, no letters, no numbers, no characters.",
+  "verbruik": {
+    "input_tokens": 2016,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 480
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 4239
+  },
+  "gemaakt": "2026-12-25T09:53:11.796Z"
+}

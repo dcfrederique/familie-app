@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original art for the living home screen of a premium children's game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero, a small toy robot. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. The world is a cosy handmade toy workshop where a small toy robot lives among giant craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Magical, rich and lavish, friendly for young children.\nPaint a SHEET OF SEPARATE CUT-OUT ANIMATION PARTS for a painted wooden toy train, exactly from the side, with wide empty space between them (nothing touches or overlaps), on a fully transparent background, in a neat grid, soft neutral daylight from the upper left, no cast shadow on the ground, no glow or halo. Row 1: 1) a charming chunky steam locomotive facing RIGHT, red and teal painted wood with a brass funnel, a button headlamp, a cab with a small round window and a felt roof, WITHOUT any wheels, flat underside; 2) one round wooden wheel with a yellow button hub, seen exactly from the side. Row 2: 3) a low open flat wagon of painted honey-coloured wood with a low railing, stitched felt trim and small hooks at both ends, about twice as wide as high, EMPTY, WITHOUT wheels; 4) one white cotton-wool puff of steam; 5) a small railway signal: a striped wooden post with one round green glass lamp. Row 3: 6) one long perfectly straight horizontal strip of wooden toy railway track seen from the side and slightly from above, over the full width of the image, with evenly spaced sleepers, which continues beyond both edges. No text, no numbers, no characters.",
+  "verbruik": {
+    "input_tokens": 1998,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 462
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 4221
+  },
+  "gemaakt": "2026-12-25T09:52:23.366Z"
+}

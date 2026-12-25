@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1152",
+  "prompt": "Original art for the living home screen of a premium children's game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero, a small toy robot. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. The world is a cosy handmade toy workshop where a small toy robot lives among giant craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Magical, rich and lavish, friendly for young children.\nPaint the EMPTY ROOM as a stage, straight frontal view at toy height. A richly detailed attic toy workshop with carved wooden beams and a painted plank wall with a little patchwork wallpaper in warm honey, teal and soft plum. In the centre, slightly above the middle, one very large round wooden window with a cross-shaped frame and big button ornaments. The glass panes of the window are completely filled with one flat uniform pure magenta colour (#FF00FF), without any reflection, gradient, scenery or texture, because they will be cut out later. Left and right of the window: deep wooden shelves full of jars with buttons, balls of wool, thread spools, wooden toys and cardboard boxes. Along the ceiling hangs a garland of about ten round glass light bulbs, all switched OFF, clearly visible and evenly spaced, with a few felt pennants. The lower 32 percent of the image is a wide, EMPTY wooden plank floor with a big flat round felt rug in the middle, seen slightly from above; nothing stands on the floor. Bright neutral daylight, clear readable colours, no lamps switched on, no characters, no text, no letters, no magenta anywhere else.",
+  "verbruik": {
+    "input_tokens": 1967,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 431
+    },
+    "output_tokens": 1413,
+    "output_tokens_details": {
+      "image_tokens": 1413,
+      "text_tokens": 0
+    },
+    "total_tokens": 3380
+  },
+  "gemaakt": "2026-12-25T09:50:58.353Z"
+}
