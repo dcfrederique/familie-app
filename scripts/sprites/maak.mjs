@@ -101,8 +101,8 @@ async function maak(naam) {
   let nr = 1; while (await bestaat(join(MAP, `${naam}-${nr}.png`))) nr++;
   await writeFile(join(MAP, `${naam}-${nr}.png`), Buffer.from(beeld, 'base64'));
   await writeFile(join(MAP, `${naam}.png`), Buffer.from(beeld, 'base64'));
-  await writeFile(join(MAP, `${naam}-${nr}.json`), JSON.stringify({ model: MODEL, size: o.size, prompt, gemaakt: new Date().toISOString() }, null, 2));
-  console.log(`Klaar: ${naam}-${nr}.png`);
+  await writeFile(join(MAP, `${naam}-${nr}.json`), JSON.stringify({ model: MODEL, size: o.size, prompt, verbruik: antwoord.usage || null, gemaakt: new Date().toISOString() }, null, 2));
+  console.log(`Klaar: ${naam}-${nr}.png, verbruik: ${JSON.stringify(antwoord.usage || 'onbekend')}`);
 }
 
 await mkdir(MAP, { recursive: true });
