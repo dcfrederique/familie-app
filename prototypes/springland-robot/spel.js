@@ -394,7 +394,7 @@ function naveren(dt, r) {
   for (let i = 1; i < S.length; i++) {
     const p = S[i], k = i / S.length, vx = (p.x - p.px) * .955, vy = (p.y - p.py) * .955;
     p.px = p.x; p.py = p.y;
-    p.x += klem(vx, -9, 9) + (-h.facing * (620 + Math.sin(tijd * 1.7) * 160) - h.vx * 4.5) * dt2;
+    p.x += klem(vx, -9, 9) + (-h.facing * (620 + Math.sin(tijd * .9) * 90) - h.vx * 4.5) * dt2;
     p.y += klem(vy, -9, 9) + (720 + Math.sin(tijd * (5 + 9 * r) - i * .62) * (220 + 1100 * r) * k) * dt2;
     if (h.grond && p.y > h.y - 3) p.y = h.y - 3;
   }

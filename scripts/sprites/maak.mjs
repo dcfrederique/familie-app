@@ -3,7 +3,7 @@
 // De sleutel staat nooit in de code. Uitvoer: prototypes/springland-sprites/bron/<opdracht>.png
 //
 // Omgeving:
-//   OPDRACHT  alles | held | delen | poses | wereld | bomen | grond | dingen (komma's mogen: "held,poses")
+//   OPDRACHT  alles | held | delen | poses | wereld | bomen | grond | dingen | level (komma's mogen: "held,poses")
 //   MODEL     standaard gpt-image-2.6-sunburst (fijn detail); gpt-image-2.6-flare is sneller
 //   HELD      bestandsnaam van het hoofdpersonage dat als voorbeeld dient (standaard held.png)
 //   EXTRA     extra zin die achter elke opdracht komt (om bij te sturen)
@@ -84,6 +84,18 @@ const OPDRACHTEN = {
       '1) a wide floating island with a straight flat top of green felt grass and a rounded underside of wooden planks and patchwork, hanging threads below; ' +
       '2) a bouncy mushroom with a wide red velvet cushion cap with cream fabric dots and a short wooden stem on a metal spring; 3) a square wooden toy crate block with rounded corners, without letters; ' +
       '4) a round teal wool bush; 5) a tall felt flower with a button heart; 6) a small group of three felt flowers; 7) a tuft of woollen grass; 8) a glowing golden star-shaped button. No labels, no text, no characters.'
+  },
+  // Alles wat het eerste level nog nodig heeft: beestjes in losse stukken, hindernis, vlaggetje, eindpunt.
+  level: {
+    soort: 'bewerk', size: '2048x1536', background: 'transparent',
+    prompt: `${WERELD}\nPaint a SHEET OF SEPARATE GAME OBJECTS, exactly from the side, with wide empty space between them (nothing touches or overlaps), on a fully transparent background, in a neat grid of three rows. ` +
+      'Row 1: 1) a funny grumpy little creature that is just a round ball of purple knitted wool, facing left, with two big glossy eyes under one thick frowning felt eyebrow and a small pouting mouth, WITHOUT any feet, legs or arms; ' +
+      '2) one single big yellow wooden foot in side view, toe pointing left (the foot of that creature, drawn separately); 3) a chubby felt bumblebee facing left with a round striped yellow and plum body, a button eye with a sleepy grumpy eyelid, WITHOUT wings; ' +
+      '4) one single translucent pale-blue organza wing with a stitched edge, pointing up, separately. ' +
+      'Row 2: 5) a long low bramble of tangled dark crimson yarn with many pointed wooden thorns sticking up, flat bottom, about four times as wide as high; ' +
+      '6) a wide thin wooden plank platform with a flat top of green felt and a rope loop at each end, about four times as wide as high; 7) a big shiny golden toy gear wheel with a heart-shaped hole in the middle; 8) a plump red felt heart with cream stitches. ' +
+      'Row 3: 9) a tall striped wooden pole on a round base, without a flag; 10) a triangular orange felt pennant flag with a yellow button, pointing right, separately; ' +
+      '11) a large cosy finish gate: a round-arched wooden door set in a hollow tree stump with a mushroom roof of red velvet, warm light behind the small round window and two hanging lanterns. No labels, no text, no robots.'
   }
 };
 
