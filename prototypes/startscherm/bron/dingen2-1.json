@@ -1,0 +1,20 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original art for the living home screen of a premium children's game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero, a small toy robot. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. The world is a cosy handmade toy workshop where a small toy robot lives among giant craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Magical, rich and lavish, friendly for young children.\nThe references show painted toy-room objects. Paint a NEW SHEET OF SIXTEEN SEPARATE OBJECTS in exactly the same style, in a neat grid of four rows of four, seen from the front and slightly from above, all about the same size, chunky and instantly recognisable for a four-year-old, every object centred in its cell with wide empty space around it (nothing touches or overlaps), with wide empty space between them (nothing touches or overlaps), on a fully transparent background, in a neat grid, soft neutral daylight from the upper left, no cast shadow on the ground, no glow or halo: Row 1: 1) a small neatly made wooden bed with a patchwork blanket and pillow; 2) a friendly sitting brown-and-white toy puppy next to a full food bowl; 3) a wicker laundry basket with folded colourful clothes; 4) a pair of red children's shoes neatly side by side on a small mat. Row 2: 5) a wooden painting easel with a half coloured picture of a simple flower and jars of coloured pencils; 6) a low wooden cupboard full of colourful game boxes, dice, a ball and pawns; 7) a round red alarm clock with two bells, a face with plain tick marks and no numbers; 8) a cosy wooden doll house with a red roof and small windows. Row 3: 9) three open pots of paint (blue, pink, green) with a wide brush; 10) a closed thick diary with a heart-shaped clasp and a ribbon; 11) a rolled-open blank paper wish list with a red heart on top and a small wrapped gift beside it; 12) a round pet basket with a soft cushion and a paw print on the front. Row 4: 13) a cheerful pink ceramic piggy bank; 14) one big old brass key on a red ribbon; 15) an oval standing dressing mirror in a carved wooden frame with a hat hanging on its corner; 16) a dinner plate under a shiny metal cloche with a little steam, knife and fork beside it. No labels, no text, no letters, no numbers, no people.",
+  "verbruik": {
+    "input_tokens": 3557,
+    "input_tokens_details": {
+      "image_tokens": 2904,
+      "text_tokens": 653
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 5780
+  },
+  "gemaakt": "2026-12-25T11:40:03.399Z",
+  "batch": true
+}
