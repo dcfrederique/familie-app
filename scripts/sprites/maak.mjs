@@ -13,7 +13,8 @@ import { join } from 'node:path';
 const SLEUTEL = process.env.OPENAI_API_KEY;
 if (!SLEUTEL) { console.error('Geen OPENAI_API_KEY gevonden. Zet hem als repository secret.'); process.exit(1); }
 const MODEL = process.env.MODEL || 'gpt-image-2.6-sunburst';
-const MAP = 'prototypes/springland-sprites/bron';
+const MAP = process.env.MAP || 'prototypes/springland-sprites/bron';
+const HELDMAP = 'prototypes/springland-sprites/bron';
 const HELD = process.env.HELD || 'held.png';
 const EXTRA = (process.env.EXTRA || '').trim();
 
@@ -136,6 +137,50 @@ const OPDRACHTEN = {
   }
 };
 
+// Het startscherm van de kinderen: een speelgoedkamer (docs/startscherm-kamer.md). Uitvoer in MAP=prototypes/startscherm/bron.
+const KAMER = STIJL.replace('Original character art for a children\'s 2D side-scrolling platform game', 'Original art for the living home screen of a premium children\'s game').replace(' big expressive eyes.', '') + '\n' +
+  'The reference image shows the hero, a small toy robot. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. ' +
+  'The world is a cosy handmade toy workshop where a small toy robot lives among giant craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Magical, rich and lavish, friendly for young children.';
+const LOS = 'with wide empty space between them (nothing touches or overlaps), on a fully transparent background, in a neat grid, soft neutral daylight from the upper left, no cast shadow on the ground, no glow or halo';
+Object.assign(OPDRACHTEN, {
+  kamer: {
+    soort: 'bewerk', size: '2048x1152', background: 'opaque',
+    prompt: `${KAMER}\nPaint the EMPTY ROOM as a stage, straight frontal view at toy height. A richly detailed attic toy workshop with carved wooden beams and a painted plank wall with a little patchwork wallpaper in warm honey, teal and soft plum. ` +
+      'In the centre, slightly above the middle, one very large round wooden window with a cross-shaped frame and big button ornaments. The glass panes of the window are completely filled with one flat uniform pure magenta colour (#FF00FF), without any reflection, gradient, scenery or texture, because they will be cut out later. ' +
+      'Left and right of the window: deep wooden shelves full of jars with buttons, balls of wool, thread spools, wooden toys and cardboard boxes. Along the ceiling hangs a garland of about ten round glass light bulbs, all switched OFF, clearly visible and evenly spaced, with a few felt pennants. ' +
+      'The lower 32 percent of the image is a wide, EMPTY wooden plank floor with a big flat round felt rug in the middle, seen slightly from above; nothing stands on the floor. Bright neutral daylight, clear readable colours, no lamps switched on, no characters, no text, no letters, no magenta anywhere else.'
+  },
+  taken: {
+    soort: 'bewerk', size: '2048x1536', background: 'transparent',
+    prompt: `${KAMER}\nPaint a SHEET OF NINE SEPARATE OBJECTS in three rows of three, seen from the front and slightly from above, all about the same size, chunky and instantly recognisable for a four-year-old, ${LOS}: ` +
+      'Row 1: 1) a small set table: a plate with fork, knife and a cup on a gingham felt placemat; 2) an open wooden toy chest overflowing with toys (ball, blocks without letters, teddy bear); 3) an open school exercise book with a chunky pencil lying on it. ' +
+      'Row 2: 4) a stack of three thick storybooks with a ribbon bookmark; 5) a toothbrush and a tube of toothpaste standing in a cheerful striped cup; 6) a potted plant with a small teal watering can beside it. ' +
+      'Row 3: 7) a small red children\'s bicycle in side view; 8) a wire dish rack with clean plates and cups; 9) neatly folded striped pyjamas with a small nightcap on top. No labels, no text, no characters.'
+  },
+  trein: {
+    soort: 'bewerk', size: '2048x1536', background: 'transparent',
+    prompt: `${KAMER}\nPaint a SHEET OF SEPARATE CUT-OUT ANIMATION PARTS for a painted wooden toy train, exactly from the side, ${LOS}. ` +
+      'Row 1: 1) a charming chunky steam locomotive facing RIGHT, red and teal painted wood with a brass funnel, a button headlamp, a cab with a small round window and a felt roof, WITHOUT any wheels, flat underside; 2) one round wooden wheel with a yellow button hub, seen exactly from the side. ' +
+      'Row 2: 3) a low open flat wagon of painted honey-coloured wood with a low railing, stitched felt trim and small hooks at both ends, about twice as wide as high, EMPTY, WITHOUT wheels; 4) one white cotton-wool puff of steam; 5) a small railway signal: a striped wooden post with one round green glass lamp. ' +
+      'Row 3: 6) one long perfectly straight horizontal strip of wooden toy railway track seen from the side and slightly from above, over the full width of the image, with evenly spaced sleepers, which continues beyond both edges. No text, no numbers, no characters.'
+  },
+  leren: {
+    soort: 'bewerk', size: '2048x1536', background: 'transparent',
+    prompt: `${KAMER}\nPaint a SHEET OF EIGHT SEPARATE OBJECTS in two rows of four, seen from the front, lavish and inviting like doors to an adventure, ${LOS}: ` +
+      'Row 1: 1) a big colourful wooden abacus on a sturdy stand with rows of felt and button beads; 2) a giant open pop-up storybook standing upright, with a little paper forest and castle rising from its pages; 3) a wooden easel with an empty dark green chalkboard, a piece of chalk and a sponge on its ledge; ' +
+      '4) an arched little wooden stage gate with red velvet curtains half open and a sunny felt meadow visible behind it. ' +
+      'Row 2: 5) two big square felt memory cards leaning against each other, one showing a strawberry and one showing the stitched back; 6) a wooden jigsaw puzzle of a hot-air balloon with one piece lying loose beside it; 7) a big empty round glass jar with a cork lid and a stitched ribbon, transparent glass; ' +
+      '8) a tiny market stall with a striped red and cream awning and a few wrapped gifts on the counter. No labels, no text, no letters, no numbers, no characters.'
+  },
+  knoppen: {
+    soort: 'bewerk', size: '2048x1536', background: 'transparent',
+    prompt: `${KAMER}\nPaint a SHEET OF SEPARATE USER INTERFACE PIECES for the game, exactly from the front, tactile and three-dimensional like real handmade toys, ${LOS}: ` +
+      'Row 1: 1) a large wide rectangular panel, about 1.6 times as wide as high: a cream felt sheet with stitched edge in a chunky rounded wooden frame with a brass screw in each corner, EMPTY; 2) a wide wooden plank sign, about 3 times as wide as high, hanging from two short ropes, EMPTY. ' +
+      'Row 2: 3) a wide pill-shaped puffy green felt cushion button with stitched edge, about 2.5 times as wide as high, EMPTY; 4) the same pill-shaped cushion button in cream, EMPTY; 5) a round puffy green cushion button with a thick white felt check mark; 6) a round puffy blue cushion button with a white felt loudspeaker. ' +
+      'Row 3: 7) a round wooden button disc, orange painted rim, EMPTY; 8) a small wooden hourglass with golden sand; 9) a closed cream envelope with a red heart button; 10) a warm glowing round light bulb, switched on; 11) a golden stitched star-shaped felt medal with a red ribbon. No text, no letters, no numbers, no characters.'
+  }
+});
+
 async function bestaat(p) { try { await access(p); return true; } catch { return false; } }
 
 async function vraag(pad, lichaam) {
@@ -159,7 +204,7 @@ async function maak(naam) {
   const lichaam = { model: MODEL, prompt, size: o.size, quality: 'high', background: o.background, output_format: 'png', n: 1 };
   let antwoord;
   if (o.soort === 'bewerk') {
-    const voorbeeld = join(MAP, HELD);
+    const voorbeeld = join(HELDMAP, HELD);
     if (!(await bestaat(voorbeeld))) throw new Error(`${naam} heeft ${voorbeeld} nodig: draai eerst "held".`);
     const b64 = (await readFile(voorbeeld)).toString('base64');
     antwoord = await vraag('edits', { ...lichaam, images: [{ image_url: `data:image/png;base64,${b64}` }] });
