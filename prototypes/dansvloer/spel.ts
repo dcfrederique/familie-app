@@ -48,8 +48,9 @@ const KLEUREN = ['#ffd45e', '#ff7fb6', '#7cc4ff', '#8be7c4'], stralen = KLEUREN.
 const RX = 330, RY = 92, DIK = 26
 
 function meet() {
-  B = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3e6 / (B * H)))
-  doek.width = Math.round(B * dpr); doek.height = Math.round(H * dpr)
+  // de Claude-app op Android opent de pagina soms eerst zonder maat
+  B = Math.max(1, innerWidth); H = Math.max(1, innerHeight); dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3e6 / (B * H)))
+  doek.width = Math.max(1, Math.round(B * dpr)); doek.height = Math.max(1, Math.round(H * dpr))
   const balk = modus === 'kies' ? 0 : modus === 'einde' || modus === 'show' ? Math.min(110, H * .2) : $('knoppen').offsetHeight || H * .2
   const kop = Math.min(80, H * .13), vak = H - balk - kop
   z = Math.min(vak / (520 + RY + DIK), B / (modus === 'kies' ? 900 : 720)); vloer = H - balk - (RY + DIK + 14) * z
@@ -271,5 +272,11 @@ function teken() {
   for (const s of snippers) { c.save(); c.translate(s.x, s.y); c.rotate(s.r); c.scale(1, Math.cos(s.r * 2)); c.fillStyle = s.k; c.fillRect(-6, -4, 12, 8); c.restore() }
 }
 let vorig = performance.now()
-function lus(nu: number) { const dt = Math.min(.05, (nu - vorig) / 1000); vorig = nu; stap(dt); teken(); requestAnimationFrame(lus) }
+function lus(nu: number) {
+  const dt = Math.min(.05, (nu - vorig) / 1000); vorig = nu; requestAnimationFrame(lus)
+  if (innerWidth < 50 || innerHeight < 50) return
+  // niet elke app meldt een nieuwe maat met een resize
+  if (innerWidth !== B || innerHeight !== H) { meet(); wiePlaats() }
+  stap(dt); teken()
+}
 meet(); zet('kies'); wiePlaats(); $('laden').style.opacity = '0'; setTimeout(() => $('laden').remove(), 450); requestAnimationFrame(lus)

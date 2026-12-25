@@ -9,6 +9,11 @@
 <body>
 <canvas id="doek" role="img" aria-label="De dansvloer met het dansende figuurtje"></canvas>
 <div id="laden">De dansvloer gaat open</div>
+<script>
+// Gaat er iets mis, dan staat dat leesbaar op het scherm in plaats van niets.
+addEventListener('error', meld); addEventListener('unhandledrejection', meld)
+function meld(e) { var d = document.getElementById('fout') || document.body.appendChild(document.createElement('div')); d.id = 'fout'; d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fbe7c3;color:#4a2414;padding:12px 16px;font:16px sans-serif'; d.textContent = 'Er ging iets mis: ' + (e.message || (e.reason && e.reason.message) || 'onbekend') }
+</script>
 <h1 id="titel">Wie danst er?</h1>
 <div id="wie"></div>
 <header id="kop" hidden>
