@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "prompt": "Original character art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe hero is an original friendly little toy robot, built from chunky smooth plastic and painted wood building pieces, like a beloved toy from a construction kit that came alive. Childlike and cute proportions: a big rounded-box head (about 40 percent of the body height), a small blocky torso, short sturdy limbs made of separate rounded blocks joined by clearly visible round ball joints at shoulders, elbows, hips and knees, simple mitten-like gripper hands and big chunky boots. Colours: warm orange body, cream-white face plate, dark-blue legs, teal joints, small yellow round button on the chest. Big round expressive glossy eyes on the face plate, a small happy smile, a short springy antenna with a glowing yellow ball on top, a wind-up key on the back, and a long red knitted scarf whose tail trails behind. Tiny scratches and worn edges make it feel like a real, loved toy. Completely original design: no studs or knobs on top of the pieces, no cylindrical minifigure head, no claw-shaped minifigure hands, no resemblance to any existing toy brand or film robot.\nFull body, strict side view (profile) facing right, standing relaxed with a slight smile, arms hanging loosely, feet slightly apart. The whole character fits in the frame with a generous margin. Fully transparent background, no ground, no shadow, no glow or halo around the character.",
+  "verbruik": {
+    "input_tokens": 389,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 389
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 1761
+  },
+  "gemaakt": "2026-12-25T07:40:37.481Z"
+}

@@ -3,7 +3,7 @@
 // De sleutel staat nooit in de code. Uitvoer: prototypes/springland-sprites/bron/<opdracht>.png
 //
 // Omgeving:
-//   OPDRACHT  alles | held | delen | poses | wereld | grond (komma's mogen: "held,poses")
+//   OPDRACHT  alles | held | delen | poses | wereld | bomen | grond | dingen | level (komma's mogen: "held,poses")
 //   MODEL     standaard gpt-image-2.6-sunburst (fijn detail); gpt-image-2.6-flare is sneller
 //   HELD      bestandsnaam van het hoofdpersonage dat als voorbeeld dient (standaard held.png)
 //   EXTRA     extra zin die achter elke opdracht komt (om bij te sturen)
@@ -18,19 +18,27 @@ const HELD = process.env.HELD || 'held.png';
 const EXTRA = (process.env.EXTRA || '').trim();
 
 const STIJL = 'Original character art for a children\'s 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: ' +
-  'soft painterly shading, warm sunset rim light from behind, subtle brush texture, clean confident dark plum outline with varying thickness, ' +
+  'soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, ' +
   'rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, ' +
   'not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.';
 
-const FIGUUR = 'The hero is a cheerful 7-year-old kid adventurer with a big head (about one third of the body height), messy chestnut-brown hair ' +
-  'with one springy tuft on top, rosy cheeks and a small button nose. Outfit: an orange tunic with a brown leather belt and a small gold buckle, ' +
-  'rolled-up sleeves, dark-blue trousers, chunky white sneakers with lilac soles, and a long red knitted scarf whose tail trails behind.';
+const FIGUUR = 'The hero is an original friendly little toy robot, built from chunky smooth plastic and painted wood building pieces, like a beloved toy ' +
+  'from a construction kit that came alive. Childlike and cute proportions: a big rounded-box head (about 40 percent of the body height), a small blocky ' +
+  'torso, short sturdy limbs made of separate rounded blocks joined by clearly visible round ball joints at shoulders, elbows, hips and knees, simple ' +
+  'mitten-like gripper hands and big chunky boots. Colours: warm orange body, cream-white face plate, dark-blue legs, teal joints, small yellow round button ' +
+  'on the chest. Big round expressive glossy eyes on the face plate, a small happy smile, a short springy antenna with a glowing yellow ball on top, ' +
+  'a wind-up key on the back, and a long red knitted scarf whose tail trails behind. Tiny scratches and worn edges make it feel like a real, loved toy. ' +
+  'Completely original design: no studs or knobs on top of the pieces, no cylindrical minifigure head, no claw-shaped minifigure hands, no resemblance to any existing toy brand or film robot.';
+
+const WERELD = STIJL.replace('Original character art', 'Original level art').replace(' big expressive eyes.', '') + '\n' +
+  'The reference image shows the hero. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. ' +
+  'The world is an enchanted forest handmade from toys and craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Cosy, magical, friendly for young children.';
 
 const OPDRACHTEN = {
   held: {
     soort: 'maak', size: '1024x1536', background: 'transparent',
     prompt: `${STIJL}\n${FIGUUR}\nFull body, strict side view (profile) facing right, standing relaxed with a slight smile, arms hanging loosely, ` +
-      'feet slightly apart. The whole character fits in the frame with a generous margin. Fully transparent background, no ground, no shadow.'
+      'feet slightly apart. The whole character fits in the frame with a generous margin. Fully transparent background, no ground, no shadow, no glow or halo around the character.'
   },
   delen: {
     soort: 'bewerk', size: '2048x1536', background: 'transparent',
@@ -38,11 +46,11 @@ const OPDRACHTEN = {
       'animation parts sheet for 2D skeletal animation, like a paper puppet. Draw every body part separately, all in strict side view facing right, ' +
       'at the same scale as the reference, on a fully transparent background, with clear empty space between the parts (nothing touches or overlaps). ' +
       'Each part is complete with its own outline and has rounded extra material at the joints so it can rotate without gaps:\n' +
-      '1) head with hair and tuft, eye open, gentle smile, without neck;\n2) the same head with the mouth open in a happy shout;\n' +
-      '3) the same head with eyes closed and a calm smile;\n4) torso with the orange tunic and belt, without head, arms or legs, short neck stub on top;\n' +
-      '5) upper arm in the orange sleeve, hanging straight down;\n6) forearm with an open relaxed hand, straight down;\n' +
-      '7) thigh in dark-blue trousers, straight down;\n8) lower leg in dark-blue trousers, straight down, without shoe;\n9) one sneaker in side view;\n' +
-      '10) the red scarf wrapped around the neck (only the ring);\n11) the long red scarf tail, lying straight and horizontal.\n' +
+      '1) head with face plate, eyes open and gentle smile, without antenna and without neck;\n2) the same head with the mouth open in a happy shout;\n' +
+      '3) the same head with closed eyes and a calm smile;\n4) antenna with the yellow ball, upright;\n5) torso with button, without head, arms, legs or key;\n' +
+      '6) wind-up key;\n7) upper arm block with its shoulder ball joint, hanging straight down;\n8) forearm block with elbow joint and gripper hand, straight down;\n' +
+      '9) thigh block with hip joint, straight down;\n10) lower leg block with knee joint, straight down, without boot;\n11) one chunky boot in side view;\n' +
+      '12) the red scarf wrapped around the neck (only the ring);\n13) the long red scarf tail, lying straight and horizontal.\n' +
       'Arrange them in a neat grid. No labels, no numbers, no text.'
   },
   poses: {
@@ -51,17 +59,80 @@ const OPDRACHTEN = {
       'same scale, evenly spaced, nothing overlapping, fully transparent background: 1) standing idle, 2) running mid-stride, leaning forward with the ' +
       'scarf flying back, 3) jumping upwards with one knee up and one arm reaching up, 4) falling with both arms up and legs dangling. No text.'
   },
+  // De wereld: een knutselbos. De robot dient alleen als voorbeeld voor de schilderstijl.
   wereld: {
-    soort: 'maak', size: '2560x1440', background: 'opaque',
-    prompt: `${STIJL.replace('Original character art', 'Background art')}\nA wide background painting for one level: an enchanted forest at sunset. ` +
-      'Violet and pink sky, a warm low sun glowing near the horizon, layered silhouettes of round purple trees and pine trees with soft atmospheric depth, ' +
-      'a few glowing fireflies. Calm and magical, friendly for young children. No characters, no platforms, no ground in the foreground, no text.'
+    soort: 'bewerk', size: '2048x1152', background: 'opaque',
+    prompt: `${WERELD}\nPaint the FAR BACKGROUND of the level: a wide, dreamy view with a soft glowing late-afternoon sky in turquoise, pale gold and a hint of pink, ` +
+      'cotton-wool clouds hanging on thin threads, distant rounded hills of layered felt with stitched seams, hazy far-away trees. Low contrast and slightly hazy ' +
+      'so that a bright orange character stands out in front. No characters, no foreground ground, no platforms, no text.'
+  },
+  bomen: {
+    soort: 'bewerk', size: '2048x1024', background: 'transparent',
+    prompt: `${WERELD}\nPaint a MIDDLE LAYER for parallax scrolling: a row of five different whimsical trees and bushes standing side by side on the bottom edge: carved wooden trunks, ` +
+      'round crowns of teal and blue-green felt, knitted wool and patchwork fabric with buttons and stitches. Cool muted teal, blue-green and violet colours, slightly hazy. ' +
+      'All trees are complete and none is cut off at the left, right or top edge. Fully transparent background, no ground, no characters, no text, no glow.'
   },
   grond: {
-    soort: 'maak', size: '2048x768', background: 'transparent',
-    prompt: `${STIJL.replace('Original character art', 'Level art')}\nA ground platform piece for the same game seen exactly from the side: a thick, ` +
-      'lush grass top with small pink and white flowers over rich purple-brown soil with pebbles and a few roots, straight top edge, ' +
-      'horizontally seamless so it can be repeated left and right, flat cut at the bottom. Fully transparent background above the grass. No text.'
+    soort: 'bewerk', size: '2048x768', background: 'transparent',
+    prompt: `${WERELD}\nPaint ONE long GROUND STRIP seen exactly from the side, filling the full width from the left edge to the right edge and continuing beyond both edges: ` +
+      'a thick lush top layer of bright green felt and wool grass with a perfectly straight horizontal top line, stitched along its hanging scalloped edge, over a body of warm ' +
+      'brown wooden planks and patchwork fabric with a few buttons and stitches. The body continues evenly to the bottom edge. No flowers. Transparent above the grass. No characters, no text.'
+  },
+  dingen: {
+    soort: 'bewerk', size: '2048x1536', background: 'transparent',
+    prompt: `${WERELD}\nPaint a SHEET OF SEPARATE GAME OBJECTS, exactly from the side, with wide empty space between them (nothing touches), on a fully transparent background, in a neat grid: ` +
+      '1) a wide floating island with a straight flat top of green felt grass and a rounded underside of wooden planks and patchwork, hanging threads below; ' +
+      '2) a bouncy mushroom with a wide red velvet cushion cap with cream fabric dots and a short wooden stem on a metal spring; 3) a square wooden toy crate block with rounded corners, without letters; ' +
+      '4) a round teal wool bush; 5) a tall felt flower with a button heart; 6) a small group of three felt flowers; 7) a tuft of woollen grass; 8) a glowing golden star-shaped button. No labels, no text, no characters.'
+  },
+  // Alles wat het eerste level nog nodig heeft: beestjes in losse stukken, hindernis, vlaggetje, eindpunt.
+  level: {
+    soort: 'bewerk', size: '2048x1536', background: 'transparent',
+    prompt: `${WERELD}\nPaint a SHEET OF SEPARATE GAME OBJECTS, exactly from the side, with wide empty space between them (nothing touches or overlaps), on a fully transparent background, in a neat grid of three rows. ` +
+      'Row 1: 1) a funny grumpy little creature that is just a round ball of purple knitted wool, facing left, with two big glossy eyes under one thick frowning felt eyebrow and a small pouting mouth, WITHOUT any feet, legs or arms; ' +
+      '2) one single big yellow wooden foot in side view, toe pointing left (the foot of that creature, drawn separately); 3) a chubby felt bumblebee facing left with a round striped yellow and plum body, a button eye with a sleepy grumpy eyelid, WITHOUT wings; ' +
+      '4) one single translucent pale-blue organza wing with a stitched edge, pointing up, separately. ' +
+      'Row 2: 5) a long low bramble of tangled dark crimson yarn with many pointed wooden thorns sticking up, flat bottom, about four times as wide as high; ' +
+      '6) a wide thin wooden plank platform with a flat top of green felt and a rope loop at each end, about four times as wide as high; 7) a big shiny golden toy gear wheel with a heart-shaped hole in the middle; 8) a plump red felt heart with cream stitches. ' +
+      'Row 3: 9) a tall striped wooden pole on a round base, without a flag; 10) a triangular orange felt pennant flag with a yellow button, pointing right, separately; ' +
+      '11) a large cosy finish gate: a round-arched wooden door set in a hollow tree stump with a mushroom roof of red velvet, warm light behind the small round window and two hanging lanterns. No labels, no text, no robots.'
+  },
+  // Knutselland: de wereldkaart, de eindbaas en twee andere omgevingen.
+  kaart: {
+    soort: 'bewerk', size: '2048x1152', background: 'opaque',
+    prompt: `${WERELD}\nPaint a WORLD MAP for level selection: one wide cosy craft island seen from a high three-quarter bird's-eye view, floating in a sea of blue wavy corduroy fabric with stitched waves. ` +
+      'One single continuous wide cream-coloured felt path with dashed stitches winds from the lower left edge to the upper right, clearly visible and never hidden, connecting EXACTLY FIVE round flat empty wooden discs (blank, no numbers, all the same size, evenly spread, each about 6 percent of the image width) lying on the path. ' +
+      'Around the discs from left to right: first a felt meadow with flowers and yarn bushes; second a grove of patchwork trees; third a cluster of hills with cotton clouds and hanging swings on strings; fourth a giant toy workshop of cardboard boxes, pencils, thread spools and a desk lamp; ' +
+      'fifth a playful cardboard-and-wood castle gate shaped like a big stapler with lanterns. Keep the area directly around every disc open. Leave calm sea in the upper left corner. No characters, no numbers, no text, no letters.'
+  },
+  baas: {
+    soort: 'bewerk', size: '2048x1536', background: 'transparent',
+    prompt: `${WERELD}\nPaint a SHEET OF SEPARATE CUT-OUT ANIMATION PARTS, exactly from the side, with wide empty space between them (nothing touches or overlaps), fully transparent background, neat grid of three rows. The parts belong to one funny, grumpy but child-friendly boss: a crocodile that is a giant green painted wooden toy STAPLER on wheels, facing LEFT. ` +
+      'Row 1: 1) the UPPER JAW with head, long and wide: green wooden stapler arm with a row of small rounded cream wooden teeth below, a nostril at the left tip, one big glossy angry eye with a thick brow near the right end, a rounded hinge at the far right, orange felt spikes along the back; ' +
+      'Row 2: 2) the LOWER JAW with body and base, same length: long flat green wooden stapler base with a cream belly, a row of small rounded teeth on top at the left half, a round brass hinge at the far right, WITHOUT wheels; 3) one chunky orange wooden wheel with a yellow button centre; 4) a stubby curled green wooden tail with stitched felt spikes, pointing right. ' +
+      'Row 3: 5) one big shiny silver toy staple with rounded tips, like a wide letter-U bracket lying with its legs pointing left; 6) a rolling wave of curled paper strips in red, yellow and teal, flat bottom; 7) a round wooden map button, orange, glossy, blank, seen slightly from above; 8) the same map button in grey-blue with a small brass padlock on it; 9) a small gold crown made of felt; ' +
+      '10) a glowing round badge showing a red knitted scarf spinning like a propeller. No text, no numbers, no robots.'
+  },
+  wolken: {
+    soort: 'bewerk', size: '2048x1152', background: 'opaque',
+    prompt: `${WERELD}\nPaint the FAR BACKGROUND of a level high in the sky: a bright dreamy morning sky in soft blue and warm peach, many fluffy cotton-wool clouds hanging on thin threads, distant paper kites, knitted hot-air balloons and tiny floating felt islands far away. ` +
+      'Low contrast and slightly hazy so that a bright orange character stands out in front. No characters, no foreground ground, no platforms, no text.'
+  },
+  werkplaats: {
+    soort: 'bewerk', size: '2048x1152', background: 'opaque',
+    prompt: `${WERELD}\nPaint the FAR BACKGROUND of a level inside a huge cosy toy workshop at night, seen from the side at toy height: a big round window with a deep blue starry sky and moon, wooden shelves with jars of buttons, balls of wool and cardboard boxes, strings of warm little lights, soft lamp glow. ` +
+      'Low contrast, deep violet, blue and warm amber, slightly hazy so that a bright orange character stands out in front. No characters, no foreground, no table edge, no text.'
+  },
+  potloden: {
+    soort: 'bewerk', size: '2048x1024', background: 'transparent',
+    prompt: `${WERELD}\nPaint a MIDDLE LAYER for parallax scrolling inside a toy workshop at night: a row of giant craft objects standing side by side on the bottom edge: a jar with coloured pencils and brushes, a tall thread spool, a stack of cardboard boxes with a star cut out, a big ball of wool with knitting needles, a glue bottle, a desk lamp with a warm bulb. ` +
+      'Muted violet and blue-teal colours with small amber highlights, slightly hazy. All objects are complete and none is cut off at the left, right or top edge. Fully transparent background, no ground, no characters, no text.'
+  },
+  tafel: {
+    soort: 'bewerk', size: '2048x768', background: 'transparent',
+    prompt: `${WERELD}\nPaint ONE long GROUND STRIP seen exactly from the side, filling the full width from the left edge to the right edge and continuing beyond both edges: ` +
+      'a thick top layer of purple-blue felt cutting mat with a perfectly straight horizontal top line and a scalloped stitched hanging edge, over a body of stacked cardboard, wooden drawers with small brass knobs, folded fabric and rulers without numbers in warm brown, ' +
+      'dusty pink and teal. The body continues evenly to the bottom edge. Transparent above the mat. No characters, no text, no numbers.'
   }
 };
 
@@ -101,13 +172,13 @@ async function maak(naam) {
   let nr = 1; while (await bestaat(join(MAP, `${naam}-${nr}.png`))) nr++;
   await writeFile(join(MAP, `${naam}-${nr}.png`), Buffer.from(beeld, 'base64'));
   await writeFile(join(MAP, `${naam}.png`), Buffer.from(beeld, 'base64'));
-  await writeFile(join(MAP, `${naam}-${nr}.json`), JSON.stringify({ model: MODEL, size: o.size, prompt, gemaakt: new Date().toISOString() }, null, 2));
-  console.log(`Klaar: ${naam}-${nr}.png`);
+  await writeFile(join(MAP, `${naam}-${nr}.json`), JSON.stringify({ model: MODEL, size: o.size, prompt, verbruik: antwoord.usage || null, gemaakt: new Date().toISOString() }, null, 2));
+  console.log(`Klaar: ${naam}-${nr}.png, verbruik: ${JSON.stringify(antwoord.usage || 'onbekend')}`);
 }
 
 await mkdir(MAP, { recursive: true });
 const gevraagd = (process.env.OPDRACHT || 'alles').split(',').map((s) => s.trim()).filter(Boolean);
-const lijst = gevraagd.includes('alles') ? ['held', 'delen', 'poses', 'wereld', 'grond'] : gevraagd;
+const lijst = gevraagd.includes('alles') ? ['held', 'delen', 'wereld', 'bomen', 'grond', 'dingen'] : gevraagd;
 let fouten = 0;
 for (const naam of lijst) {
   try { await maak(naam); } catch (e) { fouten++; console.error(String(e.message || e)); if (naam === 'held') break; }

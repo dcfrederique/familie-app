@@ -85,31 +85,11 @@ migratie `20261024000300_puzzels.sql` laat `puzzel` toe in het activiteitlog.
 
 ### Springland (iedereen)
 
-Gevraagd door de kinderen (25 oktober 2026): rondlopen en springen met hun eigen figuurtje, zoals een platformspel
-van opzij. Het figuurtje is getekend met alle stukken die het kind draagt (`figuurtjeVan`) en huppelt en wiebelt
-tijdens het lopen.
+Een zijwaarts platformspel met een speelgoedrobotje, sinds 25 december 2026 volledig nieuw: één wereld (Knutselland) met
+vier levels, een eindbaas en een kracht die je vrijspeelt. Alles staat in `docs/springland.md`.
 
-- Levels als kaartjes van tekens in `src/data/springen.ts`, gegroepeerd in werelden op een landkaart
-  (`docs/springland.md`). De eerste wereld, Zonnevallei: De weide (slakjes, appels), Het bos (egeltjes, aardbeien,
-  planken) en De wolken (vogeltjes, kersen, wolkjes en een regenboog). Springpaddenstoelen kaatsen je hoog op naar
-  extra sterren. Het volgende level gaat open als het vorige uitgespeeld is (per tablet onthouden); de nacht voegt
-  er elke nacht één level bij.
-- Hartjes in plaats van verliezen (27 oktober 2026): je hebt 2 hartjes (3 bij **Vanzelf lopen**, dus voor wie nog niet
-  leest). Een beestje van opzij raken kost een hartje (zacht duwtje terug, even knipperen, dan kun je erdoor); wie
-  erop springt hupt er vrolijk af en verliest niets. In het water vallen kost niets: terug op de laatste veilige plek.
-  Zijn de hartjes op, dan sta je met alle hartjes weer terug bij het laatste vlaggetje (of de start) en staat er
-  "Nog eens proberen!" Sterren en fruit die je al had, blijven van jou. Geen geweld, niemand gaat dood.
-- Baas: het laatste level van elke wereld is een baasgevecht (`docs/springland.md`, "Baas"). Hup 3 keer (bij
-  Vanzelf lopen 2 keer) op zijn hoofd, dan is hij verslagen en gaat het hekje bij het huisje open.
-- Besturing: **Vanzelf lopen** (standaard voor wie niet leest): het figuurtje loopt zelf, tikken = springen.
-  **Zelf lopen** (standaard voor lezers): pijltjes links onderaan, gele springknop rechts; op pc ook pijltjestoetsen
-  en spatie. Een sprongtik net voor de landing en net na de rand telt nog.
-- Einde: in het huisje stappen; je ziet hoeveel sterren en fruit je pakte (record per level), met Volgend level
-  (terug naar de kaart, het figuurtje wandelt zelf naar het volgende plekje).
-- Logica in `src/lib/spelletjes/springen.ts`, tekenen in `springenVeld.ts`. `springen.test.ts` laat een robotje
-  elk level uitspelen in beide besturingen zonder dat de hartjes op raken; pas na een wijziging aan een kaart dus de test draaien.
-- Prijs 30 sterren (wie niet leest 15). Omdat de kinderen er zelf om vroegen, ligt het meteen in de winkel
-  (`standaard_vrij = true`, migratie `20261025000700_springland.sql`).
+- **Vanzelf lopen** (standaard voor wie niet leest) of **Zelf lopen** (standaard voor lezers).
+- Prijs 30 sterren (wie niet leest 15); ligt sinds oktober in de winkel (migratie `20261025000700_springland.sql`).
 
 ## Eigen ideeën voor later
 

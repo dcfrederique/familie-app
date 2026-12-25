@@ -1,0 +1,36 @@
+// Springland: de tekeningen laden. Elk blad wordt een keer geladen en daarna hergebruikt.
+import bal from '../../assets/springland/bal.webp'
+import baas from '../../assets/springland/baas.webp'
+import bomen from '../../assets/springland/bomen.webp'
+import dingen from '../../assets/springland/dingen.webp'
+import grond from '../../assets/springland/grond.webp'
+import level from '../../assets/springland/level.webp'
+import potloden from '../../assets/springland/potloden.webp'
+import robot from '../../assets/springland/robot.webp'
+import tafel from '../../assets/springland/tafel.webp'
+import wereld from '../../assets/springland/wereld.webp'
+import werkplaats from '../../assets/springland/werkplaats.webp'
+import wolken from '../../assets/springland/wolken.webp'
+import type { BeeldNaam, Beelden } from './tekenen.ts'
+
+const urls: Record<BeeldNaam, string> = { robot, dingen, level, bal, bomen, grond, wereld, wolken, werkplaats, potloden, tafel, baas }
+const geladen = new Map<BeeldNaam, Promise<HTMLImageElement>>()
+
+function laad(naam: BeeldNaam) {
+  let p = geladen.get(naam)
+  if (!p) {
+    p = new Promise<HTMLImageElement>((goed, fout) => {
+      const im = new Image()
+      im.onload = () => goed(im)
+      im.onerror = () => { geladen.delete(naam); fout(new Error(`Tekening ${naam} laadt niet`)) }
+      im.src = urls[naam]
+    })
+    geladen.set(naam, p)
+  }
+  return p
+}
+
+/** Alleen de gevraagde bladen zitten erin; de tekenaar gebruikt er geen andere (beeldenVoor in tekenen.ts). */
+export async function laadBeelden(namen: BeeldNaam[]) {
+  return Object.fromEntries(await Promise.all(namen.map(async (n) => [n, await laad(n)] as const))) as Beelden
+}

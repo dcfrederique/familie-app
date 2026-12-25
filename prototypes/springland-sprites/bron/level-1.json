@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original level art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. The world is an enchanted forest handmade from toys and craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Cosy, magical, friendly for young children.\nPaint a SHEET OF SEPARATE GAME OBJECTS, exactly from the side, with wide empty space between them (nothing touches or overlaps), on a fully transparent background, in a neat grid of three rows. Row 1: 1) a funny grumpy little creature that is just a round ball of purple knitted wool, facing left, with two big glossy eyes under one thick frowning felt eyebrow and a small pouting mouth, WITHOUT any feet, legs or arms; 2) one single big yellow wooden foot in side view, toe pointing left (the foot of that creature, drawn separately); 3) a chubby felt bumblebee facing left with a round striped yellow and plum body, a button eye with a sleepy grumpy eyelid, WITHOUT wings; 4) one single translucent pale-blue organza wing with a stitched edge, pointing up, separately. Row 2: 5) a long low bramble of tangled dark crimson yarn with many pointed wooden thorns sticking up, flat bottom, about four times as wide as high; 6) a wide thin wooden plank platform with a flat top of green felt and a rope loop at each end, about four times as wide as high; 7) a big shiny golden toy gear wheel with a heart-shaped hole in the middle; 8) a plump red felt heart with cream stitches. Row 3: 9) a tall striped wooden pole on a round base, without a flag; 10) a triangular orange felt pennant flag with a yellow button, pointing right, separately; 11) a large cosy finish gate: a round-arched wooden door set in a hollow tree stump with a mushroom roof of red velvet, warm light behind the small round window and two hanging lanterns. No labels, no text, no robots.",
+  "verbruik": {
+    "input_tokens": 2091,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 555
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 4314
+  },
+  "gemaakt": "2026-12-25T07:57:55.082Z"
+}

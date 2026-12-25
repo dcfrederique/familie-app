@@ -686,3 +686,26 @@ test('middernachtlampjes: een tik wisselt het lampje en zijn buren', async ({ pa
   await lampen.nth(4).click()
   expect(await aan()).toBe(voor)
 })
+
+test('Springland: over de kaart naar het eerste level, uitspelen en het volgende gaat open', async ({ page }) => {
+  await startAls(page, 'feline')
+  await doorWelkomstpad(page)
+  // de lus van het spel volgt de klok van het beeldscherm
+  await page.clock.resume()
+  await page.evaluate(() => localStorage.setItem('niveau-springen-feline', 'zelf'))
+  await naar(page, '/kind/feline/springen')
+  await expect(page.getByRole('button', { name: 'Het lappenbos (nog dicht)' })).toBeVisible()
+  await page.getByRole('button', { name: 'De vilten weide' }).click()
+  await expect(page.getByRole('button', { name: 'Springen' })).toBeVisible({ timeout: 15_000 })
+  // vlak voor de poort zetten en zelf naar binnen lopen
+  await page.evaluate(() => {
+    const { motor } = (window as unknown as { springlandVeld: { motor: { h: { x: number; y: number }; POORT: { x: number; y: number } } } }).springlandVeld
+    motor.h.x = motor.POORT.x - 200; motor.h.y = motor.POORT.y
+  })
+  await page.keyboard.down('ArrowRight')
+  await expect(page.getByRole('dialog', { name: 'Gelukt!' })).toBeVisible({ timeout: 15_000 })
+  await page.keyboard.up('ArrowRight')
+  await page.getByRole('button', { name: 'Naar de kaart' }).click()
+  await expect(page.getByRole('button', { name: 'De vilten weide (uitgespeeld)' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Het lappenbos', exact: true })).toBeVisible()
+})

@@ -1,152 +1,89 @@
-/* Springland: landkaart */
-.spring-kaart-scherm { position: relative; display: flex; flex-direction: column; gap: 12px; height: calc(100dvh - 160px); min-height: 420px; }
-.spring-kaart-scherm > .chips { align-self: flex-start; }
-.spring-kaart {
-  flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden; border-radius: 28px; background: #9ED98A;
-  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+/* Springland: het hele scherm is van het spel; de kop wordt twee knoppen in de hoeken. */
+.kind:has(.spring-scherm) { height: 100dvh; min-height: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+.kind:has(.spring-scherm) > header {
+  position: absolute; z-index: 6; top: max(12px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); right: max(14px, env(safe-area-inset-right));
+  margin: 0; padding: 0; width: auto; max-width: none; min-height: 0; height: 64px; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+  pointer-events: none; display: flex; justify-content: space-between;
 }
-.spring-kaart::-webkit-scrollbar { display: none; }
-.spring-kaart svg { display: block; height: 100%; width: auto; }
-.spring-bord { font: 800 26px 'Baloo 2', Nunito, sans-serif; fill: #FFF8E7; }
-.spring-pad { fill: none; stroke-width: 34; stroke-linecap: round; }
-.spring-pad.dicht { stroke-dasharray: 2 40; opacity: .75; }
-.spring-leeg { fill: rgba(255, 255, 255, .45); stroke: rgba(255, 255, 255, .8); stroke-width: 4; stroke-dasharray: 8 8; }
-.spring-vraag { font: 800 120px 'Baloo 2', Nunito, sans-serif; fill: #B7C3D3; }
-.spring-plek { cursor: pointer; outline: none; }
-.spring-land-rand { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 3; }
-.spring-plek.af .spring-land-rand { stroke: #F2B33D; stroke-width: 6; }
-.spring-plek.dicht .spring-land { filter: grayscale(.75) brightness(1.06); opacity: .8; }
-.spring-plek:focus-visible .spring-land-rand { stroke: var(--kid); stroke-width: 8; }
+.kind:has(.spring-scherm) > header::before, .kind:has(.spring-scherm) > header::after,
+.kind:has(.spring-scherm) > header .thema-kop-prent, .kind:has(.spring-scherm) > header .thema-kop-tekst, .kind:has(.spring-scherm) > header .balk-titel { display: none; }
+.kind:has(.spring-scherm) > header .thema-kop-inhoud { display: flex; justify-content: space-between; width: 100%; max-width: none; margin: 0; padding: 0; min-height: 0; }
+.kind:has(.spring-scherm) .rond { width: 64px; height: 64px; pointer-events: auto; background: #FFF6E2; color: #4A2B1A; border: 3px dashed #C98E55; border-radius: 50%; box-shadow: 0 4px 0 #8A5530, 0 6px 14px rgba(30, 12, 50, .3); }
+.kind:has(.spring-scherm) > .kind-inhoud { flex: 1; min-height: 0; width: 100%; max-width: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.spring-scherm { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #1D4C8C; color: #4A2B1A; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.spring-scherm img { -webkit-user-drag: none; }
+.spring-scherm > .chips { position: absolute; z-index: 5; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; flex-wrap: nowrap; gap: 6px; padding: 5px; border-radius: 40px; background: #FFF6E2; box-shadow: 0 4px 0 #8A5530, 0 6px 14px rgba(30, 12, 50, .3); }
+.spring-scherm > .chips .chip { min-height: 54px; padding: 0 20px; border: 0; border-radius: 30px; background: none; color: #4A2B1A; white-space: nowrap; }
+.spring-scherm > .chips .chip[aria-pressed="true"] { background: #D8392F; color: #fff; }
+
+/* Landkaart: de zee vult het scherm, het land past er altijd helemaal op */
+.spring-kaart { position: absolute; inset: 0; container-type: size; overflow: hidden; background: repeating-linear-gradient(32deg, rgba(10, 40, 90, .22) 0 3px, rgba(90, 150, 220, .1) 3px 9px), #1C5199; }
+.spring-land { position: absolute; left: 50%; top: 50%; width: max(100cqw, min(177.8cqh, 110cqw)); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); background-size: 100% 100%; }
+@container (max-aspect-ratio: 13 / 10) {
+  .spring-land { -webkit-mask: linear-gradient(transparent, #000 7%, #000 93%, transparent); mask: linear-gradient(transparent, #000 7%, #000 93%, transparent); }
+}
+.spring-plek { position: absolute; width: 9.5cqw; min-width: 72px; aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
+.spring-plek:focus-visible { outline: 5px solid #fff; outline-offset: -4px; }
+.spring-plek-prent { width: 44%; max-height: 44%; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(60, 25, 20, .4)); }
+.spring-plek.nieuw .spring-plek-prent { width: 54%; max-height: 54%; animation: spring-wip 1.3s ease-in-out infinite; }
 .spring-plek.schudt { animation: spring-schud .4s; }
-.spring-plek-naam { font: 800 24px 'Baloo 2', Nunito, sans-serif; fill: #1C2433; paint-order: stroke; stroke: #FFFFFF; stroke-width: 6px; }
-.spring-best-tekst { font: 800 22px 'Baloo 2', Nunito, sans-serif; fill: #1C2433; }
-.spring-poppetje.loopt image { animation: spring-huppel .32s ease-in-out infinite; }
-@keyframes spring-huppel { 50% { transform: translateY(-10px) rotate(3deg); } }
+.spring-plek-bord { position: absolute; top: 80%; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 1px; padding: 3px 12px; pointer-events: none; border-radius: 12px; background: #FFF6E2; border: 2px dashed #C98E55; font: 800 clamp(13px, 1.6cqw, 19px) 'Baloo 2', Nunito, sans-serif; line-height: 1.2; white-space: nowrap; color: #4A2B1A; box-shadow: 0 3px 0 rgba(90, 45, 25, .55); }
+.spring-plek-bord:empty { display: none; }
+.spring-plek.dicht .spring-plek-bord { color: #5F4A3C; background: #E6DAC4; }
+.spring-plek-wielen { display: flex; gap: 2px; }
+.spring-plek-wielen img { width: clamp(16px, 2.1cqw, 26px); filter: none; }
+.spring-plek-wielen .leeg { filter: grayscale(1); opacity: .35; }
+.spring-poppetje { position: absolute; width: 13cqw; min-width: 88px; aspect-ratio: 1; transform: translate(-50%, -93%); pointer-events: none; }
+.spring-poppetje::before { content: ''; position: absolute; left: 34%; right: 34%; bottom: 4%; height: 8%; border-radius: 50%; background: rgba(50, 20, 40, .35); }
+.spring-poppetje canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes spring-wip { 50% { transform: translateY(-14%) scale(1.06); } }
 @keyframes spring-schud { 25% { translate: -8px 0; } 75% { translate: 8px 0; } }
-@media (prefers-reduced-motion: reduce) { .spring-poppetje.loopt image, .spring-plek.schudt { animation: none; } }
 
-/* Springland: speelveld */
-.spring-veld, .spring-veld * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.spring-knoppen {
-  position: absolute; inset: auto 0 0 0; padding: 16px 20px; display: flex; justify-content: space-between; align-items: flex-end;
-  pointer-events: none;
-}
-.spring-pijlen { display: flex; gap: 18px; }
-.spring-knop {
-  pointer-events: auto; touch-action: none; width: 96px; height: 96px; border: 0; border-radius: 50%;
-  background: rgba(255, 255, 255, .72); color: #1C2433; display: grid; place-items: center;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, .18); -webkit-tap-highlight-color: transparent;
-}
-.spring-knop:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, .18); background: #fff; }
-.spring-hop { width: 120px; height: 120px; background: rgba(242, 179, 61, .9); }
-.spring-uitslag { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 30px; font-weight: 800; }
-.spring-volgende { width: 100%; margin-bottom: 12px; }
-.spring-volgende svg { width: 72px; height: 54px; }
-.spring .spel-boven .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); color: var(--ink); }
-/* Op tablet en pc liggend vult het veld precies het scherm (kind-vol), zonder scrollen. */
-@media (min-width: 600px) and (min-height: 560px) {
-  .kind-vol .spring { flex: 1; min-height: 0; }
-  .kind-vol .spring-veld { flex: 1; height: auto; min-height: 0; }
-  .kind-vol .spring-kaart-scherm { flex: 1; height: auto; min-height: 0; }
-}
+/* Speelveld */
+.spring-veld { position: absolute; inset: 0; touch-action: none; }
+.spring-veld > canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.spring-laden { position: absolute; inset: 0; margin: 0; padding: 0 12%; display: grid; place-items: center; text-align: center; color: #FFF6E2; font: 800 28px 'Baloo 2', Nunito, sans-serif; pointer-events: none; }
+.spring-naar-kaart { position: absolute; z-index: 5; top: max(12px, env(safe-area-inset-top)); right: calc(max(14px, env(safe-area-inset-right)) + 78px); display: grid; place-items: center; }
+.spring-pijlen { position: absolute; z-index: 4; left: max(18px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); display: flex; gap: 16px; touch-action: none; }
+.spring-knop { width: 108px; height: 108px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 4px dashed rgba(201, 142, 85, .95); background: rgba(255, 246, 226, .86); color: #4A2B1A; box-shadow: 0 6px 0 rgba(90, 45, 25, .75); touch-action: none; }
+.spring-knop svg { width: 52%; height: 52%; stroke-width: 3; pointer-events: none; }
+.spring-knop.aan, .spring-hop:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(90, 45, 25, .75); }
+.spring-hop { position: absolute; z-index: 4; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); width: 128px; height: 128px; background: rgba(216, 57, 47, .9); border-color: #FFD9A8; color: #fff; }
 
-/* Landkaart: aankleding en lichte animaties (SpringKaartPrent.tsx) */
-.spring-pad-rand { fill: none; stroke-width: 44; stroke-linecap: round; }
-.spring-pad-later { opacity: .35; }
-.spring-pad-later .spring-pad { stroke-dasharray: 2 34; }
-.spring-plek-gloed { fill: #FFE27A; transform-box: fill-box; transform-origin: center; animation: k-gloed 1.8s ease-out infinite; }
-.spring-kaart [class^="k-"], .spring-kaart [class*=" k-"] { transform-box: fill-box; }
-.k-wieg { transform-origin: 50% 100%; animation: k-wieg 4s ease-in-out infinite alternate; }
-.k-knik { transform-origin: 50% 100%; animation: k-wieg 3s ease-in-out infinite alternate; }
-.k-rook { animation: k-rook 3.6s ease-out infinite; }
-.k-rimpel { transform-origin: center; animation: k-rimpel 3.9s ease-out infinite; }
-.k-eend { animation: k-eend 9s ease-in-out infinite alternate; }
-.k-vlag { transform-origin: 0 50%; animation: k-vlag 1.2s ease-in-out infinite alternate; }
-.k-licht { animation: k-licht 2.4s ease-in-out infinite alternate; }
-.k-stroom { animation: k-stroom 2.2s linear infinite; }
-.k-golfjes { animation: k-golfjes 3s ease-in-out infinite alternate; }
-.k-krab { animation: k-krab 5s ease-in-out infinite alternate; }
-.k-zwaai { transform-origin: 0 100%; animation: k-wieg 1.6s ease-in-out infinite alternate; }
-.k-glans { animation: k-licht 3s ease-in-out infinite alternate; }
-.k-schaats { animation: k-eend 7s ease-in-out infinite alternate; }
-.k-vlam { transform-origin: 50% 100%; animation: k-vlam .6s ease-in-out infinite alternate; }
-.k-dobber { animation: k-dobber 2s ease-in-out infinite alternate; }
-.k-glinster { transform-origin: center; animation: k-glinster 2.2s ease-in-out infinite alternate; }
-.k-wolkschaduw { animation: k-schuif 46s linear infinite; }
-.k-vlinder-baan { animation: k-vlinder-baan 12s ease-in-out infinite alternate; }
-.k-vlinder { transform-origin: center; animation: k-fladder .25s ease-in-out infinite alternate; }
-.k-vogel-baan { animation: k-vogel-baan 16s linear infinite; }
-.k-fladder { transform-origin: center; animation: k-fladder .4s ease-in-out infinite alternate; }
-.k-vlok { animation: k-vlok 8s linear infinite; }
-.k-drijf { animation: k-drijf 10s ease-in-out infinite alternate; }
+/* Eindkaart en de kaart met de nieuwe kracht */
+.spring-einde { position: absolute; z-index: 8; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, 88%); max-height: 96%; box-sizing: border-box; padding: 26px 32px 30px; display: grid; gap: 14px; justify-items: center; text-align: center; border-radius: 34px; background: #FFF6E2; color: #4A2B1A; outline: 4px dashed #D8392F; outline-offset: -14px; box-shadow: 0 10px 0 #8A5530, 0 22px 50px rgba(30, 12, 50, .45); animation: spring-op .45s cubic-bezier(.3, 1.6, .5, 1); }
+.spring-einde h2 { margin: 0; font-size: 36px; line-height: 1.1; color: #4A2B1A; }
+.spring-einde p { margin: 0; font-size: 20px; font-weight: 700; }
+.spring-einde .groot-knop, .spring-einde .knoppen-rij { width: 100%; margin: 0; }
+.spring-einde .groot-knop { background: #D8392F; color: #fff; }
+.spring-einde .groot-knop.licht { background: #EFDDBB; color: #4A2B1A; }
+.spring-einde .spring-uitslag { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 32px; font-weight: 800; }
+.spring-uitslag img { width: 46px; height: 46px; object-fit: contain; }
+.spring-uitslag img:not(:first-child) { margin-left: 18px; }
+.spring-uitslag small { font-size: 20px; color: #7A5A45; }
+.spring-kracht { width: 150px; animation: spring-wip 1.3s ease-in-out infinite; }
+@keyframes spring-op { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } }
 
-@keyframes k-gloed { from { transform: scale(1); opacity: .8; } to { transform: scale(1.45); opacity: 0; } }
-@keyframes k-wieg { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
-@keyframes k-rook { from { transform: translate(0, 0) scale(.6); opacity: .9; } to { transform: translate(10px, -40px) scale(1.6); opacity: 0; } }
-@keyframes k-rimpel { from { transform: scale(.4); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
-@keyframes k-eend { from { transform: translate(-30px, -4px); } to { transform: translate(18px, 6px); } }
-@keyframes k-vlag { from { transform: skewY(-6deg) scaleX(.92); } to { transform: skewY(6deg) scaleX(1); } }
-@keyframes k-licht { from { opacity: .55; } to { opacity: 1; } }
-@keyframes k-stroom { to { stroke-dashoffset: -88; } }
-@keyframes k-golfjes { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
-@keyframes k-krab { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
-@keyframes k-vlam { from { transform: scaleY(.8); } to { transform: scaleY(1.15); } }
-@keyframes k-dobber { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
-@keyframes k-glinster { from { transform: scale(.6); opacity: .4; } to { transform: scale(1.1); opacity: 1; } }
-@keyframes k-schuif { from { transform: translateX(0); } to { transform: translateX(calc(var(--k-ver) + 400px)); } }
-@keyframes k-vlinder-baan { 0% { transform: translate(0, 0); } 33% { transform: translate(90px, -30px); } 66% { transform: translate(40px, 40px); } 100% { transform: translate(140px, 10px); } }
-@keyframes k-fladder { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
-@keyframes k-vogel-baan { from { transform: translate(-160px, 10px); } 50% { transform: translate(0, -14px); } to { transform: translate(160px, 10px); } }
-@keyframes k-vlok { from { transform: translateY(0); } to { transform: translateY(620px); } }
-@keyframes k-drijf { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
-@media (prefers-reduced-motion: reduce) {
-  .spring-kaart [class^="k-"], .spring-kaart [class*=" k-"], .spring-plek-gloed { animation: none; }
-}
-
-/* Gsm liggend: Springland vult het hele scherm zoals een echt gsm-spelletje. De kop wordt twee kleine knoppen
-   in de hoeken, de rest zweeft over de kaart of het speelveld; alles kleiner, zodat je meer van de wereld ziet. */
+/* Gsm liggend: hetzelfde beeld, alles wat kleiner */
 @media (orientation: landscape) and (max-height: 520px) {
-  .kind:has(.spring-scherm) { height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; }
-  .kind:has(.spring-scherm) > header {
-    position: absolute; z-index: 6; top: max(8px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left));
-    right: max(10px, env(safe-area-inset-right)); margin: 0; padding: 0; max-width: none; min-height: 0; height: 46px;
-    background: none; border: 0; box-shadow: none; pointer-events: none; display: flex; justify-content: space-between;
-  }
-  .kind:has(.spring-scherm) > header .thema-kop-prent,
-  .kind:has(.spring-scherm) > header .thema-kop-tekst,
-  .kind:has(.spring-scherm) > header .balk-titel { display: none; }
-  .kind:has(.spring-scherm) > header .thema-kop-inhoud { display: flex; justify-content: space-between; width: 100%; padding: 0; min-height: 0; }
-  .kind:has(.spring-scherm) > header .rond { width: 46px; height: 46px; pointer-events: auto; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
-  .kind:has(.spring-scherm) > header .rond svg { width: 22px; height: 22px; }
-  .kind:has(.spring-scherm) > .kind-inhoud {
-    flex: 1; min-height: 0; max-width: none; width: 100%; display: flex; flex-direction: column;
-    padding: 6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
-  }
-  .spring-scherm { flex: 1; min-height: 0; height: auto; gap: 0; position: relative; }
-  .spring-kaart, .spring-veld { border-radius: 18px; }
-  .spring-veld { flex: 1; height: auto; min-height: 0; }
-  /* Kaart: de keuze vanzelf of zelf lopen zweeft bovenaan in het midden */
-  .spring-kaart-scherm > .chips {
-    position: absolute; z-index: 5; top: 8px; left: 50%; transform: translateX(-50%); align-self: auto;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
-  }
-  .spring-scherm .chip { min-height: 36px; padding: 0 12px; font-size: 14px; }
-  /* Spel: levelknop en score zweven bovenaan tussen de twee hoekknoppen */
-  .spring .spel-boven { position: absolute; z-index: 5; top: 8px; left: 64px; right: 64px; justify-content: space-between; pointer-events: none; }
-  .spring .spel-boven > * { pointer-events: auto; }
-  .spring .spel-score { font-size: 24px; padding: 2px 12px; border-radius: 20px; background: rgba(255, 255, 255, .75); color: #1C2433; }
-  .spring-knoppen { padding: 10px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left)); }
+  .kind:has(.spring-scherm) > header { top: max(8px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); height: 48px; }
+  .kind:has(.spring-scherm) .rond { width: 48px; height: 48px; border-width: 2px; }
+  .kind:has(.spring-scherm) .rond svg { width: 22px; height: 22px; }
+  .spring-scherm > .chips { top: 8px; }
+  .spring-scherm > .chips .chip { min-height: 44px; padding: 0 14px; font-size: 15px; }
+  .spring-naar-kaart { top: max(8px, env(safe-area-inset-top)); right: calc(max(10px, env(safe-area-inset-right)) + 58px); }
   .spring-pijlen { gap: 12px; }
-  .spring-knop { width: 68px; height: 68px; }
-  .spring-knop svg { width: 34px; height: 34px; }
-  .spring-hop { width: 84px; height: 84px; }
-  .spring .penalty-einde { width: min(520px, 86%); max-height: 94%; overflow: auto; gap: 10px; padding: 14px 20px; }
-  .spring .penalty-einde .klaar-titel { font-size: 30px; }
-  .spring .penalty-einde .groot-knop { min-height: 52px; font-size: 18px; }
-  .spring-uitslag { font-size: 22px; }
-  .spring-volgende { margin-bottom: 4px; }
+  .spring-knop { width: 76px; height: 76px; border-width: 3px; }
+  .spring-hop { width: 92px; height: 92px; }
+  .spring-einde { padding: 18px 26px 20px; gap: 8px; border-radius: 26px; outline-width: 3px; outline-offset: -10px; }
+  .spring-einde h2 { font-size: 26px; }
+  .spring-einde p { font-size: 16px; }
+  .spring-einde .spring-uitslag { font-size: 24px; }
+  .spring-uitslag img { width: 32px; height: 32px; }
+  .spring-kracht { width: 96px; }
+  .spring-einde .groot-knop { min-height: 52px; font-size: 18px; }
 }
-
+@media (prefers-reduced-motion: reduce) { .spring-plek-prent, .spring-plek, 
 /* Gsm rechtop: Springland speel je liggend, dus eerst draaien. */
 .spring-draai { display: none; }
 @media (orientation: portrait) and (max-width: 600px) {
@@ -161,11 +98,3 @@
 }
 @keyframes spring-draai { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
 @media (prefers-reduced-motion: reduce) { .spring-draai svg { animation: none; } }
-
-/* Hartjes (levens) en de teller van de baas in de kop van het level */
-.spring-levens { display: flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; background: var(--surface); }
-.spring-hart { fill: #E53935; stroke: #fff; stroke-width: 1.2; transition: transform .2s; }
-.spring-hart.leeg { fill: #B8C0CC; opacity: .6; transform: scale(.85); }
-.spring-baas-teller { display: inline-flex; gap: 4px; margin-left: 10px; padding-left: 10px; border-left: 3px solid rgba(0, 0, 0, .12); }
-.spring-baas-teller i { width: 22px; height: 22px; border-radius: 50%; background: #F08A24; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15); }
-.spring-baas-teller i.af { background: #D9DEE6; }

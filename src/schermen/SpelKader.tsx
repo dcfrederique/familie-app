@@ -93,12 +93,12 @@ export function Chips<T extends string>({ label, opties, gekozen, kies }: {
 }
 
 /** Stoppen of nog eens, na een spelletje. Wie niet leest ziet alleen de iconen. */
-export function EindKnoppen({ kind, opnieuw }: { kind: Gebruiker; opnieuw: () => void }) {
+export function EindKnoppen({ kind, opnieuw, stop = `/kind/${kind.id}/spelen` }: { kind: Gebruiker; opnieuw: () => void; stop?: string }) {
   const lezer = kind.kan_lezen
   return (
     <div className="knoppen-rij">
       <ThemaFeest />
-      <Link to={`/kind/${kind.id}/spelen`} className="groot-knop licht" aria-label="Stoppen">
+      <Link to={stop} className="groot-knop licht" aria-label="Stoppen">
         <svg className="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         {lezer && 'Stoppen'}
       </Link>

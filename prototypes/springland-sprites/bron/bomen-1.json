@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1024",
+  "prompt": "Original level art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. The world is an enchanted forest handmade from toys and craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Cosy, magical, friendly for young children.\nPaint a MIDDLE LAYER for parallax scrolling: a row of five different whimsical trees and bushes standing side by side on the bottom edge: carved wooden trunks, round crowns of teal and blue-green felt, knitted wool and patchwork fabric with buttons and stitches. Cool muted teal, blue-green and violet colours, slightly hazy. All trees are complete and none is cut off at the left, right or top edge. Fully transparent background, no ground, no characters, no text, no glow.",
+  "verbruik": {
+    "input_tokens": 1820,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 284
+    },
+    "output_tokens": 1180,
+    "output_tokens_details": {
+      "image_tokens": 1180,
+      "text_tokens": 0
+    },
+    "total_tokens": 3000
+  },
+  "gemaakt": "2026-12-25T07:44:50.964Z"
+}

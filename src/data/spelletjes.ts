@@ -743,7 +743,7 @@ export const spelMenu: SpelInfo[] = [
     icoon: 'M12 4a8 8 0 1 0 .01 0M12 8a4 4 0 1 0 .01 0M3 21h18' },
   { sleutel: 'middernacht', naam: 'Middernachtlampjes', uitleg: 'Maak alle lampjes aan voor het middernacht is', prijs: 25,
     icoon: 'M9 17h6M10 20h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z' },
-  { sleutel: 'springen', naam: 'Springland', uitleg: 'Loop en spring met je figuurtje', prijs: 30,
+  { sleutel: 'springen', naam: 'Springland', uitleg: 'Loop, spring en zweef met het robotje door Knutselland', prijs: 30,
     icoon: 'M12 3a2 2 0 1 0 0 .01M12 7v5M9 21l3-6l3 6M8 9l4 1l4-1M3 21h4M17 21h4M18 4l1 2l2 .3l-1.5 1.4l.4 2.1L18 8.8l-1.9 1l.4-2.1L15 6.3l2-.3z' },
   { sleutel: 'touwspringen', naam: 'Touwspringen', uitleg: 'Spring op het juiste moment', prijs: 30,
     icoon: 'M12 4a1.8 1.8 0 1 0 0 .01M12 7.5v6M9.5 19l2.5-5.5l2.5 5.5M8 10.5l4-1.5l4 1.5M5 7v5M19 7v5M5 12c0 9 14 9 14 0' },

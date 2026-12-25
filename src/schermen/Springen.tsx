@@ -1,25 +1,24 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { figuurtjeVan } from '../data/figuurtje.ts'
+import kracht from '../assets/springland/kracht.webp'
+import kroon from '../assets/springland/kroon.webp'
+import ster from '../assets/springland/ster.webp'
+import tandwiel from '../assets/springland/tandwiel.webp'
 import type { Gebruiker } from '../data/gezin.ts'
-import { springBesturing, springLevels, springVolgorde, type SpringBesturing, type SpringLevel } from '../data/springen.ts'
-import { zin } from '../data/zinnen.ts'
-import { tekenFiguurtje, volledigeUitsnede } from '../lib/figuurtje/tekenen.ts'
-import { useSessie } from '../lib/sessie.tsx'
-import { geluid } from '../lib/spelletjes/geluid.ts'
 import {
-  gekozenNiveau, levelAf, levelUitgespeeld, niveauBewaren, record, recordBewaren, springPlek, springPlekBewaren,
-} from '../lib/spelletjes/opslag.ts'
-import { gepakt, springPunten, totaal, type Springen as SpringStand } from '../lib/spelletjes/springen.ts'
-import { SpringVeld } from '../lib/spelletjes/springenVeld.ts'
-import { leesVoor } from '../lib/voorlezen.ts'
+  springlandBesturing, springlandLevel, springlandVolgorde, springlandWerelden, zweefLevel, type SpringlandBesturing, type SpringlandLevelId,
+} from '../data/springland.ts'
+import { zin } from '../data/zinnen.ts'
 import { useProef } from '../lib/proef.tsx'
-import { springSpriteUrl } from '../lib/spelletjes/springenBeelden.ts'
+import { useSessie } from '../lib/sessie.tsx'
+import { gekozenNiveau, levelAf, levelUitgespeeld, niveauBewaren, record, recordBewaren, springPlek, springPlekBewaren } from '../lib/spelletjes/opslag.ts'
+import { SpringlandVeld } from '../lib/springland/veld.ts'
+import { leesVoor } from '../lib/voorlezen.ts'
 import SpelKader, { Chips, EindKnoppen } from './SpelKader.tsx'
-import SpringKaart, { StijlIcoon } from './SpringKaart.tsx'
+import SpringlandKaart from './SpringlandKaart.tsx'
 import './springen.css'
 
-// Springland: lopen en springen met je eigen figuurtje, level na level op een landkaart met werelden (docs/springland.md).
+// Springland: lopen, springen en zweven met een speelgoedrobotje door Knutselland (docs/springland.md).
 export default function Springen() {
   return (
     <SpelKader titel="Springland" vol terug={(id) => `/kind/${id}/spelen`}>
@@ -28,13 +27,13 @@ export default function Springen() {
   )
 }
 
-/** Springland voor een ouder op de gsm (ouderdeel Wij → Springland): met het eigen figuurtje uit de chat, eigen
- *  voortgang op die gsm, en niets in het activiteitlog van een kind. */
+/** Springland voor een ouder op de gsm (ouderdeel Springland spelen): eigen voortgang op die gsm, en niets in het
+ *  activiteitlog van een kind. */
 export function OuderSpringland() {
   const { account, gebruikers } = useSessie()
   const id = account?.ouder_id ?? gebruikers.find((g) => g.rol === 'ouder')?.id
   const ouder = gebruikers.find((g) => g.id === id && g.rol === 'ouder')
-  // Op een kindtablet niet: daar speelt het kind met zijn eigen figuurtje.
+  // Op een kindtablet niet: daar speelt het kind met zijn eigen voortgang.
   if (!ouder || account?.soort === 'tablet') return <Navigate to="/ouder" replace />
   return (
     <SpelKader titel="Springland" vol speler={ouder} terug={() => '/ouder'}>
@@ -43,165 +42,163 @@ export function OuderSpringland() {
   )
 }
 
-/** Icoontje van een opengevouwen landkaart. */
-const KAART = 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14'
+/** Wat er na een level op de eindkaart staat. */
+interface Uitslag { sterren: number; alleSterren: number; wielen: number; alleWielen: number; record: boolean; cadeau: boolean }
 
 function SpringScherm({ kind, ouder = false }: { kind: Gebruiker; ouder?: boolean }) {
   const proef = useProef().actief
-  const { bron } = useSessie()
   const lezer = kind.kan_lezen
-  const [besturing, setBesturing] = useState<SpringBesturing>(() =>
-    gekozenNiveau(kind.id, 'springen', lezer ? 'zelf' : 'vanzelf', Object.keys(springBesturing)))
-  const [level, setLevel] = useState<SpringLevel | null>(null)
-  const [stand, setStand] = useState<SpringStand | null>(null)
-  const [klaar, setKlaar] = useState<SpringStand | null>(null)
-  const [nieuwRecord, setNieuwRecord] = useState(false)
-  const [plek, setPlek] = useState(() => springPlek(kind.id, springVolgorde))
+  const [besturing, setBesturing] = useState<SpringlandBesturing>(() =>
+    gekozenNiveau(kind.id, 'springen', lezer ? 'zelf' : 'vanzelf', Object.keys(springlandBesturing)))
+  const [level, setLevel] = useState<SpringlandLevelId | null>(null)
+  const [plek, setPlek] = useState(() => springPlek(kind.id, springlandVolgorde))
   /** Na Volgend level: op de kaart meteen naar dat level wandelen en het starten. */
-  const [meteenNaar, setMeteenNaar] = useState<SpringLevel | null>(null)
-  const canvas = useRef<HTMLCanvasElement>(null)
-  const veld = useRef<SpringVeld | null>(null)
-  const begin = useRef(Date.now())
-  const figuurSvg = useMemo(() => {
-    const [, , b, h] = volledigeUitsnede.split(' ').map(Number)
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${volledigeUitsnede}" width="${b * 2}" height="${h * 2}">${tekenFiguurtje(figuurtjeVan(kind), 'springfig')}</svg>`
-  }, [kind])
-  const figuurUrl = useMemo(() => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(figuurSvg)}`, [figuurSvg])
-  // Uitgespeelde levels worden op dit toestel onthouden, zoals de records; bij proberen door een ouder niets.
-  const isAf = (l: SpringLevel) => levelUitgespeeld(kind.id, l)
+  const [meteenNaar, setMeteenNaar] = useState<SpringlandLevelId | null>(null)
 
   useEffect(() => { if (!lezer && !level) leesVoor(zin.springenKiezen) }, [lezer, level])
 
+  return (
+    <div className="spring-scherm">
+      <Draai terug={ouder ? '/ouder' : undefined} />
+      {level ? (
+        <Level key={level} id={level} kind={kind} ouder={ouder} proef={proef} besturing={besturing}
+               naarKaart={(volgend) => { setMeteenNaar(volgend ?? null); setLevel(null) }} />
+      ) : (
+        <>
+          <Chips label="Lopen" opties={springlandBesturing} gekozen={besturing}
+                 kies={(b) => { setBesturing(b); niveauBewaren(kind.id, 'springen', b) }} />
+          <SpringlandKaart wereld={springlandWerelden[0]} lezer={lezer} plek={plek} meteenNaar={meteenNaar} alles={proef}
+                           isAf={(l) => levelUitgespeeld(kind.id, l)} wielen={(l) => record(kind.id, `springland-wielen-${l}`) ?? 0}
+                           opStart={(l) => { setMeteenNaar(null); setLevel(l) }} opDicht={() => { if (!lezer) leesVoor(zin.springenDicht) }}
+                           opPlek={(l) => { setPlek(l); if (!proef) springPlekBewaren(kind.id, l) }} />
+        </>
+      )}
+    </div>
+  )
+}
+
+function Level({ id, kind, ouder, proef, besturing, naarKaart }: {
+  id: SpringlandLevelId; kind: Gebruiker; ouder: boolean; proef: boolean; besturing: SpringlandBesturing
+  naarKaart: (volgend?: SpringlandLevelId) => void
+}) {
+  const { bron } = useSessie()
+  const lezer = kind.kan_lezen, level = springlandLevel(id), vanzelf = besturing === 'vanzelf'
+  const volgende = springlandVolgorde[springlandVolgorde.indexOf(id) + 1]
+  const [klaar, setKlaar] = useState<Uitslag | null>(null)
+  const [laden, setLaden] = useState<'bezig' | 'klaar' | 'fout'>('bezig')
+  /** De zweefsjaal is verdiend door het level uit te spelen dat hem geeft; bij proberen heeft een ouder hem altijd. */
+  const [zweven] = useState(() => proef || levelUitgespeeld(kind.id, zweefLevel))
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const veld = useRef<SpringlandVeld | null>(null)
+  const begin = useRef(0)
+
   useEffect(() => {
-    if (!level) return
-    const v = new SpringVeld(canvas.current!, figuurSvg, {
-      figuurtje: figuurtjeVan(kind),
-      opStand: setStand,
-      opGebeurtenis: (g) => {
-        if (lezer) return
-        if (g === 'weer') leesVoor(zin.springenWeer)
-        if (g === 'verslagen') leesVoor(zin.springenBaasKlaar)
+    const zeg = (tekst: string) => { if (!lezer) leesVoor(tekst) }
+    const v = new SpringlandVeld(canvas.current!, {
+      level, vanzelf, zweven,
+      opGeladen: () => {
+        begin.current = Date.now(); setLaden('klaar')
+        zeg(level.baas ? zin.springenBaas : vanzelf ? zin.springenUitleg : zin.springenZelf)
       },
-      opKlaar: (s) => {
-        const punten = springPunten(s)
+      opFout: () => setLaden('fout'),
+      opGebeurtenis: (g) => {
+        if (g === 'weer') zeg(zin.springenWeer)
+        if (g === 'verslagen') zeg(zin.springenBaasKlaar)
+      },
+      opKlaar: ({ spel, sterren, tandwielen }) => {
+        const cadeau = level.geeft === 'zweven' && !zweven
+        let nieuwRecord = false
         if (!proef) {
-          levelAf(kind.id, s.level)
-          setNieuwRecord(recordBewaren(kind.id, `springen-${s.level}`, punten, true))
+          levelAf(kind.id, id)
+          nieuwRecord = recordBewaren(kind.id, `springland-${id}`, spel.sterren, true)
+          recordBewaren(kind.id, `springland-wielen-${id}`, spel.tandwielen, true)
         }
-        setKlaar(s)
-        setTimeout(geluid.hoera, 200)
-        if (!lezer) setTimeout(() => leesVoor(zin.springenKlaar), 700)
+        setKlaar({ sterren: spel.sterren, alleSterren: sterren.length, wielen: spel.tandwielen, alleWielen: tandwielen.length, record: nieuwRecord, cadeau })
+        zeg(cadeau ? zin.springenKracht : level.baas ? zin.springenBaasKlaar : zin.springenKlaar)
         // Een spelletje: geen sterren, wel in het activiteitlog voor de ouders (een ouder die zelf speelt niet).
-        if (!ouder) void bron?.activiteitOpslaan(kind.id, 'springen', { titel: springLevels[s.level].naam, punten },
+        if (!ouder) void bron?.activiteitOpslaan(kind.id, 'springen', { titel: level.naam, punten: spel.sterren },
           Math.max(1, Math.round((Date.now() - begin.current) / 1000))).catch(() => {})
       },
     })
     veld.current = v
-    begin.current = Date.now()
-    v.start(level, besturing)
-    if (!lezer) leesVoor(springLevels[level].baas ? zin.springenBaas : besturing === 'vanzelf' ? zin.springenUitleg : zin.springenZelf)
     return () => { v.stop(); veld.current = null }
-    // Alleen een ander level bouwt het veld opnieuw op; Nog eens herstart het veld zelf (opnieuw).
+    // Het veld hoort bij dit ene level; Nog eens herstart het zelf.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [level])
+  }, [])
 
-  function start(l: SpringLevel) {
-    setMeteenNaar(null); setKlaar(null); setStand(null); setNieuwRecord(false); setLevel(l)
-  }
-  function naarKaart(volgend: SpringLevel | null = null) {
-    setLevel(null); setKlaar(null); setMeteenNaar(volgend)
-  }
-  function opnieuw() {
-    if (!level) return
-    setKlaar(null); setNieuwRecord(false)
-    begin.current = Date.now()
-    veld.current?.start(level, besturing)
-  }
-  const volgende = level && springVolgorde[springVolgorde.indexOf(level) + 1]
-
-  if (!level) {
-    return (
-      <div className="spring-kaart-scherm spring-scherm">
-        <Draai terug={ouder ? "/ouder" : undefined} />
-        <Chips label="Lopen" opties={springBesturing} gekozen={besturing}
-               kies={(b) => { setBesturing(b); niveauBewaren(kind.id, 'springen', b) }} />
-        <SpringKaart figuur={figuurUrl} lezer={lezer} af={isAf} best={(l) => record(kind.id, `springen-${l}`)} alles={proef}
-                     plek={plek} meteenNaar={meteenNaar} opStart={start} opDicht={() => { if (!lezer) leesVoor(zin.springenDicht) }}
-                     opPlek={(l) => { setPlek(l); if (!proef) springPlekBewaren(kind.id, l) }} />
-      </div>
-    )
-  }
-
-  const knop = (naam: 'links' | 'rechts') => ({
-    onPointerDown: (e: ReactPointerEvent) => { e.preventDefault(); veld.current?.zetKnop(naam, true) },
-    onPointerUp: () => veld.current?.zetKnop(naam, false),
-    onPointerLeave: () => veld.current?.zetKnop(naam, false),
-    onPointerCancel: () => veld.current?.zetKnop(naam, false),
-  })
+  function opnieuw() { setKlaar(null); begin.current = Date.now(); veld.current?.opnieuw() }
 
   return (
-    <div className="penalty spring spring-scherm">
-      <Draai terug={ouder ? "/ouder" : undefined} />
-      <div className="spel-boven">
-        <button type="button" className="chip" onClick={() => naarKaart()} aria-label="Naar de kaart">
-          <svg className="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={KAART} /></svg>
-          {lezer && ` ${springLevels[level].naam}`}
-        </button>
-        <div className="spring-levens" role="img" aria-label={stand ? `${stand.levens} van ${stand.maxLevens} hartjes` : undefined}>
-          {Array.from({ length: stand?.maxLevens ?? 0 }, (_, i) => (
-            <svg key={i} viewBox="0 0 24 24" width="36" height="36" className={`spring-hart${i < (stand?.levens ?? 0) ? '' : ' leeg'}`} aria-hidden="true">
-              <path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z" />
-            </svg>
-          ))}
-          {stand?.baas && !stand.baas.verslagen && (
-            <span className="spring-baas-teller" role="img" aria-label={`Baas: nog ${stand.baas.nodig - stand.baas.geraakt} keer`}>
-              {Array.from({ length: stand.baas.nodig }, (_, i) => <i key={i} className={i < stand.baas!.geraakt ? 'af' : ''} />)}
-            </span>
-          )}
+    <div className="spring-veld" onContextMenu={(e) => e.preventDefault()}>
+      <canvas ref={canvas} aria-label={vanzelf ? 'Springland: tik om te springen' : 'Springland: pijltjes om te lopen, knop om te springen'} />
+      {laden !== 'klaar' && <p className="spring-laden" role="status">{laden === 'fout' ? 'De tekeningen laden niet. Ga even terug en probeer opnieuw.' : lezer ? 'Even inpakken...' : ''}</p>}
+      <button type="button" className="rond spring-naar-kaart" aria-label="Naar de kaart" onClick={() => naarKaart()}>
+        <svg className="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" /></svg>
+      </button>
+      {!klaar && laden === 'klaar' && (
+        <>
+          {!vanzelf && <Pijltjes loop={(l, r) => veld.current?.loop(l, r)} />}
+          <SpringKnop neer={() => veld.current?.spring()} op={() => veld.current?.los()} />
+        </>
+      )}
+      {klaar?.cadeau && (
+        <div className="spring-einde" role="dialog" aria-label="Nieuwe kracht">
+          <h2 className="display">{lezer ? 'Nieuwe kracht: de zweefsjaal!' : 'Hoera!'}</h2>
+          <img className="spring-kracht" src={kracht} alt="" />
+          {lezer && <p>{vanzelf ? 'Bij een grote kuil draait je sjaal vanzelf rond en zweef je verder.' : 'Hou de springknop ingedrukt terwijl je valt. Je sjaal draait rond en je zweeft!'}</p>}
+          <button type="button" className="groot-knop" aria-label="Verder" onClick={() => setKlaar({ ...klaar, cadeau: false })}>
+            <svg className="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 13l4 4 10-10" /></svg>{lezer && 'Joepie!'}
+          </button>
         </div>
-        <div className="spel-score display" aria-live="polite">
-          <img src={springSpriteUrl('ster')} width="28" height="28" alt="" /> {stand ? gepakt(stand) : 0}<small> / {stand ? totaal(stand) : 0}</small>
-        </div>
-      </div>
-
-      <div className="spel-veld spring-veld" onContextMenu={(e) => e.preventDefault()}>
-        <canvas ref={canvas} aria-label={besturing === 'vanzelf' ? 'Springland: tik om te springen' : 'Springland: pijltjes om te lopen, knop om te springen'} />
-        {!klaar && (
-          <div className="spring-knoppen">
-            {besturing === 'zelf' ? (
-              <div className="spring-pijlen">
-                <button type="button" className="spring-knop" aria-label="Naar links" {...knop('links')}>
-                  <svg className="ic" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-                </button>
-                <button type="button" className="spring-knop" aria-label="Naar rechts" {...knop('rechts')}>
-                  <svg className="ic" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-                </button>
-              </div>
-            ) : <span />}
-            <button type="button" className="spring-knop spring-hop" aria-label="Springen"
-                    onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); veld.current?.springNu() }}>
-              <svg className="ic" viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" /></svg>
+      )}
+      {klaar && !klaar.cadeau && (
+        <div className="spring-einde" role="dialog" aria-label="Gelukt!">
+          <h2 className="display">{!lezer ? 'Hoera!' : level.baas ? 'Krokoniet is verslagen!' : 'Goed gedaan!'}</h2>
+          <p className="spring-uitslag">
+            <img src={level.baas ? kroon : ster} alt={level.baas ? 'Kroon' : 'Sterren'} />
+            {!level.baas && <>{klaar.sterren}<small> / {klaar.alleSterren}</small><img src={tandwiel} alt="Tandwielen" />{klaar.wielen}<small> / {klaar.alleWielen}</small></>}
+          </p>
+          {lezer && klaar.record && !level.baas && <p>Nieuw record!</p>}
+          {volgende && (
+            <button type="button" className="groot-knop spring-volgende" aria-label="Volgend level" onClick={() => naarKaart(volgende)}>
+              <svg className="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>{lezer && 'Volgend level'}
             </button>
-          </div>
-        )}
-        {klaar && (
-          <div className="penalty-einde reken-kaart" role="dialog" aria-label="Thuis!">
-            <h2 className="display klaar-titel">{lezer ? (springLevels[level].baas ? 'Baas verslagen!' : 'Je bent thuis!') : 'Hoera!'}</h2>
-            <p className="klaar-uitleg spring-uitslag">
-              <img src={springSpriteUrl('ster')} width="30" height="30" alt="" /> {gepakt(klaar)} / {totaal(klaar)}
-              {lezer && nieuwRecord && <span> · nieuw record!</span>}
-            </p>
-            {volgende && (
-              <button type="button" className="groot-knop spring-volgende" aria-label="Volgend level" onClick={() => naarKaart(volgende)}>
-                <svg viewBox="-24 -24 48 48" aria-hidden="true"><StijlIcoon stijl={springLevels[volgende].stijl} /></svg>
-                {lezer && (springLevels[volgende].wereld === springLevels[level].wereld ? 'Volgend level' : 'Nieuwe wereld!')}
-              </button>
-            )}
-            <EindKnoppen kind={kind} opnieuw={opnieuw} />
-          </div>
-        )}
-      </div>
+          )}
+          <EindKnoppen kind={kind} opnieuw={opnieuw} stop={ouder ? '/ouder' : undefined} />
+        </div>
+      )}
     </div>
+  )
+}
+
+/** De pijltjes: een vinger mag van links naar rechts schuiven zonder op te tillen. */
+function Pijltjes({ loop }: { loop: (links: boolean, rechts: boolean) => void }) {
+  const vingers = useRef(new Map<number, boolean>())
+  const [aan, setAan] = useState<[boolean, boolean]>([false, false])
+  function meld() {
+    const kanten = [...vingers.current.values()], l = kanten.includes(false), r = kanten.includes(true)
+    setAan([l, r]); loop(l, r)
+  }
+  const kant = (e: ReactPointerEvent) => { const v = e.currentTarget.getBoundingClientRect(); return e.clientX > v.left + v.width / 2 }
+  const weg = (e: ReactPointerEvent) => { if (vingers.current.delete(e.pointerId)) meld() }
+  return (
+    <div className="spring-pijlen" role="group" aria-label="Lopen"
+         onPointerDown={(e) => { e.preventDefault(); try { e.currentTarget.setPointerCapture(e.pointerId) } catch { /* al los */ } vingers.current.set(e.pointerId, kant(e)); meld() }}
+         onPointerMove={(e) => { if (vingers.current.has(e.pointerId) && vingers.current.get(e.pointerId) !== kant(e)) { vingers.current.set(e.pointerId, kant(e)); meld() } }}
+         onPointerUp={weg} onPointerCancel={weg} onLostPointerCapture={weg}>
+      <span className={`spring-knop${aan[0] ? ' aan' : ''}`}><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></span>
+      <span className={`spring-knop${aan[1] ? ' aan' : ''}`}><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span>
+    </div>
+  )
+}
+
+function SpringKnop({ neer, op }: { neer: () => void; op: () => void }) {
+  return (
+    <button type="button" className="spring-knop spring-hop" aria-label="Springen"
+            onPointerDown={(e) => { e.preventDefault(); try { e.currentTarget.setPointerCapture(e.pointerId) } catch { /* al los */ } neer() }}
+            onPointerUp={op} onPointerCancel={op} onLostPointerCapture={op}>
+      <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" /></svg>
+    </button>
   )
 }
 
