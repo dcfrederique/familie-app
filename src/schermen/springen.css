@@ -83,7 +83,8 @@
   .spring-kracht { width: 96px; }
   .spring-einde .groot-knop { min-height: 52px; font-size: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .spring-plek-prent, .spring-plek, 
+@media (prefers-reduced-motion: reduce) { .spring-plek.nieuw .spring-plek-prent, .spring-plek.schudt, .spring-einde { animation: none; } }
+
 /* Gsm rechtop: Springland speel je liggend, dus eerst draaien. */
 .spring-draai { display: none; }
 @media (orientation: portrait) and (max-width: 600px) {
