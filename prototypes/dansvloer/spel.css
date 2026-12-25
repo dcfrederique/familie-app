@@ -1,0 +1,38 @@
+:root{color-scheme:dark;--knop:clamp(76px,min(19vh,21vw),160px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#2b1636;font:700 18px/1.2 'Baloo 2',system-ui,sans-serif;color:#fff6e3;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#doek{position:fixed;inset:0;width:100%;height:100%;display:block}
+#laden{position:fixed;inset:0;display:grid;place-content:center;background:#2b1636;font-size:26px;z-index:9;transition:opacity .4s}
+#titel{position:fixed;left:0;right:0;top:clamp(8px,4vh,40px);margin:0;text-align:center;font-size:clamp(28px,7vh,52px);line-height:1.05;font-weight:800;text-shadow:0 3px 0 #5a2412,0 0 24px #2b1636;pointer-events:none}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff6e3;outline-offset:3px}
+#wie button{position:fixed;display:grid;align-items:end;justify-items:center}
+#wie span{background:#fbe7c3;color:#4a2414;border:3px solid #4a2414;border-radius:99px;padding:4px 22px;font-size:clamp(20px,4vh,28px);font-weight:800;box-shadow:inset 0 0 0 3px #fbe7c3,inset 0 0 0 5px #d9553f88}
+#kop{position:fixed;left:0;right:0;top:0;display:flex;gap:10px;padding:clamp(6px,1.6vh,16px) clamp(10px,2vw,22px);align-items:center;pointer-events:none}
+#kop>*{pointer-events:auto}
+.rond{flex:none;width:clamp(48px,9vh,68px);aspect-ratio:1;border-radius:50%;background:#fbe7c3;color:#4a2414;border:4px solid #a2521f;box-shadow:0 4px 0 #5a2412;display:grid;place-items:center}
+.rond:active{transform:translateY(3px);box-shadow:0 1px 0 #5a2412}
+.rond[aria-pressed=true]#vrij{background:#f2b81f}
+svg{width:62%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#geluid[aria-pressed=true] .uit,#geluid[aria-pressed=false] .aan{display:none}
+#bord{margin:0 auto;display:flex;align-items:center;gap:14px;min-height:clamp(48px,9vh,64px);padding:4px 20px 4px 8px;border-radius:99px;background:#5a2412;border:4px solid #a2521f;box-shadow:0 4px 0 #3a1609}
+#beurt{display:flex;align-items:center;gap:8px;font-size:clamp(18px,3.4vh,26px);font-weight:800;white-space:nowrap}
+#beurt i{width:clamp(36px,6.6vh,48px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#2f7fd6;color:#fff}
+#beurt.jij i{background:#3f9a3a;animation:wip .5s 2}
+#stippen{display:flex;gap:6px;flex-wrap:wrap}
+#stippen b{width:clamp(12px,2.4vh,18px);aspect-ratio:1;border-radius:50%;background:#fff6e333;box-shadow:inset 0 0 0 2px #fff6e366;transition:background .15s,transform .2s}
+#stippen b.vol{background:var(--k);box-shadow:inset 0 0 0 2px #fff6e3;transform:scale(1.15)}
+#knoppen{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:clamp(8px,1.8vw,26px);padding:clamp(6px,1.5vh,14px) 12px clamp(8px,1.8vh,16px);background:linear-gradient(#b9652b,#8f4519);border-top:5px solid #3f1a0c;box-shadow:inset 0 5px 0 #d98a45}
+.pas{flex:0 1 var(--knop);max-width:var(--knop);aspect-ratio:1;border-radius:26%;background:var(--k);border:4px solid #3f1a0c;box-shadow:0 6px 0 #3f1a0c,inset 0 0 0 5px var(--k),inset 0 0 0 7px #fff6e36b;transition:transform .12s,opacity .25s,filter .25s;overflow:hidden}
+.pas canvas{width:100%;height:100%;display:block;pointer-events:none}
+.pas:active,.pas.in{transform:translateY(5px) scale(.97);box-shadow:0 1px 0 #3f1a0c,inset 0 0 0 5px var(--k),inset 0 0 0 7px #fff6e3}
+.kijk .pas:not(.in){filter:saturate(.6) brightness(.72)}
+.pas.in{filter:brightness(1.22)}
+.pas.hulp{animation:wip .7s infinite}
+@keyframes wip{50%{transform:translateY(-9px) scale(1.06)}}
+#einde{position:fixed;left:0;right:0;bottom:clamp(14px,5vh,48px);display:grid;justify-items:center}
+#nogeens{display:flex;align-items:center;gap:14px;background:#3f9a3a;border:5px solid #fff6e3;border-radius:99px;padding:8px 34px 8px 16px;font-size:clamp(24px,5vh,36px);font-weight:800;box-shadow:0 6px 0 #1f5a1e;min-height:76px}
+#nogeens svg{width:52px}
+@media(max-width:600px){#beurt span{display:none}#bord{padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.pas.hulp,#beurt.jij i{animation:none}.pas.hulp{outline:6px solid #fff6e3}}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<title>De dansvloer</title>
+<meta name="claude:search" content="Speelbare proef van een dansspelletje voor kinderen: een geschilderd blokjesmannetje doet danspasjes voor op een ronde, oplichtende dansvloer en het kind doet ze na met grote prentjesknoppen. Elke ronde komt er een pasje bij, op het einde volgt een optreden met confetti. Een geheugenspel zoals Simon, ook speelbaar zonder te kunnen lezen, met vrij dansen erbij.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+</head>
+<body>
+<canvas id="doek" role="img" aria-label="De dansvloer met het dansende figuurtje"></canvas>
+<div id="laden">De dansvloer gaat open</div>
+<h1 id="titel">Wie danst er?</h1>
+<div id="wie"></div>
+<header id="kop" hidden>
+  <button id="terug" class="rond" aria-label="Ander figuurtje kiezen"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="bord" aria-live="polite"><span id="beurt"></span><span id="stippen"></span></div>
+  <button id="vrij" class="rond" aria-pressed="false" aria-label="Vrij dansen"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
+  <button id="geluid" class="rond" aria-pressed="true" aria-label="Geluid"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="aan" d="M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/><path class="uit" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</header>
+<div id="einde" hidden><button id="nogeens"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.2-5.1M19 3.5V8h-4.5"/></svg><span>Nog een dansje</span></button></div>
+<footer id="knoppen" hidden></footer>
+<script type="module" src="./spel.ts"></script>
+</body>
+</html>
