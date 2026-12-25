@@ -270,14 +270,14 @@ Object.assign(OPDRACHTEN, {
       'Row 2: 5) green knitted sweater with a small decorated fir tree; 6) light blue knitted sweater with one big white snowflake; 7) dark blue shirt with a friendly smiling orange pumpkin; 8) silver-grey robot shirt with printed buttons, dials and a small heart light.\n' +
       'Row 3: 9) an orange safety vest with silver reflective stripes over a dark blue shirt; 10) soft lilac pyjama top with a cream moon and little stars; 11) brown knitted sweater with a friendly reindeer face with a red nose; 12) a festive jacket full of tiny silver and pink sequins. Except for the number 8: no text, letters or numbers.'
   },
-  // gezichten: verbaasd, knipoog, tong, stoer, zweef; benen: short (dij), blote scheen, laars, blote voet; rok, salopette, bril, cape
+  // gezichten: verbaasd, knipoog, tong, stoer, zweef; benen: short (dij), blote scheen, laars, blote voet; rok, salopette, bril, cape, vuist (Springland)
   delen2: {
     soort: 'bewerk', voorbeeld: ['blok.webp', 'blokhoofden.webp'], size: '2048x1536', background: 'transparent',
     prompt: `${STIJL}\nThe first reference is the cut-out animation parts sheet of a blocky wooden toy man who walks to the RIGHT. Paint extra parts that fit exactly on him: same scale, angle, outline and style. Transparent background, wide empty space between parts (nothing touches or overlaps), every part complete with its own outline and rounded extra material at the joints. A neat grid of four rows, every part centred in its cell:\n` +
       'Row 1, only face features floating without head, exactly the size, angle and eye style of the faces in the first reference: 1) surprised: wide open eyes, raised brows, small round open mouth; 2) a wink with one closed eye and a grin; 3) cheeky, tongue out; 4) cool and confident: lowered brows, one-sided smile.\n' +
       'Row 2: 5) one more face: squeezed-shut laughing eyes and a big open laughing mouth; 6) the thigh in a short jeans-blue trouser leg that ends above the knee, with bare yellow knee below, straight down; 7) the bare yellow lower leg with rounded knee, straight down, without foot; 8) a chunky red rubber boot in side view, toe to the right.\n' +
       'Row 3: 9) a bare blocky yellow foot in side view with simple toes, toe to the right; 10) a short flared jeans-blue skirt block that covers the hips, three-quarter view; 11) the bib and straps of jeans-blue dungarees as an overlay for the torso block, three-quarter view, nothing else; 12) round red glasses with clear empty lenses, in the angle of the head.\n' +
-      'Row 4: 13) one red cape with a small collar clasp, hanging straight down flat, seen from the side it hangs from the shoulders. No labels, no text.'
+      'Row 4: 13) one red cape with a small collar clasp, hanging straight down flat, seen from the side it hangs from the shoulders; 14) the forearm in a bright blue sleeve exactly like the one in the first reference (same size and shape), but ending in a closed blocky yellow fist that grips something, with a visible thumb and a small round hole through the fist. No labels, no text.'
   },
   // Dezelfde stukken recht van voren, voor het omkleden.
   hoofden2voor: {
