@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original art for the living home screen of a premium children's game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero, a small toy robot. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. The world is a cosy handmade toy workshop where a small toy robot lives among giant craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Magical, rich and lavish, friendly for young children.\nPaint a SHEET OF NINE SEPARATE OBJECTS in three rows of three, seen from the front and slightly from above, all about the same size, chunky and instantly recognisable for a four-year-old, with wide empty space between them (nothing touches or overlaps), on a fully transparent background, in a neat grid, soft neutral daylight from the upper left, no cast shadow on the ground, no glow or halo: Row 1: 1) a small set table: a plate with fork, knife and a cup on a gingham felt placemat; 2) an open wooden toy chest overflowing with toys (ball, blocks without letters, teddy bear); 3) an open school exercise book with a chunky pencil lying on it. Row 2: 4) a stack of three thick storybooks with a ribbon bookmark; 5) a toothbrush and a tube of toothpaste standing in a cheerful striped cup; 6) a potted plant with a small teal watering can beside it. Row 3: 7) a small red children's bicycle in side view; 8) a wire dish rack with clean plates and cups; 9) neatly folded striped pyjamas with a small nightcap on top. No labels, no text, no characters.",
+  "verbruik": {
+    "input_tokens": 1989,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 453
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 4212
+  },
+  "gemaakt": "2026-12-25T09:51:43.274Z"
+}

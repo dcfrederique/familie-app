@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original art for the living home screen of a premium children's game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero, a small toy robot. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. The world is a cosy handmade toy workshop where a small toy robot lives among giant craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Magical, rich and lavish, friendly for young children.\nPaint a SHEET OF SEPARATE USER INTERFACE PIECES for the game, exactly from the front, tactile and three-dimensional like real handmade toys, with wide empty space between them (nothing touches or overlaps), on a fully transparent background, in a neat grid, soft neutral daylight from the upper left, no cast shadow on the ground, no glow or halo: Row 1: 1) a large wide rectangular panel, about 1.6 times as wide as high: a cream felt sheet with stitched edge in a chunky rounded wooden frame with a brass screw in each corner, EMPTY; 2) a wide wooden plank sign, about 3 times as wide as high, hanging from two short ropes, EMPTY. Row 2: 3) a wide pill-shaped puffy green felt cushion button with stitched edge, about 2.5 times as wide as high, EMPTY; 4) the same pill-shaped cushion button in cream, EMPTY; 5) a round puffy green cushion button with a thick white felt check mark; 6) a round puffy blue cushion button with a white felt loudspeaker. Row 3: 7) a round wooden button disc, orange painted rim, EMPTY; 8) a small wooden hourglass with golden sand; 9) a closed cream envelope with a red heart button; 10) a warm glowing round light bulb, switched on; 11) a golden stitched star-shaped felt medal with a red ribbon. No text, no letters, no numbers, no characters.",
+  "verbruik": {
+    "input_tokens": 2043,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 507
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 4266
+  },
+  "gemaakt": "2026-12-25T09:53:54.811Z"
+}
