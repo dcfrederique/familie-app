@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1152",
+  "prompt": "Original level art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. The world is an enchanted forest handmade from toys and craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Cosy, magical, friendly for young children.\nPaint a WORLD MAP for level selection: one wide cosy craft island seen from a high three-quarter bird's-eye view, floating in a sea of blue wavy corduroy fabric with stitched waves. One single continuous wide cream-coloured felt path with dashed stitches winds from the lower left edge to the upper right, clearly visible and never hidden, connecting EXACTLY FIVE round flat empty wooden discs (blank, no numbers, all the same size, evenly spread, each about 6 percent of the image width) lying on the path. Around the discs from left to right: first a felt meadow with flowers and yarn bushes; second a grove of patchwork trees; third a cluster of hills with cotton clouds and hanging swings on strings; fourth a giant toy workshop of cardboard boxes, pencils, thread spools and a desk lamp; fifth a playful cardboard-and-wood castle gate shaped like a big stapler with lanterns. Keep the area directly around every disc open. Leave calm sea in the upper left corner. No characters, no numbers, no text, no letters.",
+  "verbruik": {
+    "input_tokens": 1934,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 398
+    },
+    "output_tokens": 1413,
+    "output_tokens_details": {
+      "image_tokens": 1413,
+      "text_tokens": 0
+    },
+    "total_tokens": 3347
+  },
+  "gemaakt": "2026-12-25T08:18:46.052Z"
+}
