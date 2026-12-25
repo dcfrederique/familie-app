@@ -205,6 +205,22 @@ Object.assign(OPDRACHTEN, {
       'Row 2, headwear worn on top of the head: 5) a red baseball cap seen from the front; 6) a green felt dinosaur hood with small spikes, open for the face; 7) a golden felt crown with buttons; 8) a silver toy knight helmet with raised visor and a red plume.\n' +
       'Row 3, tops covering exactly the torso part, WITHOUT sleeves and without arms: 9) an orange hoodie with a small dinosaur silhouette; 10) a blue racing jacket with a white stripe and a blank number patch; 11) a football shirt with green and white vertical stripes; 12) a warm knitted red sweater with a cream star. No labels, no text, no numbers.'
   },
+  // Schuin van opzij, met dezelfde onderdelen als het robotje: past op het skelet van Springland en op dat van de kamers.
+  schuin: {
+    soort: 'bewerk', voorbeeld: ['kinddelen.png', '../../springland-sprites/bron/delen.webp'], size: '2048x1536', background: 'transparent',
+    prompt: `${STIJL}\nThe first reference is the paper-puppet parts sheet of a toy boy in front view. The second reference is the parts sheet of a toy robot that walks and jumps to the RIGHT in a side-scrolling game. ` +
+      'Paint a new cut-out animation parts sheet of exactly THE BOY from the first reference (same face, colours, outline and painting style), turned to walk to the RIGHT and jointed like the robot of the second reference, with the same limb lengths and thickness as the robot parts. ' +
+      'The heads are in friendly THREE-QUARTER VIEW turned to the right: both big eyes visible, nose pointing right, one ear visible at the left side. The body parts are in side view facing right. ' +
+      'All at one consistent scale, fully transparent background, wide empty space between the parts (nothing touches or overlaps). Every part is complete with its own outline and rounded extra material at the joints so that it can rotate without gaps. No teal ball joints, nothing of the robot itself. Neat grid of three rows:\n' +
+      'Row 1, three heads of identical size, shape and angle, completely BALD, without neck: 1) eyes open, gentle smile; 2) eyes open, mouth open in a happy cheer; 3) eyes closed, calm smile; and 4) the short tousled blond-brown hair as one separate wig piece in the same three-quarter view, fitting exactly on these heads.\n' +
+      'Row 2: 5) torso in the plain light grey T-shirt with a short neck, side view, WITHOUT any sleeve, arm, head or legs; 6) the upper arm covered by a loose light grey short sleeve with rounded shoulder, a bit of bare skin and the elbow at the bottom, straight down; 7) the bare forearm with elbow and relaxed small hand, straight down; 8) the hips and seat of the blue jeans with belt line, side view, without legs.\n' +
+      'Row 3: 9) the thigh in blue jeans with rounded hip and knee, straight down; 10) the lower leg in blue jeans with rounded knee and rolled-up cuff, straight down, without shoe; 11) one chunky red sneaker in side view with the toe pointing right. No labels, no text.'
+  },
+  schuinkleren: {
+    soort: 'bewerk', voorbeeld: ['schuin.png', 'kleren.png'], size: '2048x1536', background: 'transparent',
+    prompt: `${STIJL}\nThe first reference is the parts sheet of a paper-puppet boy turned three-quarters to the RIGHT. The second reference is his wardrobe in front view. Repaint exactly the twelve pieces of that wardrobe, in the same order and grid of three rows of four, but turned three-quarters to the RIGHT so that each piece fits exactly on the heads and on the side-view torso of the first reference, at the same scale as those parts. ` +
+      'Wigs and headwear have the angle of the heads, with the opening for the face at the right. The tops cover exactly the side-view torso, without sleeves, arms or neck. Same design, colours, style and outline as the wardrobe. Fully transparent background, wide empty space between the pieces (nothing touches or overlaps). No head, face, skin or body, only the empty items. No labels, no text.'
+  },
   prikbord: {
     soort: 'bewerk', size: '2048x1536', background: 'transparent',
     prompt: `${KAMER}\nPaint a SHEET OF SEPARATE OBJECTS, exactly from the front, ${LOS}: ` +
@@ -244,10 +260,12 @@ async function maak(naam) {
   const lichaam = { model: MODEL, prompt, size: o.size, quality: 'high', background: o.background, output_format: 'png', n: 1 };
   let antwoord;
   if (o.soort === 'bewerk') {
-    const voorbeeld = o.voorbeeld ? join(MAP, o.voorbeeld) : join(HELDMAP, HELD);
-    if (!(await bestaat(voorbeeld))) throw new Error(`${naam} heeft ${voorbeeld} nodig: draai eerst "held".`);
-    const b64 = (await readFile(voorbeeld)).toString('base64');
-    antwoord = await vraag('edits', { ...lichaam, images: [{ image_url: `data:image/png;base64,${b64}` }] });
+    const voorbeelden = o.voorbeeld ? [o.voorbeeld].flat().map((v) => join(MAP, v)) : [join(HELDMAP, HELD)], images = [];
+    for (const v of voorbeelden) {
+      if (!(await bestaat(v))) throw new Error(`${naam} heeft ${v} nodig: maak dat eerst.`);
+      images.push({ image_url: `data:image/${v.endsWith('.webp') ? 'webp' : 'png'};base64,${(await readFile(v)).toString('base64')}` });
+    }
+    antwoord = await vraag('edits', { ...lichaam, images });
   } else {
     antwoord = await vraag('generations', lichaam);
   }
