@@ -1,0 +1,20 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original character art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe first reference is the cut-out animation parts sheet of a blocky wooden toy man who walks to the RIGHT. Paint extra parts that fit exactly on him: same scale, angle, outline and style. Transparent background, wide empty space between parts (nothing touches or overlaps), every part complete with its own outline and rounded extra material at the joints. A neat grid of four rows, every part centred in its cell:\nRow 1, only face features floating without head, exactly the size, angle and eye style of the faces in the first reference: 1) surprised: wide open eyes, raised brows, small round open mouth; 2) a wink with one closed eye and a grin; 3) cheeky, tongue out; 4) cool and confident: lowered brows, one-sided smile.\nRow 2: 5) one more face: squeezed-shut laughing eyes and a big open laughing mouth; 6) the thigh in a short jeans-blue trouser leg that ends above the knee, with bare yellow knee below, straight down; 7) the bare yellow lower leg with rounded knee, straight down, without foot; 8) a chunky red rubber boot in side view, toe to the right.\nRow 3: 9) a bare blocky yellow foot in side view with simple toes, toe to the right; 10) a short flared jeans-blue skirt block that covers the hips, three-quarter view; 11) the bib and straps of jeans-blue dungarees as an overlay for the torso block, three-quarter view, nothing else; 12) round red glasses with clear empty lenses, in the angle of the head.\nRow 4: 13) one red cape with a small collar clasp, hanging straight down flat, seen from the side it hangs from the shoulders; 14) the forearm in a bright blue sleeve exactly like the one in the first reference (same size and shape), but ending in a closed blocky yellow fist that grips something, with a visible thumb and a small round hole through the fist. No labels, no text.",
+  "verbruik": {
+    "input_tokens": 3462,
+    "input_tokens_details": {
+      "image_tokens": 2904,
+      "text_tokens": 558
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 5685
+  },
+  "gemaakt": "2026-12-25T11:08:08.810Z",
+  "batch": true
+}
