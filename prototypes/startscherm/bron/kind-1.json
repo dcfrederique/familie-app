@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "prompt": "Original art for the living home screen of a premium children's game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero, a small toy robot. Use it ONLY to match the painting style, outline and level of detail; do not draw the robot. The world is a cosy handmade toy workshop where a small toy robot lives among giant craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Magical, rich and lavish, friendly for young children.\nDraw an original friendly eight-year-old boy as a handmade toy doll in the same premium hand-painted style: cute childlike proportions with a big round head (about 40 percent of the total height), fair skin, rosy cheeks, big glossy warm brown eyes, small nose, a cheerful smile, simple small hands, sturdy short legs. Short tousled blond-brown hair. He wears a plain light grey T-shirt, blue jeans and red sneakers. Full body, FRONT VIEW, looking straight at the viewer, standing upright and symmetrical, legs slightly apart, both arms hanging straight down a little away from the body. The whole figure fits with a generous margin. Fully transparent background, no ground, no shadow, no glow, no text.",
+  "verbruik": {
+    "input_tokens": 1874,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 338
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3246
+  },
+  "gemaakt": "2026-12-25T10:16:33.357Z"
+}

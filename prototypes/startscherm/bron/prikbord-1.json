@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original art for the living home screen of a premium children's game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero, a small toy robot. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. The world is a cosy handmade toy workshop where a small toy robot lives among giant craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Magical, rich and lavish, friendly for young children.\nPaint a SHEET OF SEPARATE OBJECTS, exactly from the front, with wide empty space between them (nothing touches or overlaps), on a fully transparent background, in a neat grid, soft neutral daylight from the upper left, no cast shadow on the ground, no glow or halo: Row 1: 1) one large landscape PINBOARD, about 1.7 times as wide as high: light calm cork in a chunky carved honey-wood frame with small brass corner pieces, completely EMPTY, the cork surface even and quiet; 2) a blank portrait note card, about 0.85 times as wide as high, thick cream felt-paper with a very thin stitched edge, EMPTY, WITHOUT pin; 3) one round red wooden push pin. Row 2, three tall arched toy-house doors of the same size, closed, each in a wooden frame with a small round window and a brass knob: 4) a blue door with a carved wooden pencil and an open book above the arch; 5) a red door with a carved wooden puzzle piece and a ball above the arch; 6) a green door with a carved wooden house and a heart above the arch; 7) a round golden approval badge made of felt with a thick white check mark. No text, no letters, no numbers, no characters.",
+  "verbruik": {
+    "input_tokens": 2004,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 468
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 4227
+  },
+  "gemaakt": "2026-12-25T10:17:14.735Z"
+}

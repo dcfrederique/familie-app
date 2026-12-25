@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1152",
+  "prompt": "Original art for the living home screen of a premium children's game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image shows the hero, a small toy robot. Use it ONLY to match the painting style, outline and level of detail; do not draw the hero or any robot. The world is a cosy handmade toy workshop where a small toy robot lives among giant craft materials: painted wood, felt, knitted wool, buttons, stitches and cardboard. Magical, rich and lavish, friendly for young children.\nPaint a CALM, EMPTY ROOM as a stage, straight frontal view at toy height: a cosy attic toy workshop with a wide quiet wall of softly painted teal planks. The whole middle and right part of the wall is EMPTY and uncluttered, low in contrast, because a big board will hang there. High on the wall at about one fifth of the image width from the left one medium round wooden window; its glass is completely filled with one flat uniform pure magenta colour (#FF00FF) without any reflection or scenery, because it will be cut out later. One thin wooden shelf far left under the window with two jars of buttons and one ball of wool; carved wooden beams along the ceiling with a garland of about ten round glass light bulbs, all switched OFF, evenly spaced. The lower 28 percent is a wide, EMPTY honey-coloured plank floor with a long low felt rug, seen slightly from above. Bright neutral daylight, soft and harmonious, few objects, no lamps switched on, no characters, no text, no magenta anywhere else.",
+  "verbruik": {
+    "input_tokens": 1945,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 409
+    },
+    "output_tokens": 1413,
+    "output_tokens_details": {
+      "image_tokens": 1413,
+      "text_tokens": 0
+    },
+    "total_tokens": 3358
+  },
+  "gemaakt": "2026-12-25T10:17:50.620Z"
+}
