@@ -6,8 +6,9 @@
 //   OPDRACHT  alles | held | delen | poses | wereld | bomen | grond | dingen | level (komma's mogen: "held,poses")
 //   MODEL     standaard gpt-image-2.6-sunburst (fijn detail); gpt-image-2.6-flare is sneller
 //   HELD      bestandsnaam van het hoofdpersonage dat als voorbeeld dient (standaard held.png)
+//   BATCH     nee | start | haal: via de batch-API, half de prijs; niet klaar na 20 minuten, dan later 'haal'
 //   EXTRA     extra zin die achter elke opdracht komt (om bij te sturen)
-import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, access, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const SLEUTEL = process.env.OPENAI_API_KEY;
@@ -181,6 +182,9 @@ Object.assign(OPDRACHTEN, {
   }
 });
 
+// Het haar krijgt in de app de kleur die het kind koos: overal hetzelfde bruin, en geen geel dat op de huid lijkt.
+const HAARREGEL = 'All hair is the same plain light brown. Below every hat there is only a short, narrow rim of that same hair at the sides, always in exactly the same place. No golden yellow in the hair or hats, so that they stay clearly different from the yellow skin.';
+
 // De taakkamer en het figuurtje van het kind als buddy (docs/startscherm-kamer.md).
 const KINDJE = 'an original friendly eight-year-old boy as a handmade toy doll in the same premium hand-painted style: cute childlike proportions with a big round head (about 40 percent of the total height), ' +
   'fair skin, rosy cheeks, big glossy warm brown eyes, small nose, a cheerful smile, simple small hands, sturdy short legs';
@@ -248,6 +252,50 @@ Object.assign(OPDRACHTEN, {
       'Row 3: the four torso blocks of the first reference in the same order, front view, same size and shape, narrow at the shoulders and wider at the bottom, without arms.\n' +
       'Row 4: 13) the same torso block in plain bright blue; 14) one whole straight arm in a plain bright blue sleeve with a round yellow mitten hand at the bottom, hanging down; 15) the hip block and both straight legs in jeans blue together as one piece, without shoes; 16) the pair of white block shoes, seen from the front, side by side. No labels, no text, no numbers.'
   },
+  // Ronde 4 (via batch): nieuwe stukken, met de id's van src/data/figuurtje.ts in volgorde. Eerst schuin, daarna dezelfde stukken van voren.
+  // stekels, pony, staartjes, muts, konijn, heksenhoed, kerstmuts, piratenhoed, koptelefoon, bouwhelm, uilenmuts, robothelm
+  hoofden2: {
+    soort: 'bewerk', voorbeeld: ['blokhoofden.webp', 'blok.webp'], size: '2048x1536', background: 'transparent',
+    prompt: `${STIJL}\nThe first reference shows heads of a blocky wooden toy man wearing hair or hats, the second his body parts. Paint a new sheet: a neat grid of three rows of four, TWELVE TIMES exactly the same blank yellow rounded-box head with neck as in the first reference, ` +
+      'same size, same three-quarter angle to the right, same position in its cell, each wearing one NEW snug chunky hairpiece or hat that fits the box shape perfectly like a moulded toy piece, straight and low, leaving the whole front of the face free. The face is COMPLETELY BLANK: no eyes, no mouth, no cheeks. ' +
+      `${HAARREGEL}\nRow 1: 1) spiky upright hair; 2) smooth hair with a straight fringe, ear length; 3) hair in two loose hanging pigtails with small ties, no buns; 4) a knitted blue winter beanie with a pompon.\n` +
+      'Row 2: 5) a soft pink headband with two upright rabbit ears; 6) a friendly purple witch hat with a buckle and a crooked tip; 7) a red Santa-style winter hat with white fluffy rim and pompon; 8) a black pirate hat with a plain white star, no skull.\n' +
+      'Row 3: 9) big teal headphones over short hair; 10) an orange construction helmet; 11) a brown knitted owl hat with big owl eyes and ear tufts; 12) a silver-blue toy robot helmet with a small antenna and open front. No labels, no text.'
+  },
+  // nummer8, regenjas, streep, bliksem, kerstboom, sneeuwvlok, pompoen, robotshirt, werkvest, pyjama, rendiertrui, glinsterjas
+  truien2: {
+    soort: 'bewerk', voorbeeld: ['blokhoofden.webp', 'blok.webp'], size: '2048x1536', background: 'transparent',
+    prompt: `${STIJL}\nThe bottom row of the first reference shows four tops of a blocky wooden toy man in three-quarter view to the right; the second reference shows his body parts. Paint a new sheet with ONLY tops: a neat grid of three rows of four, TWELVE TIMES exactly the same torso block, same size, shape, angle and position in its cell as in the first reference, without arms, sleeves, neck, head or skin. No golden yellow that looks like the skin.\n` +
+      'Row 1: 1) red sports shirt with one big white number 8 on the chest; 2) a shiny bright turquoise raincoat with a small collar, press buttons and pockets; 3) navy and white horizontal stripes; 4) dark purple with one big orange lightning bolt.\n' +
+      'Row 2: 5) green knitted sweater with a small decorated fir tree; 6) light blue knitted sweater with one big white snowflake; 7) dark blue shirt with a friendly smiling orange pumpkin; 8) silver-grey robot shirt with printed buttons, dials and a small heart light.\n' +
+      'Row 3: 9) an orange safety vest with silver reflective stripes over a dark blue shirt; 10) soft lilac pyjama top with a cream moon and little stars; 11) brown knitted sweater with a friendly reindeer face with a red nose; 12) a festive jacket full of tiny silver and pink sequins. Except for the number 8: no text, letters or numbers.'
+  },
+  // gezichten: verbaasd, knipoog, tong, stoer, zweef; benen: short (dij), blote scheen, laars, blote voet; rok, salopette, bril, cape
+  delen2: {
+    soort: 'bewerk', voorbeeld: ['blok.webp', 'blokhoofden.webp'], size: '2048x1536', background: 'transparent',
+    prompt: `${STIJL}\nThe first reference is the cut-out animation parts sheet of a blocky wooden toy man who walks to the RIGHT. Paint extra parts that fit exactly on him: same scale, angle, outline and style. Transparent background, wide empty space between parts (nothing touches or overlaps), every part complete with its own outline and rounded extra material at the joints. A neat grid of four rows, every part centred in its cell:\n` +
+      'Row 1, only face features floating without head, exactly the size, angle and eye style of the faces in the first reference: 1) surprised: wide open eyes, raised brows, small round open mouth; 2) a wink with one closed eye and a grin; 3) cheeky, tongue out; 4) cool and confident: lowered brows, one-sided smile.\n' +
+      'Row 2: 5) one more face: squeezed-shut laughing eyes and a big open laughing mouth; 6) the thigh in a short jeans-blue trouser leg that ends above the knee, with bare yellow knee below, straight down; 7) the bare yellow lower leg with rounded knee, straight down, without foot; 8) a chunky red rubber boot in side view, toe to the right.\n' +
+      'Row 3: 9) a bare blocky yellow foot in side view with simple toes, toe to the right; 10) a short flared jeans-blue skirt block that covers the hips, three-quarter view; 11) the bib and straps of jeans-blue dungarees as an overlay for the torso block, three-quarter view, nothing else; 12) round red glasses with clear empty lenses, in the angle of the head.\n' +
+      'Row 4: 13) one red cape with a small collar clasp, hanging straight down flat, seen from the side it hangs from the shoulders. No labels, no text.'
+  },
+  // Dezelfde stukken recht van voren, voor het omkleden.
+  hoofden2voor: {
+    soort: 'bewerk', voorbeeld: ['hoofden2.webp', 'blokvoor.webp'], size: '2048x1536', background: 'transparent',
+    prompt: `${STIJL}\nThe first reference shows twelve heads of a blocky wooden toy man in three-quarter view. The second reference shows how the same toy man looks in strict front view. Repaint the TWELVE heads of the first reference in the same order and grid of three rows of four, in STRICT SYMMETRICAL FRONT VIEW exactly like the heads in the second reference: twelve times the same blank yellow rounded-box head with short neck, same size, same position in its cell, with the same hair or hat sitting straight. The faces are COMPLETELY BLANK. ${HAARREGEL} Transparent background, wide empty space between the pieces (nothing touches or overlaps). No labels, no text.`
+  },
+  truien2voor: {
+    soort: 'bewerk', voorbeeld: ['truien2.webp', 'blokvoor.webp'], size: '2048x1536', background: 'transparent',
+    prompt: `${STIJL}\nThe first reference shows twelve tops of a blocky wooden toy man in three-quarter view. The third row of the second reference shows how his tops look in strict front view. Repaint the TWELVE tops of the first reference in the same order and grid of three rows of four, in STRICT SYMMETRICAL FRONT VIEW with exactly the same torso block shape and size as the tops in the second reference, narrow at the shoulders and wider at the bottom, without arms, sleeves, neck or skin. Same designs and colours. Transparent background, wide empty space between the pieces (nothing touches or overlaps). Except for the number 8: no text, letters or numbers.`
+  },
+  // benen in short, blote benen met rok, salopette, bril; laarzen, blote voeten, cape, toverstaf; voetbal, knuffelbeer, verrekijker, zaklamp
+  delen2voor: {
+    soort: 'bewerk', voorbeeld: ['blokvoor.webp', 'delen2.webp'], size: '2048x1536', background: 'transparent',
+    prompt: `${STIJL}\nThe first reference shows a blocky wooden toy man in strict front view (heads, tops, torso, arm, legs, shoes). The second reference shows extra parts for him in side view. Paint a sheet with extra parts in STRICT SYMMETRICAL FRONT VIEW, fitting exactly on the front view parts of the first reference, same scale, outline and style. Transparent background, wide empty space between the pieces (nothing touches or overlaps), a neat grid of three rows of four:\n` +
+      'Row 1: 1) hip block with both straight legs as one piece in short jeans-blue trousers, bare yellow legs below; 2) both straight bare yellow legs as one piece with a short flared jeans-blue skirt on top; 3) only the bib and straps of jeans-blue dungarees, as an overlay for the torso block; 4) round red glasses with clear empty lenses.\n' +
+      'Row 2: 5) a pair of chunky red rubber boots side by side; 6) a pair of bare blocky yellow feet side by side; 7) a wide red cape as seen behind the figure, with its collar at the top; 8) a magic wand with a silver star, upright.\n' +
+      'Row 3, loose objects to hold in the hand: 9) a classic white football with dark patches; 10) a small brown teddy bear; 11) a pair of toy binoculars; 12) a red toy torch, upright. No labels, no text.'
+  },
   prikbord: {
     soort: 'bewerk', size: '2048x1536', background: 'transparent',
     prompt: `${KAMER}\nPaint a SHEET OF SEPARATE OBJECTS, exactly from the front, ${LOS}: ` +
@@ -280,35 +328,80 @@ async function vraag(pad, lichaam) {
   throw new Error(`${pad} mislukt`);
 }
 
-async function maak(naam) {
+/** Het verzoek voor een opdracht: [pad, inhoud]. */
+async function verzoek(naam) {
   const o = OPDRACHTEN[naam];
   if (!o) throw new Error(`Onbekende opdracht: ${naam}`);
   const prompt = EXTRA ? `${o.prompt}\n${EXTRA}` : o.prompt;
   const lichaam = { model: MODEL, prompt, size: o.size, quality: 'high', background: o.background, output_format: 'png', n: 1 };
-  let antwoord;
-  if (o.soort === 'bewerk') {
-    const voorbeelden = o.voorbeeld ? [o.voorbeeld].flat().map((v) => join(MAP, v)) : [join(HELDMAP, HELD)], images = [];
-    for (const v of voorbeelden) {
-      if (!(await bestaat(v))) throw new Error(`${naam} heeft ${v} nodig: maak dat eerst.`);
-      images.push({ image_url: `data:image/${v.endsWith('.webp') ? 'webp' : 'png'};base64,${(await readFile(v)).toString('base64')}` });
-    }
-    antwoord = await vraag('edits', { ...lichaam, images });
-  } else {
-    antwoord = await vraag('generations', lichaam);
+  if (o.soort !== 'bewerk') return ['generations', lichaam];
+  const voorbeelden = o.voorbeeld ? [o.voorbeeld].flat().map((v) => join(MAP, v)) : [join(HELDMAP, HELD)], images = [];
+  for (const v of voorbeelden) {
+    if (!(await bestaat(v))) throw new Error(`${naam} heeft ${v} nodig: maak dat eerst.`);
+    images.push({ image_url: `data:image/${v.endsWith('.webp') ? 'webp' : 'png'};base64,${(await readFile(v)).toString('base64')}` });
   }
+  return ['edits', { ...lichaam, images }];
+}
+
+async function bewaar(naam, antwoord, bij = {}) {
   const beeld = antwoord.data?.[0]?.b64_json;
   if (!beeld) throw new Error(`${naam}: geen beeld in het antwoord`);
   // Bewaar ook een genummerde kopie, zodat een nieuwe ronde de vorige niet wist.
-  let nr = 1; while (await bestaat(join(MAP, `${naam}-${nr}.png`))) nr++;
-  await writeFile(join(MAP, `${naam}-${nr}.png`), Buffer.from(beeld, 'base64'));
+  let nr = 1; while (await bestaat(join(MAP, `${naam}-${nr}.json`))) nr++;
+  const o = OPDRACHTEN[naam];
   await writeFile(join(MAP, `${naam}.png`), Buffer.from(beeld, 'base64'));
-  await writeFile(join(MAP, `${naam}-${nr}.json`), JSON.stringify({ model: MODEL, size: o.size, prompt, verbruik: antwoord.usage || null, gemaakt: new Date().toISOString() }, null, 2));
-  console.log(`Klaar: ${naam}-${nr}.png, verbruik: ${JSON.stringify(antwoord.usage || 'onbekend')}`);
+  await writeFile(join(MAP, `${naam}-${nr}.json`), JSON.stringify({ model: MODEL, size: o.size, prompt: o.prompt, verbruik: antwoord.usage || null, gemaakt: new Date().toISOString(), ...bij }, null, 2));
+  console.log(`Klaar: ${naam}, verbruik: ${JSON.stringify(antwoord.usage || 'onbekend')}`);
+}
+
+async function maak(naam) { const [pad, lichaam] = await verzoek(naam); await bewaar(naam, await vraag(pad, lichaam)); }
+
+// ---------- batch: half de prijs, klaar binnen 24 uur (meestal veel sneller) ----------
+const BATCHBESTAND = join(MAP, 'batch.json');
+async function api(pad, opties = {}) {
+  const r = await fetch(`https://api.openai.com/v1/${pad}`, { ...opties, headers: { Authorization: `Bearer ${SLEUTEL}`, ...opties.headers } });
+  const tekst = await r.text();
+  if (!r.ok) throw new Error(`${pad}: HTTP ${r.status}: ${tekst.slice(0, 600)}`);
+  return tekst;
+}
+async function startBatch(namen) {
+  const regels = [];
+  for (const naam of namen) { const [pad, body] = await verzoek(naam); if (pad !== 'edits') throw new Error('Batch werkt hier alleen voor opdrachten met een voorbeeld.'); regels.push(JSON.stringify({ custom_id: naam, method: 'POST', url: '/v1/images/edits', body })); }
+  const f = new FormData(); f.append('purpose', 'batch'); f.append('file', new Blob([regels.join('\n')], { type: 'application/jsonl' }), 'batch.jsonl');
+  const bestand = JSON.parse(await api('files', { method: 'POST', body: f }));
+  const b = JSON.parse(await api('batches', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ input_file_id: bestand.id, endpoint: '/v1/images/edits', completion_window: '24h' }) }));
+  await writeFile(BATCHBESTAND, JSON.stringify({ id: b.id, namen, model: MODEL, gestart: new Date().toISOString() }, null, 2));
+  console.log(`Batch gestart met ${namen.length} opdrachten`);
+}
+/** Wacht tot de batch klaar is (hoogstens `minuten`) en bewaart de beelden. Niet klaar: later opnieuw met BATCH=haal. */
+async function haalBatch(minuten) {
+  const { id } = JSON.parse(await readFile(BATCHBESTAND, 'utf8')), einde = Date.now() + minuten * 60000;
+  let b;
+  for (;;) {
+    b = JSON.parse(await api(`batches/${id}`)); console.log(`Batch: ${b.status}, ${JSON.stringify(b.request_counts || {})}`);
+    if (['completed', 'failed', 'expired', 'cancelled'].includes(b.status) || Date.now() > einde) break;
+    await new Promise((ok) => setTimeout(ok, 20000));
+  }
+  if (b.errors) console.error(JSON.stringify(b.errors).slice(0, 1200));
+  if (b.error_file_id) console.error((await api(`files/${b.error_file_id}/content`)).slice(0, 2000));
+  if (!['completed', 'expired'].includes(b.status)) { if (b.status === 'failed') process.exitCode = 1; return; }
+  if (!b.output_file_id) { process.exitCode = 1; return; }
+  for (const regel of (await api(`files/${b.output_file_id}/content`)).split('\n').filter(Boolean)) {
+    const r = JSON.parse(regel);
+    if (r.response?.status_code === 200) await bewaar(r.custom_id, r.response.body, { batch: true });
+    else { process.exitCode = 1; console.error(`${r.custom_id}: ${JSON.stringify(r.error || r.response?.body).slice(0, 600)}`); }
+  }
+  await rm(BATCHBESTAND);
 }
 
 await mkdir(MAP, { recursive: true });
 const gevraagd = (process.env.OPDRACHT || 'alles').split(',').map((s) => s.trim()).filter(Boolean);
 const lijst = gevraagd.includes('alles') ? ['held', 'delen', 'wereld', 'bomen', 'grond', 'dingen'] : gevraagd;
+const BATCH = process.env.BATCH || 'nee';
+if (BATCH !== 'nee') {
+  try { if (BATCH === 'start') { if (await bestaat(BATCHBESTAND)) throw new Error('Er loopt nog een batch: haal die eerst op.'); await startBatch(lijst); } await haalBatch(20); } catch (e) { console.error(String(e.message || e)); process.exitCode = 1; }
+  process.exit();
+}
 let fouten = 0;
 for (const naam of lijst) {
   try { await maak(naam); } catch (e) { fouten++; console.error(String(e.message || e)); if (naam === 'held') break; }

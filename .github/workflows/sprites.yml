@@ -17,6 +17,9 @@ on:
       map:
         description: 'Map voor de uitvoer (prototypes/startscherm/bron voor de speelgoedkamer)'
         default: 'prototypes/springland-sprites/bron'
+      batch:
+        description: 'Batch-API, half de prijs: nee, start of haal (een lopende batch ophalen)'
+        default: 'nee'
       extra:
         description: 'Extra aanwijzing voor de tekening (mag leeg)'
         default: ''
@@ -45,6 +48,7 @@ jobs:
           HELD: ${{ inputs.held }}
           EXTRA: ${{ inputs.extra }}
           MAP: ${{ inputs.map }}
+          BATCH: ${{ inputs.batch }}
         run: node scripts/sprites/maak.mjs
       - name: Bewaren in de repo
         if: always()
