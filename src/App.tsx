@@ -236,7 +236,7 @@ export default function App() {
         <Route path="schrijven" element={<Schrijven />} />
         <Route path="chat" element={<Chat />} />
         <Route path="wereld" element={<Wereld />} />
-        <Route path="taken" element={<KindStart deel="taken" />} />
+        <Route path="taken" element={<KindStart />} />
       </Route>
       <Route path="/ouder" element={<OuderStart />} />
       <Route path="/ouder/groep/:sleutel" element={<OuderGroep />} />
