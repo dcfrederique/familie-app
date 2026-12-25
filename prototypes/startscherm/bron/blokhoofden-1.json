@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original character art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe first reference is the parts sheet of a blocky wooden toy man. Paint a sheet with three rows of four pieces, in exactly the same style, outline and viewing angle, transparent background, wide empty space between pieces (nothing touches or overlaps).\nRows 1 and 2: EIGHT TIMES exactly the same blank yellow rounded-box head with neck from the first reference, same size, same angle, same position in its cell, each time wearing one snug chunky hairpiece or hat that fits the box shape of the head perfectly like a moulded toy piece, sits straight and low on the head, and leaves the whole front of the face free. The face is COMPLETELY BLANK yellow: no eyes, no mouth, no cheeks.\nRow 1: 1) short tousled light brown hair; 2) long chestnut hair with a fringe; 3) dark brown hair in two pigtails with red ties; 4) short curly black hair.\nRow 2: 5) a red baseball cap with the visor to the right, some light brown hair visible below the back; 6) a green dinosaur hood with yellow spikes, two eyes on top and small felt teeth along the forehead edge; 7) a golden crown with coloured buttons on short light brown hair; 8) a white racing helmet with a red stripe and open visor.\nRow 3: four times exactly the torso block from the first reference, same size and shape, without arms: 9) orange with a green dinosaur silhouette; 10) blue racing jacket with a white band and a zip; 11) football shirt with green and white vertical stripes; 12) red knitted sweater with a cream star. No labels, no text, no numbers.",
+  "verbruik": {
+    "input_tokens": 3391,
+    "input_tokens_details": {
+      "image_tokens": 2904,
+      "text_tokens": 487
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 5614
+  },
+  "gemaakt": "2026-12-25T10:44:12.848Z"
+}

@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original character art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe first two references are parts sheets of a blocky wooden toy man in three-quarter view; the third shows his simple flat front view. Repaint the same toy man in STRICT, SYMMETRICAL FRONT VIEW, looking straight at the viewer, in exactly the same painting style, colours and designs. Transparent background, wide empty space between the pieces (nothing touches or overlaps). A neat grid of four rows of four, every piece centred in its cell:\nRows 1 and 2: the same EIGHT heads as in rows 1 and 2 of the first reference, in the same order, front view: eight times exactly the same blank yellow rounded-box head with short neck, same size, with the same hairpiece or hat sitting straight and symmetrical. The faces are COMPLETELY BLANK yellow: no eyes, no mouth, no cheeks.\nRow 3: the four torso blocks of the first reference in the same order, front view, same size and shape, narrow at the shoulders and wider at the bottom, without arms.\nRow 4: 13) the same torso block in plain bright blue; 14) one whole straight arm in a plain bright blue sleeve with a round yellow mitten hand at the bottom, hanging down; 15) the hip block and both straight legs in jeans blue together as one piece, without shoes; 16) the pair of white block shoes, seen from the front, side by side. No labels, no text, no numbers.",
+  "verbruik": {
+    "input_tokens": 4006,
+    "input_tokens_details": {
+      "image_tokens": 3564,
+      "text_tokens": 442
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 6229
+  },
+  "gemaakt": "2026-12-25T10:44:53.276Z"
+}
