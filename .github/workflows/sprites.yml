@@ -1,0 +1,53 @@
+name: Sprites maken
+
+# Tekent met de OpenAI-beeld-API het figuurtje en de wereld voor het nieuwe Springland.
+# Start via Actions -> Sprites maken -> Run workflow. De sleutel staat als secret OPENAI_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      opdracht:
+        description: 'alles, held, delen, poses, wereld of grond (komma''s mogen)'
+        default: 'alles'
+      model:
+        description: 'Beeldmodel'
+        default: 'gpt-image-2.6-sunburst'
+      held:
+        description: 'Welk hoofdpersonage als voorbeeld (bv. held-2.png)'
+        default: 'held.png'
+      extra:
+        description: 'Extra aanwijzing voor de tekening (mag leeg)'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sprites-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  maak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tekeningen maken
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPDRACHT: ${{ inputs.opdracht }}
+          MODEL: ${{ inputs.model }}
+          HELD: ${{ inputs.held }}
+          EXTRA: ${{ inputs.extra }}
+        run: node scripts/sprites/maak.mjs
+      - name: Bewaren in de repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add prototypes/springland-sprites/bron || true
+          if git diff --cached --quiet; then echo "Niets nieuws"; exit 0; fi
+          git commit -m "Springland-sprites: ${{ inputs.opdracht }} (${{ inputs.model }}) [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}
