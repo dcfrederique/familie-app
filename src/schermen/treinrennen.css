@@ -1,0 +1,34 @@
+/* Treinrennen: het hele scherm is van het spel. Knoppen en eindkaart komen uit springen.css. */
+.trein-scherm { position: absolute; inset: 0; overflow: hidden; background: #2A1850; color: #4A2B1A; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; font-family: Nunito, sans-serif; }
+.trein-scherm > canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.trein-scherm .ic { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.trein-stil { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.trein-terug { position: absolute; z-index: 5; left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); width: 64px; height: 64px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 3px dashed #C98E55; background: #FFF6E2; color: #4A2B1A; box-shadow: 0 4px 0 #8A5530; cursor: pointer; }
+.trein-terug svg { width: 30px; height: 30px; }
+.trein-melding { position: absolute; z-index: 6; left: 50%; top: 34%; white-space: nowrap; translate: -50% -50%; margin: 0; padding: 14px 30px; border-radius: 26px; background: #6FAE3A; color: #14290A; outline: 3px dashed #FFF6E2; outline-offset: -8px; font: 800 clamp(22px, 3.4vw, 40px)/1.15 'Baloo 2', sans-serif; text-align: center; animation: trein-plof .5s cubic-bezier(.3, 1.7, .5, 1); }
+@keyframes trein-plof { from { transform: scale(.4) rotate(-6deg); opacity: 0; } }
+
+.trein-start { background: #2A1850 url('../assets/springland/wereld.webp') center / cover; }
+.spring-einde.trein-kaart { width: min(720px, 94%); padding: 22px 32px 28px; overflow: auto; touch-action: auto; }
+.trein-scherm .display { font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; }
+.trein-kaart h1 { margin: 0; font: 800 46px/1.05 'Baloo 2', sans-serif; }
+.trein-held { width: 260px; height: 190px; margin: -14px 0 -10px; }
+.trein-keuzes { display: grid; gap: 10px; width: 100%; }
+.trein-keuze { display: flex; gap: 6px; padding: 5px; border-radius: 30px; background: #EFDDBB; }
+.trein-keuze button { flex: 1; min-width: 0; min-height: 52px; padding: 4px 10px; border: 0; border-radius: 26px; background: none; color: #4A2B1A; font: 800 18px/1.1 Nunito, sans-serif; cursor: pointer; }
+.trein-keuze button[aria-pressed='true'] { background: #2B7F78; color: #fff; }
+.trein-scherm .groot-knop { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 66px; border: 0; border-radius: 24px; font: 800 24px/1 'Baloo 2', sans-serif; cursor: pointer; }
+.trein-scherm button:focus-visible { outline: 4px solid #2F78DC; outline-offset: 2px; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .trein-terug { width: 48px; height: 48px; left: max(8px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)); }
+  .spring-einde.trein-kaart { width: min(760px, 96%); padding: 12px 24px 16px; grid-template-columns: 170px 1fr; column-gap: 20px; row-gap: 6px; justify-items: stretch; align-items: center; }
+  .trein-kaart > h1, .trein-kaart > p, .trein-kaart > .trein-keuzes, .trein-kaart > .groot-knop { grid-column: 2; }
+  .trein-kaart > .trein-held { grid-column: 1; grid-row: 1 / span 4; align-self: center; width: 170px; height: 170px; }
+  .trein-kaart h1 { font-size: 30px; }
+  .trein-keuzes { gap: 6px; }
+  .trein-keuze { padding: 3px; }
+  .trein-keuze button { min-height: 44px; font-size: 15px; }
+  .trein-scherm .groot-knop { min-height: 50px; font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .trein-melding { animation: none; } }

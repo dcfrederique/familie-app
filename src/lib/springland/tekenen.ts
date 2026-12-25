@@ -447,7 +447,9 @@ export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden, 
     const b = M.baas; if (!LV.baas) return
     for (const n of M.nieten) if (!n.weg) { c.save(); c.translate(n.x, n.y); c.scale(n.vx < 0 ? 1 : -1, 1); baasStuk('niet', 0, 0, 44); c.restore(); }
     for (const g of M.golven) if (!g.weg) { const u = Math.min(1, g.t * 5); c.save(); c.translate(g.x, LV.baas.rij * T + 3); c.scale(g.vx < 0 ? -1 : 1, u * (1 + Math.sin(g.t * 18) * .1)); baasStuk('golf', 0, -20, 70); c.restore(); }
-    if (!b.aan) return
+    if (b.aan) tekenKrokoniet(b)
+  }
+  function tekenKrokoniet(b: Pick<Motor['baas'], 'x' | 'y' | 'keer' | 'flits' | 'fase' | 'bek' | 'zak' | 'wiel'>) {
     const klemt = b.fase === 'klem', kb = 232 / 1545, ko = 232 / 1098            // boven- en onderkaak zijn even lang
     c.save(); c.translate(b.x, b.y); c.scale(-minKeer(b.keer), 1)
     if (b.flits > 0) c.globalAlpha = .65 + .35 * Math.sin(klok.t * 80)
@@ -531,6 +533,9 @@ export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden, 
   klaarzetten()
   return {
     teken, maat, tekenFiguur, ctx: c,
+    /** Losse lagen voor een ander spel met hetzelfde figuurtje (Treinrennen); eerst `begin`, dan de lagen in wereldpunten. */
+    begin() { S = M.scherm.S; return { dpr, S } },
+    tekenKrokoniet, tekenSterren, tekenDeeltjes, ding,
     /** Iets minder scherp tekenen op een trage tablet, zodat het vlot blijft; false als het al op zijn laagst staat. */
     minderScherp() { if (dpr <= 1) return false; scherp = Math.max(1, dpr - .34); return true },
   }

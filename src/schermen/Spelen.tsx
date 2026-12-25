@@ -31,7 +31,7 @@ const spelPrenten: Partial<Record<SpelSleutel, string>> = {
 }
 
 // Wat al geschilderd in de kamers staat, krijgt hier dezelfde tekening.
-const spelStukken: Partial<Record<SpelSleutel, KamerStuk>> = { rekenen: 'telraam', memory: 'memory', puzzel: 'puzzel', springen: 'podium', huisdier: 'hond' }
+const spelStukken: Partial<Record<SpelSleutel, KamerStuk>> = { rekenen: 'telraam', memory: 'memory', puzzel: 'puzzel', springen: 'podium', treinrennen: 'loco', huisdier: 'hond' }
 
 export function spelPrent(spel: SpelInfo, maat: number) {
   const stuk = spelStukken[spel.sleutel]

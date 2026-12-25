@@ -39,7 +39,7 @@ const leren: DingInfo[] = [
 ]
 /** De spelletjes die een eigen plek in de speelkamer hebben; de rest zit in de spelletjeskast. */
 const spelen = [
-  { id: 'springen', naam: 'Springland', prent: 'podium', hoog: 320 }, { id: 'memory', naam: 'Memory', prent: 'memory', hoog: 210 }, { id: 'puzzel', naam: 'Puzzels', prent: 'puzzel', hoog: 240 },
+  { id: 'springen', naam: 'Springland', prent: 'podium', hoog: 320 }, { id: 'treinrennen', naam: 'Treinrennen', prent: 'loco', hoog: 230 }, { id: 'memory', naam: 'Memory', prent: 'memory', hoog: 210 }, { id: 'puzzel', naam: 'Puzzels', prent: 'puzzel', hoog: 240 },
 ] as const
 
 export function speelkamer(kind: Gebruiker, g: KamerGegevens): DingInfo[] {

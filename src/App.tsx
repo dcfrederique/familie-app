@@ -111,6 +111,7 @@ import Recepten from './schermen/Recepten.tsx'
 import Uitgaven from './schermen/Uitgaven.tsx'
 import Gewicht from './schermen/Gewicht.tsx'
 import MijnProfiel from './schermen/MijnProfiel.tsx'
+import Treinrennen from './schermen/Treinrennen.tsx'
 import Touwspringen from './schermen/Touwspringen.tsx'
 import MijnThema from './schermen/MijnThema.tsx'
 import Wereld, { OuderWereld } from './schermen/Wereld.tsx'
@@ -231,6 +232,7 @@ export default function App() {
         <Route path="vieropeenrij" element={<Vieropeenrij />} />
         <Route path="lichtjes" element={<Lichtjes />} />
         <Route path="schaduw" element={<Schaduw />} />
+        <Route path="treinrennen" element={<Treinrennen />} />
         <Route path="springen" element={<Springen />} />
         <Route path="verhalen" element={<Verhalen />} />
         <Route path="verhaal/:nr" element={<Verhaal />} />

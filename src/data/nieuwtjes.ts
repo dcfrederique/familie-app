@@ -19,6 +19,14 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.200',
+    datum: '2026-12-25',
+    titel: 'Treinrennen: oefenen op de speelgoedtrein',
+    tekst: 'Nieuw leerspelletje met het eigen figuurtje. Op het bord staat een vraag, op drie wagons staan antwoorden: tik op de juiste wagon en het figuurtje rent en springt er zelf naartoe. Luca oefent tafels, delen en rekenen tot 1000, met Krokoniet die achter hem aan zit. Yuna oefent letters en korte woorden, Feline kleuren en tellen, met alles voorgelezen. Wie Krokoniet te spannend vindt, kiest Rustige rit. Zelf eerst proberen kan bij Kinderen → Spelletjes proberen.',
+    spel: { naam: 'Treinrennen', prijs: 30 },
+    open: 'Het staat klaar om vrij te geven bij Kinderen → Winkelaanbod. Het levert geen sterren op en telt mee voor de app-tijd, zoals de andere spelletjes.',
+  },
+  {
     versie: '0.199',
     datum: '2026-12-25',
     titel: 'Alle schermen in de stijl van de speelgoedkamers',
