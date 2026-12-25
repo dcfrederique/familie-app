@@ -29,6 +29,13 @@ een overzicht van wat er te doen is, en het eigen figuurtje verdween. Tweede ron
   **recht van voren** voor het omkleden in de eigen kamer (`bron/blokvoor.webp`, zelfde volgorde, plus lijf, arm, benen en schoenen).
 - Uitsnedes, draaipunten en schaal staan in `POP`, hoofden en truien in `KLEREN` (`prototypes/startscherm/kamer.js`). De mouwen zijn wit
   gemaakt (in `blok.webp` en `blokvoor.webp` naast de code, niet in `bron/`) en krijgen in de code de kleur van de trui.
+- **Ronde 4 (41 nieuwe stukken, via de batch-API)**: 3 kapsels en 9 hoeden (`hoofden2`, `hoofden2voor`), 12 truien (`truien2`, `truien2voor`), 5 gezichten,
+  korte broek, rok, salopette, laarzen, blote voeten, bril, cape en 5 dingen voor in de hand (`delen2`, `delen2voor`). Namen zijn de id's van
+  `src/data/figuurtje.ts`, zodat gekochte stukken blijven gelden; nieuwe id's zijn er alleen waar de app het stuk nog niet had. In de bladen naast de
+  code is het jeansblauw gelijkgemaakt met de bestaande broek en is de hand los gezet van de mouw.
+- De kleerkast heeft zes tabbladen met een prentje: haar, hoeden, gezicht, truien, broeken en schoenen, extraatjes (die kunnen ook weer uit).
+- Voor Springland ligt op `delen2` ook een **vuist** die iets vastgrijpt, met mouw: [539, 1227, 459, 224], elleboog op (600, 1340), schaal 0,68, plat getekend
+  met de hand rechts (een kwartslag draaien om hem te laten hangen); de mouw is daar nog blauw. Het schatergezicht (`groot`) past bij het zweven.
 - De botten zijn even lang als die van het robotje in `src/lib/springland/tekenen.ts` (dij 175, scheen 152, enkel 155, heup 470,
   bovenarm 156 bladpunten × 0,07). Verschil: een heupstuk, de schoen ligt boven de scheen, en het hoofd zit op -322.
 - Springen: rekken bij het afzetten, gestrekt omhoog, armen wijd omlaag, platter bij het landen, met stofwolkjes. **Dubbel springen = salto** met
@@ -47,4 +54,6 @@ een overzicht van wat er te doen is, en het eigen figuurtje verdween. Tweede ron
 ## Tekeningen
 
 Via **Sprites maken**, map `prototypes/startscherm/bron`: `kamer,taken,trein,leren,knoppen` (ronde 1),
-`prikbord,taakkamer` en het figuurtje `blok,blokhoofden,blokvoor` (ronde 2). Het landschap, de grond, de krat en de ster komen uit Springland.
+`prikbord,taakkamer` en het figuurtje `blok,blokhoofden,blokvoor` (ronde 2),
+`hoofden2,truien2,delen2` en daarna `hoofden2voor,truien2voor,delen2voor` (ronde 4). Met `batch: start` gaat het via de batch-API: half de prijs, op 25 december
+2026 telkens binnen 10 minuten klaar; duurt het langer dan 20 minuten, haal het dan later op met `batch: haal`. Het landschap, de grond, de krat en de ster komen uit Springland.
