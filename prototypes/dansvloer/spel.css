@@ -8,7 +8,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#2b1636;font:700 18px/
 button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid #fff6e3;outline-offset:3px}
 #wie button{position:fixed;display:grid;align-items:end;justify-items:center}
-#wie span{background:#fbe7c3;color:#4a2414;border:3px solid #4a2414;border-radius:99px;padding:4px 22px;font-size:clamp(20px,4vh,28px);font-weight:800;box-shadow:inset 0 0 0 3px #fbe7c3,inset 0 0 0 5px #d9553f88}
+#wie span{background:#fbe7c3;color:#4a2414;border:3px solid #4a2414;border-radius:99px;padding:4px 22px;font-size:clamp(17px,min(4vh,5vw),28px);font-weight:800;box-shadow:inset 0 0 0 3px #fbe7c3,inset 0 0 0 5px #d9553f88}
 #kop{position:fixed;left:0;right:0;top:0;display:flex;gap:10px;padding:clamp(6px,1.6vh,16px) clamp(10px,2vw,22px);align-items:center;pointer-events:none}
 #kop>*{pointer-events:auto}
 .rond{flex:none;width:clamp(48px,9vh,68px);aspect-ratio:1;border-radius:50%;background:#fbe7c3;color:#4a2414;border:4px solid #a2521f;box-shadow:0 4px 0 #5a2412;display:grid;place-items:center}

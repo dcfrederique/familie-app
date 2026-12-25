@@ -273,7 +273,8 @@ function teken() {
 }
 let vorig = performance.now()
 function lus(nu: number) {
-  const dt = Math.min(.05, (nu - vorig) / 1000); vorig = nu; requestAnimationFrame(lus)
+  // het eerste beeld kan een tijdstip hebben van net vóór de start: de klok mag nooit terug
+  const dt = Math.max(0, Math.min(.05, (nu - vorig) / 1000)); vorig = nu; requestAnimationFrame(lus)
   if (innerWidth < 50 || innerHeight < 50) return
   // niet elke app meldt een nieuwe maat met een resize
   if (innerWidth !== B || innerHeight !== H) { meet(); wiePlaats() }
