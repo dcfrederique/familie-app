@@ -57,7 +57,7 @@ function meet() {
   for (const el of document.querySelectorAll('body *')) {
     const st = getComputedStyle(el)
     if (st.display === 'none' || st.visibility === 'hidden') continue
-    // Bewust scrollend: de landkaart van Springland (slepen) en de chatgeschiedenis.
+    // Bewust scrollend: de chatgeschiedenis. De landkaart van Springland is een prent die bewust over de rand loopt.
     if (el.matches('.spring-kaart, .gesprek-lijst')) continue
     const oy = st.overflowY, ox = st.overflowX
     if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 2)

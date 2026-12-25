@@ -80,12 +80,12 @@ export function pompoenBewaren(kind: string, pompoen: string) {
 }
 
 /** Uitgespeelde levels van Springland per kind op dit toestel; het volgende level gaat dan open. */
-export const levelUitgespeeld = (kind: string, level: string) => lees(`springen-af-${level}-${kind}`) === 'ja'
-export const levelAf = (kind: string, level: string) => schrijf(`springen-af-${level}-${kind}`, 'ja')
+export const levelUitgespeeld = (kind: string, level: string) => lees(`springland-af-${level}-${kind}`) === 'ja'
+export const levelAf = (kind: string, level: string) => schrijf(`springland-af-${level}-${kind}`, 'ja')
 
-/** Op welk plekje van de landkaart van Springland het figuurtje staat (anders het eerste level). */
-export const springPlek = (kind: string, levels: readonly string[]) => {
-  const p = lees(`springen-plek-${kind}`)
-  return p && levels.includes(p) ? p : levels[0]
+/** Op welk plekje van de landkaart van Springland het robotje staat (anders het eerste level). */
+export const springPlek = <T extends string>(kind: string, levels: readonly T[]): T => {
+  const p = lees(`springland-plek-${kind}`)
+  return levels.find((l) => l === p) ?? levels[0]
 }
-export const springPlekBewaren = (kind: string, level: string) => schrijf(`springen-plek-${kind}`, level)
+export const springPlekBewaren = (kind: string, level: string) => schrijf(`springland-plek-${kind}`, level)

@@ -55,7 +55,7 @@ Wij zijn met 6: twee ouders, Luca, Yuna, Feline en **Maxim** (anderhalf jaar). M
 - `docs/thema-nieuw.md`: zes kinderthema's die volledig uit data bestaan (`src/data/dataThemas.ts`: ruimte, zee, dier, wolk, bak, kliniek) en hoe je er een toevoegt; kleuren, prent, tegels, voortgang, slot en feest uit één rij.
 - `docs/ouderdeel.md` en `prototypes/ouderdeel.html`: plan en mockup van het ouderdeel als beheertoepassing met hamburgermenu, en latere onderdelen (onze taken, boodschappen, notities, gezondheid). Fase 1 (menu, zijbalk op pc, IBM Plex Sans, rechte hoeken), Onze taken, Notities, Boodschappen en Gewicht zitten in de app (alleen voor ouder-accounts, RLS); Fitness nog niet. Lopen, Analyse en Loopschema zijn op 29 oktober 2026 weggehaald: Trackd houdt dat lokaal bij.
 - `docs/gewicht.md`: Gezondheid → Gewicht en Mijn profiel (wegingen, BMI, grafiek met doel), privé per ouder.
-- `docs/springland.md`: Springland, het platformspel met het eigen figuurtje: landkaart met werelden, hartjes en vlaggetjes, de baas op het einde van elke wereld, levels vrijspelen, en hoe je een level of wereld toevoegt (ook de nachtelijke bouw; levels mogen soms moeilijk zijn).
+- `docs/springland.md`: Springland, het platformspel met het speelgoedrobotje (volledig nieuw sinds 25 december 2026): één wereld Knutselland met vier levels, de baas Krokoniet en de zweefsjaal als kracht, getekende landkaart, en hoe je een level toevoegt.
 - `docs/schrijven.md`: Schrijven met de vinger (letters, woorden en lijntjes in grijs volgen); gratis leerdeel, 3 sterren per rondje van vijf.
 - `docs/sterrenlimiet.md`: de ouders stellen per lerend spelletje (rekenen, verhaal, zelf gelezen, kleurplaat, schrijven) een daglimiet in sterren in, voor iedereen of per kind (Spelregels); de server past hem toe in `activiteit_opslaan`.
 - `docs/wereld-isometrisch.md`: onderzoek naar 2.5D/3D voor de wereld (27 oktober 2026). Een 3D-versie (Three.js) is gebouwd en proefgespeeld, maar Frederique **schrapte het 3D-concept volledig** (27 oktober 2026: speelt niet goed, kinderen vinden het niet leuk). **Bouw geen 3D**; de wereld blijft 2D (canvas, `docs/wereld.md`), met de stijl van nu. Wel mag het figuurtje in de wereld (uiterlijk en beweging) verbeterd worden.
@@ -126,19 +126,8 @@ Dit gebeurt in twee fases: eerst uitdenken (ontwerp), daarna coderen (bouw).
   houden data en migratie gelijk). Ze beginnen niet vrijgegeven, net als de spelletjes. Het plan noemt ze
   apart (wat, prijs, tekening), en de bouw doet alleen de stukken uit het plan. Geen beschermde personages.
 
-- Springland: elke nacht komt er ook **één nieuw level** bij, passend bij het thema van de nacht. Volg
-  `docs/springland.md`, "Een level toevoegen": achteraan `springLevelLijst` in `src/data/springen.ts`, in de laatste
-  wereld; een wereld heeft vijf gewone levels en als zesde de **baas** (`docs/springland.md`, "Baas"): heeft de laatste
-  wereld vijf gewone levels maar nog geen baas, bouw dan die baas (arena met `B`, `baas` in de data) in plaats van een gewoon
-  level, en is de wereld vol, begin dan eerst een nieuwe wereld achteraan `springWerelden`. Levels hebben nu hartjes
-  (2, bij Vanzelf lopen 3), beestjes en de baas kosten een hartje en bij 0 ga je terug naar het laatste vlaggetje. **Vijanden
-  verslaan door erop te springen (slak 1 hup, egel rolt op en 2 hups, vogel fladdert), `docs/springland.md` "Vijanden"; een nieuw level mag die soorten (en een nieuwe soort) gebruiken. Een level
-  mag soms moeilijk zijn** (ongeveer om de twee, drie levels een pittig level, zie "Moeilijkheid" in `docs/springland.md`),
-  maar het blijft haalbaar met alleen tikken (Vanzelf lopen voor Feline en Yuna). **Elke baas heeft zijn eigen aanval en zwak punt** (`docs/springland.md`, "Baas"; Frederique 9 november 2026): bedenk voor een nieuwe baas een patroon dat nog niet bestaat. De wereldkaart (van bovenaf,
-  het figuurtje wandelt naar het level) en het vrijspelen volgen vanzelf uit de data. Bedenk het level in het plan
-  (naam, wereld, stijl, beestje, fruit, schets van het verloop). De bouw moet het robotje het nieuwe level laten
-  uitspelen (`npx vitest run src/lib/spelletjes/springen.test.ts`); lukt dat niet, pas het level aan tot het haalbaar
-  is. Een level is geen unlockable in de winkel: het gaat open door het vorige uit te spelen. Noem het in het nieuwtje.
+- Springland: sinds het nieuwe Springland (25 december 2026) maakt de nacht **geen** level meer. Nieuwe werelden, levels en
+  tekeningen komen er alleen als Frederique erom vraagt (`docs/springland.md`); eerst kijken wat de kinderen ervan vinden.
 - De wereld (`docs/wereld.md`): de nacht plaatst **geen** gebouw meer in De wereld (Frederique, 9 november 2026). Nieuwe spelletjes
   krijgen dus geen rij in `gebouwen` en geen tekening in `wereldPrenten.ts`; ze staan alleen in het spelmenu en de winkel. Het plan en het
   nieuwtje noemen geen wereldgebouw. Eventuele plaatsing van spelletjes in de wereld doet Frederique later zelf of via een aparte routine.
@@ -190,7 +179,7 @@ zodat niet alle verhalen van één periode op elkaar lijken. Gebruik geen besche
 - Wijzig GEEN code, schrijf alleen het plan
 - Stel in het plan een sterrenprijs voor het spelletje voor (in lijn met de bestaande prijzen)
 - Het plan bevat: titel, volledige verhaaltekst, de kleurplaat van de nacht, spelregels,
-  benodigde schermen/componenten en acceptatiecriteria, en het nieuwe level voor Springland
+  benodigde schermen/componenten en acceptatiecriteria
 
 ## Regels voor de bouwfase
 - Werk op `main` en push naar `main` zodra lint, tests en build groen zijn
@@ -256,7 +245,7 @@ en elke nacht worden de schermen een beetje mooier. Loopt na de nachtelijke bouw
   = schermhoogte / ±600 px), maar kies zelf wat het beste werkt (ook clamp()/dvh-maten of een eigen query
   `(max-height: 500px) and (orientation: landscape)` die dezelfde tabletopmaak met kleinere maten oplegt).
   Let op: tikvlakken niet onder ±44 px, canvas-spelletjes en Bladzijden moeten correct meten.
-- Bewust scrollend (meldingen mogen blijven): de landkaart van Springland (`.spring-kaart`, slepen) en de chatgeschiedenis.
+- Bewust scrollend (meldingen mogen blijven): de chatgeschiedenis.
 
 ## Playwright-tests (`npm run test:e2e`, elke nacht)
 - Opgezet 26-27 oktober 2026 op vraag van Frederique. `playwright.config.ts` start de vite-demo zelf; tests in `e2e/`.

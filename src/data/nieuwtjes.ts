@@ -19,6 +19,13 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.195',
+    datum: '2026-12-25',
+    titel: 'Een heel nieuw Springland: Knutselland',
+    tekst: 'Springland is volledig opnieuw gemaakt. Je speelt nu met een speelgoedrobotje in Knutselland, een wereld van vilt, wol en karton: een getekende landkaart, vier levels en eindbaas Krokoniet, de nietmachine-krokodil. Wie Het lappenbos uitspeelt, krijgt een kracht: de zweefsjaal. Hou de springknop ingedrukt tijdens het vallen en je zweeft. Wie nog niet leest, speelt met Vanzelf lopen: het robotje loopt en stopt zelf, een tik is springen. Wie Springland al kocht, heeft het gewoon nog. Zelf proberen kan op je gsm bij Springland spelen.',
+    open: 'De oude levels en hun voortgang zijn weg: iedereen begint opnieuw in Knutselland. Meer werelden komen er als de kinderen het leuk vinden.',
+  },
+  {
     versie: '0.194',
     datum: '2026-12-25',
     titel: 'Middernachtlampjes: lampjes die opflitsen',
