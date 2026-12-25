@@ -1,0 +1,11 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; min-height: 100dvh; margin: 0; overflow: hidden; background: #2A1850; overscroll-behavior: none; }
+main { position: absolute; inset: 0; }
+/* Kiezen wie er speelt kan alleen op het startscherm. */
+.proef-wie { position: absolute; z-index: 20; top: 12px; right: 12px; display: none; gap: 4px; padding: 4px; border-radius: 28px; background: #FFF6E2; box-shadow: 0 4px 0 #8A5530; }
+#root:has(.trein-start) .proef-wie { display: flex; }
+.proef-wie button { min-height: 48px; padding: 0 16px; border: 0; border-radius: 24px; background: none; color: #4A2B1A; font: 800 17px Nunito, sans-serif; cursor: pointer; }
+.proef-wie button[aria-pressed='true'] { background: #D8392F; color: #fff; }
+.proef-wie button:focus-visible { outline: 4px solid #2F78DC; }
+@media (orientation: landscape) and (max-height: 520px) { .proef-wie { flex-direction: column; top: 8px; right: 8px; border-radius: 22px; } .proef-wie button { min-height: 44px; padding: 0 10px; font-size: 14px; } .trein-kaart { left: 46% !important; width: 82% !important; } }
+@media (orientation: portrait) { .proef-wie { left: 50%; right: auto; translate: -50% 0; } }

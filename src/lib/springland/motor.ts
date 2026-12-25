@@ -22,6 +22,8 @@ export interface MotorOpties {
   opKlaar?: () => void
   /** Geen deeltjes (voor de testrobot). */
   stil?: boolean
+  /** Wind van voren, ook bij stilstaan (Treinrennen): de sjaal waait altijd naar achteren. */
+  tegenwind?: number
 }
 interface Lijf { x: number; y: number; w: number; h: number }
 interface Plaat { soort: 'heen' | 'val'; x0: number; y0: number; dx: number; dy: number; per: number; fase: number; w: number; x: number; y: number; t: number; vy: number; valt: boolean; in: number }
@@ -673,7 +675,7 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
     // sjaal: elk stukje draait rustig mee met het stukje ervoor en met de wind, zodat hij traag en vloeiend golft
     const a = lijfNaarWereld(-85, -318), S = h.sjaal, L = 3.8
     h.golf += dt * (1.7 + 3.1 * r)                    // de golf telt zelf door, dus geen schok als het tempo verandert
-    const wind = Math.atan2(125 - h.vy * .45, -h.facing * 75 - h.vx * .72)
+    const wind = Math.atan2(125 - h.vy * .45, -h.facing * 75 - h.vx * .72 - (opt.tegenwind ?? 0))
     S[0].x = a.x; S[0].y = a.y; S[0].a = wind
     for (let i = 1; i < S.length; i++) {
       const p = S[i], q = S[i - 1], k = i / S.length
