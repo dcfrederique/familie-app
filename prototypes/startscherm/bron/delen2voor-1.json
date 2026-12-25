@@ -1,0 +1,20 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original character art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe first reference shows a blocky wooden toy man in strict front view (heads, tops, torso, arm, legs, shoes). The second reference shows extra parts for him in side view. Paint a sheet with extra parts in STRICT SYMMETRICAL FRONT VIEW, fitting exactly on the front view parts of the first reference, same scale, outline and style. Transparent background, wide empty space between the pieces (nothing touches or overlaps), a neat grid of three rows of four:\nRow 1: 1) hip block with both straight legs as one piece in short jeans-blue trousers, bare yellow legs below; 2) both straight bare yellow legs as one piece with a short flared jeans-blue skirt on top; 3) only the bib and straps of jeans-blue dungarees, as an overlay for the torso block; 4) round red glasses with clear empty lenses.\nRow 2: 5) a pair of chunky red rubber boots side by side; 6) a pair of bare blocky yellow feet side by side; 7) a wide red cape as seen behind the figure, with its collar at the top; 8) a magic wand with a silver star, upright.\nRow 3, loose objects to hold in the hand: 9) a classic white football with dark patches; 10) a small brown teddy bear; 11) a pair of toy binoculars; 12) a red toy torch, upright. No labels, no text.",
+  "verbruik": {
+    "input_tokens": 3338,
+    "input_tokens_details": {
+      "image_tokens": 2904,
+      "text_tokens": 434
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 5561
+  },
+  "gemaakt": "2026-12-25T11:14:30.993Z",
+  "batch": true
+}

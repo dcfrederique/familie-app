@@ -1,0 +1,20 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original character art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe first reference shows twelve tops of a blocky wooden toy man in three-quarter view. The third row of the second reference shows how his tops look in strict front view. Repaint the TWELVE tops of the first reference in the same order and grid of three rows of four, in STRICT SYMMETRICAL FRONT VIEW with exactly the same torso block shape and size as the tops in the second reference, narrow at the shoulders and wider at the bottom, without arms, sleeves, neck or skin. Same designs and colours. Transparent background, wide empty space between the pieces (nothing touches or overlaps). Except for the number 8: no text, letters or numbers.",
+  "verbruik": {
+    "input_tokens": 3170,
+    "input_tokens_details": {
+      "image_tokens": 2904,
+      "text_tokens": 266
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 5393
+  },
+  "gemaakt": "2026-12-25T11:14:30.978Z",
+  "batch": true
+}
