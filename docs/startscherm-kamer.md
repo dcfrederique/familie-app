@@ -22,14 +22,18 @@ een overzicht van wat er te doen is, en het eigen figuurtje verdween. Tweede ron
 
 ## Het figuurtje
 
-- Geschilderd **schuin van opzij**, zodat één set onderdelen en kleren dient voor de kamers én voor Springland (vraag van Frederique).
-- Bladen: `bron/schuin.webp` (3 hoofden, haar, romp, heup, bovenarm met mouw, onderarm, dij, scheen, schoen) en
-  `bron/schuinkleren.webp` (4 pruiken, 4 hoofddeksels, 4 truien), allebei 2048 × 1536.
-- Uitsnedes, draaipunten en schaal staan in `POP`, de plek van elk kledingstuk in `KLEREN` (`prototypes/startscherm/kamer.js`).
+- Een geschilderd **blokjesmannetje**, zoals het figuurtje dat de kinderen nu al hebben (Frederique, 25 december 2026: een ronde pop was niet
+  herkenbaar en losse hoeden zaten slecht). Eigen ontwerp: geen noppen, geen cilinderhoofd, geen klauwhanden.
+- **Hoofd met haar of hoed is één stuk**, zonder gezicht; het gezicht (gewoon, blij, slaap) ligt er als aparte laag op. Zo past elke hoed altijd.
+- Twee aanzichten: **schuin** voor lopen, wijzen en Springland (`bron/blok.webp` onderdelen, `bron/blokhoofden.webp` 8 hoofden en 4 truien) en
+  **recht van voren** voor het omkleden in de eigen kamer (`bron/blokvoor.webp`, zelfde volgorde, plus lijf, arm, benen en schoenen).
+- Uitsnedes, draaipunten en schaal staan in `POP`, hoofden en truien in `KLEREN` (`prototypes/startscherm/kamer.js`). De mouwen zijn wit
+  gemaakt (in `blok.webp` en `blokvoor.webp` naast de code, niet in `bron/`) en krijgen in de code de kleur van de trui.
 - De botten zijn even lang als die van het robotje in `src/lib/springland/tekenen.ts` (dij 175, scheen 152, enkel 155, heup 470,
-  bovenarm 156 bladpunten × 0,07). Het hoofd zit op -300 in plaats van -374. Verschil met het robotje: een apart heupstuk, een losse mouw die
-  in de code de kleur van de trui krijgt, en haar, hoofd en trui als lagen erop. Tikken op Springland toont een voorproefje van lopen en springen.
-- `bron/kind.webp`, `kinddelen.webp` en `kleren.webp` zijn dezelfde stukken recht van voren (voorbeeld voor de tekenaar, niet gebruikt).
+  bovenarm 156 bladpunten × 0,07). Verschil: een heupstuk, de schoen ligt boven de scheen, en het hoofd zit op -322.
+- Springen: rekken bij het afzetten, gestrekt omhoog, armen wijd omlaag, platter bij het landen, met stofwolkjes. **Dubbel springen = salto** met
+  sterretjes. In de kamers springt het figuurtje als je erop tikt; tik nog eens in de lucht voor de salto.
+- Oudere proeven (ronde pop, niet gebruikt): `bron/kind`, `kinddelen`, `kleren`, `schuin`, `schuinkleren`.
 
 ## Techniek
 
@@ -43,4 +47,4 @@ een overzicht van wat er te doen is, en het eigen figuurtje verdween. Tweede ron
 ## Tekeningen
 
 Via **Sprites maken**, map `prototypes/startscherm/bron`: `kamer,taken,trein,leren,knoppen` (ronde 1),
-`kind,prikbord,taakkamer,kinddelen,kleren,schuin,schuinkleren` (ronde 2). Het landschap, de grond, de krat en de ster komen uit Springland.
+`prikbord,taakkamer` en het figuurtje `blok,blokhoofden,blokvoor` (ronde 2). Het landschap, de grond, de krat en de ster komen uit Springland.

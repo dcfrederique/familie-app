@@ -24,9 +24,9 @@
     plant: ['Plantjes water geven', 5], fiets: ['Fiets binnenzetten', 5], afwas: ['Vaatwasser uitruimen', 5], pyjama: ['Pyjama aandoen', 5],
   }
   const KIND = {
-    luca: { naam: 'Luca', leest: true, sterren: 50, taken: ['huiswerk', 'tafel', 'boeken', 'afwas', 'fiets', 'tanden'], bord: '7 × 8', aan: { haar: 0, hoofd: 0, trui: 0 } },
-    yuna: { naam: 'Yuna', leest: true, sterren: 35, taken: ['tafel', 'huiswerk', 'plant', 'speelgoed', 'tanden'], bord: '8 + 5', aan: { haar: 3, hoofd: 0, trui: 4 } },
-    feline: { naam: 'Feline', leest: false, sterren: 20, taken: ['speelgoed', 'tafel', 'plant', 'pyjama'], bord: 'A', aan: { haar: 4, hoofd: 0, trui: 0 } },
+    luca: { naam: 'Luca', leest: true, sterren: 50, taken: ['huiswerk', 'tafel', 'boeken', 'afwas', 'fiets', 'tanden'], bord: '7 × 8', aan: { kop: 0, trui: 0 } },
+    yuna: { naam: 'Yuna', leest: true, sterren: 35, taken: ['tafel', 'huiswerk', 'plant', 'speelgoed', 'tanden'], bord: '8 + 5', aan: { kop: 1, trui: 4 } },
+    feline: { naam: 'Feline', leest: false, sterren: 20, taken: ['speelgoed', 'tafel', 'plant', 'pyjama'], bord: 'A', aan: { kop: 2, trui: 0 } },
   }
   /** Elke kamer: muur, gespiegeld of niet, het raam [x, y, schaal] en de zonnestraal. */
   const ZAAL = {
@@ -46,20 +46,35 @@
     [18.5, 0xf2b98f, 0xff9d6b, 0xff9a4e, .5, .3, 0], [20, 0x8a78ae, 0x6a5aa8, 0x8a7dff, .16, .8, .7], [22, 0x5f5a9a, 0x2f3a86, 0x7f9cff, .2, 1, 1],
   ]
   /**
-   * Het figuurtje: stuk = [x, y, breed, hoog, draaipunt x, draaipunt y, schaal] op het blad van 2048 × 1536 (bron/schuin.png).
+   * Het figuurtje is een blokjesmannetje: stuk = [blad, x, y, breed, hoog, draaipunt x, draaipunt y, schaal], in punten van 2048 × 1536 (bron/blok*.png).
    * De botten zijn even lang als die van het robotje in Springland (src/lib/springland/tekenen.ts), zodat het daar ook kan lopen.
    */
   const POP = {
-    gewoon: [81, 53, 420, 416, 322, 440, 1.06], blij: [551, 53, 419, 416, 792, 440, 1.06], slaap: [1021, 53, 420, 416, 1262, 440, 1.06],
-    romp: [212, 505, 294, 442, 360, 905, .8], heup: [1495, 581, 342, 346, 1655, 790, .66],
-    bovenarm: [679, 740, 190, 189, 775, 612, .6], mouw: [679, 545, 190, 206, 775, 612, .6], onderarm: [1111, 528, 193, 431, 1188, 590, .6],
-    dij: [252, 1010, 239, 474, 375, 1092, .56], scheen: [788, 1013, 233, 471, 922, 1090, .5], schoen: [1313, 1098, 438, 351, 1470, 1162, .54],
+    gewoon: ['blok', 670, 121, 312, 268, 823, 262, .87], blij: ['blok', 1088, 118, 332, 314, 1250, 262, .87], slaap: ['blok', 1555, 122, 340, 272, 1727, 262, .87],
+    romp: ['blok', 94, 536, 498, 438, 345, 966, .72], heup: ['blok', 1502, 564, 426, 409, 1705, 745, .6],
+    bovenarm: ['blok', 729, 536, 209, 417, 833, 600, .54], mouw: ['blok', 1113, 533, 201, 280, 1210, 595, .56], hand: ['blok', 1113, 800, 201, 189, 1210, 595, .56],
+    dij: ['blok', 186, 1025, 285, 463, 328, 1100, .55], scheen: ['blok', 813, 1025, 251, 462, 940, 1095, .5], schoen: ['blok', 1357, 1201, 454, 251, 1540, 1185, .58],
+    // recht van voren, voor de eigen kamer
+    vRomp: ['blokvoor', 109, 1209, 360, 294, 289, 1497, 1], vMouw: ['blokvoor', 706, 1190, 141, 210, 776, 1228, 1.08], vHand: ['blokvoor', 706, 1396, 141, 129, 776, 1228, 1.08],
+    vBenen: ['blokvoor', 1129, 1205, 292, 305, 1275, 1215, 1.15], vSchoenen: ['blokvoor', 1580, 1323, 380, 153, 1770, 1470, .95],
   }
-  /** De kleerkast: [blad, x, y, breed, hoog, plek links, plek boven, schaal, extra]; de plek telt in bladpunten van het gewone hoofd of de romp. */
+  /** De kleerkast. Hoofd met haar of hoed is één stuk [x, y, breed, hoog, nek x, nek y], schuin en van voren; een trui [x, y, breed, hoog] schuin en van voren, en de kleur van de mouwen. */
   const KLEREN = {
-    haar: [['schuin', 1496, 13, 522, 441, 28, 2, .97], ['schuinkleren', 61, 27, 439, 410, 52, 0, 1.1], ['schuinkleren', 568, 26, 445, 399, 62, 0, 1.06], ['schuinkleren', 1050, 43, 440, 427, 48, 15, 1.1], ['schuinkleren', 1557, 45, 427, 402, 22, -42, 1.2]],
-    hoofd: [null, ['schuinkleren', 69, 577, 426, 327, 75, -20, 1.06], ['schuinkleren', 548, 480, 424, 515, 42, -238, 1.27, { kaal: true }], ['schuinkleren', 1052, 574, 410, 331, 95, -125, .92], ['schuinkleren', 1576, 477, 386, 485, 58, -262, 1.4, { kaal: true }]],
-    trui: [null, ['schuinkleren', 97, 1027, 361, 454, 195, 545, .89, { mouw: 0xf08022 }], ['schuinkleren', 592, 1035, 358, 439, 196, 552, .9, { mouw: 0x3a66c4 }], ['schuinkleren', 1106, 1049, 344, 425, 202, 566, .9, { mouw: 0x3f9a4a }], ['schuinkleren', 1589, 1034, 371, 447, 192, 545, .89, { mouw: 0xd03a3a }]],
+    kop: [
+      { naam: 'Kort', schuin: [73, 22, 402, 457, 282, 471], voor: [130, 15, 333, 362, 296, 369] },
+      { naam: 'Lang', schuin: [559, 35, 426, 442, 793, 469], voor: [592, 27, 360, 349, 774, 369] },
+      { naam: 'Knotjes', schuin: [1069, 34, 419, 443, 1286, 470], voor: [1095, 20, 357, 357, 1274, 370] },
+      { naam: 'Krullen', schuin: [1570, 19, 413, 459, 1789, 470], voor: [1593, 14, 355, 363, 1768, 369] },
+      { naam: 'Pet', schuin: [65, 518, 421, 460, 282, 970], voor: [120, 392, 351, 382, 296, 767] },
+      { naam: 'Dino', schuin: [560, 496, 437, 483, 800, 970], voor: [592, 391, 363, 388, 775, 766] },
+      { naam: 'Kroon', schuin: [1060, 506, 421, 473, 1283, 971], voor: [1092, 391, 370, 383, 1275, 767] },
+      { naam: 'Racehelm', schuin: [1579, 539, 405, 440, 1792, 971], voor: [1578, 407, 379, 367, 1767, 767] },
+    ],
+    trui: [
+      { naam: 'T-shirt', mouw: 0x2f6df0 },
+      { naam: 'Dino', schuin: [64, 1052, 416, 447], voor: [110, 799, 358, 355], mouw: 0xf58a24 }, { naam: 'Racejas', schuin: [570, 1053, 416, 445], voor: [596, 798, 357, 354], mouw: 0x3560c8 },
+      { naam: 'Voetbal', schuin: [1069, 1058, 412, 440], voor: [1089, 801, 372, 353], mouw: 0x3f9a44 }, { naam: 'Ster', schuin: [1569, 1052, 420, 448], voor: [1580, 798, 376, 356], mouw: 0xd23c34 },
+    ],
   }
 
   // ---------- hulpjes ----------
@@ -111,7 +126,7 @@
   const app = new Application()
   await app.init({ background: 0x3a1f14, antialias: false, resolution: 1, autoDensity: true, preference: 'webgl', powerPreference: 'high-performance', width: innerWidth, height: innerHeight })
   $('doek').appendChild(app.canvas)
-  const bladen = ['taakkamer', 'kamer', 'prikbord', 'schuin', 'schuinkleren', 'mouw', 'buiten', 'taken', 'trein', 'leren', 'knoppen', 'maan', 'ster', 'grond', 'krat', 'struik'], T = {}
+  const bladen = ['taakkamer', 'kamer', 'prikbord', 'blok', 'blokhoofden', 'blokvoor', 'buiten', 'taken', 'trein', 'leren', 'knoppen', 'maan', 'ster', 'grond', 'krat', 'struik'], T = {}
   let geladen = 0
   const letters = document.fonts.load("800 30px 'Baloo 2'").catch(() => {})
   await Promise.all(bladen.map(async (n) => {
@@ -159,24 +174,35 @@
   const straal = new Sprite(T.straal); straal.blendMode = 'add'; lucht.addChild(straal)
   const stofjes = Array.from({ length: 24 }, () => { const s = licht(0xffe9b0, kans(2.5, 5)); s.position.set(kans(250, 1350), kans(180, 820)); s.v = kans(4, 12); s.fase = kans(0, 6); lucht.addChild(s); return s })
 
-  // ---------- het figuurtje: knipfiguur op een skelet ----------
+  // ---------- het figuurtje: blokjesmannetje op een skelet ----------
+  const BLAD = 5 / 8, uitsneden = new Map()
+  /** Stuk van een blad, in punten van het grote blad. */
+  const uitsnede = (blad, x, y, w, h) => { const k = blad + x + ',' + y + ',' + h; if (!uitsneden.has(k)) uitsneden.set(k, new Texture({ source: T[blad].source, frame: new Rectangle(x * BLAD, y * BLAD, w * BLAD, h * BLAD) })); return uitsneden.get(k) }
   function maakPop() {
-    const W = .07, B = .5, px = (v) => v * W, DIJ = 175 * W, SCHEEN = 152 * W, ENKEL = 155 * W, HEUP = 470 * W, BOVENARM = 156 * W
-    const deel = (n, ver) => { const [x, y, w, h, ax, ay, s] = POP[n], los = n === 'mouw', p = new Sprite(los ? T.mouw : new Texture({ source: T.schuin.source, frame: new Rectangle(x * B, y * B, w * B, h * B) })); p.anchor.set((ax - x) / w, (ay - y) / h); p.scale.set(s * W / (los ? 1 : B)); p.ver = ver; if (ver) p.tint = 0xb09ab4; return p }
-    const hang = (x, y, ...k) => { const c = new Container(); c.position.set(x, y); c.addChild(...k); return c }
-    const c = new Container(), fig = new Container(), sch = schaduw(66, .55)
+    const W = .07, px = (v) => v * W, DIJ = 175 * W, SCHEEN = 152 * W, ENKEL = 155 * W, HEUP = 470 * W, BOVENARM = 156 * W, VER = 0xb09ab4
+    const leg = (s, blad, x, y, w, h, ax, ay, z) => { s.texture = uitsnede(blad, x, y, w, h); s.anchor.set((ax - x) / w, (ay - y) / h); s.scale.set(z * W / BLAD) }
+    const deel = (n, ver) => { const p = new Sprite(); leg(p, ...POP[n]); if (ver) p.tint = VER; return p }
+    const hang = (x, y, ...k) => { const c = new Container(); c.position.set(px(x), px(y)); c.addChild(...k); return c }
+    const c = new Container(), tol = new Container(), fig = new Container(), voor = new Container(), sch = schaduw(74, .55)
+    // schuin van opzij: lopen, wijzen, springen
     const been = (ver) => ({ schoen: hang(0, 0, deel('schoen', ver)), scheen: hang(0, 0, deel('scheen', ver)), dij: hang(0, 0, deel('dij', ver)) })
-    const arm = (x, y, ver) => { const onder = hang(0, BOVENARM, deel('onderarm', ver)), mouw = deel('mouw', ver), a = hang(x, y, onder, deel('bovenarm', ver), mouw); a.onder = onder; a.mouw = mouw; return a }
-    const bV = been(true), bA = been(false), armA = arm(px(66), px(-212), true), armV = arm(px(-58), px(-215), false)
-    const gez = { gewoon: deel('gewoon'), blij: deel('blij'), slaap: deel('slaap') }, haar = new Sprite(), hoofd = new Sprite(), trui = new Sprite()
-    const kop = hang(0, px(-300), gez.gewoon, gez.blij, gez.slaap, haar, hoofd), lijf1 = hang(0, 0, armA), lijf2 = hang(0, 0, deel('heup'), deel('romp'), trui), lijf3 = hang(0, 0, kop, armV)
-    fig.addChild(lijf1, bV.schoen, bV.scheen, bV.dij, bA.schoen, bA.scheen, bA.dij, lijf2, lijf3); c.addChild(sch, fig)
-    const r = { c, x: 800, y: 790, schaal: 3.3, kijk: 1, loopt: 0, lucht: false, stand: 'rust', tot: 0, hoog: 0, z: 0, P: { vx: 2, vy: 0, ax: -2, ay: 0, vt: 0, at: 0, aF: 0, eF: .3, aB: 0, eB: .3, lean: 0, kop: 0, zak: 0 }, draai: 1, plof: 0, blij: 0 }
-    /** Trek kleren aan: haar, hoofd en trui zijn nummers uit de kleerkast. */
+    const arm = (x, y, ver) => { const m1 = deel('mouw', ver), m2 = deel('bovenarm', ver), onder = hang(0, 156, m1, deel('hand', ver)), a = hang(x, y, onder, m2); a.onder = onder; a.mouwen = [m1, m2]; a.ver = ver; return a }
+    const gezicht = () => ({ gewoon: deel('gewoon'), blij: deel('blij'), slaap: deel('slaap') })
+    const bV = been(true), bA = been(false), armA = arm(104, -240, true), armV = arm(-118, -240, false), hoofd = new Sprite(), romp = new Sprite(), gez = gezicht()
+    const smoel = hang(40, -196, gez.gewoon, gez.blij, gez.slaap), kop = hang(6, -322, hoofd, smoel), lijf1 = hang(0, 0, armA), lijf2 = hang(0, 0, deel('heup')), lijf3 = hang(0, 0, kop, romp, armV)
+    fig.addChild(lijf1, bV.dij, bV.scheen, bV.schoen, bA.dij, bA.scheen, bA.schoen, lijf2, lijf3)
+    // recht van voren: omkleden
+    const vArm = (k) => { const m = deel('vMouw'), a = hang(132 * k, -262, m, deel('vHand')); a.mouwen = [m]; return a }
+    const vL = vArm(-1), vR = vArm(1), vHoofd = new Sprite(), vRomp = new Sprite(), vGez = gezicht(), vSmoel = hang(0, -178, vGez.gewoon, vGez.blij, vGez.slaap), vKop = hang(0, -288, vHoofd, vSmoel); vSmoel.scale.set(.86)
+    const vLijf = hang(0, -470, vL, vR, vKop, vRomp); voor.addChild(hang(0, -470, deel('vBenen')), hang(0, 0, deel('vSchoenen')), vLijf); voor.visible = false
+    const MIDDEN = px(-520); tol.addChild(fig, voor); tol.pivot.y = MIDDEN; c.addChild(sch, tol)
+    const r = { c, x: 800, y: 790, schaal: 3.3, kijk: 1, loopt: 0, voor: false, lucht: '', sprong: 0, vy: 0, stand: 'rust', tot: 0, hoog: 0, z: 0, P: { vx: 2, vy: 0, ax: -2, ay: 0, vt: 0, at: 0, aF: 0, eF: .3, aB: 0, eB: .3, lean: 0, kop: 0, zak: 0 }, V: { l: .1, r: .1, k: 0, y: 0 }, draai: 1, plof: 0, blij: 0, salto: 0, rek: 0, juichTot: 0 }
+    /** Trek kleren aan: nummers uit de kleerkast. */
     r.kleed = (aan) => {
-      const zet = (s, k, bij) => { s.visible = !!k; if (!k) return; const [, , , , , x, y, z] = k, q = POP[bij]; s.texture = kledij(k); s.position.set((x - q[4]) * q[6] * W, (y - q[5]) * q[6] * W); s.scale.set(z * q[6] * W / B) }
-      const h = KLEREN.hoofd[aan.hoofd], t = KLEREN.trui[aan.trui], m = t?.[8]?.mouw || 0xb4b2b4; zet(hoofd, h, 'gewoon'); zet(haar, h?.[8]?.kaal ? null : KLEREN.haar[aan.haar], 'gewoon'); zet(trui, t, 'romp')
-      armV.mouw.tint = m; armA.mouw.tint = kleurMix(m, 0x5a4468, .35)
+      const h = KLEREN.kop[aan.kop], t = KLEREN.trui[aan.trui], blauw = !t.schuin
+      leg(hoofd, 'blokhoofden', ...h.schuin, 1.26); leg(vHoofd, 'blokvoor', ...h.voor, 1.68)
+      if (blauw) { leg(romp, ...POP.romp); leg(vRomp, ...POP.vRomp) } else { const [x, y, w, hh] = t.schuin, [a, b, d, e] = t.voor; leg(romp, 'blokhoofden', x, y, w, hh, x + w / 2, y + hh - 6, .86); leg(vRomp, 'blokvoor', a, b, d, e, a + d / 2, b + e - 6, 1) }
+      for (const a of [armA, armV, vL, vR]) for (const m of a.mouwen) m.tint = a.ver ? kleurMix(t.mouw, 0x4a3458, .35) : t.mouw
     }
     const poot = (b, hx, hy, x, y, t) => {
       let dx = x - hx, dy = -(ENKEL + y) - hy, d = Math.hypot(dx, dy); const m = DIJ + SCHEEN - .05
@@ -184,37 +210,50 @@
       const kn = Math.acos(klem((DIJ * DIJ + d * d - SCHEEN * SCHEEN) / (2 * DIJ * d), -1, 1)), a1 = Math.atan2(-dx, dy) - kn, kx = hx - Math.sin(a1) * DIJ, ky = hy + Math.cos(a1) * DIJ
       b.schoen.position.set(hx + dx, hy + dy); b.schoen.rotation = t; b.scheen.position.set(kx, ky); b.scheen.rotation = Math.atan2(-(hx + dx - kx), hy + dy - ky); b.dij.position.set(hx, hy); b.dij.rotation = a1
     }
+    /** Een sprong; in de lucht nog een keer = salto. Geeft 0 (kan niet), 1 of 2 terug. */
+    r.spring = () => { if (r.sprong >= 2) return 0; r.sprong++; r.rek = 1; if (r.sprong === 2) { r.salto = .0001 } return r.sprong }
+    r.land = () => { r.sprong = 0; r.salto = 0; r.lucht = ''; r.plof = .8; r.rek = 0 }
+    /** Springen op de plaats, in de kamers. */
+    r.hup = () => { if (r.zelf === undefined && r.hoog > 3 && !r.sprong) return 0; const n = r.spring(); if (n) { r.zelf = true; r.vy = n === 2 ? 150 : 165 } return n }
     r.stap = (dt, t) => {
+      if (r.zelf) { r.vy -= 460 * dt; r.hoog += r.vy * dt; r.lucht = r.vy > 0 ? 'op' : 'neer'; if (r.hoog <= 0) { r.hoog = 0; r.zelf = undefined; r.land(); klank.plof(); r.opGrond?.() } }
       const d = { vx: 4, vy: 0, vt: 0, ax: -4, ay: 0, at: 0, aF: .08 + Math.sin(t * 1.3) * .04, eF: .22, aB: -.05 - Math.sin(t * 1.3) * .04, eB: .22, lean: Math.sin(t * .9) * .012, kop: Math.sin(t * 1.25) * .035, zak: .9 + Math.sin(t * 2.2) * .5 }
-      let snel = 12, gezicht = 'gewoon'
+      const v = { l: .12 + Math.sin(t * 1.6) * .03, r: .12 + Math.sin(t * 1.6 + .5) * .03, k: Math.sin(t * 1.25) * .035, y: Math.sin(t * 2.2) * .5 }
+      let snel = 12, smoelen = 'gewoon'
       if (r.tot && t > r.tot) { r.stand = 'rust'; r.tot = 0 }
-      if (r.lucht) { Object.assign(d, { vx: 9, vy: 9, vt: .15, ax: -8, ay: 4, at: .5, aF: 1.5, eF: .7, aB: -1.3, eB: -.4, lean: .1, kop: -.08, zak: 0 }); snel = 20; gezicht = 'blij' }
-      else if (r.loopt) {
+      if (r.salto) { r.salto = Math.min(1, r.salto + dt / .46); Object.assign(d, { vx: 7, vy: 15, vt: .3, ax: -2, ay: 13, at: .3, aF: .9, eF: 1.3, aB: .6, eB: 1.3, lean: .22, kop: .12, zak: 0 }); v.l = v.r = .5; snel = 26; smoelen = 'blij' }
+      if (r.lucht && (!r.salto || r.salto >= 1)) {
+        // omhoog: gestrekt met een knie op; omlaag: armen wijd en voeten zoeken de grond
+        Object.assign(d, r.lucht === 'op' ? { vx: 11, vy: 13, vt: -.1, ax: -10, ay: 1, at: .75, aF: 1.85, eF: .3, aB: -.9, eB: .2, lean: .08, kop: -.08, zak: 0 } : { vx: 9, vy: 3, vt: -.25, ax: -9, ay: 6, at: .1, aF: 1.55, eF: .2, aB: -1.5, eB: .1, lean: -.03, kop: .06, zak: 0 }); v.l = v.r = r.lucht === 'op' ? 2.6 : 1.7; snel = 18; smoelen = 'blij'
+      } else if (r.lucht) { /* salto */ } else if (r.loopt) {
         r.z += dt * 10.5; const s = Math.sin(r.z), k = Math.cos(r.z)
-        Object.assign(d, { vx: k * 13, vy: Math.max(0, -s) * 9, vt: -s * .3, ax: -k * 13, ay: Math.max(0, s) * 9, at: s * .3, aF: -k * .9, eF: .9, aB: k * .9, eB: .9, lean: .11, kop: Math.sin(r.z * 2) * .03, zak: 1.5 + Math.abs(k) * 1.6 }); snel = 26; gezicht = 'blij'
-      } else if (r.stand === 'zwaai') { d.aF = 1.5 + Math.sin(t * 12) * .06; d.eF = .75 + Math.sin(t * 12) * .4; d.kop = -.07; d.lean = -.04; gezicht = 'blij' }
-      else if (r.stand === 'wijs') { d.aF = 1.75 + Math.sin(t * 5) * .06; d.eF = .1; d.kop = -.05; d.lean = .05; gezicht = 'blij' }
-      else if (r.stand === 'juich') { const q = Math.sin(t * 9); d.aF = 1.45 + q * .15; d.eF = .75 + q * .2; d.aB = -1.75 + q * .15; d.eB = -.5; d.zak = 2 + q * 2; d.kop = -.1; gezicht = 'blij'; r.hoog = Math.max(0, Math.sin(t * 6.5)) * 11 }
-      if (r.stand !== 'juich' && !r.lucht) r.hoog *= Math.exp(-dt * 12)
-      if (t < r.blij) gezicht = 'blij'
-      if (gezicht === 'gewoon' && t % 3.7 < .13) gezicht = 'slaap'
-      const P = r.P, z = 1 - Math.exp(-dt * snel); for (const k in d) P[k] += (d[k] - P[k]) * z
-      for (const g in gez) gez[g].visible = g === gezicht
-      const hy = -HEUP + P.zak
-      poot(bV, px(44), hy, P.ax, P.ay, P.at); poot(bA, px(-24), hy, P.vx, P.vy, P.vt)
-      for (const l of [lijf1, lijf2, lijf3]) { l.position.y = hy; l.rotation = P.lean }
-      armA.rotation = -P.aB; armA.onder.rotation = -P.eB; armV.rotation = -P.aF; armV.onder.rotation = -P.eF; kop.rotation = P.kop - P.lean * .45
-      r.draai += (r.kijk - r.draai) * (1 - Math.exp(-dt * 14)); const kr = Math.abs(r.draai) < .3 ? .3 * (Math.sign(r.draai) || 1) : r.draai
-      r.plof *= Math.exp(-dt * 6); const q = Math.sin(r.plof * 9) * r.plof * .16
-      fig.scale.set(kr * (1 - q), 1 + q); fig.y = -r.hoog; sch.alpha = klem(.55 - r.hoog * .012, .12, 1)
+        Object.assign(d, { vx: k * 13, vy: Math.max(0, -s) * 9, vt: -s * .3, ax: -k * 13, ay: Math.max(0, s) * 9, at: s * .3, aF: -k * .9, eF: .8, aB: k * .9, eB: .8, lean: .1, kop: Math.sin(r.z * 2) * .03, zak: 1.5 + Math.abs(k) * 1.6 }); snel = 26; smoelen = 'blij'
+      } else if (r.stand === 'zwaai') { d.aF = 1.5 + Math.sin(t * 12) * .06; d.eF = .75 + Math.sin(t * 12) * .4; d.kop = -.07; d.lean = -.04; v.r = 2.35 + Math.sin(t * 12) * .3; v.k = -.06; smoelen = 'blij' }
+      else if (r.stand === 'wijs') { d.aF = 1.75 + Math.sin(t * 5) * .06; d.eF = .1; d.kop = -.05; d.lean = .05; smoelen = 'blij' }
+      else if (r.stand === 'juich') { const q = Math.sin(t * 9); d.aF = 1.45 + q * .15; d.eF = .75 + q * .2; d.aB = -1.75 + q * .15; d.eB = -.5; d.zak = 2 + q * 2; d.kop = -.1; v.l = v.r = 2.5 + q * .2; smoelen = 'blij'; if (!r.zelf) r.hoog = Math.max(0, Math.sin(t * 6.5)) * 11 }
+      if (r.stand !== 'juich' && !r.lucht && !r.zelf) r.hoog *= Math.exp(-dt * 12)
+      if (t < r.blij) smoelen = 'blij'
+      if (smoelen === 'gewoon' && t % 3.7 < .13) smoelen = 'slaap'
+      const P = r.P, z = 1 - Math.exp(-dt * snel); for (const k in d) P[k] += (d[k] - P[k]) * z; for (const k in v) r.V[k] += (v[k] - r.V[k]) * z
+      fig.visible = !r.voor; voor.visible = r.voor
+      for (const g in gez) { gez[g].visible = g === smoelen; vGez[g].visible = g === smoelen }
+      if (r.voor) { vL.rotation = r.V.l; vR.rotation = -r.V.r; vKop.rotation = r.V.k; vLijf.y = px(-470) + r.V.y } else {
+        const hy = -HEUP + P.zak
+        poot(bV, px(50), hy, P.ax, P.ay, P.at); poot(bA, px(-34), hy, P.vx, P.vy, P.vt)
+        for (const l of [lijf1, lijf2, lijf3]) { l.position.y = hy; l.rotation = P.lean }
+        armA.rotation = -P.aB; armA.onder.rotation = -P.eB; armV.rotation = -P.aF; armV.onder.rotation = -P.eF; kop.rotation = P.kop - P.lean * .45
+      }
+      r.draai += (r.kijk - r.draai) * (1 - Math.exp(-dt * 14)); const kr = r.voor ? 1 : Math.abs(r.draai) < .3 ? .3 * (Math.sign(r.draai) || 1) : r.draai
+      // rekken bij het afzetten, platter bij het landen
+      r.plof *= Math.exp(-dt * 6); r.rek *= Math.exp(-dt * 7); const q = Math.sin(r.plof * 9) * r.plof * .16, rk = Math.sin(Math.min(1, r.rek) * Math.PI) * .13
+      tol.scale.set(kr * (1 - q - rk * .6), 1 + q + rk); tol.rotation = r.salto && r.salto < 1 ? inuit(r.salto) * Math.PI * 2 * (kr < 0 ? -1 : 1) : 0; tol.y = MIDDEN * (1 + q + rk) - r.hoog
+      sch.alpha = klem(.55 - r.hoog * .008, .1, 1); sch.width = 74 * (1 - klem(r.hoog / 160, 0, .5))
       c.position.set(r.x, r.y); c.scale.set(r.schaal); c.zIndex = r.y
     }
     r.loopNaar = async (x, duurMax = 1.3) => { const af = Math.abs(x - r.x); if (af < 6) return; r.kijk = Math.sign(x - r.x); r.loopt++; await loop(r, { x }, klem(af / 460, .25, duurMax), (t) => t < .5 ? mix(t, 2 * t * t, .5) : mix(t, 1 - 2 * (1 - t) ** 2, .5)); r.loopt-- }
     r.doe = (stand, s = 1.6) => { r.stand = stand; r.tot = tijd + s }
     return r
   }
-  const kledijen = new Map()
-  const kledij = (k) => { if (!kledijen.has(k)) kledijen.set(k, new Texture({ source: T[k[0]].source, frame: new Rectangle(k[1] / 2, k[2] / 2, k[3] / 2, k[4] / 2) })); return kledijen.get(k) }
 
   // ---------- toestand ----------
   const L = { k: 1, W: 1440, H: 850, links: 80, rechts: 1520, boven: 30, onder: 880, spoor: 850, ww: 140, t: 1 }
@@ -351,14 +390,14 @@
 
   /** De kleerkast in de eigen kamer: drie planken op het bord, alles in één oogopslag. */
   const kast = new Container(), kastVlak = rek('prikbord', 96, .62), kastje = []; kast.addChild(kastVlak); achter.addChild(kast)
-  for (const soort of ['haar', 'hoofd', 'trui']) KLEREN[soort].forEach((k, i) => {
-    const c = new Container(), blad = rek('blaadje', 90, .3), s = k ? new Sprite(kledij(k)) : soort === 'trui' ? new Sprite(new Texture({ source: T.schuin.source, frame: new Rectangle(106, 252, 147, 221) })) : new Graphics().moveTo(-26, -26).lineTo(26, 26).moveTo(26, -26).lineTo(-26, 26).stroke({ width: 13, color: 0xc7a988, cap: 'round' }), aan = prent('vink', 40, .5, .5); s.anchor?.set(.5); c.addChild(blad, s, aan); kast.addChild(c)
-    const q = { c, blad, s, aan, soort, i, sprong: 0 }; kastje.push(q); opTik(c, () => { if (bezig) return; kind.aan[soort] = i; pop.kleed(kind.aan); toonAan(); klank.hop(); klank.ster(i); q.sprong = 1; pop.plof = 1; pop.blij = tijd + 1.4; const p = scherm(pop.x, pop.y - 200 * L.k); vonk(p.x, p.y, 10, .9) })
+  for (const soort of ['kop', 'trui']) KLEREN[soort].forEach((k, i) => {
+    const c = new Container(), blad = rek('blaadje', 90, .3), s = new Sprite(uitsnede(k.voor ? 'blokvoor' : POP.vRomp[0], ...(k.voor || POP.vRomp.slice(1)).slice(0, 4))), aan = prent('vink', 40, .5, .5); s.anchor.set(.5); if (!k.voor) s.y = 6; c.addChild(blad, s, aan); kast.addChild(c)
+    const q = { c, blad, s, aan, soort, i, sprong: 0 }; kastje.push(q); opTik(c, () => { if (bezig) return; kind.aan[soort] = i; pop.kleed(kind.aan); toonAan(); klank.ster(i); q.sprong = 1; pop.blij = tijd + 1.4; if (!pop.sprong) tikSprong(); const p = scherm(pop.x, pop.y - 200 * L.k); vonk(p.x, p.y, 10, .9) })
   })
   const toonAan = () => { for (const q of kastje) { const a = kind.aan[q.soort] === q.i; q.aan.visible = a; q.blad.tint = a ? 0xffe6a6 : 0xffffff } }
   function plaatsKast() {
-    const b = L.kast, rnd = 44 * L.k, g = 12 * L.k, w = (b.w - 2 * rnd - 4 * g) / 5, h = (b.h - 2 * rnd - 2 * g) / 3; kastVlak.scale.set(.62 * L.k); kastVlak.zet(b.x, b.y, b.w, b.h)
-    for (const q of kastje) { const r = ['haar', 'hoofd', 'trui'].indexOf(q.soort); q.c.position.set(b.x + rnd + w / 2 + q.i * (w + g), b.y + rnd + h / 2 + r * (h + g)); q.blad.zet(-w / 2, -h / 2, w, h); q.basis = q.s instanceof Sprite ? Math.min(w * .84 / q.s.texture.width, h * .84 / q.s.texture.height) : L.k; q.aan.scale.set(38 * L.k / T.vink.height); q.aan.position.set(w / 2 - 14 * L.k, h / 2 - 14 * L.k) }
+    const b = L.kast, rnd = 44 * L.k, g = 12 * L.k, h = (b.h - 2 * rnd - 2 * g) / 3; kastVlak.scale.set(.62 * L.k); kastVlak.zet(b.x, b.y, b.w, b.h)
+    for (const q of kastje) { const r = q.soort === 'trui' ? 2 : q.i >> 2, kol = r === 2 ? 5 : 4, i = r === 2 ? q.i : q.i % 4, w = (b.w - 2 * rnd - (kol - 1) * g) / kol; q.c.position.set(b.x + rnd + w / 2 + i * (w + g), b.y + rnd + h / 2 + r * (h + g)); q.blad.zet(-w / 2, -h / 2, w, h); q.basis = Math.min(w * .84 / q.s.texture.width, h * .86 / q.s.texture.height); q.aan.scale.set(38 * L.k / T.vink.height); q.aan.position.set(w / 2 - 14 * L.k, h / 2 - 14 * L.k) }
     toonAan()
   }
 
@@ -372,7 +411,7 @@
     for (const s of stoom) s.visible = false
     for (const n in dingen) dingen[n].visible = dingen[n].zaal === z
     hudRechts.visible = true; terug.visible = !t; terugT.text = String(tellen()); terugK.visible = tellen() > 0; ballon.alpha = 0; peertjes()
-    const p = L.pop[z]; Object.assign(pop, { x: p[0], y: p[1], schaal: p[2], kijk: p[3], draai: p[3] })
+    const p = L.pop[z]; Object.assign(pop, { x: p[0], y: p[1], schaal: p[2], kijk: p[3], draai: p[3], voor: z === 'eigen', hoog: 0, zelf: undefined }); pop.land(); pop.plof = 0
   }
   async function gaNaar(z) {
     if (bezig || zaal === z) return
@@ -380,10 +419,12 @@
     if (d?.visible) { d.sprong = 1; const q = { x: d.x, y: d.y - 150, z: 1.7 }; loop(cam, RUSTIG ? {} : q, .5, (t) => t * t); await loop(iris, { a: 1 }, .34, inuit, .14) } else await loop(iris, { a: 1 }, .28)
     if (r !== ronde) return
     richtIn(z); Object.assign(cam, thuisplek(), RUSTIG ? {} : { z: 1.12 }); loop(cam, thuisplek(), .7, uit)
-    const doel = L.pop[z], van = doel[3] > 0 ? L.links - 120 : L.rechts + 120; pop.x = van; pop.loopNaar(doel[0], .8).then(() => { if (r !== ronde) return; pop.kijk = doel[3]; pop.doe(z === 'taken' ? 'wijs' : 'zwaai', 1.6); if (z === 'eigen') ballonTekst(kind.leest ? 'Wat trek ik aan?' : '', 2.6); if (z === 'leren') ballonTekst(kind.leest ? 'Wat leren we vandaag?' : '', 2.6); if (z === 'spelen') ballonTekst(kind.leest ? 'Welk spel kies je?' : '', 2.6) })
+    const doel = L.pop[z], van = doel[3] > 0 ? L.links - 120 : L.rechts + 120; pop.x = van; pop.voor = false; pop.loopNaar(doel[0], .8).then(() => { if (r !== ronde) return; pop.voor = z === 'eigen'; pop.kijk = pop.draai = doel[3]; pop.doe(z === 'taken' ? 'wijs' : 'zwaai', 1.6); if (z === 'eigen') ballonTekst(kind.leest ? 'Wat trek ik aan?' : '', 2.6); if (z === 'leren') ballonTekst(kind.leest ? 'Wat leren we vandaag?' : '', 2.6); if (z === 'spelen') ballonTekst(kind.leest ? 'Welk spel kies je?' : '', 2.6) })
     await loop(iris, { a: 0 }, .3); bezig = false
   }
-  function tikPop() { if (bezig) return; klank.tik(); if (zaal === 'taken') gaNaar('eigen'); else { pop.doe('juich', 1.2); klank.ster(4) } }
+  function tikPop() { if (bezig) return; klank.tik(); if (zaal === 'taken') gaNaar('eigen'); else tikSprong() }
+  /** Tik = springen, nog eens tikken in de lucht = salto. */
+  function tikSprong() { const n = pop.hup(); if (!n) return; klank.hop(); if (n === 2) { const p = scherm(pop.x, pop.y - (pop.hoog + 45) * pop.schaal); vonk(p.x, p.y, 16, 1.1); klank.ster(5) } }
   async function tikDing(c) {
     if (bezig) return
     klank.tik(); c.sprong = 1; if (!kind.leest) zeg(c.naam)
@@ -394,30 +435,34 @@
   }
 
   // ---------- voorproefje: hetzelfde figuurtje loopt en springt in Springland ----------
-  const SP = { aan: false, x: 0, y: 0, vy: 0, grond: 0, k: 1, spullen: [], sprongen: 0 }
+  const SP = { aan: false, x: 0, y: 0, vy: 0, grond: 0, k: 1, spullen: [] }
   const spLand = new Sprite(T.buiten), spStruik = new Container(), spGrond = new TilingSprite({ texture: T.grond, width: 100, height: 194 }), spSpul = new Container(), spTekst = letter('Tik om te springen', 34, 0xfff3d6, { stroke: { color: 0x3a1f14, width: 6, join: 'round' } }), spVang = new Sprite(Texture.WHITE); spLand.anchor.set(.5, .62); spVang.alpha = 0
-  spring.addChild(spLand, spStruik, spGrond, spSpul, spTekst, spVang); spring.visible = false; opTik(spVang, () => { if (SP.sprongen < 2) { SP.vy = -1150; SP.sprongen++; pop.lucht = true; klank.hop(); spTekst.visible = false } })
+  spring.addChild(spLand, spStruik, spGrond, spSpul, spTekst, spVang); spring.visible = false; opTik(spVang, () => { const n = pop.spring(); if (!n) return; SP.vy = n === 2 ? -1080 : -1180; pop.lucht = 'op'; klank.hop(); spTekst.text = 'Tik nog eens in de lucht'; if (n === 2) { spTekst.visible = false; vonk(pop.x, pop.y - 110 * SP.k, 14, 1); klank.ster(5) } wolkje(n === 2 ? 5 : 3) })
   for (let i = 0; i < 5; i++) { const s = prent('struik', 150); spStruik.addChild(s) }
+  const wolkjes = Array.from({ length: 14 }, () => { const s = prent('stoom', 0, .5, .5); s.visible = false; spStruik.parent.addChildAt(s, 3); return s }); let wolkNr = 0
+  /** Stofwolkjes bij afzetten en landen. */
+  const wolkje = (n) => { for (let i = 0; i < n; i++) { const s = wolkjes[wolkNr++ % wolkjes.length]; Object.assign(s, { leven: 0, vx: (i - (n - 1) / 2) * 90 + kans(-20, 20) - 120, vy: kans(-60, -20), visible: true }); s.position.set(pop.x, pop.y - 8 * SP.k); s.scale.set(0) } }
   function zetSprong() {
     const w = app.screen.width, h = app.screen.height, k = SP.k = h / 800; SP.grond = h - 150 * k; const z = Math.max(w * 1.1 / T.buiten.width, h * 1.1 / T.buiten.height); spLand.scale.set(z); spLand.position.set(w / 2, h * .55)
     spGrond.width = w / k; spGrond.scale.set(k); spGrond.position.set(0, SP.grond - 14 * k); spTekst.position.set(w / 2, h * .2); spTekst.scale.set(k); spVang.width = w; spVang.height = h; spVang.y = 0
   }
   async function startSprong() {
-    zetSprong(); for (const s of SP.spullen) s.destroy(); SP.spullen = []; Object.assign(SP, { aan: true, x: 0, y: 0, vy: 0, sprongen: 0 }); spTekst.visible = kind.leest
+    zetSprong(); for (const s of wolkjes) s.visible = false; for (const s of SP.spullen) s.destroy(); SP.spullen = []; Object.assign(SP, { aan: true, x: 0, y: 0, vy: 0 }); spTekst.text = 'Tik om te springen'; spTekst.visible = kind.leest; pop.voor = false; pop.land(); pop.plof = 0
     for (let i = 0; i < 14; i++) { const krat = i % 3 === 1, s = krat ? prent('krat', 104) : prent('ster', 62, .5, .5); s.krat = krat; s.wx = 900 + i * 300; s.wy = krat ? 0 : -(i % 3 === 0 ? 110 : 300); spSpul.addChild(s); SP.spullen.push(s) }
     spring.addChildAt(pop.c, spring.getChildIndex(spTekst)); pop.loopt = 1; pop.kijk = pop.draai = 1; pop.stand = 'rust'; spring.visible = true; wereld.visible = false; terug.visible = true; await loop(iris, { a: 0 }, .35); bezig = false
   }
   async function stopSprong() {
     if (!SP.aan) return; bezig = true; await loop(iris, { a: 1 }, .28); sluitSprong(); richtIn('spelen'); Object.assign(cam, thuisplek()); await loop(iris, { a: 0 }, .3); bezig = false
   }
-  function sluitSprong() { if (!SP.aan) return; SP.aan = false; spring.visible = false; wereld.visible = true; vloer.addChild(pop.c); pop.loopt = 0; pop.lucht = false; pop.hoog = 0 }
+  function sluitSprong() { if (!SP.aan) return; SP.aan = false; spring.visible = false; wereld.visible = true; vloer.addChild(pop.c); pop.loopt = 0; pop.land(); pop.hoog = 0 }
   function stapSprong(dt) {
     const w = app.screen.width, k = SP.k, px0 = 300; let v = 330
-    SP.vy += 3000 * dt; let bodem = 0
+    SP.vy += 2900 * dt; let bodem = 0
     for (const s of SP.spullen) if (s.krat && s.visible) { const dx = s.wx - SP.x; if (Math.abs(dx) < 74) { if (SP.y <= -78 && SP.vy >= 0) bodem = -88; else if (dx > 0 && SP.y > -78) v = 0 } }
-    SP.y += SP.vy * dt; if (SP.y >= bodem) { if (SP.vy > 500) { pop.plof = .6; klank.plof() } SP.y = bodem; SP.vy = 0; SP.sprongen = 0; pop.lucht = false } else pop.lucht = SP.y < bodem - 6
+    SP.y += SP.vy * dt; if (SP.y >= bodem) { if (SP.vy > 500) { pop.land(); klank.plof(); wolkje(4) } else if (pop.lucht) { pop.land(); pop.plof = 0 } SP.y = bodem; SP.vy = 0 } else pop.lucht = SP.vy < 0 ? 'op' : SP.y < bodem - 6 ? 'neer' : ''
+    for (const s of wolkjes) if (s.visible) { s.leven += dt; const q = s.leven / .55; if (q >= 1) { s.visible = false; continue } s.x += (s.vx - v * .6) * dt * k; s.y += s.vy * dt * k; s.scale.set((.09 + q * .12) * k); s.alpha = (1 - q) * .9 }
     if (v === 0 && !pop.lucht && Math.sin(tijd * 3) > .9 && kind.leest) spTekst.visible = true
-    SP.x += v * dt; pop.loopt = v ? 1 : 0; pop.x = px0 * k; pop.y = SP.grond + (SP.y + 12) * k; pop.schaal = 2.5 * k; spGrond.tilePosition.x = -SP.x; spLand.x = w / 2 - Math.sin(SP.x * .0004) * w * .04
+    SP.x += v * dt; pop.loopt = v ? 1 : 0; pop.x = px0 * k; pop.y = SP.grond + (SP.y + 12) * k; pop.schaal = 2.4 * k; spGrond.tilePosition.x = -SP.x; spLand.x = w / 2 - Math.sin(SP.x * .0004) * w * .04
     spStruik.children.forEach((s, i) => { const b = w / k + 300; s.scale.set(k * 150 / T.struik.height); s.position.set((((i * 420 - SP.x * .55) % b + b) % b - 150) * k, SP.grond + 4 * k) })
     for (const s of SP.spullen) {
       if (s.wx < SP.x - 420) { s.wx += 14 * 300; s.visible = true }
@@ -494,7 +539,7 @@
     const dw = klem(L.W * .137, 140, 190) * (k < .9 ? .88 : 1), dh = dw * 768 / 470, bx = L.links + 268 * k, r = L.rechts - 2 * dw - 26, bw = Math.min(r - bx - 14, 840), bodem = L.spoor - 118 * k
     L.plank = klem(bw * .46, 250, 330) * (k < .9 ? .82 : 1); const by = L.boven + L.plank * .43
     L.bord = { x: bx + (r - 14 - bx - bw) / 2, y: by, w: bw, h: Math.min(bodem, 735) - by }; L.tekst = Math.max(21 * k, 14.5 * L.W / w)
-    const ph = klem(L.H * .37, 230, 315) / 91; L.pop = { taken: [L.links + 176 * k, L.onder - 44 * k, ph, 1], leren: [L.links + 130 * k, L.onder - 60 * k, ph, 1], spelen: [L.rechts - 130 * k, L.onder - 60 * k, ph, -1], eigen: [L.rechts - 345 * k, L.onder - 50 * k, klem(L.H * .56, 330, 470) / 91, -1] }
+    const ph = klem(L.H * .37, 230, 315) / 86; L.pop = { taken: [L.links + 176 * k, L.onder - 44 * k, ph, 1], leren: [L.links + 130 * k, L.onder - 60 * k, ph, 1], spelen: [L.rechts - 130 * k, L.onder - 60 * k, ph, -1], eigen: [L.rechts - 345 * k, L.onder - 50 * k, klem(L.H * .56, 330, 470) / 86, -1] }
     for (const [z, x] of [['eigen', L.links + 92 * k], ['leren', L.rechts - dw * 1.5 - 12], ['spelen', L.rechts - dw / 2]]) { const c = deuren[z], hh = z === 'eigen' ? Math.min(330 * k, 330) : dh; c.position.set(x, VLOER); c.scale.set(hh / 330); c.b.visible = kind.leest; c.zz = hh / 330; const m = Math.max(1, 15 / (38 * c.zz * w / L.W)); c.b.scale.set(m) }
     const ey = L.boven + 122 * Math.max(k, .8) * (h > 560 ? .84 : .86); L.kast = { x: L.links + 6, y: ey, w: Math.min(L.W - 520 * k, 860), h: Math.min(735, L.spoor - 40 * k) - ey }
     for (const z in ZAAL) { const ds = ZAAL[z].dingen; if (!ds) continue; ds.forEach(([n, , hoog], i) => {
@@ -552,7 +597,7 @@
     for (const n in dingen) { const c = dingen[n], p = veerpas(c, dt) + Math.sin(t * 1.5 + c.fase) * .007, b = 200 / T[c.n].height; c.s.scale.set(b * (1 - p), b * (1 + p)) }
     if (SP.aan) stapSprong(dt)
     pop.stap(dt, t); if (ballon.alpha > .9 && t > ballonTot) loop(ballon, { alpha: 0 }, .25)
-    const bb = ballonK.width / 2 * L.k * L.t + 4; ballon.position.set(klem(pop.x, L.links + bb, L.rechts - bb), pop.y - pop.schaal * 99 + Math.sin(t * 2) * 3)
+    const bb = ballonK.width / 2 * L.k * L.t + 4; ballon.position.set(klem(pop.x, L.links + bb, L.rechts - bb), pop.y - pop.schaal * 96 + Math.sin(t * 2) * 3)
     // bovenaan
     zwaai.v += (-22 * zwaai.a - 1.3 * zwaai.v + Math.sin(t * 1.1) * .08) * dt; zwaai.a += zwaai.v * dt; uithang.rotation = zwaai.a * .6
     potje.sprong *= Math.exp(-dt * 7); potje.scale.set(U * (1 + potje.sprong * .12)); brief.scale.set(U * (1 + veerpas(brief, dt))); brief.rotation = Math.sin(t * 1.7) * .04
@@ -570,7 +615,7 @@
     beelden = 0; traagst = 0; sinds = nu
   }
   addEventListener('pointermove', (e) => { doelX = e.clientX / innerWidth * 2 - 1; doelY = e.clientY / innerHeight * 2 - 1 }); let doelX = 0, doelY = 0
-  if (handmatig) { app.ticker.stop(); window.proef = { stap: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) stap(dt) }, render: () => app.render(), start, gaNaar, openKaart: (i) => openKaart(taken[i]), klaar: (i) => { sluitKaart(true); bezig = false; klaar(taken[i]) }, pop, SP, stopSprong, tik: (o) => o.emit('pointertap', { stopPropagation() {} }), kastje, spVang, zon, taken: () => taken, tikDing: (n) => tikDing(dingen[n]), L, app, cam } }
+  if (handmatig) { app.ticker.stop(); window.proef = { stap: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) stap(dt) }, render: () => app.render(), start, gaNaar, openKaart: (i) => openKaart(taken[i]), klaar: (i) => { sluitKaart(true); bezig = false; klaar(taken[i]) }, pop, SP, stopSprong, tik: (o) => o.emit('pointertap', { stopPropagation() {} }), kastje, spVang, tikPop, zon, taken: () => taken, tikDing: (n) => tikDing(dingen[n]), L, app, cam } }
   else app.ticker.add((k) => { wijsX += (doelX - wijsX) * .04; wijsY += (doelY - wijsY) * .04; stap(Math.min(.05, k.deltaMS / 1000)); meetFps(k.elapsedMS) })
 
   // ---------- proefknoppen ----------

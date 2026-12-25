@@ -223,7 +223,7 @@ Object.assign(OPDRACHTEN, {
   },
   // Het blokjesmannetje dat de kinderen nu al hebben (nu.png), geschilderd. Hoofd met haar of hoed is één stuk; het gezicht ligt er los op.
   blok: {
-    soort: 'bewerk', voorbeeld: ['nu.png', 'schuin.webp'], size: '2048x1536', background: 'transparent',
+    soort: 'bewerk', voorbeeld: ['nu.webp', 'schuin.webp'], size: '2048x1536', background: 'transparent',
     prompt: `${STIJL}\nThe first reference shows the simple flat drawings of the children\'s own avatar: a blocky toy man with a rounded-square warm yellow head, simple dot eyes, a torso that widens towards the bottom, sleeves, round yellow ball hands, blocky legs and white block shoes. ` +
       'The second reference is a parts sheet in the wanted painting style, outline, viewing angle and arrangement. Paint a new cut-out animation parts sheet of THE BLOCKY TOY MAN: same recognisable blocky shapes and proportions as the first reference, but as a premium hand-painted chunky wooden toy with bevelled edges, soft highlights and tiny worn scratches. ' +
       'He is turned to walk to the RIGHT: head and torso in slight three-quarter view to the right, limbs in side view. Original design: no studs, no cylindrical head, no claw or C-shaped hands, no resemblance to an existing toy brand. ' +
@@ -233,7 +233,7 @@ Object.assign(OPDRACHTEN, {
       'Row 3: 9) blocky thigh in jeans blue with rounded hip and knee, straight down; 10) blocky lower leg in jeans blue with rounded knee, straight down, without shoe; 11) one chunky white block shoe in side view, toe to the right. No labels, no text.'
   },
   blokhoofden: {
-    soort: 'bewerk', voorbeeld: ['blok.png', 'schuinkleren.webp'], size: '2048x1536', background: 'transparent',
+    soort: 'bewerk', voorbeeld: ['blok.webp', 'schuinkleren.webp'], size: '2048x1536', background: 'transparent',
     prompt: `${STIJL}\nThe first reference is the parts sheet of a blocky wooden toy man. Paint a sheet with three rows of four pieces, in exactly the same style, outline and viewing angle, transparent background, wide empty space between pieces (nothing touches or overlaps).\n` +
       'Rows 1 and 2: EIGHT TIMES exactly the same blank yellow rounded-box head with neck from the first reference, same size, same angle, same position in its cell, each time wearing one snug chunky hairpiece or hat that fits the box shape of the head perfectly like a moulded toy piece, sits straight and low on the head, and leaves the whole front of the face free. The face is COMPLETELY BLANK yellow: no eyes, no mouth, no cheeks.\n' +
       'Row 1: 1) short tousled light brown hair; 2) long chestnut hair with a fringe; 3) dark brown hair in two pigtails with red ties; 4) short curly black hair.\n' +
@@ -242,7 +242,7 @@ Object.assign(OPDRACHTEN, {
   },
   // Recht van voren, om je om te kleden: alles past dan precies op elkaar.
   blokvoor: {
-    soort: 'bewerk', voorbeeld: ['blokhoofden.png', 'blok.png', 'nu.png'], size: '2048x1536', background: 'transparent',
+    soort: 'bewerk', voorbeeld: ['blokhoofden.webp', 'blok.webp', 'nu.webp'], size: '2048x1536', background: 'transparent',
     prompt: `${STIJL}\nThe first two references are parts sheets of a blocky wooden toy man in three-quarter view; the third shows his simple flat front view. Repaint the same toy man in STRICT, SYMMETRICAL FRONT VIEW, looking straight at the viewer, in exactly the same painting style, colours and designs. Transparent background, wide empty space between the pieces (nothing touches or overlaps). A neat grid of four rows of four, every piece centred in its cell:\n` +
       'Rows 1 and 2: the same EIGHT heads as in rows 1 and 2 of the first reference, in the same order, front view: eight times exactly the same blank yellow rounded-box head with short neck, same size, with the same hairpiece or hat sitting straight and symmetrical. The faces are COMPLETELY BLANK yellow: no eyes, no mouth, no cheeks.\n' +
       'Row 3: the four torso blocks of the first reference in the same order, front view, same size and shape, narrow at the shoulders and wider at the bottom, without arms.\n' +
