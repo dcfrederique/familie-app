@@ -36,9 +36,9 @@ const h = {
   sq: 0, sqv: 0, sx: 1, sy: 1, fase: 0, idle: 0, landT: 0, landDuur: 0.2, landK: 0,
   spin: 0, spint: false, skid: false, muur: 0, knipper: 0, oog: 1, blinkT: 2,
   kuif: 0, kuifv: 0, grondMix: 1, heupY: -24, pose: { ...POSE0 }, veilig: { ...START },
-  sjaal: [], stofT: 0, balans: false, mondT: 0
+  sjaal: [], golf: 0, stofT: 0, balans: false, mondT: 0
 };
-for (let i = 0; i < 13; i++) h.sjaal.push({ x: h.x - 6 - i * 3, y: h.y - 54, px: h.x - 6 - i * 3, py: h.y - 54 });
+for (let i = 0; i < 13; i++) h.sjaal.push({ x: h.x - 6 - i * 3, y: h.y - 54, a: 2.1, w: 0 });
 
 const inv = { l: false, r: false, sp: false };
 let tijd = 0, traag = false;
@@ -173,7 +173,6 @@ function stap(dt) {
   // uit de wereld gevallen: zacht terug naar de laatste veilige plek
   if (h.y > RIJ * T + 260) {
     h.x = h.veilig.x; h.y = h.veilig.y; h.vx = h.vy = 0; h.knipper = 1; h.spint = false;
-    for (const p of h.sjaal) { p.x = p.px = h.x; p.y = p.py = h.y - 54; }
     poef(h.x, h.y - 30); klank.poef();
   }
   if (h.grond) {
@@ -389,23 +388,20 @@ function naveren(dt, r) {
   h.hoofdv += (-420 * h.hoofd - 19 * h.hoofdv) * dt + klem(ay * dt, -900, 900) * -.12; h.hoofd = klem(h.hoofd + h.hoofdv * dt, -5, 4);
   h.sleutel += dt * (1.6 + 13 * r + (h.grond ? 0 : 7));
 
-  const a = lijfNaarWereld(-85, -318), S = h.sjaal, L = 3.8, dt2 = dt * dt;
-  S[0].x = a.x; S[0].y = a.y;
+  // sjaal: elk stukje draait rustig mee met het stukje ervoor en met de wind, zodat hij traag en vloeiend golft
+  const a = lijfNaarWereld(-85, -318), S = h.sjaal, L = 3.8;
+  h.golf += dt * (1.7 + 3.1 * r);                    // de golf telt zelf door, dus geen schok als het tempo verandert
+  const wind = Math.atan2(125 - h.vy * .45, -h.facing * 75 - h.vx * .72);
+  S[0].x = a.x; S[0].y = a.y; S[0].a = wind;
   for (let i = 1; i < S.length; i++) {
-    const p = S[i], k = i / S.length, vx = (p.x - p.px) * .955, vy = (p.y - p.py) * .955;
-    p.px = p.x; p.py = p.y;
-    p.x += klem(vx, -9, 9) + (-h.facing * (620 + Math.sin(tijd * .9) * 90) - h.vx * 4.5) * dt2;
-    p.y += klem(vy, -9, 9) + (720 + Math.sin(tijd * (5 + 9 * r) - i * .62) * (220 + 1100 * r) * k) * dt2;
+    const p = S[i], q = S[i - 1], k = i / S.length;
+    const naarHoek = wind + Math.sin(h.golf - i * .42) * (.1 + .3 * r) * (.4 + .6 * k);
+    p.w += (hoekVerschil(naarHoek, p.a) * 34 + hoekVerschil(q.a, p.a) * (i > 1 ? 46 : 0) - p.w * 12) * dt; p.a += p.w * dt;
+    p.x = q.x + Math.cos(p.a) * L; p.y = q.y + Math.sin(p.a) * L;
     if (h.grond && p.y > h.y - 3) p.y = h.y - 3;
   }
-  for (let n = 0; n < 6; n++) for (let i = 1; i < S.length; i++) {
-    const p = S[i], q = S[i - 1], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy) || 1;
-    p.x = q.x + dx / d * L; p.y = q.y + dy / d * L;
-    if (i > 1) {                                   // wol is een beetje stijf: geen scherpe knikken
-      const o = S[i - 2], mx = q.x * 2 - o.x, my = q.y * 2 - o.y; p.x = lerp(p.x, mx, .035); p.y = lerp(p.y, my, .035);
-    }
-  }
 }
+const hoekVerschil = (a, b) => { const d = (a - b) % (Math.PI * 2); return d > Math.PI ? d - Math.PI * 2 : d < -Math.PI ? d + Math.PI * 2 : d; };
 
 /** Hoogte van de enkel als de schoen gekanteld op zijn teen (t > 0) of hiel (t < 0) staat. */
 const enkelHoogte = t => ENKEL * Math.cos(t) + (t > 0 ? 10.5 * Math.sin(t) : -6 * Math.sin(t));
