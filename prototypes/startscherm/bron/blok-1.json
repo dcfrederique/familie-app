@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original character art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe first reference shows the simple flat drawings of the children's own avatar: a blocky toy man with a rounded-square warm yellow head, simple dot eyes, a torso that widens towards the bottom, sleeves, round yellow ball hands, blocky legs and white block shoes. The second reference is a parts sheet in the wanted painting style, outline, viewing angle and arrangement. Paint a new cut-out animation parts sheet of THE BLOCKY TOY MAN: same recognisable blocky shapes and proportions as the first reference, but as a premium hand-painted chunky wooden toy with bevelled edges, soft highlights and tiny worn scratches. He is turned to walk to the RIGHT: head and torso in slight three-quarter view to the right, limbs in side view. Original design: no studs, no cylindrical head, no claw or C-shaped hands, no resemblance to an existing toy brand. Consistent scale, fully transparent background, wide empty space between parts (nothing touches or overlaps), every part complete with its own dark outline. Neat grid of three rows:\nRow 1: 1) the bald rounded-box head, warm yellow, COMPLETELY BLANK without any face, ears or hair, with a short neck block below; 2) only the face features, floating without head: two big glossy dark oval eyes with highlights, small brows, rosy cheeks and a gentle smile; 3) only the face features: the same eyes and an open happy cheering mouth; 4) only the face features: closed happy curved eyes and a smile.\nRow 2: 5) the torso, a chunky block that widens towards the bottom, in a plain bright blue shirt, without arms, neck and head; 6) the upper arm in a bright blue sleeve, rounded at shoulder and elbow, straight down; 7) the forearm in a bright blue sleeve ending in a round yellow mitten hand, straight down; 8) the hip block in dark jeans blue, side view.\nRow 3: 9) blocky thigh in jeans blue with rounded hip and knee, straight down; 10) blocky lower leg in jeans blue with rounded knee, straight down, without shoe; 11) one chunky white block shoe in side view, toe to the right. No labels, no text.",
+  "verbruik": {
+    "input_tokens": 2709,
+    "input_tokens_details": {
+      "image_tokens": 2112,
+      "text_tokens": 597
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 4932
+  },
+  "gemaakt": "2026-12-25T10:42:41.536Z"
+}
