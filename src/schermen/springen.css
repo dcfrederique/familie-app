@@ -61,7 +61,7 @@
 .spring-uitslag img { width: 46px; height: 46px; object-fit: contain; }
 .spring-uitslag img:not(:first-child) { margin-left: 18px; }
 .spring-uitslag small { font-size: 20px; color: #7A5A45; }
-.spring-kracht { width: 150px; animation: spring-wip 1.3s ease-in-out infinite; }
+.spring-kracht { width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #CFEBFA, #8CC6EC); border: 4px dashed #C98E55; box-sizing: border-box; }
 @keyframes spring-op { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } }
 
 /* Gsm liggend: hetzelfde beeld, alles wat kleiner */
@@ -80,7 +80,7 @@
   .spring-einde p { font-size: 16px; }
   .spring-einde .spring-uitslag { font-size: 24px; }
   .spring-uitslag img { width: 32px; height: 32px; }
-  .spring-kracht { width: 96px; }
+  .spring-kracht { width: 132px; height: 132px; }
   .spring-einde .groot-knop { min-height: 52px; font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .spring-plek.nieuw .spring-plek-prent, .spring-plek.schudt, .spring-einde { animation: none; } }

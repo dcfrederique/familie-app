@@ -1,6 +1,8 @@
-// Springland: het robotje op de landkaart. Zelfde motor en tekenwerk als in het spel, op een klein vlak podium.
+// Springland: het figuurtje op de landkaart en op de cadeaukaart. Zelfde motor en tekenwerk als in het spel, op een klein vlak podium.
 import type { SpringlandLevel } from '../../data/springland.ts'
+import type { Figuurtje } from '../../data/figuurtje.ts'
 import { laadBeelden } from './beelden.ts'
+import { maakBlokPop } from './blokpop.ts'
 import { klem, maakMotor, STAP, T } from './motor.ts'
 import { maakTekenaar } from './tekenen.ts'
 
@@ -9,31 +11,38 @@ const podium: SpringlandLevel = {
   planken: [], kratten: [], veren: [], platen: [], wolbollen: [], hommels: [], doornen: [], vlaggen: [], tandwielen: [], sterren: [],
 }
 /** Hoogte van het beeldvlak in wereldpunten; de voeten staan op 8 van onderen. */
-const HOOG = 112
+const HOOG = 124
+/** Zwevend moet ook de open sjaal boven het hoofd in het rondje passen. */
+const HOOG_ZWEEF = 176
 
 export type Loop = -1 | 0 | 1
-/** Tekent het robotje op `doek`; `richting()` zegt elk beeld of het naar links of rechts loopt. Geeft een stopfunctie terug. */
-export function toonPoppetje(doek: HTMLCanvasElement, richting: () => Loop) {
+/** Tekent het figuurtje op `doek`; `richting()` zegt elk beeld of het naar links of rechts loopt. Geeft een stopfunctie terug. */
+export function toonPoppetje(doek: HTMLCanvasElement, figuurtje: Figuurtje, richting: () => Loop, zweeft = false) {
   let raf = 0, gestopt = false
-  void laadBeelden(['robot']).then((beelden) => {
+  void laadBeelden(['robot', 'blok', 'blokhoofden']).then((beelden) => {
     if (gestopt) return
-    const m = maakMotor(podium, { stil: true }), teken = maakTekenaar(doek, m, beelden), c = teken.ctx, midden = m.h.x
+    const m = maakMotor(podium, { stil: true, zweven: zweeft }), teken = maakTekenaar(doek, m, beelden, figuurtje.soort === 'robot' ? undefined : maakBlokPop(figuurtje, beelden)), c = teken.ctx, midden = m.h.x
     let vorige = performance.now(), rest = 0
     const lus = (nu: number) => {
       const b = Math.round(doek.clientWidth * (window.devicePixelRatio || 1)), hh = Math.round(doek.clientHeight * (window.devicePixelRatio || 1))
       if (b && (doek.width !== b || doek.height !== hh)) { doek.width = b; doek.height = hh }
       const r = richting(); m.inv.l = r < 0; m.inv.r = r > 0
-      for (rest += klem((nu - vorige) / 1000, 0, .05); rest >= STAP; rest -= STAP) m.stap(STAP)
+      for (rest += klem((nu - vorige) / 1000, 0, .05); rest >= STAP; rest -= STAP) {
+        // zweven op zijn plaats: telkens weer even hoog in de lucht zetten
+        if (zweeft) { m.h.y = 11.4 * T; m.h.vy = 100; m.h.zweefT = 1; m.inv.sp = true }
+        m.stap(STAP)
+      }
       vorige = nu
       // op zijn plaats houden: de kaart schuift hem zelf vooruit
       const d = m.h.x - midden; m.h.x -= d; for (const s of m.h.sjaal) s.x -= d
-      const k = doek.height / HOOG
+      const k = doek.height / (zweeft ? HOOG_ZWEEF : HOOG)
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, doek.width, doek.height)
       c.setTransform(k, 0, 0, k, doek.width / 2 - midden * k, doek.height - (12 * T + 8) * k)
+      if (zweeft) c.translate(0, 6 + Math.sin(nu / 500) * 3)
       teken.tekenFiguur(false)
       raf = requestAnimationFrame(lus)
     }
     raf = requestAnimationFrame(lus)
-  }).catch(() => { /* zonder robotje blijft de kaart gewoon werken */ })
+  }).catch(() => { /* zonder figuurtje blijft de kaart gewoon werken */ })
   return () => { gestopt = true; cancelAnimationFrame(raf) }
 }

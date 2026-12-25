@@ -55,7 +55,7 @@ Wij zijn met 6: twee ouders, Luca, Yuna, Feline en **Maxim** (anderhalf jaar). M
 - `docs/thema-nieuw.md`: zes kinderthema's die volledig uit data bestaan (`src/data/dataThemas.ts`: ruimte, zee, dier, wolk, bak, kliniek) en hoe je er een toevoegt; kleuren, prent, tegels, voortgang, slot en feest uit één rij.
 - `docs/ouderdeel.md` en `prototypes/ouderdeel.html`: plan en mockup van het ouderdeel als beheertoepassing met hamburgermenu, en latere onderdelen (onze taken, boodschappen, notities, gezondheid). Fase 1 (menu, zijbalk op pc, IBM Plex Sans, rechte hoeken), Onze taken, Notities, Boodschappen en Gewicht zitten in de app (alleen voor ouder-accounts, RLS); Fitness nog niet. Lopen, Analyse en Loopschema zijn op 29 oktober 2026 weggehaald: Trackd houdt dat lokaal bij.
 - `docs/gewicht.md`: Gezondheid → Gewicht en Mijn profiel (wegingen, BMI, grafiek met doel), privé per ouder.
-- `docs/springland.md`: Springland, het platformspel met het speelgoedrobotje (volledig nieuw sinds 25 december 2026): één wereld Knutselland met vier levels, de baas Krokoniet en de zweefsjaal als kracht, getekende landkaart, en hoe je een level toevoegt.
+- `docs/springland.md`: Springland, het platformspel met het eigen geschilderde figuurtje van elk kind (volledig nieuw sinds 25 december 2026): één wereld Knutselland met vier levels, de baas Krokoniet en de zweefsjaal als kracht, getekende landkaart, en hoe je een level toevoegt.
 - `docs/schrijven.md`: Schrijven met de vinger (letters, woorden en lijntjes in grijs volgen); gratis leerdeel, 3 sterren per rondje van vijf.
 - `docs/sterrenlimiet.md`: de ouders stellen per lerend spelletje (rekenen, verhaal, zelf gelezen, kleurplaat, schrijven) een daglimiet in sterren in, voor iedereen of per kind (Spelregels); de server past hem toe in `activiteit_opslaan`.
 - `docs/wereld-isometrisch.md`: onderzoek naar 2.5D/3D voor de wereld (27 oktober 2026). Een 3D-versie (Three.js) is gebouwd en proefgespeeld, maar Frederique **schrapte het 3D-concept volledig** (27 oktober 2026: speelt niet goed, kinderen vinden het niet leuk). **Bouw geen 3D**; de wereld blijft 2D (canvas, `docs/wereld.md`), met de stijl van nu. Wel mag het figuurtje in de wereld (uiterlijk en beweging) verbeterd worden.
@@ -196,15 +196,14 @@ zodat niet alle verhalen van één periode op elkaar lijken. Gebruik geen besche
 
 ## Taakprompt 1 – Ontwerp (bv. 01:00)
 Lees CLAUDE.md en volg de regels voor de ontwerpfase. Bekijk de bestaande
-verhalen en spellen. Bedenk 1 nieuw verhaal, 1 nieuwe kleurplaat, 1 nieuw spelletje en 1 nieuw level
-voor Springland dat bij de app past. Schrijf het volledige plan naar ideeen/<datum van vandaag>.md.
+verhalen en spellen. Bedenk 1 nieuw verhaal, 1 nieuwe kleurplaat en 1 nieuw spelletje dat bij de app past. Schrijf het volledige plan naar ideeen/<datum van vandaag>.md.
 Wijzig geen code.
 
 ## Taakprompt 2 – Bouw (bv. 03:00)
 Lees CLAUDE.md en volg de regels voor de bouwfase. Open
 ideeen/<datum van vandaag>.md. Als dat bestand niet bestaat, stop dan en
-schrijf dat in het resultaatbestand. Implementeer het verhaal en de kleurplaat (direct beschikbaar),
-het spelletje (te koop met sterren in de winkel) en het nieuwe level van Springland, draai lint, tests en build,
+schrijf dat in het resultaatbestand. Implementeer het verhaal, de kleurplaat (direct beschikbaar)
+en het spelletje (te koop met sterren in de winkel), draai lint, tests en build,
 schrijf de samenvatting naar ideeen/<datum van vandaag>-resultaat.md en push naar main.
 
 ---

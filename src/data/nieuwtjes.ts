@@ -19,6 +19,13 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.197',
+    datum: '2026-12-25',
+    titel: 'Springland met je eigen figuurtje',
+    tekst: 'De kinderen spelen Springland nu met hun eigen figuurtje, geschilderd in de stijl van Knutselland: met de huid, het haar, het shirt, de broek en de schoenen die ze zelf kozen. Het loopt, springt, maakt een salto en zweeft aan zijn sjaal als aan een parachute. Wie als soort Robot koos, speelt met het robotje.',
+    open: 'Nog niet elke hoed en elk shirt uit de Kleerkast is geschilderd. Zolang iets ontbreekt, zie je het eigen haar of een effen shirt in de gekozen kleur.',
+  },
+  {
     versie: '0.196',
     datum: '2026-12-25',
     titel: 'Startscherm: meteen de taken',

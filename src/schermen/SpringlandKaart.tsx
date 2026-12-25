@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { Figuurtje } from '../data/figuurtje.ts'
 import kaart from '../assets/springland/kaart.webp'
 import knop from '../assets/springland/knop.webp'
 import kroon from '../assets/springland/kroon.webp'
@@ -12,8 +13,9 @@ type Punt = readonly [x: number, y: number]
 /** Seconden om van het ene plekje naar het volgende te wandelen. */
 const STUK = 1.25
 
-/** De getekende landkaart van een wereld: het robotje wandelt over het pad naar het gekozen level en begint er dan aan. */
-export default function SpringlandKaart({ wereld, lezer, plek, meteenNaar, isAf, alles, wielen, opStart, opDicht, opPlek }: {
+/** De getekende landkaart van een wereld: het eigen figuurtje wandelt over het pad naar het gekozen level en begint er dan aan. */
+export default function SpringlandKaart({ figuurtje, wereld, lezer, plek, meteenNaar, isAf, alles, wielen, opStart, opDicht, opPlek }: {
+  figuurtje: Figuurtje
   wereld: SpringlandWereld; lezer: boolean
   plek: SpringlandLevelId
   /** Na Volgend level: hier meteen naartoe wandelen. */
@@ -34,7 +36,7 @@ export default function SpringlandKaart({ wereld, lezer, plek, meteenNaar, isAf,
   const zetNeer = ([x, y]: Punt) => { const p = poppetje.current; if (p) { p.style.left = `${x * 100}%`; p.style.top = `${y * 100}%` } }
   const punt = (i: number): Punt => [plekken[i].x, plekken[i].y]
 
-  useEffect(() => { zetNeer(punt(staat.current)); return toonPoppetje(doek.current!, () => richting.current) /* een keer opzetten */ }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { zetNeer(punt(staat.current)); return toonPoppetje(doek.current!, figuurtje, () => richting.current) /* een keer opzetten */ }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => cancelAnimationFrame(bezig.current), [])
 
   function wandel(naar: SpringlandLevelId) {

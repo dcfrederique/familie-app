@@ -1,9 +1,10 @@
 // Springland: het tekenwerk op een canvas. De tekeningen (src/assets/springland) zijn losse stukken; het robotje is een
 // knipfiguur: elk stuk draait om zijn eigen scharnier op een skelet dat de motor berekent. Uitleg: docs/springland.md.
 import type { Omgeving, SpringlandLevel } from '../../data/springland.ts'
+import type { BlokPop, PopDeel } from './blokpop.ts'
 import { BOVENARM, DIJ, FYS, klem, lerp, SCHEEN, T, W, type Motor } from './motor.ts'
 
-export type BeeldNaam = 'robot' | 'dingen' | 'level' | 'bal' | 'bomen' | 'grond' | 'wereld' | 'wolken' | 'werkplaats' | 'potloden' | 'tafel' | 'baas'
+export type BeeldNaam = 'robot' | 'dingen' | 'level' | 'bal' | 'bomen' | 'grond' | 'wereld' | 'wolken' | 'werkplaats' | 'potloden' | 'tafel' | 'baas' | 'blok' | 'blokhoofden'
 export type Beelden = Record<BeeldNaam, HTMLImageElement>
 
 /** Stukken van het robotje: r = uitsnede op het blad, p = draaipunt, s = schaal. */
@@ -41,10 +42,11 @@ const OMGEVING: Record<Omgeving, {
 }
 export const beeldenVoor = (l: SpringlandLevel): BeeldNaam[] => {
   const o = OMGEVING[l.omgeving]
-  return [...new Set<BeeldNaam>(['robot', 'dingen', 'level', 'baas', o.ver, o.grond, ...(o.midden ? [o.midden] : []), ...(l.jacht ? ['bal' as const] : []), ...(o.plankjes ? ['potloden' as const] : [])])]
+  return [...new Set<BeeldNaam>(['robot', 'blok', 'blokhoofden', 'dingen', 'level', 'baas', o.ver, o.grond, ...(o.midden ? [o.midden] : []), ...(l.jacht ? ['bal' as const] : []), ...(o.plankjes ? ['potloden' as const] : [])])]
 }
 
-export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden) {
+/** Zonder `pop` is het robotje de held; met `pop` het geschilderde figuurtje van het kind. */
+export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden, pop?: BlokPop) {
   const LV = M.level, OMG = OMGEVING[LV.omgeving], c = doek.getContext('2d')!
   const { h, spel, cam, klok, veld, steun, platen, wolbollen, hommels, vlaggen, doornen, kratten, veren, sterren, tandwielen, POORT, MAXHART, RIJ, BREED } = M
   const zicht = M.zicht, VLOER = LV.vloer * T
@@ -59,20 +61,24 @@ export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden) 
   }
 
   // ---------- Tekenen: robotje ----------
+  /** Tekent een stuk van het blokjesmannetje met zijn draaipunt op de oorsprong. */
+  function blok(naam: PopDeel, ver = false) { const d = pop![naam]; c.drawImage(ver ? d.ver : d.doek, d.x * W, d.y * W, d.b * W, d.h * W) }
   function been(hx: number, x: number, y: number, t: number, ver: boolean) {
     const hy = h.heupY, ey = -(M.enkelHoogte(t) + y)
     let dx = x - hx, dy = ey - hy, d = Math.hypot(dx, dy); const m = DIJ + SCHEEN - .05
     if (d > m) { dx *= m / d; dy *= m / d; d = m; } if (d < 4) d = 4
     const basis = Math.atan2(-dx, dy), kn = Math.acos(klem((DIJ * DIJ + d * d - SCHEEN * SCHEEN) / (2 * DIJ * d), -1, 1))
     const a1 = basis - kn, kx = hx - Math.sin(a1) * DIJ, ky = hy + Math.cos(a1) * DIJ, a2 = Math.atan2(-(hx + dx - kx), hy + dy - ky)
-    c.save(); c.translate(hx + dx, hy + dy); c.rotate(t); stuk('schoen', ver); c.restore()
-    c.save(); c.translate(kx, ky); c.rotate(a2); stuk('scheen', ver); c.restore()
-    c.save(); c.translate(hx, hy); c.rotate(a1); stuk('dij', ver); c.restore()
+    const schoen = () => { c.save(); c.translate(hx + dx, hy + dy); c.rotate(t); if (pop) blok('schoen', ver); else stuk('schoen', ver); c.restore() }
+    if (!pop) schoen()
+    c.save(); c.translate(kx, ky); c.rotate(a2); if (pop) blok('scheen', ver); else stuk('scheen', ver); c.restore()
+    if (pop) schoen()
+    c.save(); c.translate(hx, hy); c.rotate(a1); if (pop) blok('dij', ver); else stuk('dij', ver); c.restore()
   }
   function arm(x: number, y: number, a: number, e: number, ver: boolean) {
     c.save(); c.translate(x, y); c.rotate(-a)
-    c.save(); c.translate(0, BOVENARM); c.rotate(-e); stuk('onderarm', ver); c.restore()
-    stuk('bovenarm', ver); c.restore()
+    c.save(); c.translate(0, BOVENARM); c.rotate(-e); if (pop) { blok('mouw', ver); blok('hand', ver) } else stuk('onderarm', ver); c.restore()
+    if (pop) blok('bovenarm', ver); else stuk('bovenarm', ver); c.restore()
   }
   function antenne() {
     const k = .72 * W, y0 = 430, y1 = 256, n = 14, buig = (q: number) => Math.pow(q, 1.6) * h.ant * 150, st = 1 + h.rek
@@ -86,18 +92,24 @@ export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden) 
     c.globalCompositeOperation = 'lighter'; c.globalAlpha = .34 + .1 * Math.sin(klok.t * 3); c.drawImage(gloed, -22 * k - g, -95 * k - g, g * 2, g * 2)
     c.restore(); stuk('dop')
   }
-  function sjaalStaart() {
-    // het gebreide lint in smalle plakjes langs de ketting
-    const S = h.sjaal, n = 40, x0 = 2000, x1 = 1396, bw = (x0 - x1) / n, k = .78 * W, len = (S.length - 1)
-    const punt = (u: number): [number, number] => { const f = klem(u, 0, .9999) * len, i = Math.floor(f), t = f - i, a = S[Math.max(0, i - 1)], b = S[i], d = S[i + 1], e = S[Math.min(len, i + 2)], t2 = t * t, t3 = t2 * t
-      const cr = (q: 'x' | 'y') => .5 * (2 * b[q] + (d[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * d[q] - e[q]) * t2 + (3 * b[q] - a[q] - 3 * d[q] + e[q]) * t3); return [cr('x'), cr('y')]; }
+  /** Het gebreide lint in smalle plakjes langs een kromme. Standaard loopt het breiwerk van de hals naar de franjes; `draad` kiest zelf welk stuk ervan. */
+  function lint(punt: (u: number) => [number, number], kant = h.facing, dikte: (u: number) => number = () => 1, draad = (u: number) => u, n = 40) {
+    const x0 = 2000, lang = 604, k = .78 * W
     let v = punt(0)
     for (let i = 0; i < n; i++) {
-      const w = punt((i + 1) / n), dx = w[0] - v[0], dy = w[1] - v[1], l = Math.hypot(dx, dy) || .1
-      c.save(); c.translate(v[0], v[1]); c.rotate(Math.atan2(dy, dx)); c.scale(-1, h.facing)
-      c.drawImage(beeld.robot, (x0 - (i + 1) * bw - 1) * BLAD, 1168 * BLAD, (bw + 2) * BLAD, 248 * BLAD, -l - .35, (1168 - 1262) * k, l + .7, 248 * k)
+      const u = (i + 1) / n, w = punt(u), dx = w[0] - v[0], dy = w[1] - v[1], l = Math.hypot(dx, dy) || .1, a = draad(i / n), b = draad(u), bw = Math.abs(b - a) * lang, y = dikte(u - .5 / n)
+      c.save(); c.translate(v[0], v[1]); c.rotate(Math.atan2(dy, dx)); c.scale(a < b ? -1 : 1, kant)
+      c.drawImage(beeld.robot, (x0 - Math.max(a, b) * lang - 1) * BLAD, 1168 * BLAD, (bw + 2) * BLAD, 248 * BLAD, a < b ? -l - .35 : -.35, (1168 - 1262) * k * y, l + .7, 248 * k * y)
       c.restore(); v = w
     }
+  }
+  function sjaalStaart() {
+    const S = h.sjaal, len = S.length - 1
+    lint((u) => {
+      const f = klem(u, 0, .9999) * len, i = Math.floor(f), t = f - i, a = S[Math.max(0, i - 1)], b = S[i], d = S[i + 1], e = S[Math.min(len, i + 2)], t2 = t * t, t3 = t2 * t
+      const cr = (q: 'x' | 'y') => .5 * (2 * b[q] + (d[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * d[q] - e[q]) * t2 + (3 * b[q] - a[q] - 3 * d[q] + e[q]) * t3)
+      return [cr('x'), cr('y')]
+    })
   }
   function schaduw() {
     let cy = Math.max(0, Math.floor(h.y / T)); while (cy < RIJ && !steun(Math.floor(h.x / T), cy)) cy++
@@ -108,12 +120,14 @@ export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden) 
     g.addColorStop(0, `rgba(24,40,30,${.6 * k})`); g.addColorStop(1, 'rgba(24,40,30,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 30 * k, 0, 7); c.fill(); c.restore()
   }
   function tekenFiguur(metSchaduw = true) {
-    const P = h.pose; if (metSchaduw) schaduw(); if (!h.zweeft) sjaalStaart()
+    const P = h.pose; if (metSchaduw) schaduw(); if (pop) { const dt = klem(klok.t - vorigeT, 0, .05); vorigeT = klok.t; open += ((h.zweeft ? 1 : 0) - open) * (1 - Math.exp(-dt * (h.zweeft ? 13 : 20))) }
+    if (pop ? open < .5 : !h.zweeft) sjaalStaart()
     c.save(); if (h.knipper > 0 && Math.floor(h.knipper * 14) % 2 === 0) c.globalAlpha = .45
     c.translate(h.x, h.y)
     const kr = Math.abs(h.keer) < .42 ? .42 * (Math.sign(h.keer) || 1) : h.keer
     c.scale(kr * h.sx, h.sy)
     if (h.spin) { c.translate(0, -42); c.rotate(h.spin); c.translate(0, 42); }
+    if (pop) { tekenBlok(); c.restore(); return }
     const lijf = (f: () => void) => { c.save(); c.translate(0, h.heupY); c.rotate(P.lean); f(); c.restore(); }
     lijf(() => {
       c.save(); c.translate(px(-140), px(-150)); c.scale(1, .2 + .8 * Math.abs(Math.cos(h.sleutel))); stuk('sleutel'); c.restore()
@@ -131,6 +145,45 @@ export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden) 
     })
     c.restore()
     if (h.zweeft) propeller()
+  }
+  /** Hoe ver de sjaal van het figuurtje als een parachute openstaat, 0 tot 1. */
+  let open = 0, vorigeT = 0, zwaai = 0, zwaaiT = 0
+  /** Het blokjesmannetje: dezelfde houdingen als het robotje, met een grote kop en een sjaal die hij met twee handen vasthoudt. */
+  function tekenBlok() {
+    const P = h.pose, o = open < .02 ? 0 : open, z = Math.sin(klok.t * 7)
+    // zweven: aan de sjaal hangen, met de armen omhoog en rustig schommelen
+    if (o) { c.translate(0, -88); c.rotate(o * (Math.sin(klok.t * 3.1) * .09 - .05)); c.translate(0, 88) }
+    // de arm vooraan niet voor het gezicht: zwaaien doet hij naast zijn hoofd, springen met de arm naar voren
+    const doel = P.aF <= 1.35 ? P.aF : h.grond ? -P.aF : 1.35
+    zwaai += (doel - zwaai) * (1 - Math.exp(-(klok.t - zwaaiT) * 24)); zwaaiT = klok.t
+    const aF = lerp(zwaai, -2.42 + z * .05, o), eF = lerp(P.eF, .28, o), aB = lerp(P.aB, 2.42 - z * .05, o), eB = lerp(P.eB, -.2, o), lean = lerp(P.lean, .06, o)
+    const lijf = (f: () => void) => { c.save(); c.translate(0, h.heupY); c.rotate(lean); f(); c.restore() }
+    const hand = (x: number, y: number, a: number, e: number): [number, number] => {
+      const q = a + e, lx = px(x) + Math.sin(a) * BOVENARM + Math.sin(q) * 11, ly = px(y) + Math.cos(a) * BOVENARM + Math.cos(q) * 11
+      return [lx * Math.cos(lean) - ly * Math.sin(lean), h.heupY + lx * Math.sin(lean) + ly * Math.cos(lean)]
+    }
+    if (o > .5) {
+      // de sjaal als parachute: een brede bolle boog over het hoofd, met de franjes fladderend onder de handen
+      const [ax, ay] = hand(-118, -240, aF, eF), [bx, by] = hand(104, -240, aB, eB), hoog = 50 * (o - .1), S0 = .12
+      lint((u) => {
+        const q = (u - S0) / (1 - 2 * S0), fl = Math.sin(klok.t * 15 + u * 30)
+        if (q < 0) return [ax + q * 40 + fl * 1.8 * -q * 4, ay - q * 105]
+        if (q > 1) return [bx + (q - 1) * 40 + fl * 1.8 * (q - 1) * 4, by + (q - 1) * 105]
+        const boog = Math.sin(q * Math.PI), wijd = -Math.cos(q * Math.PI) * ((bx - ax) / 2 + 15 * Math.sqrt(boog))
+        return [(ax + bx) / 2 + wijd, lerp(ay, by, q) - boog * (hoog + Math.sin(klok.t * 11 + q * 9) * 1.4)]
+      }, 1, (u) => 1 + 1.1 * Math.pow(Math.sin(klem((u - S0) / (1 - 2 * S0), 0, 1) * Math.PI), .8), (u) => u < .5 ? 1 - Math.min(u * 1.9, .95) : 1 - Math.min((1 - u) * 1.9, .95), 60)
+    }
+    lijf(() => arm(px(104) - P.draai, px(-240), aB, eB, true))
+    been(px(50), P.ax, P.ay, P.at, true)
+    been(px(-34), P.vx, P.vy, P.vt, false)
+    lijf(() => {
+      blok('heup')
+      c.save(); c.translate(px(6), px(-322) + h.hoofd * .7); c.rotate(P.kop * (1 - o) - lean * .45)
+      blok('hoofd'); c.translate(px(40), px(-196)); blok(h.gezicht as 'gewoon'); c.restore()
+      blok('romp')
+      c.save(); c.translate(px(4), px(-306) + h.hoofd * .3); c.scale(.86, .8); stuk('ring'); c.restore()
+      arm(px(-118) + P.draai, px(-240), aF, eF, false)
+    })
   }
   /** De sjaal draait boven het hoofd rond als een propeller. */
   function propeller() {

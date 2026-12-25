@@ -148,7 +148,7 @@ export const zin = {
   schaduwFout: 'Net niet. Probeer nog eens.',
   spelSlot: 'Dit spel kost sterren. Koop het eerst in de winkel!',
   springenKiezen: 'Waar ga je springen? Tik op een prentje.',
-  springenUitleg: 'Het robotje loopt vanzelf. Tik op het scherm om te springen! Pak de sterren en loop naar de poort.',
+  springenUitleg: 'Je figuurtje loopt vanzelf. Tik op het scherm om te springen! Pak de sterren en loop naar de poort.',
   springenZelf: 'Loop met de pijltjes en spring met de rode knop. Tik nog eens in de lucht voor een dubbele sprong!',
   springenWeer: 'Oei, je hartjes zijn op. Nog eens proberen!',
   springenBaas: 'Pas op, daar is Krokoniet! Als hij vastzit, spring je op zijn hoofd.',

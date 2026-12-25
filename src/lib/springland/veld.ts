@@ -1,13 +1,17 @@
 // Springland: het speelveld. Laat de klok van de motor lopen, tekent elk beeld en luistert naar tikken en toetsen.
 import type { SpringlandLevel } from '../../data/springland.ts'
+import type { Figuurtje } from '../../data/figuurtje.ts'
 import { laadBeelden } from './beelden.ts'
+import { maakBlokPop, type BlokPop } from './blokpop.ts'
 import { klank, maakDeun, wekGeluid } from './geluid.ts'
 import { klem, maakMotor, STAP, T, type Gebeurtenis, type Motor } from './motor.ts'
 import { beeldenVoor, maakTekenaar, type Tekenaar } from './tekenen.ts'
 
 export interface VeldOpties {
   level: SpringlandLevel
-  /** Het robotje loopt zelf; een tik is springen. */
+  /** Het eigen figuurtje van het kind; wie voor een robot koos, speelt met het robotje. */
+  figuurtje: Figuurtje
+  /** Het figuurtje loopt zelf; een tik is springen. */
   vanzelf: boolean
   /** De zweefsjaal is al verdiend. */
   zweven: boolean
@@ -22,6 +26,7 @@ const SPRINGEN = ['Space', 'ArrowUp', 'KeyW']
 export class SpringlandVeld {
   /** Openbaar voor de schermtests en schermafdrukken (alleen in ontwikkeling te bereiken). */
   motor!: Motor
+  private pop: BlokPop | undefined
   private tekenaar: Tekenaar | null = null
   private beelden: Awaited<ReturnType<typeof laadBeelden>> | null = null
   private readonly deun = maakDeun()
@@ -48,6 +53,7 @@ export class SpringlandVeld {
     laadBeelden(beeldenVoor(opties.level)).then((b) => {
       if (this.gestopt) return
       this.beelden = b
+      if (opties.figuurtje.soort !== 'robot') this.pop = maakBlokPop(opties.figuurtje, b)
       this.opnieuw()
       this.kijker.observe(doek)
       opties.opGeladen()
@@ -60,7 +66,7 @@ export class SpringlandVeld {
     if (!this.beelden) return
     const { level, vanzelf, zweven, opGebeurtenis, opKlaar } = this.opties
     this.motor = maakMotor(level, { vanzelf, zweven, opGebeurtenis, opKlaar: () => opKlaar(this.motor), klank: (n, k) => klank[n](k) })
-    this.tekenaar = maakTekenaar(this.doek, this.motor, this.beelden)
+    this.tekenaar = maakTekenaar(this.doek, this.motor, this.beelden, this.pop)
     this.maat()
     const { cam, h, zicht, BREED, RIJ } = this.motor
     cam.x = klem(h.x - zicht.w * .4, 0, BREED * T - zicht.w); cam.y = RIJ * T - zicht.h

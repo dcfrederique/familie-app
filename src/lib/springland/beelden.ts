@@ -1,6 +1,8 @@
 // Springland: de tekeningen laden. Elk blad wordt een keer geladen en daarna hergebruikt.
 import bal from '../../assets/springland/bal.webp'
 import baas from '../../assets/springland/baas.webp'
+import blok from '../../assets/springland/blok.webp'
+import blokhoofden from '../../assets/springland/blokhoofden.webp'
 import bomen from '../../assets/springland/bomen.webp'
 import dingen from '../../assets/springland/dingen.webp'
 import grond from '../../assets/springland/grond.webp'
@@ -13,7 +15,7 @@ import werkplaats from '../../assets/springland/werkplaats.webp'
 import wolken from '../../assets/springland/wolken.webp'
 import type { BeeldNaam, Beelden } from './tekenen.ts'
 
-const urls: Record<BeeldNaam, string> = { robot, dingen, level, bal, bomen, grond, wereld, wolken, werkplaats, potloden, tafel, baas }
+const urls: Record<BeeldNaam, string> = { robot, dingen, level, bal, bomen, grond, wereld, wolken, werkplaats, potloden, tafel, baas, blok, blokhoofden }
 const geladen = new Map<BeeldNaam, Promise<HTMLImageElement>>()
 
 function laad(naam: BeeldNaam) {
