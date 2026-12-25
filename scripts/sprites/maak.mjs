@@ -96,6 +96,43 @@ const OPDRACHTEN = {
       '6) a wide thin wooden plank platform with a flat top of green felt and a rope loop at each end, about four times as wide as high; 7) a big shiny golden toy gear wheel with a heart-shaped hole in the middle; 8) a plump red felt heart with cream stitches. ' +
       'Row 3: 9) a tall striped wooden pole on a round base, without a flag; 10) a triangular orange felt pennant flag with a yellow button, pointing right, separately; ' +
       '11) a large cosy finish gate: a round-arched wooden door set in a hollow tree stump with a mushroom roof of red velvet, warm light behind the small round window and two hanging lanterns. No labels, no text, no robots.'
+  },
+  // Knutselland: de wereldkaart, de eindbaas en twee andere omgevingen.
+  kaart: {
+    soort: 'bewerk', size: '2048x1152', background: 'opaque',
+    prompt: `${WERELD}\nPaint a WORLD MAP for level selection: one wide cosy craft island seen from a high three-quarter bird's-eye view, floating in a sea of blue wavy corduroy fabric with stitched waves. ` +
+      'One single continuous wide cream-coloured felt path with dashed stitches winds from the lower left edge to the upper right, clearly visible and never hidden, connecting EXACTLY FIVE round flat empty wooden discs (blank, no numbers, all the same size, evenly spread, each about 6 percent of the image width) lying on the path. ' +
+      'Around the discs from left to right: first a felt meadow with flowers and yarn bushes; second a grove of patchwork trees; third a cluster of hills with cotton clouds and hanging swings on strings; fourth a giant toy workshop of cardboard boxes, pencils, thread spools and a desk lamp; ' +
+      'fifth a playful cardboard-and-wood castle gate shaped like a big stapler with lanterns. Keep the area directly around every disc open. Leave calm sea in the upper left corner. No characters, no numbers, no text, no letters.'
+  },
+  baas: {
+    soort: 'bewerk', size: '2048x1536', background: 'transparent',
+    prompt: `${WERELD}\nPaint a SHEET OF SEPARATE CUT-OUT ANIMATION PARTS, exactly from the side, with wide empty space between them (nothing touches or overlaps), fully transparent background, neat grid of three rows. The parts belong to one funny, grumpy but child-friendly boss: a crocodile that is a giant green painted wooden toy STAPLER on wheels, facing LEFT. ` +
+      'Row 1: 1) the UPPER JAW with head, long and wide: green wooden stapler arm with a row of small rounded cream wooden teeth below, a nostril at the left tip, one big glossy angry eye with a thick brow near the right end, a rounded hinge at the far right, orange felt spikes along the back; ' +
+      'Row 2: 2) the LOWER JAW with body and base, same length: long flat green wooden stapler base with a cream belly, a row of small rounded teeth on top at the left half, a round brass hinge at the far right, WITHOUT wheels; 3) one chunky orange wooden wheel with a yellow button centre; 4) a stubby curled green wooden tail with stitched felt spikes, pointing right. ' +
+      'Row 3: 5) one big shiny silver toy staple with rounded tips, like a wide letter-U bracket lying with its legs pointing left; 6) a rolling wave of curled paper strips in red, yellow and teal, flat bottom; 7) a round wooden map button, orange, glossy, blank, seen slightly from above; 8) the same map button in grey-blue with a small brass padlock on it; 9) a small gold crown made of felt; ' +
+      '10) a glowing round badge showing a red knitted scarf spinning like a propeller. No text, no numbers, no robots.'
+  },
+  wolken: {
+    soort: 'bewerk', size: '2048x1152', background: 'opaque',
+    prompt: `${WERELD}\nPaint the FAR BACKGROUND of a level high in the sky: a bright dreamy morning sky in soft blue and warm peach, many fluffy cotton-wool clouds hanging on thin threads, distant paper kites, knitted hot-air balloons and tiny floating felt islands far away. ` +
+      'Low contrast and slightly hazy so that a bright orange character stands out in front. No characters, no foreground ground, no platforms, no text.'
+  },
+  werkplaats: {
+    soort: 'bewerk', size: '2048x1152', background: 'opaque',
+    prompt: `${WERELD}\nPaint the FAR BACKGROUND of a level inside a huge cosy toy workshop at night, seen from the side at toy height: a big round window with a deep blue starry sky and moon, wooden shelves with jars of buttons, balls of wool and cardboard boxes, strings of warm little lights, soft lamp glow. ` +
+      'Low contrast, deep violet, blue and warm amber, slightly hazy so that a bright orange character stands out in front. No characters, no foreground, no table edge, no text.'
+  },
+  potloden: {
+    soort: 'bewerk', size: '2048x1024', background: 'transparent',
+    prompt: `${WERELD}\nPaint a MIDDLE LAYER for parallax scrolling inside a toy workshop at night: a row of giant craft objects standing side by side on the bottom edge: a jar with coloured pencils and brushes, a tall thread spool, a stack of cardboard boxes with a star cut out, a big ball of wool with knitting needles, a glue bottle, a desk lamp with a warm bulb. ` +
+      'Muted violet and blue-teal colours with small amber highlights, slightly hazy. All objects are complete and none is cut off at the left, right or top edge. Fully transparent background, no ground, no characters, no text.'
+  },
+  tafel: {
+    soort: 'bewerk', size: '2048x768', background: 'transparent',
+    prompt: `${WERELD}\nPaint ONE long GROUND STRIP seen exactly from the side, filling the full width from the left edge to the right edge and continuing beyond both edges: ` +
+      'a thick top layer of purple-blue felt cutting mat with a perfectly straight horizontal top line and a scalloped stitched hanging edge, over a body of stacked cardboard, wooden drawers with small brass knobs, folded fabric and rulers without numbers in warm brown, ' +
+      'dusty pink and teal. The body continues evenly to the bottom edge. Transparent above the mat. No characters, no text, no numbers.'
   }
 };
 
