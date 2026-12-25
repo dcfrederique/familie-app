@@ -7,19 +7,18 @@ import { TreinVeld } from '../lib/treinrennen/veld.ts'
 import { maakVragen } from '../lib/treinrennen/vragen.ts'
 import { toonPoppetje } from '../lib/springland/poppetje.ts'
 import { leesVoor, stopVoorlezen } from '../lib/voorlezen.ts'
-import { Pijltjes, SpringKnop } from './SpringKnoppen.tsx'
+import './springen.css'
 import './treinrennen.css'
 
 // Treinrennen (docs/treinrennen.md): over de daken van de speelgoedtrein naar de wagon met het juiste antwoord.
 // Dit is de speelbare proef; het scherm weet niets van sterren, winkel of activiteitlog.
-export interface TreinSpeler { naam: string; figuurtje: Figuurtje; lezer: boolean; oefeningen: TreinOefening[]; tikken: boolean; kroko: boolean }
+export interface TreinSpeler { naam: string; figuurtje: Figuurtje; lezer: boolean; oefeningen: TreinOefening[]; kroko: boolean }
 
 const LANDSCHAPPEN: Landschap[] = ['weide', 'werkplaats', 'wolken']
 interface Uitslag { klaar: boolean; goed: number; vragen: number; sterren: number; gehaald: number }
 
 export default function TreinSpel({ speler }: { speler: TreinSpeler }) {
   const [oefening, setOefening] = useState(speler.oefeningen[0])
-  const [tikken, setTikken] = useState(speler.tikken)
   const [kroko, setKroko] = useState(speler.kroko)
   const [ritNr, setRitNr] = useState(0)
   if (!ritNr) {
@@ -28,10 +27,9 @@ export default function TreinSpel({ speler }: { speler: TreinSpeler }) {
         <div className="spring-einde trein-kaart">
           <h1 className="display">Treinrennen</h1>
           <Held figuurtje={speler.figuurtje} />
-          {speler.lezer && <p>{tikken ? 'Tik op de wagon met het juiste antwoord.' : 'Ren over de trein en land op de wagon met het juiste antwoord.'}</p>}
+          {speler.lezer && <p>Tik op de wagon met het juiste antwoord.</p>}
           <div className="trein-keuzes">
             <Keuze label="Oefenen" opties={speler.oefeningen.map((o) => [o, treinOefeningen[o].naam])} gekozen={oefening} kies={setOefening} />
-            <Keuze label="Springen" opties={[['zelf', 'Zelf springen'], ['tik', 'Tik op de wagon']]} gekozen={tikken ? 'tik' : 'zelf'} kies={(k) => setTikken(k === 'tik')} />
             <Keuze label="Krokoniet" opties={[['ja', 'Krokoniet jaagt'], ['nee', 'Rustige rit']]} gekozen={kroko ? 'ja' : 'nee'} kies={(k) => setKroko(k === 'ja')} />
           </div>
           <button type="button" className="groot-knop" onClick={() => setRitNr(1)}>
@@ -41,7 +39,7 @@ export default function TreinSpel({ speler }: { speler: TreinSpeler }) {
       </div>
     )
   }
-  return <Rit key={ritNr} speler={speler} oefening={oefening} tikken={tikken} kroko={kroko} landschap={LANDSCHAPPEN[(ritNr - 1) % LANDSCHAPPEN.length]}
+  return <Rit key={ritNr} speler={speler} oefening={oefening} kroko={kroko} landschap={LANDSCHAPPEN[(ritNr - 1) % LANDSCHAPPEN.length]}
               opnieuw={() => setRitNr(ritNr + 1)} stop={() => setRitNr(0)} />
 }
 
@@ -59,8 +57,8 @@ function Held({ figuurtje }: { figuurtje: Figuurtje }) {
   return <canvas ref={doek} className="trein-held" aria-hidden="true" />
 }
 
-function Rit({ speler, oefening, tikken, kroko, landschap, opnieuw, stop }: {
-  speler: TreinSpeler; oefening: TreinOefening; tikken: boolean; kroko: boolean; landschap: Landschap; opnieuw: () => void; stop: () => void
+function Rit({ speler, oefening, kroko, landschap, opnieuw, stop }: {
+  speler: TreinSpeler; oefening: TreinOefening; kroko: boolean; landschap: Landschap; opnieuw: () => void; stop: () => void
 }) {
   const doek = useRef<HTMLCanvasElement>(null), veld = useRef<TreinVeld | null>(null)
   const [laden, setLaden] = useState<'bezig' | 'klaar' | 'fout'>('bezig')
@@ -75,7 +73,7 @@ function Rit({ speler, oefening, tikken, kroko, landschap, opnieuw, stop }: {
     const vertel = (t: string) => { if (!speler.lezer) zeg(t) }
     let wis = 0
     const v = veld.current = new TreinVeld(doek.current!, {
-      figuurtje: speler.figuurtje, vragen, tikken, kroko, landschap,
+      figuurtje: speler.figuurtje, vragen, kroko, landschap,
       opGeladen: () => { setLaden('klaar'); zeg(vragen[0].zeg) },
       opFout: () => setLaden('fout'),
       opBord: () => zeg(vragen[Math.min(v.rit.rit.nr, vragen.length - 1)].zeg),
@@ -98,19 +96,13 @@ function Rit({ speler, oefening, tikken, kroko, landschap, opnieuw, stop }: {
   const bord = vragen[nr].bord
   return (
     <div className="trein-scherm" onContextMenu={(e) => e.preventDefault()}>
-      <canvas ref={doek} aria-label={tikken ? 'Treinrennen: tik op de wagon met het juiste antwoord' : 'Treinrennen: loop en spring naar de wagon met het juiste antwoord'} />
+      <canvas ref={doek} aria-label="Treinrennen: tik op de wagon met het juiste antwoord" />
       <p className="trein-stil" aria-live="polite">{bord.tekst ?? vragen[nr].zeg}</p>
       <button type="button" className="trein-terug" aria-label="Stoppen" onClick={stop}>
         <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
       </button>
       {laden !== 'klaar' && <p className="spring-laden" role="status">{laden === 'fout' ? 'De tekeningen laden niet. Ga even terug en probeer opnieuw.' : 'De trein komt eraan...'}</p>}
       {melding && !uitslag && <p className="trein-melding" role="status">{melding}</p>}
-      {laden === 'klaar' && !uitslag && !tikken && (
-        <>
-          <Pijltjes loop={(l, r) => veld.current?.loop(l, r)} />
-          <SpringKnop neer={() => veld.current?.spring()} op={() => veld.current?.los()} />
-        </>
-      )}
       {uitslag && (
         <div className="spring-einde" role="dialog" aria-label={uitslag.klaar ? 'Aangekomen' : 'Gepakt'}>
           <h2 className="display">{uitslag.klaar ? 'Tuut tuut, aangekomen!' : 'Hap! Krokoniet had je.'}</h2>

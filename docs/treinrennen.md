@@ -10,10 +10,10 @@ Alle tekeningen bestonden al (Springland en de speelgoedkamers); er is niets nie
 
 - Het grote bord toont de vraag, op drie wagons staan antwoorden. Juist: confetti, de som staat volledig op het bord en de trein versnelt.
   Fout: de wagon blaast het figuurtje met een wolk stoom terug, het antwoord wordt doorstreept en het kind kiest opnieuw.
-- **Zelf springen** (Luca): pijltjes en springknop van Springland, dubbele sprong om over twee wagons te geraken. Onderweg paddenstoelen, hommels en sterren.
-- **Tik op de wagon** (Yuna, Feline): het figuurtje loopt en springt zelf. Vallen kan niet. Na 7 seconden wijst een pijl om de beurt naar de wagons.
-- **Krokoniet jaagt** (Luca): na twee vragen springt hij op de trein en komt dichterbij zolang je nadenkt. Drie hartjes. Bij sommen tot 1000 is hij trager.
-  Op zijn kop springen maakt hem duizelig. Een robotspeler die 7 seconden per som nadenkt haalt het einde zonder hap, met 8 seconden niet meer.
+- **Tikken op de wagon** is de enige besturing, voor alle drie (Frederique, 25 december 2026: zelf springen eruit). Het figuurtje loopt en springt zelf;
+  vallen kan niet. Na 7 seconden wijst een pijl om de beurt naar de wagons.
+- **Krokoniet jaagt** (Luca): na twee vragen springt hij op de trein en komt dichterbij zolang je nadenkt; een fout antwoord brengt hem een sprong
+  dichterbij, dus gokken helpt niet. Drie hartjes. Bij sommen tot 1000 is hij trager.
 - Elke rit heeft een ander landschap: weide, werkplaats bij nacht, wolken.
 
 | Oefening | Vragen | Voor |
@@ -29,11 +29,11 @@ Alle tekeningen bestonden al (Springland en de speelgoedkamers); er is niets nie
 | `src/data/treinrennen.ts` | woorden, kleuren, oefeningen en uitsnedes van de prentjes |
 | `src/lib/treinrennen/vragen.ts` | vragen en foute antwoorden maken |
 | `src/lib/treinrennen/rit.ts` | spelregels; gebruikt de motor van Springland. De trein staat stil in de wereld, het landschap schuift |
-| `src/lib/treinrennen/tekenen.ts`, `beelden.ts`, `veld.ts` | tekenen, laden, klok en besturing |
+| `src/lib/treinrennen/tekenen.ts`, `beelden.ts`, `veld.ts` | tekenen, laden, klok en tikken |
 | `src/schermen/TreinSpel.tsx`, `treinrennen.css` | het scherm: startkaart, spel, eindkaart |
 | `prototypes/treinrennen/` | de proef buiten de app, met voorbeeldfiguurtjes: `npx vite --config prototypes/treinrennen/vite.config.ts` |
 
-`npx vitest run src/lib/treinrennen`: robots spelen ritten uit op beide manieren.
+`npx vitest run src/lib/treinrennen`: een robot speelt ritten uit, traag, snel, met fouten en gokkend.
 
 ## Om in de app te zetten
 

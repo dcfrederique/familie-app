@@ -1,4 +1,4 @@
-// Treinrennen: het tekenwerk op een canvas. Het figuurtje, de beestjes en Krokoniet tekent Springland; hier komen het
+// Treinrennen: het tekenwerk op een canvas. Het figuurtje en Krokoniet tekent Springland; hier komen het
 // landschap dat voorbijschuift, de trein, de bordjes en het grote bord bij.
 import { treinKleuren, treinPrenten } from '../../data/treinrennen.ts'
 import type { BlokPop } from '../springland/blokpop.ts'
@@ -178,7 +178,7 @@ export function maakTreinTekenaar(doek: HTMLCanvasElement, rit: Rit, beeld: Trei
   const pluimen = Array.from({ length: 16 }, (_, i) => ({ t: -i * .22, x: 0, y: 0, r: 1 }))
   function loco(w: Wagon, y: number) {
     // het dak van de cabine is het stuk [46, 610] van de tekening, 14 punten onder de bovenrand
-    const k = w.b / 560, x = w.x - 0 * k, b = 1086 * k, hh = 677 * k
+    const k = w.b / 560, x = w.x, b = 1086 * k, hh = 677 * k
     prent('loco', x, y - 14 * k, b, hh, 0, 0); wiel(x + b * .18, 74); wiel(x + b * .54, 58); wiel(x + b * .8, 58)
   }
   /** Stoom uit de schouw, die over de hele trein naar achteren waait. */
@@ -245,7 +245,7 @@ export function maakTreinTekenaar(doek: HTMLCanvasElement, rit: Rit, beeld: Trei
     c.setTransform(S * dpr, 0, 0, S * dpr, (-cam.x + Math.sin(klok.t * 61) * s) * S * dpr, (-cam.y + hob + Math.cos(klok.t * 53) * s) * S * dpr)
     langsDeWeg(1500, 400, (x) => prent('sein', x, RAIL + 24, 92, undefined, .4, 1))
     rook(dt); strepen(); grond(); trein()
-    tek.tekenVeren(); tek.tekenSterren(); tek.tekenBeesten()
+    tek.tekenSterren()
     if (kroko.aan) tek.tekenKrokoniet(kroko)
     if (!S0.op) tek.tekenFiguur()
     tek.tekenDeeltjes(); voorgrond()

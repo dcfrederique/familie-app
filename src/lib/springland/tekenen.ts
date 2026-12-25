@@ -535,7 +535,7 @@ export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden, 
     teken, maat, tekenFiguur, ctx: c,
     /** Losse lagen voor een ander spel met hetzelfde figuurtje (Treinrennen); eerst `begin`, dan de lagen in wereldpunten. */
     begin() { S = M.scherm.S; return { dpr, S } },
-    tekenKrokoniet, tekenSterren, tekenVeren, tekenBeesten, tekenDeeltjes, tekenWissel, los: los2, ding,
+    tekenKrokoniet, tekenSterren, tekenDeeltjes, ding,
     /** Iets minder scherp tekenen op een trage tablet, zodat het vlot blijft; false als het al op zijn laagst staat. */
     minderScherp() { if (dpr <= 1) return false; scherp = Math.max(1, dpr - .34); return true },
   }

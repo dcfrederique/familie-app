@@ -11,9 +11,9 @@ import './proef.css'
 
 // Voorbeeldfiguurtjes: de echte kleren van de kinderen staan in de app.
 const spelers: TreinSpeler[] = [
-  { naam: 'Luca', figuurtje: { ...basisFiguurtje('blauw'), haar: 'stekels', shirt: 'dino', shirtKleur: 'groen', extra: 'cape' }, lezer: true, oefeningen: ['sommen', 'tafels', 'tot1000'], tikken: false, kroko: true },
-  { naam: 'Yuna', figuurtje: { ...basisFiguurtje('paars'), haar: 'staartjes', haarKleur: 'kastanje', shirt: 'ster', shirtKleur: 'paars', broek: 'rok', broekKleur: 'roze' }, lezer: false, oefeningen: ['lezen', 'woorden'], tikken: true, kroko: false },
-  { naam: 'Feline', figuurtje: { ...basisFiguurtje('roze'), haar: 'lang', haarKleur: 'blond', shirtKleur: 'geel', broek: 'salopette' }, lezer: false, oefeningen: ['kijken', 'tellen'], tikken: true, kroko: false },
+  { naam: 'Luca', figuurtje: { ...basisFiguurtje('blauw'), haar: 'stekels', shirt: 'dino', shirtKleur: 'groen', extra: 'cape' }, lezer: true, oefeningen: ['sommen', 'tafels', 'tot1000'], kroko: true },
+  { naam: 'Yuna', figuurtje: { ...basisFiguurtje('paars'), haar: 'staartjes', haarKleur: 'kastanje', shirt: 'ster', shirtKleur: 'paars', broek: 'rok', broekKleur: 'roze' }, lezer: false, oefeningen: ['lezen', 'woorden'], kroko: false },
+  { naam: 'Feline', figuurtje: { ...basisFiguurtje('roze'), haar: 'lang', haarKleur: 'blond', shirtKleur: 'geel', broek: 'salopette' }, lezer: false, oefeningen: ['kijken', 'tellen'], kroko: false },
 ]
 
 function Proef() {

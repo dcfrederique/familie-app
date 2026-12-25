@@ -27,47 +27,30 @@ describe('Treinrennen: vragen', () => {
 })
 
 describe('Treinrennen: een rit', () => {
-  it.each([1, 2, 3, 4, 5])('met tikken: eerst altijd fout, dan goed (%i)', (z) => {
-    const vragen = maakVragen('kijken', toeval(z)), gezien: RitGebeurtenis[] = []
-    const r = maakRit({ vragen, tikken: true, kroko: false, zaad: z, opGebeurtenis: (g) => gezien.push(g) })
-    for (let i = 0; i < 180 / STAP && !gezien.includes('klaar'); i++) {
+  /** Een kind dat bij elke vraag `denk` seconden nadenkt en eerst `mis` keer fout tikt. */
+  function speel(z: number, denk: number, kroko: boolean, mis = 0) {
+    const vragen = maakVragen(kroko ? 'sommen' : 'kijken', toeval(z)), gezien: RitGebeurtenis[] = []
+    const r = maakRit({ vragen, kroko, zaad: z, opGebeurtenis: (g) => gezien.push(g) })
+    let gewacht = 0
+    for (let t = 0; t < 400 && !gezien.includes('klaar') && !gezien.includes('op'); t += STAP) {
       r.stap(STAP)
-      if (r.rit.wacht && r.rit.gekozen < 0) { const v = vragen[r.rit.nr], j = r.rit.fouten ? v.goed : (v.goed + 1) % 3, w = r.wagons[r.antwoord(r.rit.nr, j)]; r.kies(w.x + 5) }
+      gewacht = r.rit.wacht && r.rit.gekozen < 0 ? gewacht + STAP : 0
+      if (gewacht > denk) { const v = vragen[r.rit.nr]; r.kies(r.wagons[r.antwoord(r.rit.nr, r.rit.fouten < mis ? (v.goed + 1 + r.rit.fouten) % 3 : v.goed)].x + 5) }
     }
-    expect(gezien).toContain('klaar'); expect(r.rit.uitslagen).toEqual(vragen.map(() => false)); expect(gezien.filter((g) => g === 'fout')).toHaveLength(6)
-  })
-  /** Een speler die naar het randje loopt, even nadenkt en springt met de knoppen van het spel. */
-  function speel(z: number, denk: number, kroko: boolean) {
-    const vragen = maakVragen('sommen', toeval(z)), gezien: RitGebeurtenis[] = []
-    const r = maakRit({ vragen, tikken: false, kroko, zaad: z, opGebeurtenis: (g) => gezien.push(g) }), { h } = r.M
-    let gewacht = 0, dubbel = false, t = 0, vanaf = 0
-    for (; t < 300 && !gezien.includes('klaar') && !gezien.includes('op'); t += STAP) {
-      r.stap(STAP)
-      if (r.bezig() || r.M.spel.klaar) { r.loop(false, false); r.los(); gewacht = 0; continue }
-      const w = r.wagons[h.plaat]
-      if (h.grond && w) {
-        const vraagt = r.rit.nr < vragen.length && h.plaat === r.wachtWagon(r.rit.nr), rand = w.x + w.b
-        const start = rand - 200
-        if (vraagt && gewacht < denk) { r.loop(h.x > start + 12, h.x < start - 12); if (Math.abs(h.x - start) < 40) gewacht += STAP; r.los(); continue }
-        r.loop(false, true); if (h.x > rand - 16) { r.spring(); vanaf = h.plaat; dubbel = vraagt && vragen[r.rit.nr].goed === 2 }
-      } else {
-        // op een paddenstoel geveerd: door naar de volgende wagon
-        if (h.vy < -1200) vanaf = r.wagons.findIndex((q) => h.x > q.x && h.x < q.x + q.b)
-        const v = vragen[r.rit.nr], doel = r.wagons[v && vanaf === r.wachtWagon(r.rit.nr) ? r.antwoord(r.rit.nr, v.goed) : vanaf + 1], ver = doel.x + doel.b / 2 - h.x
-        if (dubbel && h.vy > 100) { r.los(); r.spring(); dubbel = false }
-        r.loop(ver < -10, ver > 10)
-      }
-      if (h.grond && w && w.vraag !== r.rit.nr) gewacht = 0
-    }
-    return { r, gezien, t }
+    return { r, vragen, einde: gezien.at(-1), happen: gezien.filter((g) => g === 'hap').length, gezien }
   }
-  it.each([1, 2, 3, 4, 5, 6, 7, 8])('zelf springen is haalbaar (%i)', (z) => {
-    const { r, gezien, t } = speel(z, 1.5, true)
-    expect(gezien, `vraag ${r.rit.nr}, ${r.rit.uitslagen} t=${t.toFixed(0)}`).toContain('klaar'); expect(r.rit.goedMeteen).toBeGreaterThanOrEqual(8)
+  it.each([1, 2, 3, 4, 5])('eerst altijd fout, dan goed: de rit komt aan (%i)', (z) => {
+    const { r, vragen, einde, gezien } = speel(z, .2, false, 1)
+    expect(einde).toBe('klaar'); expect(r.rit.uitslagen).toEqual(vragen.map(() => false)); expect(gezien.filter((g) => g === 'fout')).toHaveLength(6)
   })
-  it('zes seconden nadenken mag, wie te lang wacht wordt door Krokoniet gepakt', () => {
-    expect(speel(3, 6, true).gezien).toContain('klaar')
-    expect(speel(3, 60, true).gezien).toContain('op')
-    expect(speel(3, 12, false).gezien).toContain('klaar')
+  it.each([1, 2, 3, 4])('Krokoniet laat tijd om te rekenen, maar niet eindeloos (%i)', (z) => {
+    const q = speel(z, 6, true); expect([q.einde, q.happen]).toEqual(['klaar', 0])
+    expect(speel(z, 20, true).einde).toBe('op')
+  })
+  it('een fout antwoord geeft niet meteen een hap', () => {
+    const q = speel(2, 2, true, 1); expect([q.einde, q.happen]).toEqual(['klaar', 0])
+  })
+  it('gokken bij elke vraag haalt het einde niet', () => {
+    expect(speel(2, 1, true, 2).einde).toBe('op')
   })
 })

@@ -17,8 +17,6 @@ export type RitKlank = KlankNaam | 'fluit' | 'goed' | 'fout' | 'hap'
 export type RitGebeurtenis = 'vraag' | 'goed' | 'fout' | 'kroko' | 'hap' | 'klaar' | 'op'
 export interface RitOpties {
   vragen: Vraag[]
-  /** Tikken op een wagon in plaats van zelf lopen en springen. */
-  tikken: boolean
   /** Krokoniet zit achter je aan. */
   kroko: boolean
   zaad?: number
@@ -40,14 +38,14 @@ export interface Wagon {
 export type Rit = ReturnType<typeof maakRit>
 
 export function maakRit(opt: RitOpties) {
-  const { vragen, tikken } = opt
+  const { vragen } = opt
   let zaad = opt.zaad ?? 20261225
   const kans = () => (zaad = (zaad * 48271) % 2147483647) / 2147483647
   const klank = (n: RitKlank, k?: number) => opt.klank?.(n, k)
   const meld = (g: RitGebeurtenis) => opt.opGebeurtenis?.(g)
 
   // ---------- De trein samenstellen ----------
-  const wagons: Wagon[] = [], sterren: [number, number][] = [], hommels: SpringlandLevel['hommels'] = [], veren: [number, number][] = []
+  const wagons: Wagon[] = [], sterren: [number, number][] = []
   let x = T
   const zet = (soort: Wagon['soort'], b: number, vraag: number, keuze = -1, y = DAK) => {
     wagons.push({ soort, x, b, y, vraag, keuze, staat: 'open', verf: wagons.length, zak: 0, zakv: 0, t: 0 }); x += b
@@ -55,13 +53,7 @@ export function maakRit(opt: RitOpties) {
   /** Een boog van sterren boven een kier. */
   const boog = (midden: number, hoog: number) => { for (const [dx, dy] of [[-1.1, .5], [0, 0], [1.1, .5]]) sterren.push([midden / T + dx, 8 - hoog + dy]) }
   vragen.forEach((v, i) => {
-    if (i) { zet('gewoon', (3.4 + kans() * .8) * T, i); const kier = tikken ? 1.1 : 1.3 + kans() * .9; boog(x + kier * T / 2, 2.5); x += kier * T }
-    // vanaf de derde vraag wat extra's onderweg: een paddenstoel om hoog te springen of een hommel in de weg
-    if (!tikken && i >= 2) {
-      const w = wagons[wagons.length - 1], m = (w.x + w.b * .45) / T
-      if (i % 2 === 0) { veren.push([m, 8]); for (const d of [0, 1.1, 2.2]) sterren.push([m + 1.4 + d, 3.6 + Math.abs(d - 1.1) * .4]) }
-      else hommels.push([m + 1.2, 5.9, .5, 1, 2.6])
-    }
+    if (i) { zet('gewoon', (3.4 + kans() * .8) * T, i); const kier = 1.1; boog(x + kier * T / 2, 2.5); x += kier * T }
     zet('gewoon', (i ? 5.4 : 5.6) * T, i); x += KIER
     v.keuzes.forEach((_, j) => { zet('antwoord', ANTWOORD, i, j); x += KIER })
   })
@@ -71,8 +63,8 @@ export function maakRit(opt: RitOpties) {
   const EINDE = x
 
   const level: SpringlandLevel = {
-    id: 'weide', wereld: 'knutselland', naam: '', omgeving: 'bos', breed: Math.ceil(EINDE / T) + 12, rijen: 14, vloer: 12, start: [2.4, 8], grond: [], planken: [], kratten: [], veren,
-    platen: wagons.map((w) => ({ soort: 'heen', x: w.x / T, y: w.y / T, n: w.b / T })), wolbollen: [], hommels, doornen: [], vlaggen: [], tandwielen: [], sterren,
+    id: 'weide', wereld: 'knutselland', naam: '', omgeving: 'bos', breed: Math.ceil(EINDE / T) + 12, rijen: 14, vloer: 12, start: [2.4, 8], grond: [], planken: [], kratten: [], veren: [],
+    platen: wagons.map((w) => ({ soort: 'heen', x: w.x / T, y: w.y / T, n: w.b / T })), wolbollen: [], hommels: [], doornen: [], vlaggen: [], tandwielen: [], sterren,
   }
   const M = maakMotor(level, { tegenwind: 260, klank, opKlaar: () => meld('klaar') }), { h, inv, platen, spel, scherm, zicht, cam } = M
 
@@ -85,7 +77,7 @@ export function maakRit(opt: RitOpties) {
     bord: 0, bordT: 0, opgelost: false,
     wacht: false, gekozen: -1, juich: 0,
   }
-  const kroko = { aan: false, x: 0, y: DAK, vy: 0, keer: 1, flits: 0, fase: 'rol' as 'rol' | 'klem', bek: .3, zak: 0, wiel: 0, duizel: 0, hap: 0, dreig: 0, wijkt: false }
+  const kroko = { aan: false, x: 0, y: DAK, vy: 0, keer: 1, flits: 0, fase: 'rol' as 'rol' | 'klem', bek: .3, zak: 0, wiel: 0, duizel: 0, hap: 0, dreig: 0, wijkt: false, duw: 0 }
   let vlucht: { x: number; y: number; t: number } | null = null, veilig = 0, veiligX = h.x, vorigePlaat = 0
 
   const wachtWagon = (nr: number) => wagons.findLastIndex((w) => w.soort === 'gewoon' && w.vraag === nr)
@@ -129,7 +121,11 @@ export function maakRit(opt: RitOpties) {
     meld('goed')
   }
   function fout(w: Wagon) {
-    if (w.staat === 'open') { rit.fouten++; rit.reeks = 0; meld('fout') }
+    if (w.staat === 'open') {
+      rit.fouten++; rit.reeks = 0; meld('fout')
+      // gokken helpt niet: bij een fout antwoord komt Krokoniet een sprong dichterbij, de tweede keer een grote
+      if (kroko.aan && kroko.duizel <= 0) { kroko.duw = (rit.fouten === 1 ? 1.6 : 4.5) * T; klank('dreun') }
+    }
     w.staat = 'fout'; w.t = 0; w.zakv = 260; M.cam.schok = .45; klank('fout')
     veilig = wachtWagon(rit.nr); veiligX = wagons[veilig].x + wagons[veilig].b - 80
     terug()
@@ -148,20 +144,20 @@ export function maakRit(opt: RitOpties) {
     k.vy += 2300 * dt; k.y += k.vy * dt
     if (k.y >= DAK) { if (k.vy > 500) { M.cam.schok = .9; klank('dreun'); stoom(k.x, DAK, 12) } k.y = DAK; k.vy = 0 }
     k.duizel = Math.max(0, k.duizel - dt); k.hap = Math.max(0, k.hap - dt); k.flits = Math.max(0, k.flits - dt)
-    const ver = h.x - k.x, tempo = (22 + 2.3 * Math.min(rit.nr, 9)) * (vragen[rit.nr]?.zwaar ? .75 : 1)
+    const ver = h.x - k.x, tempo = (25 + 2.4 * Math.min(rit.nr, 9)) * (vragen[rit.nr]?.zwaar ? .75 : 1)
+    // een sprong naar een antwoord telt niet mee, anders staat hij na een fout meteen naast je
+    const w = rit.nr < vragen.length ? wagons[wachtWagon(rit.nr)] : null, achter = Math.min(h.x, w ? w.x + w.b - 84 : h.x) - VOORSPRONG
     k.fase = k.duizel > 0 && k.hap <= 0 && !k.wijkt ? 'klem' : 'rol'
     if (k.duizel <= 0 || ver > 8 * T) k.wijkt = false
     const v = spel.klaar ? -60 : k.wijkt ? -420 : k.duizel > 0 ? 0 : tempo
-    k.x = Math.max(k.x + v * dt, h.x - VOORSPRONG); k.wiel += Math.max(v, k.x > h.x - VOORSPRONG ? v : 300) * dt / 20
+    const duw = Math.min(k.duw, 420 * dt); k.duw = k.wijkt ? 0 : k.duw - duw
+    k.x = Math.max(k.x + v * dt + duw, achter); k.wiel += Math.max(v, k.x > achter ? v : 300) * dt / 20
     k.dreig = klem(1 - (ver - 130) / (6 * T), 0, 1)
     k.bek = lerp(k.bek, k.hap > 0 ? .9 : k.duizel > 0 ? .15 : .28 + (.25 + k.dreig * .3) * (.5 + .5 * Math.sin(M.klok.t * (7 + k.dreig * 9))), 1 - Math.exp(-dt * 20))
     k.zak = lerp(k.zak, k.duizel > 0 ? .5 : 0, 1 - Math.exp(-dt * 12))
     if (vlucht || spel.klaar || h.knipper > 0 || k.y < DAK - 20) return
     const dx = h.x - k.x
-    // op zijn kop springen mag: dan ziet hij sterretjes
-    if (h.vy > 0 && !h.grond && Math.abs(dx) < 120 && h.y > k.y - 112 && h.y < k.y - 50) {
-      Object.assign(h, { vy: -900, vx: 300, sprongen: 1, veer: true, gesneden: true, spint: true, spin: 0, blij: 1 }); k.duizel = 2.6; k.flits = .3; klank('plof'); snipper(k.x, k.y - 100, ['#ffd23e', '#fff4e2', '#6fae3a'], 10); spel.sterren++
-    } else if (dx > -60 && dx < 118 && h.y > k.y - 60 && k.duizel <= 0) hap()
+    if (dx > -60 && dx < 118 && h.y > k.y - 60 && k.duizel <= 0) hap()
   }
 
   // ---------- Vanzelf lopen: tikken op een wagon ----------
@@ -180,9 +176,9 @@ export function maakRit(opt: RitOpties) {
   }
   /** Een tik op de trein (wereldpunten): spring naar die wagon als hij bij de vraag hoort. */
   function kies(wx: number): boolean {
-    if (!tikken || rit.nr >= vragen.length || rit.op) return false
+    if (rit.nr >= vragen.length || rit.op || rit.opgelost) return false
     const w = wagons.find((q) => q.soort === 'antwoord' && q.vraag === rit.nr && wx > q.x - KIER / 2 && wx < q.x + q.b + KIER / 2)
-    if (!w || w.staat === 'fout' || vlucht) return false
+    if (!w || w.staat === 'fout') return false
     rit.gekozen = w.keuze; w.zakv = 90; return true
   }
 
@@ -190,7 +186,7 @@ export function maakRit(opt: RitOpties) {
   function stap(dt: number) {
     if (rit.op) { rit.snel = lerp(rit.snel, 0, 1 - Math.exp(-dt * 1.2)); rit.afstand += rit.snel * dt; kroko.bek = .3 + .3 * Math.sin((rit.bordT += dt) * 12); return }
     rit.juich -= dt
-    if (tikken && !spel.klaar) autoStap()
+    if (!spel.klaar) autoStap()
     if (vlucht) { vlucht.t += dt; inv.l = inv.r = false; h.druk = false; h.vx = (vlucht.x - h.x) / Math.max(.02, vliegTijd(vlucht.y)); if (vlucht.t < .3) h.sprongen = 2 }
     const facing = h.facing, t = M.klok.t
     wagons.forEach((w, i) => {
@@ -206,15 +202,14 @@ export function maakRit(opt: RitOpties) {
       vorigePlaat = h.plaat; if (vlucht && vlucht.t > .05) vlucht = null
       if (!vlucht && !spel.klaar) {
         if (w.soort === 'antwoord' && w.vraag === rit.nr) { if (w.keuze === vragen[rit.nr].goed) juist(w); else fout(w) }
-        else if (w.vraag > rit.nr) { veilig = wachtWagon(rit.nr); veiligX = wagons[veilig].x + wagons[veilig].b - 80; terug() }       // over de vraag heen gesprongen
         else if (w.soort === 'loco') { spel.klaar = true; klank('feest'); klank('fluit'); rit.turbo = 1; h.blij = 3 }
         else { veilig = h.plaat; veiligX = h.x }
       }
-    } else if (!vlucht && h.y > DAK + 92) terug()                                        // tussen twee wagons gevallen
+    }
 
     // het bord: na een goed antwoord eerst de oplossing, dan de volgende vraag
     rit.bordT += dt
-    if (rit.opgelost && rit.bordT > (tikken ? 1.9 : 1.35) && rit.nr < vragen.length) { rit.opgelost = false; rit.bord = rit.nr; rit.bordT = 0; meld('vraag') }
+    if (rit.opgelost && rit.bordT > 1.9 && rit.nr < vragen.length) { rit.opgelost = false; rit.bord = rit.nr; rit.bordT = 0; meld('vraag') }
     krokoStap(dt)
 
     // elk juist antwoord geeft vaart
@@ -230,8 +225,6 @@ export function maakRit(opt: RitOpties) {
     const { w, h: hh } = scherm
     scherm.S = Math.min(w / (16 * T), hh / (8.8 * T)); zicht.w = w / scherm.S; zicht.h = hh / scherm.S
   }
-  /** Hoe hoog de daken in beeld staan: de bordjes blijven boven de knoppen voor lopen en springen. */
-  const dakPlek = () => tikken ? zicht.h * .6 : Math.min(zicht.h * .6, zicht.h - 116 - (scherm.h < 520 ? 104 : 152) / scherm.S)
   function cameraStap(dt: number) {
     kader()
     const vraagt = !rit.opgelost && rit.nr < vragen.length && h.plaat === wachtWagon(rit.nr)
@@ -239,16 +232,14 @@ export function maakRit(opt: RitOpties) {
     const laatste = vraagt ? wagons[antwoord(rit.nr, 2)] : null
     const doel = laatste ? klem(laatste.x + laatste.b + 16 - zicht.w, h.x - zicht.w * .6, h.x - 60) : h.x - zicht.w * deel
     camX = lerp(camX, klem(doel, -2 * T, EINDE + 3 * T - zicht.w), 1 - Math.exp(-dt * 6))
-    const voet = DAK - dakPlek()
+    const voet = DAK - zicht.h * .6
     camY = lerp(camY, Math.min(voet, h.y - 150 - zicht.h * .1), 1 - Math.exp(-dt * 6))
     cam.x = camX; cam.y = camY
   }
-  kader(); camX = cam.x = klem(h.x - zicht.w * .4, -2 * T, 1e9); camY = cam.y = DAK - dakPlek()
+  kader(); camX = cam.x = klem(h.x - zicht.w * .4, -2 * T, 1e9); camY = cam.y = DAK - zicht.h * .6
 
   return {
-    M, wagons, vragen, rit, kroko, stap, kies, kader, tikken, LOCO, EINDE, wachtWagon, antwoord,
-    metKroko: opt.kroko, bezig: () => !!vlucht,
-    loop(l: boolean, r: boolean) { if (!tikken) { inv.l = l; inv.r = r } },
-    spring() { if (!vlucht && !rit.op) M.druk() }, los() { M.los() },
+    M, wagons, vragen, rit, kroko, stap, kies, kader, LOCO, EINDE, wachtWagon, antwoord,
+    metKroko: opt.kroko,
   }
 }
