@@ -296,6 +296,16 @@ Object.assign(OPDRACHTEN, {
       'Row 2: 5) a pair of chunky red rubber boots side by side; 6) a pair of bare blocky yellow feet side by side; 7) a wide red cape as seen behind the figure, with its collar at the top; 8) a magic wand with a silver star, upright.\n' +
       'Row 3, loose objects to hold in the hand: 9) a classic white football with dark patches; 10) a small brown teddy bear; 11) a pair of toy binoculars; 12) a red toy torch, upright. No labels, no text.'
   },
+  // Ronde 5 (via batch), voor de app zelf: bed, hond, wasmand, schoenen (taken); ezel, spelkast, wekker, poppenhuis (deuren naar schermen);
+  // verfpotten, dagboek, wensbrief, dierenmand; spaarvarken, sleutel, spiegel, bord met stolp
+  dingen2: {
+    soort: 'bewerk', voorbeeld: ['taken.webp', 'leren.webp'], size: '2048x1536', background: 'transparent',
+    prompt: `${KAMER}\nThe references show painted toy-room objects. Paint a NEW SHEET OF SIXTEEN SEPARATE OBJECTS in exactly the same style, in a neat grid of four rows of four, seen from the front and slightly from above, all about the same size, chunky and instantly recognisable for a four-year-old, every object centred in its cell with wide empty space around it (nothing touches or overlaps), ${LOS}: ` +
+      'Row 1: 1) a small neatly made wooden bed with a patchwork blanket and pillow; 2) a friendly sitting brown-and-white toy puppy next to a full food bowl; 3) a wicker laundry basket with folded colourful clothes; 4) a pair of red children\'s shoes neatly side by side on a small mat. ' +
+      'Row 2: 5) a wooden painting easel with a half coloured picture of a simple flower and jars of coloured pencils; 6) a low wooden cupboard full of colourful game boxes, dice, a ball and pawns; 7) a round red alarm clock with two bells, a face with plain tick marks and no numbers; 8) a cosy wooden doll house with a red roof and small windows. ' +
+      'Row 3: 9) three open pots of paint (blue, pink, green) with a wide brush; 10) a closed thick diary with a heart-shaped clasp and a ribbon; 11) a rolled-open blank paper wish list with a red heart on top and a small wrapped gift beside it; 12) a round pet basket with a soft cushion and a paw print on the front. ' +
+      'Row 4: 13) a cheerful pink ceramic piggy bank; 14) one big old brass key on a red ribbon; 15) an oval standing dressing mirror in a carved wooden frame with a hat hanging on its corner; 16) a dinner plate under a shiny metal cloche with a little steam, knife and fork beside it. No labels, no text, no letters, no numbers, no people.'
+  },
   prikbord: {
     soort: 'bewerk', size: '2048x1536', background: 'transparent',
     prompt: `${KAMER}\nPaint a SHEET OF SEPARATE OBJECTS, exactly from the front, ${LOS}: ` +
