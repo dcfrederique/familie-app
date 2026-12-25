@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original character art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe first reference is the parts sheet of a paper-puppet boy turned three-quarters to the RIGHT. The second reference is his wardrobe in front view. Repaint exactly the twelve pieces of that wardrobe, in the same order and grid of three rows of four, but turned three-quarters to the RIGHT so that each piece fits exactly on the heads and on the side-view torso of the first reference, at the same scale as those parts. Wigs and headwear have the angle of the heads, with the opening for the face at the right. The tops cover exactly the side-view torso, without sleeves, arms or neck. Same design, colours, style and outline as the wardrobe. Fully transparent background, wide empty space between the pieces (nothing touches or overlaps). No head, face, skin or body, only the empty items. No labels, no text.",
+  "verbruik": {
+    "input_tokens": 3208,
+    "input_tokens_details": {
+      "image_tokens": 2904,
+      "text_tokens": 304
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 5431
+  },
+  "gemaakt": "2026-12-25T10:24:59.343Z"
+}
