@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original character art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nThe reference image is the cut-out parts sheet of a paper puppet boy. Paint a WARDROBE SHEET of separate pieces that fit exactly on that puppet, strict front view, same scale as the reference, same style and outline, on a fully transparent background, with wide empty space between the pieces (nothing touches or overlaps). No head, face, skin or body visible, only the empty items. Three rows of four:\nRow 1, wigs that fit the bald heads: 1) curly dark brown hair; 2) spiky light blond hair; 3) long straight chestnut hair with a fringe, down to the shoulders; 4) black hair with two buns.\nRow 2, headwear worn on top of the head: 5) a red baseball cap seen from the front; 6) a green felt dinosaur hood with small spikes, open for the face; 7) a golden felt crown with buttons; 8) a silver toy knight helmet with raised visor and a red plume.\nRow 3, tops covering exactly the torso part, WITHOUT sleeves and without arms: 9) an orange hoodie with a small dinosaur silhouette; 10) a blue racing jacket with a white stripe and a blank number patch; 11) a football shirt with green and white vertical stripes; 12) a warm knitted red sweater with a cream star. No labels, no text, no numbers.",
+  "verbruik": {
+    "input_tokens": 1861,
+    "input_tokens_details": {
+      "image_tokens": 1452,
+      "text_tokens": 409
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 4084
+  },
+  "gemaakt": "2026-12-25T10:19:55.512Z"
+}

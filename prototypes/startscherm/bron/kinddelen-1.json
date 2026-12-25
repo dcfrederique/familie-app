@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2048x1536",
+  "prompt": "Original character art for a children's 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.\nUsing exactly the boy in the reference image (same face, colours, proportions, outline and painting style), create a cut-out animation parts sheet for 2D skeletal animation, like a paper puppet. Everything in strict front view, all at the same scale, on a fully transparent background, with clear empty space between the parts (nothing touches or overlaps). Each part is complete with its own outline and has rounded extra material at the joints so that it can rotate without gaps. Neat grid of three rows:\nRow 1, three heads of identical size and shape, completely BALD without any hair, with ears, without neck: 1) eyes open, gentle smile; 2) eyes open, mouth open in a happy cheer; 3) eyes closed, calm smile.\nRow 2: 4) the short tousled blond-brown hair as one separate wig piece, seen from the front, exactly the size that fits these heads; 5) torso with short neck wearing the plain light grey T-shirt, WITHOUT arms, head and legs; 6) hips piece of the blue jeans with a belt line, without legs.\nRow 3: 7) one short light grey T-shirt sleeve with rounded shoulder, hanging straight down; 8) one bare arm from upper arm to closed relaxed hand, hanging straight down; 9) one bare arm of the same length with an open waving hand, straight down; 10) one straight leg in blue jeans, without shoe; 11) one red sneaker in front view. No labels, no text.",
+  "verbruik": {
+    "input_tokens": 1974,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 438
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+      "image_tokens": 2223,
+      "text_tokens": 0
+    },
+    "total_tokens": 4197
+  },
+  "gemaakt": "2026-12-25T10:19:13.358Z"
+}
