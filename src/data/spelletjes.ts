@@ -20,6 +20,7 @@ import type { GelijkNiveau } from './gelijkplaatje.ts'
 import type { LintNiveau } from './linten.ts'
 import type { OmsluitNiveau } from './omsluiten.ts'
 import type { DamNiveau } from './dammen.ts'
+import type { MiddernachtNiveau } from './middernacht.ts'
 
 export type MemoryNiveau = 'klein' | 'middel' | 'groot'
 export type RekenNiveau = 'tellen' | 'tot10' | 'tot20' | 'tot100' | 'tot1000' | 'tafels'
@@ -473,6 +474,20 @@ export function startOmsluitNiveau(kind: Gebruiker, kinderen: Gebruiker[]): Omsl
   return oudsteLezer?.id === kind.id ? 'moeilijk' : 'middel'
 }
 
+/** Middernachtlampjes: de instellingen per niveau staan in `data/middernacht.ts`; hier de namen voor de knoppen. */
+export const middernachtNiveaus: Record<MiddernachtNiveau, { label: string }> = {
+  makkelijk: { label: 'Makkelijk' },
+  middel: { label: 'Middel' },
+  moeilijk: { label: 'Moeilijk' },
+}
+
+/** Wie niet leest begint makkelijk, de oudste lezer moeilijk, andere lezers middel. */
+export function startMiddernachtNiveau(kind: Gebruiker, kinderen: Gebruiker[]): MiddernachtNiveau {
+  if (!kind.kan_lezen) return 'makkelijk'
+  const oudsteLezer = kinderen.filter((k) => k.kan_lezen).sort((a, b) => a.volgorde - b.volgorde)[0]
+  return oudsteLezer?.id === kind.id ? 'moeilijk' : 'middel'
+}
+
 /** Dammen met kerstballen: de instellingen per niveau staan in `data/dammen.ts`; hier de namen voor de knoppen. */
 export const damNiveaus: Record<DamNiveau, { label: string }> = {
   makkelijk: { label: 'Makkelijk' },
@@ -680,7 +695,7 @@ export function startNiveaus(kind: Gebruiker, kinderen: Gebruiker[]): { memory: 
   return oudsteLezer?.id === kind.id ? { memory: 'groot', rekenen: 'tot100' } : { memory: 'middel', rekenen: 'tot20' }
 }
 
-export type SpelSleutel = 'rekenen' | 'memory' | 'penalty' | 'huisdier' | 'racen' | 'koken' | 'touwspringen' | 'basket' | 'puzzel' | 'pompoen' | 'bladeren' | 'ketting' | 'schoen' | 'weg' | 'lichtjes' | 'schaduw' | 'verkleed' | 'doolhof' | 'winterslaap' | 'kastanjes' | 'pakjesschuiven' | 'stippen' | 'inpakken' | 'daken' | 'delen' | 'lantaarns' | 'kistslot' | 'buizen' | 'verschillen' | 'vieropeenrij' | 'weegschaal' | 'torens' | 'rooster' | 'snoeppotjes' | 'nim' | 'glijden' | 'verfmengen' | 'eenlijn' | 'raadselprent' | 'pijltjes' | 'domino' | 'eikels' | 'knikkers' | 'klok' | 'lampionlied' | 'piramide' | 'patroon' | 'kalaha' | 'spiegel' | 'slingers' | 'bruggen' | 'schuif' | 'vlek' | 'hekjes' | 'zoeken' | 'geheim' | 'sets' | 'bezorgen' | 'karvrij' | 'snoepruilen' | 'lichtstraal' | 'ontwarren' | 'pakjesrij' | 'gelijkplaatje' | 'linten' | 'omsluiten' | 'dammen' | 'springen'
+export type SpelSleutel = 'rekenen' | 'memory' | 'penalty' | 'huisdier' | 'racen' | 'koken' | 'touwspringen' | 'basket' | 'puzzel' | 'pompoen' | 'bladeren' | 'ketting' | 'schoen' | 'weg' | 'lichtjes' | 'schaduw' | 'verkleed' | 'doolhof' | 'winterslaap' | 'kastanjes' | 'pakjesschuiven' | 'stippen' | 'inpakken' | 'daken' | 'delen' | 'lantaarns' | 'kistslot' | 'buizen' | 'verschillen' | 'vieropeenrij' | 'weegschaal' | 'torens' | 'rooster' | 'snoeppotjes' | 'nim' | 'glijden' | 'verfmengen' | 'eenlijn' | 'raadselprent' | 'pijltjes' | 'domino' | 'eikels' | 'knikkers' | 'klok' | 'lampionlied' | 'piramide' | 'patroon' | 'kalaha' | 'spiegel' | 'slingers' | 'bruggen' | 'schuif' | 'vlek' | 'hekjes' | 'zoeken' | 'geheim' | 'sets' | 'bezorgen' | 'karvrij' | 'snoepruilen' | 'lichtstraal' | 'ontwarren' | 'pakjesrij' | 'gelijkplaatje' | 'linten' | 'omsluiten' | 'dammen' | 'middernacht' | 'springen'
 
 export interface SpelInfo {
   sleutel: SpelSleutel
@@ -726,6 +741,8 @@ export const spelMenu: SpelInfo[] = [
     icoon: 'M12 3C17 5 19 9 17 14C15 18 13 19 12 21C11 19 9 18 7 14C5 9 7 5 12 3ZM12 6v14M12 11l-3-3M12 14l3-3' },
   { sleutel: 'dammen', naam: 'Dammen met kerstballen', uitleg: 'Spring over de ballen van de computer en pak ze allemaal', prijs: 30,
     icoon: 'M12 4a8 8 0 1 0 .01 0M12 8a4 4 0 1 0 .01 0M3 21h18' },
+  { sleutel: 'middernacht', naam: 'Middernachtlampjes', uitleg: 'Maak alle lampjes aan voor het middernacht is', prijs: 25,
+    icoon: 'M9 17h6M10 20h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z' },
   { sleutel: 'springen', naam: 'Springland', uitleg: 'Loop en spring met je figuurtje', prijs: 30,
     icoon: 'M12 3a2 2 0 1 0 0 .01M12 7v5M9 21l3-6l3 6M8 9l4 1l4-1M3 21h4M17 21h4M18 4l1 2l2 .3l-1.5 1.4l.4 2.1L18 8.8l-1.9 1l.4-2.1L15 6.3l2-.3z' },
   { sleutel: 'touwspringen', naam: 'Touwspringen', uitleg: 'Spring op het juiste moment', prijs: 30,

@@ -668,3 +668,21 @@ test('dammen met kerstballen: een bal kiezen en op een gloeiend vakje zetten', a
   // De computer antwoordt, daarna is het weer de beurt van het kind en gloeien er ballen.
   await expect(page.locator('.dam-stuk.gloed').first()).toBeVisible({ timeout: 8000 })
 })
+
+test('middernachtlampjes: een tik wisselt het lampje en zijn buren', async ({ page }) => {
+  await startAls(page, 'luca')
+  await doorWelkomstpad(page)
+  await naar(page, '/kind/luca/middernacht')
+  await page.getByRole('button', { name: 'Makkelijk' }).click()
+  const lampen = page.locator('.mid-vak')
+  await expect(lampen).toHaveCount(9)
+  const aan = () => page.locator('.mid-lamp.aan').count()
+  const voor = await aan()
+  // Een tik op het middelste lampje wisselt vijf lampjes: het aantal brandende lampjes verandert.
+  await lampen.nth(4).click()
+  expect(await aan()).not.toBe(voor)
+  await expect(page.locator('.mid-tikken')).toContainText('1')
+  // Nog eens tikken zet alles terug.
+  await lampen.nth(4).click()
+  expect(await aan()).toBe(voor)
+})

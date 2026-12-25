@@ -1,0 +1,60 @@
+/* Middernachtlampjes: een bord van gloeilampjes; alles schaalt mee met de hoogte (geen scrollen). */
+.mid { display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 1dvh, 10px); width: 100%; }
+.mid-balk { display: flex; align-items: center; gap: 18px; min-height: 48px; font-weight: 700; flex-wrap: wrap; justify-content: center; }
+.mid-teller { display: flex; gap: 6px; }
+.mid-teller span { width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
+.mid-teller .af { background: var(--gold); }
+.mid-teller .nu { background: var(--kid); }
+.mid-tikken { font-size: 26px; padding: 2px 14px; border-radius: 999px; background: var(--card, rgba(255,255,255,.7)); border: 2px solid var(--line); }
+.mid-patroon { width: 48px; height: 48px; }
+.mid-patroon circle { fill: var(--line); }
+.mid-patroon circle.aan { fill: #F2C530; stroke: #B88A00; stroke-width: .06; }
+.mid-tip-knop, .mid-weer-knop { flex: none; white-space: nowrap; min-height: 64px; font-size: 17px; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; }
+.mid-weer-knop { font-size: 26px; }
+.mid-tafel { --cel: min(calc(54dvh / var(--n)), calc(70vw / var(--n)), 104px); padding: 8px; border-radius: 14px; border: 4px solid #2A3566; background: #16204A; box-sizing: content-box; user-select: none; transition: box-shadow .4s ease; }
+.mid-tafel.klaar { border-color: #D9A441; box-shadow: 0 0 0 4px rgb(217 164 65 / .3), 0 0 26px rgb(217 164 65 / .6); }
+.mid-bord { display: grid; grid-template-columns: repeat(var(--n), var(--cel)); grid-auto-rows: var(--cel); gap: 0; }
+.mid-vak { all: unset; box-sizing: border-box; display: grid; place-items: center; cursor: pointer; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
+.mid-vak:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.mid-vak:active .mid-lamp { transform: scale(.92); }
+.mid-vak.wiebel .mid-lamp { animation: mid-wiebel .5s ease-in-out infinite; }
+.mid-vak.gedaan { cursor: default; }
+.mid-lamp { width: 92%; height: 92%; transition: transform .12s ease; overflow: visible; }
+.mid-voet { fill: #8A93A8; }
+.mid-glans { fill: rgba(255,255,255,.55); }
+.mid-lamp.uit .mid-glas { fill: #2A345F; stroke: #4A5586; stroke-width: .06; }
+.mid-lamp.uit .mid-glans { opacity: .25; }
+.mid-lamp.aan .mid-glas { stroke-width: .06; filter: drop-shadow(0 0 .22px currentColor); }
+.mid-lamp.aan.rood { color: #FF6A6F; } .mid-lamp.aan.rood .mid-glas { fill: #FF6A6F; stroke: #B02A33; }
+.mid-lamp.aan.goud { color: #FFD24A; } .mid-lamp.aan.goud .mid-glas { fill: #FFD24A; stroke: #B88A00; }
+.mid-lamp.aan.blauw { color: #6FB6FF; } .mid-lamp.aan.blauw .mid-glas { fill: #6FB6FF; stroke: #2A6CB0; }
+.mid-lamp.kapot .mid-glas { fill: #59607A; stroke: #3A4160; stroke-width: .06; }
+.mid-lamp.kapot .mid-voet { fill: #5A6178; }
+.mid-kruis { stroke: #C9CEDD; stroke-width: .1; stroke-linecap: round; fill: none; }
+.mid-eind { display: grid; justify-items: center; gap: 16px; }
+.mid-feest { display: flex; gap: 8px; }
+.mid-feest .mid-lamp { width: clamp(44px, 9dvh, 80px); height: clamp(44px, 9dvh, 80px); }
+.mid-pluimen, .mid-ronde { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; max-width: 360px; font-size: 28px; color: var(--line); }
+.mid-pluimen .aan, .mid-ronde .aan { color: var(--gold); }
+@keyframes mid-wiebel { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mid-vak.wiebel .mid-lamp { animation: none; filter: drop-shadow(0 0 .12px #fff); }
+  .mid-lamp, .mid-tafel { transition: none; }
+}
+@media (orientation: portrait) {
+  .mid-tafel { --cel: min(calc((100dvh - 420px) / var(--n)), calc(88vw / var(--n)), 104px); }
+}
+@media (orientation: landscape) and (min-height: 501px) and (max-height: 700px) {
+  .mid-tafel { --cel: min(calc(44dvh / var(--n)), 72px); }
+  .mid-tip-knop, .mid-weer-knop { min-height: 56px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .mid { gap: 2px; }
+  .mid-balk { min-height: 28px; gap: 10px; }
+  .mid-teller span { width: 10px; height: 10px; }
+  .mid-tikken { font-size: 18px; padding: 0 10px; }
+  .mid-patroon { width: 30px; height: 30px; }
+  .mid-tafel { --cel: min(calc((100dvh - 236px) / var(--n)), 56px); padding: 3px; border-width: 3px; }
+  .mid-tip-knop, .mid-weer-knop { min-height: 44px; font-size: 14px; padding: 0 8px; }
+  .mid-ronde { font-size: 20px; }
+}

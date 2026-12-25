@@ -19,6 +19,16 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.193',
+    datum: '2026-12-25',
+    titel: 'Middernachtlampjes, De wens van Oudejaarsavond en De lichtjesstraat',
+    tekst: 'Nieuw verhaal "De wens van Oudejaarsavond" (6 jaar) en kleurplaat "Het vuurwerk boven de daken", meteen beschikbaar. Nieuw spelletje Middernachtlampjes: een tik op een lampje wisselt het lampje en zijn buren, en alle lampjes moeten branden. Makkelijk is een bord van 3 × 3 met een wiebelend hulplampje. Middel is twee borden van 4 × 4 met drie Tips. Moeilijk is een echte puzzel voor Luca: 5 × 5, daarna 6 × 6 waarbij een tik schuin wisselt, daarna 6 × 6 met kapotte lampjes, zonder Tip of hulp en met pluimen voor wie in de minste tikken klaar is. Er zijn ook zes nieuwe stukken. Springland: Het Kerstdorp heeft een tweede level, De lichtjesstraat, met egels.',
+    verhaal: 'De wens van Oudejaarsavond',
+    spel: { naam: 'Middernachtlampjes', prijs: 25 },
+    stukken: ['Nieuwjaarshoed (figuurtje, 15)', 'Glinsterjas (figuurtje, 20)', 'Sprankelstokje (figuurtje, 15)', 'Wensboom (huis, 25)', 'Lantaarnrij (huis, 20)', 'Gouden klok (huis, 20)'],
+    open: 'Het spelletje en de zes stukken staan klaar om vrij te geven in Kinderen → Winkelaanbod. Het level De lichtjesstraat gaat open door Het kerstplein uit te spelen; de rest van Het Kerstdorp volgt op latere nachten.',
+  },
+  {
     versie: '0.192',
     datum: '2026-12-24',
     titel: 'Dammen met kerstballen: zie meteen wie voor staat',

@@ -20,6 +20,7 @@ const levelAchtergronden: Record<string, string> = {
   sterrenpad: 'sterrenpad',
   bromwolk: 'bromwolk',
   kerstplein: 'lichtjesbos',
+  lichtjesstraat: 'lichtjesbos',
 }
 
 const wereldTerreinen: Record<string, string> = {

@@ -1387,6 +1387,26 @@ export const kleurplaten: Kleurplaat[] = [
     lijnen: ['M200 20V130M130 75H270', 'M70 215H340M95 195L70 300M305 195L330 300', 'M185 138Q175 120 185 104M215 138Q225 120 215 104', 'M150 38l7 7M157 38l-7 7M248 112l6 6M254 112l-6 6', 'M70 252H140M260 252H330', 'M320 192l6 -6l6 6l6 -6l6 6'],
     voorbeeld: ['#FFF3B0', '#1F2A5C', '#F2C530', '#E5484D', '#FFFFFF', '#FFFFFF', '#2E9B4A', '#F2822E', '#8A5A33', '#D9A441', '#FFFDF5', '#F2C530', '#E8D9B5'],
   },
+  {
+    sleutel: 'vuurwerk', titel: 'Het vuurwerk boven de daken',
+    vlakken: [
+      { r: [0, 0, 400, 300] },
+      ster(80, 80, 48),
+      ster(200, 62, 56),
+      ster(320, 95, 38),
+      { c: [358, 32, 18] },
+      { r: [0, 250, 400, 50] },
+      { r: [30, 185, 80, 65] },
+      { d: 'M22 187L70 150L118 187Z' },
+      { r: [150, 165, 90, 85] },
+      { d: 'M142 167L195 128L248 167Z' },
+      { r: [280, 190, 70, 60] },
+      { d: 'M272 192L315 158L358 192Z' },
+      { d: 'M362 250V160L374 136L386 160V250Z' },
+    ],
+    lijnen: ['M80 18V4M80 142V156M16 80H4M144 80H156', 'M200 -4V-6M200 128V136M130 62H120M270 62H280', 'M320 44V36M320 146V152M268 95H260M372 95H380', 'M44 205h22v24H44zM74 205h22v24H74zM170 190h24v26h-24zM200 190h24v26h-24z', 'M296 210h18v22h-18zM322 210h18v22h-18z', 'M30 20l6 6M36 20l-6 6M150 140l6 6M156 140l-6 6M290 30l6 6M296 30l-6 6', 'M10 270q40 -10 80 0t80 0t80 0t80 0t80 0'],
+    voorbeeld: ['#1F2A5C', '#E5484D', '#F2C530', '#2E9B4A', '#FFFFFF', '#FFFFFF', '#F2822E', '#FFFFFF', '#8E5FBF', '#FFFFFF', '#6FB6E8', '#FFFFFF', '#8A5A33'],
+  },
 ]
 
 /** Deel van de vlakken dat ingekleurd moet zijn voor de plaat af is. */

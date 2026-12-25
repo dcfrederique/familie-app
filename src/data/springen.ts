@@ -1107,6 +1107,23 @@ export const springLevelLijst: SpringLevelInfo[] = [
       '########################~~##################################~~############~~~#############################',
     ],
   },
+  {
+    id: 'lichtjesstraat', wereld: 'kerstdorp', stijl: 'bos',
+    naam: 'De lichtjesstraat', beestje: 'egel', fruit: 'kers', snelheid: 1.1,
+    kaart: [
+      '                                                                                                          ',
+      '                                                                                                          ',
+      '                                                                                                          ',
+      '                                                                                  *****                   ',
+      '                                                                                  =====                   ',
+      '                                                         ooo                                              ',
+      '                                          oo            =====                                             ',
+      '       * *                              ####                                                              ',
+      '  P   o o o   e                 e   C   ####   e                e     C             ^         o o o o o H ',
+      '######################   ###########################  ######################   ###########################',
+      '######################~~~###########################~~######################~~~###########################',
+    ],
+  },
 ]
 
 export const springLevels: Record<SpringLevel, SpringLevelInfo> = Object.fromEntries(springLevelLijst.map((l) => [l.id, l]))
