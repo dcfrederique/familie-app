@@ -65,3 +65,9 @@
   .pj-plek { flex: 1; align-self: stretch; width: auto; height: auto; min-width: 0; min-height: 0; container-type: size; }
   .pj-plek .pj-dak { width: 100cqw; height: 100cqh; }
 }
+/* Kleine tablet liggend (hoogte rond 600 px): de pijlen net iets lager, zodat alles in beeld past. */
+@media (min-height: 501px) and (max-height: 660px) and (orientation: landscape) {
+  .pj-zij { gap: 5px; }
+  .pj-pijlen { grid-template-rows: repeat(3, 56px); }
+  .pj-pijlen .pj-knop { height: 56px; }
+}

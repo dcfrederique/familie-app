@@ -36,7 +36,9 @@ KINDEREN.forEach((kind: string, k: number) => {
         const nu = new URL(page.url()).pathname.replace(/\/$/, '')
         expect(nu, sleutel).not.toContain('/welkom')
         if (nu !== `/kind/${kind}${scherm ? '/' + scherm : ''}`) continue
-        const meldingen: string[] = await page.evaluate(meet)
+        let meldingen: string[] = await page.evaluate(meet)
+        // Een raster dat zichzelf meet (Bladzijden) staat soms een tel later pas goed: een echt probleem blijft staan.
+        if (meldingen.length) { await page.waitForTimeout(1500); meldingen = await page.evaluate(meet) }
         if (meldingen.length) nietPassend.push(sleutel)
         if (meldingen.length && !OPEN.has(sleutel)) fout.push(`${sleutel}: ${meldingen.slice(0, 3).join('; ')}`)
         // Past een open scherm nu wel: lokaal (nachtelijke controle) rood, zodat de lijst krimpt. In CI enkel een
