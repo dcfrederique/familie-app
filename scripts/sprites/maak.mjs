@@ -18,19 +18,23 @@ const HELD = process.env.HELD || 'held.png';
 const EXTRA = (process.env.EXTRA || '').trim();
 
 const STIJL = 'Original character art for a children\'s 2D side-scrolling platform game. Premium hand-painted 2D cartoon style: ' +
-  'soft painterly shading, warm sunset rim light from behind, subtle brush texture, clean confident dark plum outline with varying thickness, ' +
+  'soft painterly shading, gentle warm light, subtle brush texture, clean confident dark plum outline with varying thickness, ' +
   'rich saturated colours, appealing rounded shapes, big expressive eyes. It must look like high-end hand-drawn game art: not vector clip-art, ' +
   'not 3D render, not pixel art, not anime. No text, no letters, no logos, no watermark, no signature.';
 
-const FIGUUR = 'The hero is a cheerful 7-year-old kid adventurer with a big head (about one third of the body height), messy chestnut-brown hair ' +
-  'with one springy tuft on top, rosy cheeks and a small button nose. Outfit: an orange tunic with a brown leather belt and a small gold buckle, ' +
-  'rolled-up sleeves, dark-blue trousers, chunky white sneakers with lilac soles, and a long red knitted scarf whose tail trails behind.';
+const FIGUUR = 'The hero is an original friendly little toy robot, built from chunky smooth plastic and painted wood building pieces, like a beloved toy ' +
+  'from a construction kit that came alive. Childlike and cute proportions: a big rounded-box head (about 40 percent of the body height), a small blocky ' +
+  'torso, short sturdy limbs made of separate rounded blocks joined by clearly visible round ball joints at shoulders, elbows, hips and knees, simple ' +
+  'mitten-like gripper hands and big chunky boots. Colours: warm orange body, cream-white face plate, dark-blue legs, teal joints, small yellow round button ' +
+  'on the chest. Big round expressive glossy eyes on the face plate, a small happy smile, a short springy antenna with a glowing yellow ball on top, ' +
+  'a wind-up key on the back, and a long red knitted scarf whose tail trails behind. Tiny scratches and worn edges make it feel like a real, loved toy. ' +
+  'Completely original design: no studs or knobs on top of the pieces, no cylindrical minifigure head, no claw-shaped minifigure hands, no resemblance to any existing toy brand or film robot.';
 
 const OPDRACHTEN = {
   held: {
     soort: 'maak', size: '1024x1536', background: 'transparent',
     prompt: `${STIJL}\n${FIGUUR}\nFull body, strict side view (profile) facing right, standing relaxed with a slight smile, arms hanging loosely, ` +
-      'feet slightly apart. The whole character fits in the frame with a generous margin. Fully transparent background, no ground, no shadow.'
+      'feet slightly apart. The whole character fits in the frame with a generous margin. Fully transparent background, no ground, no shadow, no glow or halo around the character.'
   },
   delen: {
     soort: 'bewerk', size: '2048x1536', background: 'transparent',
@@ -38,11 +42,11 @@ const OPDRACHTEN = {
       'animation parts sheet for 2D skeletal animation, like a paper puppet. Draw every body part separately, all in strict side view facing right, ' +
       'at the same scale as the reference, on a fully transparent background, with clear empty space between the parts (nothing touches or overlaps). ' +
       'Each part is complete with its own outline and has rounded extra material at the joints so it can rotate without gaps:\n' +
-      '1) head with hair and tuft, eye open, gentle smile, without neck;\n2) the same head with the mouth open in a happy shout;\n' +
-      '3) the same head with eyes closed and a calm smile;\n4) torso with the orange tunic and belt, without head, arms or legs, short neck stub on top;\n' +
-      '5) upper arm in the orange sleeve, hanging straight down;\n6) forearm with an open relaxed hand, straight down;\n' +
-      '7) thigh in dark-blue trousers, straight down;\n8) lower leg in dark-blue trousers, straight down, without shoe;\n9) one sneaker in side view;\n' +
-      '10) the red scarf wrapped around the neck (only the ring);\n11) the long red scarf tail, lying straight and horizontal.\n' +
+      '1) head with face plate, eyes open and gentle smile, without antenna and without neck;\n2) the same head with the mouth open in a happy shout;\n' +
+      '3) the same head with closed eyes and a calm smile;\n4) antenna with the yellow ball, upright;\n5) torso with button, without head, arms, legs or key;\n' +
+      '6) wind-up key;\n7) upper arm block with its shoulder ball joint, hanging straight down;\n8) forearm block with elbow joint and gripper hand, straight down;\n' +
+      '9) thigh block with hip joint, straight down;\n10) lower leg block with knee joint, straight down, without boot;\n11) one chunky boot in side view;\n' +
+      '12) the red scarf wrapped around the neck (only the ring);\n13) the long red scarf tail, lying straight and horizontal.\n' +
       'Arrange them in a neat grid. No labels, no numbers, no text.'
   },
   poses: {
