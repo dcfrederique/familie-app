@@ -21,7 +21,7 @@
 .wens-nieuw b { font-size: 22px; color: var(--ink); }
 .wens-kies { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--kol, 3), minmax(0, 1fr)); gap: 18px; }
 .wens-kies .vertel-knop { gap: 8px; }
-.prent-raster { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.wens-prenten { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .prent-tegel { min-height: 0; border: 6px solid transparent; background: var(--surface); border-radius: 24px; box-shadow: 0 5px 0 var(--shade); color: var(--kid); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; font: inherit; }
 .prent-tegel .ic { height: 100%; min-height: 0; width: auto; max-width: 100%; stroke-width: 1.8; }
 .prent-tegel small { font: 800 16px Nunito, sans-serif; color: var(--ink); }
@@ -33,7 +33,7 @@
 .wens-typ small { color: #5b6577; font-weight: 800; font-size: 18px; }
 @media (orientation: portrait) {
   .wens-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
-  .prent-raster { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); }
+  .wens-prenten { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); }
   .wens-kies { grid-template-columns: 1fr; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
@@ -41,7 +41,7 @@
   .wens-kop .vraag-stem { width: 44px; height: 44px; }
   .wens-hint { font-size: 18px; }
   .wens-teller { font-size: 22px; }
-  .wens-raster, .prent-raster { gap: 8px; }
+  .wens-raster, .wens-prenten { gap: 8px; }
   .wens-tegel { border-width: 4px; border-radius: 20px; }
   .wens-vlak { padding: 8px 8px 30px; }
   .wens-hart, .wens-weg { width: 44px; height: 44px; bottom: 4px; }
@@ -62,10 +62,10 @@
   .wens-teken .teken-kleuren button { width: 32px; height: 32px; border-width: 3px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .prent-raster { grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .wens-prenten { grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
   .prent-tegel { flex-direction: row; gap: 6px; }
   .prent-tegel .ic { height: 100%; max-height: 40px; }
   .prent-tegel small { display: none; }
   .wens-kies, .wens-teken { }
-  .wens-teken ~ .dag-voet .groot-knop-m, .prent-raster ~ .dag-voet .groot-knop-m { min-height: 52px; }
+  .wens-teken ~ .dag-voet .groot-knop-m, .wens-prenten ~ .dag-voet .groot-knop-m { min-height: 52px; }
 }

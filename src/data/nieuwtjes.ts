@@ -22,7 +22,7 @@ export const nieuwtjes: Nieuwtje[] = [
     versie: '0.196',
     datum: '2026-12-25',
     titel: 'Startscherm: meteen de taken',
-    tekst: 'De knop naar De wereld is weg van het startscherm van de kinderen. Thuis toont nu meteen de taken van vandaag, en het bolletje met wat nog te doen is staat bij Thuis. De aparte knop Taken onderaan is daardoor niet meer nodig. De wereld zelf en alles wat de kinderen er vonden, blijft bewaard; op je gsm kan je er nog in via De wereld in.',
+    tekst: 'De knop naar De wereld is weg van het startscherm van de kinderen. Thuis toont nu meteen de taken van vandaag, en het bolletje met wat nog te doen is staat bij Thuis. De aparte knop Taken onderaan is daardoor niet meer nodig. De wereld zelf en alles wat de kinderen er vonden, blijft bewaard; op je gsm kan je er nog in via De wereld in. Ook hersteld: de taakkaarten van wie nog niet leest waren op een tablet samengeduwd, ze staan weer groot in beeld.',
   },
   {
     versie: '0.195',

@@ -129,7 +129,7 @@ function Inhoud({ kind }: { kind: Gebruiker }) {
       )}
       {modus === 'prent' && (
         <>
-          <div className="prent-raster">
+          <div className="wens-prenten">
             {wensPrenten.map((p) => (
               <button type="button" key={p.sleutel} className={`prent-tegel${prent === p.sleutel ? ' gekozen' : ''}`} aria-pressed={prent === p.sleutel} aria-label={p.naam}
                       onClick={() => { setPrent(p.sleutel); if (!lezer) leesVoor(p.naam) }}>
