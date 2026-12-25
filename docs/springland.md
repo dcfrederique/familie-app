@@ -1,9 +1,9 @@
 # Springland
 
-Een zijwaarts platformspel met een speelgoedrobotje in een wereld van vilt, wol, knopen en karton. Op 25 december 2026
+Een zijwaarts platformspel met het eigen figuurtje van elk kind in een wereld van vilt, wol, knopen en karton. Op 25 december 2026
 volledig nieuw gebouwd op vraag van Frederique ("een top 2D side scroller", gevoel van de grote platformspellen, alles
-eigen ontwerp). Het oude Springland (eigen figuurtje, 60 levels uit tekenkaartjes) is weg. Het robotje is de vaste held;
-het figuurtje uit de Kleerkast doet hier niet mee.
+eigen ontwerp). Het oude Springland (60 levels uit tekenkaartjes) is weg. Eerst was een speelgoedrobotje de vaste held; daarna
+vroeg Frederique om de kinderen met hun eigen figuurtje te laten spelen (zie "Het figuurtje").
 
 Nu: **één wereld, Knutselland**, met vier levels en een eindbaas. Eerst kijken wat de kinderen ervan vinden, dan pas meer.
 
@@ -23,6 +23,22 @@ Nu: **één wereld, Knutselland**, met vier levels en een eindbaas. Eerst kijken
   sterren die je al had. Niemand gaat dood en er is geen strafpunt.
 - Het spel levert geen gezinssterren op en telt mee voor de app-tijd, zoals elk spelletje.
 
+## Het figuurtje
+
+- Elk kind speelt met wat het in de Kleerkast koos, als geschilderd blokjesmannetje. `src/data/blokfiguur.ts` koppelt elk stuk
+  aan een plek op een blad (`blok`, `blokhoofden`, `hoofden2`, `truien2`, `delen2` en `handen`, allemaal `.webp`; bronnen en maten staan op branch
+  `claude/project-thread-w6ts9o`, `prototypes/startscherm`); `blokpop.ts` snijdt de stukken uit en `kleuren.ts` verft huid, haar,
+  shirt, broek en schoenen in de gekozen kleur, met behoud van de verfstreken.
+- **Nog niet geschilderd?** Dan komt er een vervanger: een onbekende hoed toont het eigen haar, een onbekend shirt een effen shirt in de
+  juiste kleur. `blokUiterlijk(f).ontbreekt` zegt wat er mist. Een nieuw stuk = één rij in `blokfiguur.ts`.
+- Een tablet laadt alleen de bladen die dit kind nodig heeft (`blokBladen`).
+- Het gezicht van het kind blijft, behalve als er iets gebeurt: lachen bij springen, schateren aan de sjaal, schrikken bij een botsing of diepe val.
+- De cape golft mee met de snelheid. Een toverstaf, voetbal, knuffelbeer of zaklamp blijft in de hand en verdwijnt even bij een salto of het zweven.
+- Wie als soort **Robot** koos, speelt met het oorspronkelijke robotje. Katje, ridder, astronaut en draakje zijn nog niet geschilderd.
+- Alle houdingen komen uit de motor en zijn dezelfde als die van het robotje: stilstaan, zwaaien, lopen, remmen, duwen, springen,
+  salto, vallen, landen, wankelen. De arm vooraan komt nooit voor het gezicht.
+- Bij het zweven houdt het figuurtje de sjaal met twee gesloten vuisten boven zijn hoofd als een parachute (het robotje draait hem rond als een propeller).
+
 ## Besturing
 
 - **Zelf lopen** (standaard voor lezers): pijltjes links, springknop rechts (of tik op het veld). Nog eens tikken in de
@@ -34,8 +50,7 @@ Nu: **één wereld, Knutselland**, met vier levels en een eindbaas. Eerst kijken
 ## Krachten
 
 Elke wereld geeft één kracht, die daarna in alle levels werkt, ook in de oude (`geeft` in het level, `zweefLevel`).
-Knutselland geeft de **zweefsjaal**: hou de springknop ingedrukt tijdens het vallen en de sjaal draait als een propeller
-rond. In een kolom opwaartse wind stijg je ermee. Wie hem pas heeft, ziet na Het lappenbos een cadeaukaart.
+Knutselland geeft de **zweefsjaal**: hou de springknop ingedrukt tijdens het vallen en de sjaal gaat open als een parachute. In een kolom opwaartse wind stijg je ermee. Wie hem pas heeft, ziet na Het lappenbos een cadeaukaart.
 
 ## De baas: Krokoniet
 
@@ -51,7 +66,8 @@ twee keer. Elke volgende baas krijgt zijn eigen aanval en zwak punt (Frederique,
 | `src/lib/springland/motor.ts` | spelregels, natuurkunde en houdingen van het robotje; geen DOM, altijd hetzelfde verloop |
 | `src/lib/springland/tekenen.ts` | alles op het canvas; het robotje is een knipfiguur op een skelet |
 | `src/lib/springland/veld.ts` | klok, tikken en toetsen; tekent minder scherp op een trage tablet |
-| `src/lib/springland/poppetje.ts` | het robotje op de landkaart (zelfde motor en tekenwerk) |
+| `src/lib/springland/poppetje.ts` | het figuurtje op de landkaart en op de cadeaukaart (zelfde motor en tekenwerk) |
+| `src/data/blokfiguur.ts`, `src/lib/springland/blokpop.ts`, `kleuren.ts` | het geschilderde figuurtje van het kind: stukken, uitsnijden, omkleuren |
 | `src/lib/springland/geluid.ts`, `beelden.ts` | klanken en deuntje (Web Audio), tekeningen laden |
 | `src/lib/springland/testrobot.ts` | speelt een level uit door zetten vooruit te proberen |
 | `src/schermen/Springen.tsx`, `SpringlandKaart.tsx`, `springen.css` | schermen: kaart, spel, eindkaart, cadeaukaart |

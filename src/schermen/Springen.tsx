@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import kracht from '../assets/springland/kracht.webp'
 import kroon from '../assets/springland/kroon.webp'
 import ster from '../assets/springland/ster.webp'
 import tandwiel from '../assets/springland/tandwiel.webp'
+import { figuurtjeVan, type Figuurtje } from '../data/figuurtje.ts'
 import type { Gebruiker } from '../data/gezin.ts'
 import {
   springlandBesturing, springlandLevel, springlandVolgorde, springlandWerelden, zweefLevel, type SpringlandBesturing, type SpringlandLevelId,
@@ -12,13 +12,14 @@ import { zin } from '../data/zinnen.ts'
 import { useProef } from '../lib/proef.tsx'
 import { useSessie } from '../lib/sessie.tsx'
 import { gekozenNiveau, levelAf, levelUitgespeeld, niveauBewaren, record, recordBewaren, springPlek, springPlekBewaren } from '../lib/spelletjes/opslag.ts'
+import { toonPoppetje } from '../lib/springland/poppetje.ts'
 import { SpringlandVeld } from '../lib/springland/veld.ts'
 import { leesVoor } from '../lib/voorlezen.ts'
 import SpelKader, { Chips, EindKnoppen } from './SpelKader.tsx'
 import SpringlandKaart from './SpringlandKaart.tsx'
 import './springen.css'
 
-// Springland: lopen, springen en zweven met een speelgoedrobotje door Knutselland (docs/springland.md).
+// Springland: lopen, springen en zweven met het eigen figuurtje door Knutselland (docs/springland.md).
 export default function Springen() {
   return (
     <SpelKader titel="Springland" vol terug={(id) => `/kind/${id}/spelen`}>
@@ -67,7 +68,7 @@ function SpringScherm({ kind, ouder = false }: { kind: Gebruiker; ouder?: boolea
         <>
           <Chips label="Lopen" opties={springlandBesturing} gekozen={besturing}
                  kies={(b) => { setBesturing(b); niveauBewaren(kind.id, 'springen', b) }} />
-          <SpringlandKaart wereld={springlandWerelden[0]} lezer={lezer} plek={plek} meteenNaar={meteenNaar} alles={proef}
+          <SpringlandKaart figuurtje={figuurtjeVan(kind)} wereld={springlandWerelden[0]} lezer={lezer} plek={plek} meteenNaar={meteenNaar} alles={proef}
                            isAf={(l) => levelUitgespeeld(kind.id, l)} wielen={(l) => record(kind.id, `springland-wielen-${l}`) ?? 0}
                            opStart={(l) => { setMeteenNaar(null); setLevel(l) }} opDicht={() => { if (!lezer) leesVoor(zin.springenDicht) }}
                            opPlek={(l) => { setPlek(l); if (!proef) springPlekBewaren(kind.id, l) }} />
@@ -95,7 +96,7 @@ function Level({ id, kind, ouder, proef, besturing, naarKaart }: {
   useEffect(() => {
     const zeg = (tekst: string) => { if (!lezer) leesVoor(tekst) }
     const v = new SpringlandVeld(canvas.current!, {
-      level, vanzelf, zweven,
+      level, vanzelf, zweven, figuurtje: figuurtjeVan(kind),
       opGeladen: () => {
         begin.current = Date.now(); setLaden('klaar')
         zeg(level.baas ? zin.springenBaas : vanzelf ? zin.springenUitleg : zin.springenZelf)
@@ -144,8 +145,8 @@ function Level({ id, kind, ouder, proef, besturing, naarKaart }: {
       {klaar?.cadeau && (
         <div className="spring-einde" role="dialog" aria-label="Nieuwe kracht">
           <h2 className="display">{lezer ? 'Nieuwe kracht: de zweefsjaal!' : 'Hoera!'}</h2>
-          <img className="spring-kracht" src={kracht} alt="" />
-          {lezer && <p>{vanzelf ? 'Bij een grote kuil draait je sjaal vanzelf rond en zweef je verder.' : 'Hou de springknop ingedrukt terwijl je valt. Je sjaal draait rond en je zweeft!'}</p>}
+          <Zwever figuurtje={figuurtjeVan(kind)} />
+          {lezer && <p>{vanzelf ? 'Bij een grote kuil gaat je sjaal vanzelf open en zweef je verder.' : 'Hou de springknop ingedrukt terwijl je valt. Je sjaal gaat open en je zweeft!'}</p>}
           <button type="button" className="groot-knop" aria-label="Verder" onClick={() => setKlaar({ ...klaar, cadeau: false })}>
             <svg className="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 13l4 4 10-10" /></svg>{lezer && 'Joepie!'}
           </button>
@@ -190,6 +191,13 @@ function Pijltjes({ loop }: { loop: (links: boolean, rechts: boolean) => void })
       <span className={`spring-knop${aan[1] ? ' aan' : ''}`}><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span>
     </div>
   )
+}
+
+/** De nieuwe kracht op de cadeaukaart: het eigen figuurtje dat aan zijn sjaal zweeft. */
+function Zwever({ figuurtje }: { figuurtje: Figuurtje }) {
+  const doek = useRef<HTMLCanvasElement>(null)
+  useEffect(() => toonPoppetje(doek.current!, figuurtje, () => 0, true), []) // eslint-disable-line react-hooks/exhaustive-deps
+  return <canvas ref={doek} className="spring-kracht" aria-hidden="true" />
 }
 
 function SpringKnop({ neer, op }: { neer: () => void; op: () => void }) {

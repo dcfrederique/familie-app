@@ -1,19 +1,25 @@
 // Springland: de tekeningen laden. Elk blad wordt een keer geladen en daarna hergebruikt.
 import bal from '../../assets/springland/bal.webp'
 import baas from '../../assets/springland/baas.webp'
+import blok from '../../assets/springland/blok.webp'
+import blokhoofden from '../../assets/springland/blokhoofden.webp'
 import bomen from '../../assets/springland/bomen.webp'
+import delen2 from '../../assets/springland/delen2.webp'
 import dingen from '../../assets/springland/dingen.webp'
 import grond from '../../assets/springland/grond.webp'
+import handen from '../../assets/springland/handen.webp'
+import hoofden2 from '../../assets/springland/hoofden2.webp'
 import level from '../../assets/springland/level.webp'
 import potloden from '../../assets/springland/potloden.webp'
 import robot from '../../assets/springland/robot.webp'
 import tafel from '../../assets/springland/tafel.webp'
+import truien2 from '../../assets/springland/truien2.webp'
 import wereld from '../../assets/springland/wereld.webp'
 import werkplaats from '../../assets/springland/werkplaats.webp'
 import wolken from '../../assets/springland/wolken.webp'
 import type { BeeldNaam, Beelden } from './tekenen.ts'
 
-const urls: Record<BeeldNaam, string> = { robot, dingen, level, bal, bomen, grond, wereld, wolken, werkplaats, potloden, tafel, baas }
+const urls: Record<BeeldNaam, string> = { robot, dingen, level, bal, bomen, grond, wereld, wolken, werkplaats, potloden, tafel, baas, blok, blokhoofden, hoofden2, truien2, delen2, handen }
 const geladen = new Map<BeeldNaam, Promise<HTMLImageElement>>()
 
 function laad(naam: BeeldNaam) {
