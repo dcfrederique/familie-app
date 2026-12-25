@@ -25,7 +25,6 @@ import './schermen.css'
 import './chat.css'
 import Bladzijden from './Bladzijden.tsx'
 import KindBalk from './KindBalk.tsx'
-import WereldKnop from './WereldKnop.tsx'
 import HuisdierChip from './HuisdierChip.tsx'
 import PotChip from './PotChip.tsx'
 
@@ -33,9 +32,9 @@ const TAAK_MAAT = { breed: 230, hoog: 240, gap: 14, maxHoog: 290 }
 
 type Lijst = { taak: Taak; status: TaakStatus }[]
 
-// Startscherm van een kind: taken links, spelen en extra tijd rechts.
+// Startscherm van een kind: de taken van vandaag. De knop naar De wereld ging eraf op 25 december 2026 (WereldKnop.tsx blijft staan).
 // Wie leest krijgt kaarten met tekst (Luca met de racebanner), wie niet leest grote prenten (Feline).
-export default function KindStart({ deel = 'start' }: { deel?: 'start' | 'taken' }) {
+export default function KindStart() {
   const { id } = useParams()
   const { kinderen, bron } = useSessie()
   const kind = kinderen.find((k) => k.id === id)
@@ -73,8 +72,8 @@ export default function KindStart({ deel = 'start' }: { deel?: 'start' | 'taken'
   return (
     <div className={`kind ${kleurKlasse(kind)}`}>
       {kind.kan_lezen
-        ? <StartLezer deel={deel} kind={kind} lijst={lijst} geladen={!!data} vrij={vrij} eten={data?.eten} kies={kies} />
-        : <StartPrenten deel={deel} kind={kind} lijst={lijst} geladen={!!data} eten={data?.eten} kies={kies} />}
+        ? <StartLezer kind={kind} lijst={lijst} geladen={!!data} vrij={vrij} eten={data?.eten} kies={kies} />
+        : <StartPrenten kind={kind} lijst={lijst} geladen={!!data} eten={data?.eten} kies={kies} />}
 
       {hoera && <DagelijksHoera kind={kind} hoera={hoera} sluit={() => { wisHoera(kind.id); setHoera(null) }} />}
 
@@ -88,8 +87,8 @@ export default function KindStart({ deel = 'start' }: { deel?: 'start' | 'taken'
   )
 }
 
-function StartLezer({ deel, kind, lijst, geladen, vrij, eten, kies }: {
-  deel: 'start' | 'taken'; kind: Gebruiker; lijst: Lijst; geladen: boolean; vrij: number; eten?: Maaltijd; kies: (t: Taak) => void
+function StartLezer({ kind, lijst, geladen, vrij, eten, kies }: {
+  kind: Gebruiker; lijst: Lijst; geladen: boolean; vrij: number; eten?: Maaltijd; kies: (t: Taak) => void
 }) {
   const banner = kind.thema ? bannerVoorKleur[kind.thema] : null
   const gedaan = lijst.filter((t) => t.status === 'gedaan').length
@@ -141,26 +140,22 @@ function StartLezer({ deel, kind, lijst, geladen, vrij, eten, kies }: {
       )}
 
       <main className="kind-start taken-enkel">
-        {deel === 'start' ? (
-          <section aria-label="De wereld"><WereldKnop kind={kind} /></section>
-        ) : (
-          <section aria-labelledby="taken-titel">
-            <div className="taken-kop">
-              <h2 id="taken-titel" className="sectie-titel display">Mijn taken vandaag</h2>
-              {banner === 'race' && geladen && lijst.length > 0 && (
-                <div className="race-taakvoortgang">
-                  <ThemaVoortgang thema="race" deel={gedaan / lijst.length} label={`${gedaan} van ${lijst.length} taken gedaan`} />
-                  <span aria-hidden="true">{gedaan} van {lijst.length} gedaan</span>
-                </div>
-              )}
-            </div>
-            <Bladzijden items={lijst} maat={TAAK_MAAT} className="taken-raster" label="Meer taken"
-                        toon={({ taak, status }) => <TaakKaart key={taak.id} taak={taak} status={status} kies={() => kies(taak)} />} />
-            {geladen && lijst.length === 0 && <p className="leeg">Vandaag geen taken. Lekker spelen!</p>}
-          </section>
-        )}
+        <section aria-labelledby="taken-titel">
+          <div className="taken-kop">
+            <h2 id="taken-titel" className="sectie-titel display">Mijn taken vandaag</h2>
+            {banner === 'race' && geladen && lijst.length > 0 && (
+              <div className="race-taakvoortgang">
+                <ThemaVoortgang thema="race" deel={gedaan / lijst.length} label={`${gedaan} van ${lijst.length} taken gedaan`} />
+                <span aria-hidden="true">{gedaan} van {lijst.length} gedaan</span>
+              </div>
+            )}
+          </div>
+          <Bladzijden items={lijst} maat={TAAK_MAAT} className="taken-raster" label="Meer taken"
+                      toon={({ taak, status }) => <TaakKaart key={taak.id} taak={taak} status={status} kies={() => kies(taak)} />} />
+          {geladen && lijst.length === 0 && <p className="leeg">Vandaag geen taken. Lekker spelen!</p>}
+        </section>
       </main>
-      <KindBalk kind={kind} actief={deel === 'start' ? 'thuis' : 'taken'} nog={geladen ? nogTeDoen : undefined} />
+      <KindBalk kind={kind} actief="thuis" nog={geladen ? nogTeDoen : undefined} />
     </div>
   )
 }
@@ -192,8 +187,8 @@ function TaakKaart({ taak, status, kies }: { taak: Taak; status: TaakStatus; kie
 }
 
 /** Voor wie niet leest: grote prenten, voorleesknoppen en ronde knoppen zonder tekst. */
-function StartPrenten({ deel, kind, lijst, geladen, eten, kies }: {
-  deel: 'start' | 'taken'; kind: Gebruiker; lijst: Lijst; geladen: boolean; eten?: Maaltijd; kies: (t: Taak) => void
+function StartPrenten({ kind, lijst, geladen, eten, kies }: {
+  kind: Gebruiker; lijst: Lijst; geladen: boolean; eten?: Maaltijd; kies: (t: Taak) => void
 }) {
   const nogTeDoen = lijst.filter((t) => t.status === 'te_doen').length
   const gedaan = lijst.filter((t) => t.status === 'gedaan').length
@@ -235,7 +230,6 @@ function StartPrenten({ deel, kind, lijst, geladen, eten, kies }: {
         </header>
       )}
 
-      {deel === 'start' ? <section className="wereld-midden" aria-label="De wereld"><WereldKnop kind={kind} /></section> : (
       <Bladzijden items={lijst} perBlad={lijst.length > 4 ? 5 : 4} className={`prent-raster${lijst.length > 4 ? ' veel' : ''}`} label="Meer taken"
                   toon={({ taak, status }) => (
           <div key={taak.id} className={`prent-kaart taak-${status}`}>
@@ -255,9 +249,9 @@ function StartPrenten({ deel, kind, lijst, geladen, eten, kies }: {
             {status === 'wacht' && <span className="rond-groot wacht" role="img" aria-label="Wacht op mama of papa"><Zandloper /></span>}
             {status === 'gedaan' && <span className="rond-groot gedaan" role="img" aria-label="Gedaan"><Ster grootte={56} /></span>}
           </div>
-        )} />)}
+        )} />
 
-      <KindBalk kind={kind} actief={deel === 'start' ? 'thuis' : 'taken'} nog={geladen ? nogTeDoen : undefined} />
+      <KindBalk kind={kind} actief="thuis" nog={geladen ? nogTeDoen : undefined} />
     </div>
   )
 }
