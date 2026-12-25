@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import ster from '../assets/springland/ster.webp'
-import { treinOefeningen, type TreinOefening } from '../data/treinrennen.ts'
+import { treinOefeningen, treinZeg, type TreinOefening } from '../data/treinrennen.ts'
 import type { Figuurtje } from '../data/figuurtje.ts'
 import type { Landschap } from '../lib/treinrennen/tekenen.ts'
 import { TreinVeld } from '../lib/treinrennen/veld.ts'
@@ -11,15 +11,19 @@ import './springen.css'
 import './treinrennen.css'
 
 // Treinrennen (docs/treinrennen.md): over de daken van de speelgoedtrein naar de wagon met het juiste antwoord.
-// Dit is de speelbare proef; het scherm weet niets van sterren, winkel of activiteitlog.
+// Dit deel weet niets van winkel of activiteitlog (dat doet Treinrennen.tsx), zodat de losse proef het ook gebruikt.
 export interface TreinSpeler { naam: string; figuurtje: Figuurtje; lezer: boolean; oefeningen: TreinOefening[]; kroko: boolean }
 
 const LANDSCHAPPEN: Landschap[] = ['weide', 'werkplaats', 'wolken']
-interface Uitslag { klaar: boolean; goed: number; vragen: number; sterren: number; gehaald: number }
+export interface Uitslag { klaar: boolean; goed: number; vragen: number; sterren: number; gehaald: number }
 
-export default function TreinSpel({ speler }: { speler: TreinSpeler }) {
-  const [oefening, setOefening] = useState(speler.oefeningen[0])
-  const [kroko, setKroko] = useState(speler.kroko)
+/** `begin`: wat het kind de vorige keer koos. `eigenTerug`: het kader rond het spel heeft geen terugknop. */
+export default function TreinSpel({ speler, begin, opKeuze, opEinde, eigenTerug = true }: {
+  speler: TreinSpeler; begin?: { oefening: TreinOefening; kroko: boolean }; opKeuze?: (oefening: TreinOefening, kroko: boolean) => void
+  opEinde?: (oefening: TreinOefening, uitslag: Uitslag, seconden: number) => void; eigenTerug?: boolean
+}) {
+  const [oefening, setOefening] = useState(begin?.oefening ?? speler.oefeningen[0])
+  const [kroko, setKroko] = useState(begin?.kroko ?? speler.kroko)
   const [ritNr, setRitNr] = useState(0)
   if (!ritNr) {
     return (
@@ -32,14 +36,14 @@ export default function TreinSpel({ speler }: { speler: TreinSpeler }) {
             <Keuze label="Oefenen" opties={speler.oefeningen.map((o) => [o, treinOefeningen[o].naam])} gekozen={oefening} kies={setOefening} />
             <Keuze label="Krokoniet" opties={[['ja', 'Krokoniet jaagt'], ['nee', 'Rustige rit']]} gekozen={kroko ? 'ja' : 'nee'} kies={(k) => setKroko(k === 'ja')} />
           </div>
-          <button type="button" className="groot-knop" onClick={() => setRitNr(1)}>
+          <button type="button" className="groot-knop" onClick={() => { opKeuze?.(oefening, kroko); setRitNr(1) }}>
             <svg className="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>Vertrekken
           </button>
         </div>
       </div>
     )
   }
-  return <Rit key={ritNr} speler={speler} oefening={oefening} kroko={kroko} landschap={LANDSCHAPPEN[(ritNr - 1) % LANDSCHAPPEN.length]}
+  return <Rit key={ritNr} eigenTerug={eigenTerug} opEinde={(u, sec) => opEinde?.(oefening, u, sec)} speler={speler} oefening={oefening} kroko={kroko} landschap={LANDSCHAPPEN[(ritNr - 1) % LANDSCHAPPEN.length]}
               opnieuw={() => setRitNr(ritNr + 1)} stop={() => setRitNr(0)} />
 }
 
@@ -57,7 +61,8 @@ function Held({ figuurtje }: { figuurtje: Figuurtje }) {
   return <canvas ref={doek} className="trein-held" aria-hidden="true" />
 }
 
-function Rit({ speler, oefening, kroko, landschap, opnieuw, stop }: {
+function Rit({ speler, oefening, kroko, landschap, eigenTerug, opEinde, opnieuw, stop }: {
+  eigenTerug: boolean; opEinde: (uitslag: Uitslag, seconden: number) => void
   speler: TreinSpeler; oefening: TreinOefening; kroko: boolean; landschap: Landschap; opnieuw: () => void; stop: () => void
 }) {
   const doek = useRef<HTMLCanvasElement>(null), veld = useRef<TreinVeld | null>(null)
@@ -71,19 +76,20 @@ function Rit({ speler, oefening, kroko, landschap, opnieuw, stop }: {
   useEffect(() => {
     const zeg = (t: string) => { if (t) leesVoor(t) }
     const vertel = (t: string) => { if (!speler.lezer) zeg(t) }
-    let wis = 0
+    let wis = 0, begin = Date.now()
     const v = veld.current = new TreinVeld(doek.current!, {
       figuurtje: speler.figuurtje, vragen, kroko, landschap,
-      opGeladen: () => { setLaden('klaar'); zeg(vragen[0].zeg) },
+      opGeladen: () => { begin = Date.now(); setLaden('klaar'); zeg(vragen[0].zeg) },
       opFout: () => setLaden('fout'),
       opBord: () => zeg(vragen[Math.min(v.rit.rit.nr, vragen.length - 1)].zeg),
       opGebeurtenis: (g, r) => {
         if (g === 'vraag') { setNr(r.rit.nr); zeg(vragen[r.rit.nr].zeg) }
-        if (g === 'fout') vertel('Oeps! Kijk nog eens goed.')
-        if (g === 'kroko') { setMelding('Krokoniet springt op de trein!'); vertel('Pas op! Krokoniet!'); wis = window.setTimeout(() => setMelding(''), 2600) }
+        if (g === 'fout') vertel(treinZeg.fout)
+        if (g === 'kroko') { setMelding('Krokoniet springt op de trein!'); vertel(treinZeg.kroko); wis = window.setTimeout(() => setMelding(''), 2600) }
         if (g === 'klaar' || g === 'op') {
-          setUitslag({ klaar: g === 'klaar', goed: r.rit.goedMeteen, vragen: vragen.length, sterren: r.M.spel.sterren, gehaald: r.rit.nr })
-          vertel(g === 'klaar' ? 'Hoera! De trein is er!' : 'Hap! Probeer nog eens.')
+          const u = { klaar: g === 'klaar', goed: r.rit.goedMeteen, vragen: vragen.length, sterren: r.M.spel.sterren, gehaald: r.rit.nr }
+          setUitslag(u); opEinde(u, Math.max(1, Math.round((Date.now() - begin) / 1000)))
+          vertel(g === 'klaar' ? treinZeg.klaar : treinZeg.op)
         }
       },
     })
@@ -98,9 +104,9 @@ function Rit({ speler, oefening, kroko, landschap, opnieuw, stop }: {
     <div className="trein-scherm" onContextMenu={(e) => e.preventDefault()}>
       <canvas ref={doek} aria-label="Treinrennen: tik op de wagon met het juiste antwoord" />
       <p className="trein-stil" aria-live="polite">{bord.tekst ?? vragen[nr].zeg}</p>
-      <button type="button" className="trein-terug" aria-label="Stoppen" onClick={stop}>
+      {eigenTerug && <button type="button" className="trein-terug" aria-label="Stoppen" onClick={stop}>
         <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-      </button>
+      </button>}
       {laden !== 'klaar' && <p className="spring-laden" role="status">{laden === 'fout' ? 'De tekeningen laden niet. Ga even terug en probeer opnieuw.' : 'De trein komt eraan...'}</p>}
       {melding && !uitslag && <p className="trein-melding" role="status">{melding}</p>}
       {uitslag && (

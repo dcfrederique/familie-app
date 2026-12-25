@@ -13,6 +13,7 @@ on:
       - src/data/zinnen.ts
       - src/data/huisdieren.ts
       - src/data/recepten.ts
+      - src/data/treinrennen.ts
       - src/lib/stem.ts
       - scripts/maak-stem.ts
 

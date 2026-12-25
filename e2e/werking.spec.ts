@@ -731,3 +731,29 @@ test('Springland: over de kaart naar het eerste level, uitspelen en het volgende
   await expect(page.getByRole('button', { name: 'De vilten weide (uitgespeeld)' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Het lappenbos', exact: true })).toBeVisible()
 })
+
+test('Treinrennen: eigen oefeningen per kind en een hele rit uitspelen door de juiste wagons te kiezen', async ({ page }) => {
+  test.setTimeout(100_000)
+  await startAls(page, 'feline')
+  await doorWelkomstpad(page)
+  await page.clock.resume()
+  await naar(page, '/kind/feline/treinrennen')
+  await expect(page.getByRole('button', { name: 'Kleuren en tellen' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Tafels', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Vertrekken' }).click()
+  await expect(page.getByText('De trein komt eraan...')).toBeHidden({ timeout: 15_000 })
+  // telkens op de wagon met het juiste antwoord, tot de trein er is
+  const klaar = page.getByRole('dialog', { name: 'Aangekomen' })
+  await expect(async () => {
+    const goed = await page.evaluate(() => {
+      const { rit } = (window as unknown as { treinVeld: { rit: { vragen: { goed: number }[]; rit: { nr: number } } } }).treinVeld
+      return rit.vragen[Math.min(rit.rit.nr, rit.vragen.length - 1)].goed
+    })
+    await page.keyboard.press(`Digit${goed + 1}`)
+    await expect(klaar).toBeVisible({ timeout: 300 })
+  }).toPass({ timeout: 60_000 })
+  await expect(klaar).toContainText('6 van de 6 meteen juist')
+  await klaar.getByRole('button', { name: 'Stoppen' }).click()
+  await page.getByRole('link', { name: 'Terug' }).click()
+  await expect(page).toHaveURL(/\/kind\/feline\/kiezen$/)
+})

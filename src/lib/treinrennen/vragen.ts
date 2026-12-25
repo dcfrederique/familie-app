@@ -1,5 +1,5 @@
 // Treinrennen: vragen maken. Elke vraag heeft een bord en drie wagons, waarvan er één juist is.
-import { treinKleuren, treinOefeningen, treinWoorden, type TreinKleur, type TreinOefening, type TreinPrent } from '../../data/treinrennen.ts'
+import { treinKleuren, treinOefeningen, treinWoorden, treinZeg, type TreinKleur, type TreinOefening, type TreinPrent } from '../../data/treinrennen.ts'
 import { schud, type Willekeur } from '../spelletjes/kans.ts'
 import { maakSom } from '../spelletjes/rekenen.ts'
 
@@ -44,20 +44,19 @@ function som(soort: 'tafels' | 'tot1000', rnd: Willekeur): Vraag {
 
 function woord(w: (typeof treinWoorden)[number], letter: boolean, rnd: Willekeur): Vraag {
   const prent = w.woord, klaar: Teken = { prent, tekst: w.woord }
-  if (letter) return maak({ tekst: w.woord[0] }, w.letters.map((tekst) => ({ tekst })), { bord: { prent, tekst: `_${w.woord.slice(1)}` }, klaar, zeg: `Met welke letter begint ${w.woord}?` }, rnd)
-  return maak({ tekst: w.woord }, w.lijktOp.map((tekst) => ({ tekst })), { bord: { prent }, klaar, zeg: `Zoek het woord ${w.woord}.` }, rnd)
+  if (letter) return maak({ tekst: w.woord[0] }, w.letters.map((tekst) => ({ tekst })), { bord: { prent, tekst: `_${w.woord.slice(1)}` }, klaar, zeg: treinZeg.letter(w.woord) }, rnd)
+  return maak({ tekst: w.woord }, w.lijktOp.map((tekst) => ({ tekst })), { bord: { prent }, klaar, zeg: treinZeg.woord(w.woord) }, rnd)
 }
 
 function kleur(goed: TreinKleur, rnd: Willekeur): Vraag {
   const fout = schud((Object.keys(treinKleuren) as TreinKleur[]).filter((q) => q !== goed), rnd).slice(0, 2)
   const bord: Teken = { kleur: goed }
-  return maak(bord, fout.map((q) => ({ kleur: q })), { bord, klaar: bord, zeg: `Spring op de ${treinKleuren[goed].zeg} wagon!` }, rnd)
+  return maak(bord, fout.map((q) => ({ kleur: q })), { bord, klaar: bord, zeg: treinZeg.kleur(goed) }, rnd)
 }
-const telwoord = ['', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes']
 function tel(n: number, rnd: Willekeur): Vraag {
   const fout = schud([1, 2, 3, 4, 5, 6].filter((q) => q !== n && Math.abs(q - n) <= 2), rnd).slice(0, 2)
   const bord: Teken = { aantal: n, prent: 'ster' }, op = (aantal: number): Teken => ({ aantal, prent: 'hart' })
-  return maak(op(n), fout.map(op), { bord, klaar: { ...bord, tekst: String(n) }, zeg: n === 1 ? 'Eén ster! Waar zie je ook één hartje?' : `Tel de sterren. Waar zie je ook ${telwoord[n]} hartjes?` }, rnd)
+  return maak(op(n), fout.map(op), { bord, klaar: { ...bord, tekst: String(n) }, zeg: treinZeg.tel(n) }, rnd)
 }
 
 /** Alle vragen voor één rit, zonder dubbele. */

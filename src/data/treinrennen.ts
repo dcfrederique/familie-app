@@ -1,4 +1,5 @@
 // Treinrennen: de inhoud van de vragen, alleen gegevens (docs/treinrennen.md). Het spel zelf staat in src/lib/treinrennen/.
+import type { Gebruiker } from './gezin.ts'
 
 /** Prentjes die al bestaan: [blad, x, y, breed, hoog] in punten van dat blad zoals het bewaard is. */
 export type TreinBlad = 'trein' | 'knoppen' | 'kdingen' | 'taken' | 'prikbord' | 'dingen' | 'level' | 'baas' | 'bomen'
@@ -20,7 +21,7 @@ export const treinPrenten = {
 } satisfies Record<string, Uitsnede> as Record<string, Uitsnede>
 export type TreinPrent = keyof typeof treinPrenten
 
-/** Korte woorden met twee woorden die erop lijken: eerst kijken en lezen, dan springen. */
+/** Korte woorden met twee woorden die erop lijken: eerst kijken en lezen, dan tikken. */
 export const treinWoorden: { woord: string; lijktOp: [string, string]; letters: [string, string] }[] = [
   { woord: 'bed', lijktOp: ['bel', 'bad'], letters: ['d', 'p'] },
   { woord: 'hond', lijktOp: ['hand', 'mond'], letters: ['m', 'r'] },
@@ -55,3 +56,24 @@ export const treinOefeningen = {
   kijken: { naam: 'Kleuren en tellen', vragen: 6 }, tellen: { naam: 'Tellen', vragen: 6 },
 } as const
 export type TreinOefening = keyof typeof treinOefeningen
+
+/** De oefeningen van een kind: wie niet leest telt en kijkt, de oudste lezer rekent met Krokoniet erbij, een andere lezer oefent letters en woorden. */
+export function treinOefeningenVoor(kind: Gebruiker, kinderen: Gebruiker[]): { oefeningen: TreinOefening[]; kroko: boolean } {
+  if (!kind.kan_lezen) return { oefeningen: ['kijken', 'tellen'], kroko: false }
+  const oudste = kinderen.filter((q) => q.kan_lezen).sort((a, b) => a.volgorde - b.volgorde)[0]
+  return oudste?.id === kind.id ? { oefeningen: ['sommen', 'tafels', 'tot1000'], kroko: true } : { oefeningen: ['lezen', 'woorden'], kroko: false }
+}
+
+const telwoord = ['', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes']
+/** Wat er bij een vraag of gebeurtenis voorgelezen wordt; allemaal vooraf in te spreken (`treinZinnen`, zinnen.ts). */
+export const treinZeg = {
+  letter: (woord: string) => `Met welke letter begint ${woord}?`,
+  woord: (woord: string) => `Zoek het woord ${woord}.`,
+  kleur: (kleur: TreinKleur) => `Tik op de ${treinKleuren[kleur].zeg} wagon!`,
+  tel: (n: number) => (n === 1 ? 'Eén ster! Waar zie je ook één hartje?' : `Tel de sterren. Waar zie je ook ${telwoord[n]} hartjes?`),
+  fout: 'Oeps! Kijk nog eens goed.', kroko: 'Pas op! Krokoniet!', klaar: 'Hoera! De trein is er!', op: 'Hap! Probeer nog eens.',
+}
+export const treinZinnen: string[] = [
+  ...treinWoorden.flatMap(({ woord }) => [treinZeg.letter(woord), treinZeg.woord(woord)]), ...(Object.keys(treinKleuren) as TreinKleur[]).map(treinZeg.kleur),
+  ...[1, 2, 3, 4, 5, 6].map(treinZeg.tel), treinZeg.fout, treinZeg.kroko, treinZeg.klaar, treinZeg.op,
+]

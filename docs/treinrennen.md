@@ -1,8 +1,10 @@
-# Treinrennen (speelbare proef)
+# Treinrennen
 
-Leerspel met het eigen geschilderde figuurtje: het rent over de daken van de speelgoedtrein en moet landen op de wagon met het
-juiste antwoord. Idee van 25 december 2026. **Nog niet in de app voor de kinderen**: geen route, geen winkel, geen sterren uit de
-sterrenpot en geen activiteitlog. Eerst uitproberen, dan beslissen.
+Leerspel met het eigen geschilderde figuurtje: het rent over de daken van de speelgoedtrein naar de wagon met het juiste antwoord.
+Idee van 25 december 2026, eerst als speelbare proef, dezelfde dag in de app na akkoord van Frederique (nieuwtje 0.200, migratie 20261225000200).
+
+In de app is het een gewoon spelletje: 30 sterren, eerst vrij te geven in Winkelaanbod, geen sterren als beloning, telt mee voor de app-tijd en
+komt in het activiteitlog. Het staat in de speelkamer en in de spelletjeskast. Welk kind welke oefeningen krijgt: `treinOefeningenVoor`.
 
 Alle tekeningen bestonden al (Springland en de speelgoedkamers); er is niets nieuws gemaakt.
 
@@ -31,10 +33,12 @@ Alle tekeningen bestonden al (Springland en de speelgoedkamers); er is niets nie
 | `src/lib/treinrennen/rit.ts` | spelregels; gebruikt de motor van Springland. De trein staat stil in de wereld, het landschap schuift |
 | `src/lib/treinrennen/tekenen.ts`, `beelden.ts`, `veld.ts` | tekenen, laden, klok en tikken |
 | `src/schermen/TreinSpel.tsx`, `treinrennen.css` | het scherm: startkaart, spel, eindkaart |
+| `src/schermen/Treinrennen.tsx` | het scherm in de app: eigen figuurtje, onthoudt de keuzes, activiteitlog |
 | `prototypes/treinrennen/` | de proef buiten de app, met voorbeeldfiguurtjes: `npx vite --config prototypes/treinrennen/vite.config.ts` |
 
 `npx vitest run src/lib/treinrennen`: een robot speelt ritten uit, traag, snel, met fouten en gokkend.
 
-## Om in de app te zetten
+## Voorlezen
 
-Een route met `SpelKader`, `figuurtjeVan(kind)` als figuurtje, een beslissing over sterren (leerdeel of spelletje), de zinnen laten inspreken, en een nieuwtje.
+Alle zinnen staan in `treinZeg` en gaan via `treinZinnen` mee in `vasteZinnen` (zinnen.ts), zodat de workflow stem.yml ze inspreekt.
+Een nieuw woord in `treinrennen.ts` start die workflow vanzelf.

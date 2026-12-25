@@ -2,6 +2,7 @@
 // de Vlaamse stemmen; leesVoor() speelt dan de opname. Teksten met een naam of taaktitel blijven op de tabletstem.
 import { huisdieren, versieringen } from './huisdieren.ts'
 import { ingredienten, recepten } from './recepten.ts'
+import { treinZinnen } from './treinrennen.ts'
 
 export const zin = {
   basketHint: 'Veeg van de bal naar de ring en laat los. Hoe langer de veeg, hoe harder!',
@@ -186,6 +187,7 @@ export const vasteZinnen: string[] = [...new Set([
   ...Object.values(versieringen).map((v) => v.naam),
   ...Object.values(recepten).flatMap((r) => [r.naam, r.zeg]),
   ...Object.values(ingredienten).map((i) => i.naam),
+  ...treinZinnen,
   // Touwspringen telt hardop tot 20.
   ...Array.from({ length: 20 }, (_, i) => String(i + 1)),
 ])]
