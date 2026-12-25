@@ -19,6 +19,13 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.198',
+    datum: '2026-12-25',
+    titel: 'De speelgoedkamers',
+    tekst: 'Het startscherm van de kinderen is nu een geschilderde kamer die leeft. In de taakkamer hangen alle taken van vandaag op een groot prikbord. Tikt een kind op Klaar, dan staat er een zandloper op het kaartje en springt de taak op het treintje. Keuren jullie de taak goed, dan komt er een gouden vinkje en vliegen de sterren in de pot. Drie deuren gaan naar de leerkamer, de speelkamer en de eigen kamer. Het eigen figuurtje is nu overal geschilderd, loopt mee en laat zich recht van voren aankleden. Het licht volgt het uur van de dag.',
+    open: 'Alles wat de kinderen kochten, blijft van hen. Hoeden, shirts en extraatjes die nog niet geschilderd zijn, liggen even niet te koop en kunnen nog niet aan. Het gekozen thema zie je in de andere schermen, niet in de kamers zelf. Houdt een kind de tablet rechtop, dan komt het vroegere startscherm.',
+  },
+  {
     versie: '0.197',
     datum: '2026-12-25',
     titel: 'Springland met je eigen figuurtje',

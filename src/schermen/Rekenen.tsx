@@ -13,7 +13,7 @@ import { ThemaFeest } from './ThemaDelen.tsx'
 
 export default function Rekenen() {
   return (
-    <SpelKader titel="Rekenen" terug={(id) => `/kind/${id}/spelen`}>
+    <SpelKader titel="Rekenen" terug={(id) => `/kind/${id}/leren`}>
       {(kind) => <RekenSpel kind={kind} />}
     </SpelKader>
   )
@@ -103,7 +103,7 @@ function RekenSpel({ kind }: { kind: Gebruiker }) {
             <p className="klaar-uitleg">Nog 2 in één keer goed voor een ster. Probeer nog een rondje!</p>
           ))}
           <div className="knoppen-rij">
-            <Link to={`/kind/${kind.id}/spelen`} className="groot-knop licht">Stoppen</Link>
+            <Link to={`/kind/${kind.id}/leren`} className="groot-knop licht">Stoppen</Link>
             <button type="button" className="groot-knop" onClick={() => opnieuw()}>Nog een rondje</button>
           </div>
         </div>

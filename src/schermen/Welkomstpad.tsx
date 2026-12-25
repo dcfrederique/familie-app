@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { isGeschilderd } from '../data/blokvoor.ts'
 import {
   categorie, figuurtjeVan, haarKleuren, huidKleuren, isVrij, kledingKleuren, verrassing, zichtbareStukken,
   type Bezit, type Figuurtje as FiguurtjeData,
@@ -228,7 +229,7 @@ function FiguurtjeMaken({ kind, figuurtje, wijzig }: {
         {rij('Haarkleur', 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z', kleuren('haarKleur', haarKleuren))}
         {rij('Shirt', categorie('shirt').icoon, kleuren('shirtKleur', kledingKleuren))}
         <button type="button" className="welkom-verrassing" aria-label="Verrassing"
-                onClick={() => { if (!lezer) leesVoor('Verrassing!'); wijzig(verrassing(v, figuurtje)); setHuppel((n) => n + 1) }}>
+                onClick={() => { if (!lezer) leesVoor('Verrassing!'); wijzig(verrassing(v, figuurtje, Math.random, (c, s) => isGeschilderd(c, s.id))); setHuppel((n) => n + 1) }}>
           <svg className="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01" /></svg>
           {lezer && 'Verrassing'}
         </button>

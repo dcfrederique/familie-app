@@ -12,7 +12,7 @@ const STER = 'M12 3l2.7 5.6l6.1.9l-4.4 4.3l1 6.1L12 17l-5.4 2.9l1-6.1L3.2 9.5l6.
 
 export default function Memory() {
   return (
-    <SpelKader titel="Memory" terug={(id) => `/kind/${id}/spelen`}>
+    <SpelKader titel="Memory" terug={(id) => `/kind/${id}/kiezen`}>
       {(kind) => <MemorySpelBord kind={kind} />}
     </SpelKader>
   )

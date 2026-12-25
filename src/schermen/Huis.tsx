@@ -32,7 +32,7 @@ export default function MijnHuis() {
   const { kinderen, bron, herlaad } = useSessie()
   const kind = kinderen.find((k) => k.id === id)
   // Vanuit de wereld terug naar de wereld (docs/wereld.md), anders naar het startscherm.
-  const thuis = `/kind/${id}${zoek.get('van') === 'wereld' ? '/wereld' : ''}`
+  const thuis = `/kind/${id}${zoek.get('van') === 'wereld' ? '/wereld' : '/ik'}`
   const { data: winkel, ververs } = useGegevens(bron && id ? async () => {
     const [aankopen, saldi, aanbod] = await Promise.all([bron.aankopen(), bron.saldi(), bron.aanbod()])
     return { eigen: new Set(aankopen[id] ?? []), vrij: saldi[id]?.vrij ?? 0, aanbod }

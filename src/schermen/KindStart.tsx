@@ -8,10 +8,12 @@ import { cadeauStukken } from '../data/cadeau.ts'
 import { maaltijdPrentje } from '../data/maaltijden.ts'
 import { MaaltijdPrent } from '../data/maaltijdPrenten.tsx'
 import { Prentje } from '../data/prentjes.tsx'
+import { taakStuk } from '../data/kamers.ts'
+import StukPrent from './StukPrent.tsx'
 import { ThemaVoortgang } from './ThemaDelen.tsx'
 import './race-start.css'
 import { bannerVoorKleur } from '../data/thema.ts'
-import type { Hoera, LogRegel, Maaltijd, Taak } from '../lib/bron/types.ts'
+import type { Bron, Hoera, LogRegel, Maaltijd, Taak } from '../lib/bron/types.ts'
 import { dagVan, vandaag } from '../lib/datum.ts'
 import { useGegevens } from '../lib/gegevens.ts'
 import { foutmelding, useSessie } from '../lib/sessie.tsx'
@@ -32,7 +34,8 @@ const TAAK_MAAT = { breed: 230, hoog: 240, gap: 14, maxHoog: 290 }
 
 type Lijst = { taak: Taak; status: TaakStatus }[]
 
-// Startscherm van een kind: de taken van vandaag. De knop naar De wereld ging eraf op 25 december 2026 (WereldKnop.tsx blijft staan).
+// Het eenvoudige startscherm van een kind: de taken van vandaag. Sinds de speelgoedkamers (Kamers.tsx) zie je het alleen nog op een
+// staand scherm of een toestel zonder WebGL.
 // Wie leest krijgt kaarten met tekst (Luca met de racebanner), wie niet leest grote prenten (Feline).
 export default function KindStart() {
   const { id } = useParams()
@@ -41,18 +44,7 @@ export default function KindStart() {
   const [gekozen, setGekozen] = useState<Taak | null>(null)
   useEffect(() => { if (kind) gebruikStem(kind.voorleesstem) }, [kind])
 
-  // Hoera van de dag (docs/dagelijks-hoera.md): de server geeft het één keer per dag, de eerste keer dat het kind opent.
-  const [hoera, setHoera] = useState<Hoera | null>(null)
-  const hoeraGevraagd = useRef<string | null>(null)
-  useEffect(() => {
-    if (!bron || !kind || !kind.id || hoeraGevraagd.current === kind.id) return
-    hoeraGevraagd.current = kind.id
-    // Nog niet weggetikt vóór de app zichzelf vernieuwde? Dan tonen we dezelfde melding opnieuw.
-    const bewaard = bewaardeHoera(kind.id)
-    if (bewaard) { setHoera(bewaard); return }
-    bron.dagelijksHoera(kind.id, cadeauStukken(kind.kan_lezen).map((c) => `${c.soort}:${c.sleutel}`))
-      .then((h) => { if (h) bewaarHoera(kind.id, h); setHoera(h) }).catch(() => {})
-  }, [bron, kind])
+  const [hoera, sluitHoera] = useHoera(bron, kind)
 
   const { data, ververs } = useGegevens(bron && kind ? async () => {
     const zestigDagenTerug = dagVan(new Date(Date.now() - 60 * 86400_000))
@@ -75,7 +67,7 @@ export default function KindStart() {
         ? <StartLezer kind={kind} lijst={lijst} geladen={!!data} vrij={vrij} eten={data?.eten} kies={kies} />
         : <StartPrenten kind={kind} lijst={lijst} geladen={!!data} eten={data?.eten} kies={kies} />}
 
-      {hoera && <DagelijksHoera kind={kind} hoera={hoera} sluit={() => { wisHoera(kind.id); setHoera(null) }} />}
+      {hoera && <DagelijksHoera kind={kind} hoera={hoera} sluit={sluitHoera} />}
 
       {data && <OuderSterrenMelding kindId={kind.id} regels={data.ouderLog} />}
 
@@ -85,6 +77,22 @@ export default function KindStart() {
       )}
     </div>
   )
+}
+
+/** Hoera van de dag (docs/dagelijks-hoera.md): de server geeft het één keer per dag, de eerste keer dat het kind opent. */
+export function useHoera(bron: Bron | null, kind: Gebruiker | undefined): [Hoera | null, () => void] {
+  const [hoera, setHoera] = useState<Hoera | null>(null)
+  const hoeraGevraagd = useRef<string | null>(null)
+  useEffect(() => {
+    if (!bron || !kind || !kind.id || hoeraGevraagd.current === kind.id) return
+    hoeraGevraagd.current = kind.id
+    // Nog niet weggetikt vóór de app zichzelf vernieuwde? Dan tonen we dezelfde melding opnieuw.
+    const bewaard = bewaardeHoera(kind.id)
+    if (bewaard) { setHoera(bewaard); return }
+    bron.dagelijksHoera(kind.id, cadeauStukken(kind.kan_lezen).map((c) => `${c.soort}:${c.sleutel}`))
+      .then((h) => { if (h) bewaarHoera(kind.id, h); setHoera(h) }).catch(() => {})
+  }, [bron, kind])
+  return [hoera, () => { if (kind) wisHoera(kind.id); setHoera(null) }]
 }
 
 function StartLezer({ kind, lijst, geladen, vrij, eten, kies }: {
@@ -256,7 +264,7 @@ function StartPrenten({ kind, lijst, geladen, eten, kies }: {
   )
 }
 
-function Afvinken({ kind, taak, sluit, klaar }: {
+export function Afvinken({ kind, taak, sluit, klaar }: {
   kind: Gebruiker; taak: Taak; sluit: () => void; klaar: (foto: Blob | null) => Promise<void>
 }) {
   const [foto, setFoto] = useState<File | null>(null)
@@ -276,7 +284,10 @@ function Afvinken({ kind, taak, sluit, klaar }: {
   return (
     <div className="dialoog-achtergrond" role="dialog" aria-modal="true" aria-label={`Klaar met ${taak.titel}?`}>
       <div className="dialoog">
-        <span className="taak-prent groot"><Prentje naam={taak.prentje} grootte={96} /></span>
+        <span className="taak-prent groot"><StukPrent naam={taakStuk(taak.prentje)} className="taak-stuk" /></span>
+        {kanVoorlezen() && (
+          <button type="button" className="voorlees-knop" aria-label={`Voorlezen: ${taak.titel}`} onClick={() => leesVoor(taak.titel)}><Luidspreker /></button>
+        )}
         <h2 className="display">{kind.kan_lezen ? `Klaar met ${taak.titel.toLowerCase()}?` : 'Klaar?'}</h2>
         {taak.foto_nodig && (
           <label className="foto-knop">
@@ -345,7 +356,7 @@ function laatstGezien(kindId: string): number {
 }
 
 /** Kleine melding wanneer mama of papa sterren heeft bijgegeven of afgenomen; verdwijnt na tikken (per toestel). */
-function OuderSterrenMelding({ kindId, regels }: { kindId: string; regels: LogRegel[] }) {
+export function OuderSterrenMelding({ kindId, regels }: { kindId: string; regels: LogRegel[] }) {
   const [gezien, setGezien] = useState(() => laatstGezien(kindId))
   const nieuw = regels.filter((r) => r.id > gezien)
   if (nieuw.length === 0) return null

@@ -1,7 +1,26 @@
-# De speelgoedkamers: concept voor het startscherm van de kinderen
+# De speelgoedkamers: het startscherm van de kinderen
+
+**In de app sinds 25 december 2026 (nieuwtje 0.198).** Alleen tekenen en bewegen is nieuw; taken, sterren, goedkeuren, winkel en spelletjes werken
+zoals voordien. De spelletjes zelf worden later herwerkt (Frederique).
+
+## In de app
+
+- `src/schermen/Kamers.tsx` (met `kamers.css`): één scherm voor `/kind/:id` (en `taken`), `leren`, `kiezen` en `ik`, zodat het canvas blijft staan als het
+  kind door een deur gaat. Het legt gewone knoppen en links over het canvas (`plekken`): zo werken tikken, toetsenbord en tests zoals overal.
+- Staat het toestel rechtop of kan het geen WebGL, dan komen de vroegere schermen (`KindStart`, `KindSpelen`, `KindIk`). Laat die dus bestaan.
+- `src/lib/kamers/`: `kamers.ts` (tafereel), `bord.ts` (prikbord), `trein.ts`, `pop.ts` (figuurtje), `tekenkist.ts` (laden), `beweging.ts`, `klank.ts`. PixiJS wordt pas
+  geladen als een kamer opengaat.
+- Gegevens: `src/data/kamers.ts` (uitsnedes, muren, licht per uur, prentje bij elke taak) en `src/data/kamerInhoud.ts` (van app naar kamer).
+  Een nieuw spelletje komt vanzelf in de speelkamer. Hoogstens 12 kaartjes: wat nog te doen is, hangt er altijd.
+- Het figuurtje van voren: `src/data/blokvoor.ts` en `src/lib/figuurtje/voorpop.ts`; schuin (Springland): `src/data/blokfiguur.ts`. **Een nieuw stuk** krijgt een rij
+  in allebei. Zolang een stuk in `blokvoor.ts` ontbreekt, ligt het niet in de winkel of bij de cadeautjes; wie het al had, houdt het en ziet
+  een penseel in de kleerkast (`isGeschilderd`). Nog te schilderen: 49 hoeden, 49 shirts en 57 extraatjes, en 5 soorten (die blijven de oude tekening).
+- Een kind dat niet leest hoort de naam bij elke tik; het heeft grotere kaartjes en geen woorden.
+
+Hieronder staat hoe het concept groeide in de proef.
 
 Vraag van Frederique (25 december 2026): het startscherm op het niveau van een topstudio, nu tekeningen gemaakt kunnen
-worden. Dit is een **proef**, nog niet in de app. Speelbaar in `prototypes/startscherm/` (serveer de map, open `index.html`).
+worden. De proef is speelbaar in `prototypes/startscherm/` (serveer de map, open `index.html`).
 
 Eerste ronde: taken als voorwerpen in één kamer. Feedback: een stap vooruit, maar het voelde als een voorwerp zoeken in plaats van
 een overzicht van wat er te doen is, en het eigen figuurtje verdween. Tweede ronde (deze) lost dat op, met Luca als voorbeeld.

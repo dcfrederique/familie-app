@@ -27,8 +27,8 @@ const LIJNDIKTE = { lezer: 13, kleuter: 18 }
 
 export default function Schrijven() {
   return (
-    <SpelKader titel="Schrijven" terug={(id) => `/kind/${id}`}>
-      {(kind) => (kind.kan_lezen ? <VrijSchrijven kind={kind} terug={`/kind/${kind.id}`} /> : <Schrijfspel kind={kind} />)}
+    <SpelKader titel="Schrijven" wereldDeur terug={(id) => `/kind/${id}/leren`}>
+      {(kind) => (kind.kan_lezen ? <VrijSchrijven kind={kind} terug={`/kind/${kind.id}/leren`} /> : <Schrijfspel kind={kind} />)}
     </SpelKader>
   )
 }
@@ -158,7 +158,7 @@ function Schrijfspel({ kind }: { kind: Gebruiker }) {
             </div>
           ) : <p className="klaar-uitleg">Genoeg sterren voor vandaag. Schrijf gerust nog een rondje!</p>)}
           <div className="knoppen-rij">
-            <Link to={`/kind/${kind.id}`} className="groot-knop licht">Stoppen</Link>
+            <Link to={`/kind/${kind.id}/leren`} className="groot-knop licht">Stoppen</Link>
             <button type="button" className="groot-knop" onClick={() => opnieuw()}>Nog een rondje</button>
           </div>
         </div>

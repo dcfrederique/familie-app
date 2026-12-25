@@ -18,7 +18,7 @@ export default function Puzzels() {
   // De keuzelijst vult het scherm en bladert (vol); het puzzelbord zelf houdt zijn eigen maat.
   const [gekozen, setGekozen] = useState<Puzzel | null>(null)
   return (
-    <SpelKader titel="Puzzels" vol={!gekozen} terug={(id) => `/kind/${id}/spelen`}>
+    <SpelKader titel="Puzzels" vol={!gekozen} terug={(id) => `/kind/${id}/kiezen`}>
       {(kind) => <PuzzelKeuze kind={kind} gekozen={gekozen} setGekozen={setGekozen} />}
     </SpelKader>
   )

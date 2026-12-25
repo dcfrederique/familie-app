@@ -9,8 +9,7 @@ import GezinInstellen from './schermen/GezinInstellen.tsx'
 import KinderenBeheer from './schermen/KinderenBeheer.tsx'
 import MijnInstellingen from './schermen/MijnInstellingen.tsx'
 import { OuderGroep, OuderMeer } from './schermen/OuderHub.tsx'
-import { KindIk, KindSpelen } from './schermen/KindHubs.tsx'
-import KindStart from './schermen/KindStart.tsx'
+import Kamers from './schermen/Kamers.tsx'
 import Kleerkast from './schermen/Kleerkast.tsx'
 import MijnHuis from './schermen/Huis.tsx'
 import Huisdier from './schermen/Huisdier.tsx'
@@ -144,15 +143,20 @@ export default function App() {
       <Route path="/" element={<Navigate to={start} replace />} />
       <Route path="/kinderen" element={<WieSpeelt />} />
       <Route path="/kind/:id" element={<KindPoort />}>
-        <Route index element={<KindStart />} />
+        {/* De speelgoedkamers blijven staan terwijl een kind van kamer wisselt (docs/startscherm-kamer.md). */}
+        <Route element={<Kamers />}>
+          <Route index element={null} />
+          <Route path="taken" element={null} />
+          <Route path="leren" element={null} />
+          <Route path="kiezen" element={null} />
+          <Route path="ik" element={null} />
+        </Route>
         <Route path="welkom" element={<Welkomstpad />} />
         <Route path="tijd" element={<ExtraTijd />} />
         <Route path="figuurtje" element={<Kleerkast />} />
         <Route path="huis" element={<MijnHuis />} />
         <Route path="thema" element={<MijnThema />} />
         <Route path="spelen" element={<Spelen />} />
-        <Route path="kiezen" element={<KindSpelen />} />
-        <Route path="ik" element={<KindIk />} />
         <Route path="winkel" element={<Winkel />} />
         <Route path="pot" element={<SterrenPot />} />
         <Route path="dag" element={<Dagboek />} />
@@ -236,7 +240,6 @@ export default function App() {
         <Route path="schrijven" element={<Schrijven />} />
         <Route path="chat" element={<Chat />} />
         <Route path="wereld" element={<Wereld />} />
-        <Route path="taken" element={<KindStart />} />
       </Route>
       <Route path="/ouder" element={<OuderStart />} />
       <Route path="/ouder/groep/:sleutel" element={<OuderGroep />} />

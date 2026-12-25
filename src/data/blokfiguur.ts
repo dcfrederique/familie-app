@@ -20,7 +20,7 @@ export const blokDelen = {
 export type BlokDeel = keyof typeof blokDelen
 
 /** Een hoofd is één stuk met het haar of de hoed erbij; het gezicht ligt er los op. */
-interface Hoofd {
+export interface Hoofd {
   stuk: BlokStuk
   /** Wat de haarkleur krijgt: alles behalve de huid, of alleen deze vakken (haar dat onder een hoed uitkomt). */
   haar?: 'alles' | Vak[]
@@ -62,7 +62,7 @@ const hoeden: Record<string, Hoofd> = {
 }
 export type ShirtBasis = 'blauw' | 'oranje' | 'rood' | 'turkoois' | 'paars' | 'groen' | 'grijs' | 'bruin' | 'glitter'
 /** Shirts: `basis` is de geschilderde kleur die het kind zelf kiest; de rest (dino, ster) blijft zoals ze is. */
-interface Shirt {
+export interface Shirt {
   stuk: BlokStuk; basis: ShirtBasis
   /** Tekening in dezelfde kleur als de trui: de punten binnen deze veelhoek blijven zoals ze zijn. */
   blijf?: [x: number, y: number][]
@@ -87,7 +87,7 @@ const shirts: Record<string, Shirt> = {
   rendiertrui: { stuk: shirt2(1043, 999, 458, 478, 1272, 1471), basis: 'bruin', blijf: [[1166, 1118], [1228, 1130], [1280, 1160], [1330, 1130], [1400, 1112], [1426, 1160], [1400, 1200], [1404, 1240], [1376, 1262], [1378, 1300], [1350, 1346], [1290, 1364], [1230, 1346], [1196, 1300], [1192, 1262], [1160, 1240], [1164, 1200], [1150, 1160]] },
   glinsterjas: { stuk: shirt2(1537, 999, 461, 478, 1767, 1471), basis: 'glitter' },
 }
-interface Broek { heup?: BlokStuk; dij?: BlokStuk; scheen?: BlokStuk; slab?: BlokStuk }
+export interface Broek { heup?: BlokStuk; dij?: BlokStuk; scheen?: BlokStuk; slab?: BlokStuk }
 const bloteScheen: BlokStuk = ['delen2', 1181, 400, 191, 354, 1277, 470, .69]
 const broeken: Record<string, Broek> = {
   lang: {},
@@ -121,6 +121,8 @@ export interface BlokUiterlijk {
   /** Gekozen stukken die nog niet geschilderd zijn, als 'hoofd:heksenhoed'. */
   ontbreekt: string[]
 }
+/** Op het geschilderde figuurtje oogt de lichtste huid snel wit; daar krijgt ze een warmere verf. */
+export const huidVerf = (huid: string) => (huid === 'licht' ? '#F2C7A6' : kleur(huidKleuren, huid, huidKleuren.licht))
 const kleur = (palet: Record<string, string>, k: string, anders: string) => palet[k] ?? anders
 
 export function blokUiterlijk(f: Figuurtje): BlokUiterlijk {
@@ -141,7 +143,7 @@ export function blokUiterlijk(f: Figuurtje): BlokUiterlijk {
   return {
     hoofd: kop, shirt: shirts[f.shirt] ?? effen, broek: broeken[f.broek] ?? broeken.lang, schoen: schoenen[f.schoenen] ?? schoenen.sport,
     gezicht: gezichten[f.gezicht] ?? gezichten.lach, ...extras[f.extra], ontbreekt,
-    huid: kleur(huidKleuren, f.huid, huidKleuren.licht), haarKleur: kleur(haarKleuren, f.haarKleur, haarKleuren.bruin),
+    huid: huidVerf(f.huid), haarKleur: kleur(haarKleuren, f.haarKleur, haarKleuren.bruin),
     shirtKleur: kleur(kledingKleuren, f.shirtKleur, kledingKleuren.blauw), broekKleur: kleur(kledingKleuren, f.broekKleur, kledingKleuren.jeans),
     schoenKleur: kleur(kledingKleuren, f.schoenKleur, kledingKleuren.wit), blootsvoets: f.schoenen === 'bloot',
   }

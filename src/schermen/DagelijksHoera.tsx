@@ -10,7 +10,7 @@ import type { Hoera } from '../lib/bron/types.ts'
 import { geluid } from '../lib/spelletjes/geluid.ts'
 import { leesVoor } from '../lib/voorlezen.ts'
 import { volledigeUitsnede } from '../lib/figuurtje/tekenen.ts'
-import Figuurtje from './Figuurtje.tsx'
+import { StukVoorbeeld } from './Figuurtje.tsx'
 import { HuisKeuzePrent } from './HuisPrent.tsx'
 import './hoera.css'
 
@@ -45,7 +45,7 @@ export default function DagelijksHoera({ kind, hoera, sluit }: { kind: Gebruiker
       return <HuisKeuzePrent huis={huisVan(kind)} cat={huisCategorie(cadeau.soort)} stuk={cadeau.sleutel} />
     }
     const c = categorie(cadeau.soort as Categorie)
-    return <Figuurtje figuurtje={{ ...figuurtjeVan(kind), [c.id]: cadeau.sleutel }} uitsnede={['hoofd', 'haar', 'gezicht'].includes(c.id) ? c.uitsnede : volledigeUitsnede} />
+    return <StukVoorbeeld figuurtje={figuurtjeVan(kind)} soort={c.id} stuk={cadeau.sleutel} uitsnede={['hoofd', 'haar', 'gezicht'].includes(c.id) ? c.uitsnede : volledigeUitsnede} />
   }
   const aandoen = cadeau && (cadeau.huis
     ? `/kind/${kind.id}/huis?bouw=${cadeau.soort}:${cadeau.sleutel}`

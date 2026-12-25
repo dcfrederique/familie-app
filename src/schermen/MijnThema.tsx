@@ -12,7 +12,7 @@ import { ThemaFeest } from './ThemaDelen.tsx'
 // en de hele app kleurt mee; de ouders kunnen het nog altijd aanpassen bij Kinderen.
 export default function MijnThema() {
   return (
-    <SpelKader titel="Mijn thema" terug={(id) => `/kind/${id}`} vol themaKiezer>
+    <SpelKader titel="Mijn thema" wereldDeur terug={(id) => `/kind/${id}/ik`} vol themaKiezer>
       {(kind) => <Kiezer kindId={kind.id} lezer={kind.kan_lezen} thema={kind.thema ?? 'blauw'} />}
     </SpelKader>
   )

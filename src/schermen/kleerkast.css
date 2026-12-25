@@ -1,0 +1,43 @@
+/* De kleerkast in de stijl van de speelgoedkamers: de eigen kamer als achtergrond, het figuurtje op de vloer en de kast als prikbord. */
+.kamers-kast { background: url('../assets/kamers/taakkamer.webp') center bottom / cover no-repeat, url('../assets/kamers/buiten.webp') left top / 60% 70% no-repeat; background-color: #1F5A53; user-select: none; --kid: #F2A93B; --on-solid: #4A2414; --surface: #FBEBC8; --soft: #F6E2B8; --ink: #4A2414; --muted: #7A4A2C; --line: #C99A5B; --kid-tint: #FFE6A6; color: #4A2414; overflow: auto; }
+.kamers-kast::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 26% 60%, rgb(255 226 160 / .35), transparent 45%), linear-gradient(rgb(30 8 20 / .12), rgb(30 8 20 / .3)); pointer-events: none; }
+.kamers-kast .kleerkast { position: relative; }
+.kamers-kast .kleerkast > .kop { min-height: 64px; }
+.kamers-kast .kop-titel { color: #FFF3D6; text-shadow: 0 3px 0 #17403F, 0 0 6px #17403F; }
+.kamers-kast .rond { background: url('../assets/kamers/vlak-creme.webp') center / 100% 100% no-repeat; color: #4A2414; border: 0; box-shadow: none; width: 92px; border-radius: 28px; filter: drop-shadow(0 4px 3px rgb(20 6 4 / .4)); }
+.kamers-kast .sterren-pil { background: url('../assets/kamers/vlak-creme.webp') center / 100% 100% no-repeat; color: #4A2414; border: 0; box-shadow: none; padding-inline: 26px; filter: drop-shadow(0 4px 3px rgb(20 6 4 / .4)); }
+.kamers-kast .podium { background: none; overflow: visible; }
+.kamers-kast .podium::before { bottom: 8px; left: 22%; right: 22%; height: 44px; background: radial-gradient(closest-side, rgb(30 10 8 / .55), transparent); }
+.kamers-kast .podium-figuur { filter: drop-shadow(0 8px 8px rgb(30 10 8 / .3)); margin-bottom: 14px; height: calc(100% - 20px); }
+.kamers-kast .podium-tip { background: #FBEBC8; color: #4A2414; border: 3px dashed #C8553D; border-radius: 26px; }
+.kamers-kast .kast { border: 26px solid transparent; border-image: url('../assets/kamers/vlak-bord.webp') 60 fill / 36px / 8px stretch; padding: 4px; filter: drop-shadow(0 14px 18px rgb(20 6 4 / .45)); }
+.kamers-kast .kast-tab { background: url('../assets/kamers/vlak-creme.webp') center / 100% 100% no-repeat; color: #7A4A2C; border: 0; outline: 0; border-radius: 24px; clip-path: none; transform: none; }
+.kamers-kast .kast-tab[aria-selected="true"] { background-image: url('../assets/kamers/vlak-groen.webp'); color: #FFF; }
+.kamers-kast .kast-keuzes, .kamers-kast .kast-kleuren { background: none; padding: 4px; }
+.kamers-kast .kast-keuze { background: none; border: 10px solid transparent; border-image: url('../assets/kamers/vlak-papier.webp') 36 fill / 14px / 2px stretch; box-shadow: none; padding: 0; border-radius: 0; }
+.kamers-kast .kast-keuze[aria-pressed="true"] { background: none; box-shadow: none; filter: drop-shadow(0 0 0 #FFD25E) drop-shadow(0 0 7px #FFD25E) brightness(1.05); }
+.kamers-kast .kast-keuze[aria-pressed="true"]::after { content: ""; position: absolute; right: -10px; bottom: -10px; width: 40px; height: 40px; border-radius: 50%; border: 4px solid #FFF3D6; background: #5E9A2F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 24px no-repeat; }
+.kamers-kast .kast-keuze.te-koop { box-shadow: none; }
+.kamers-kast .kast-naam { color: #4A2414; }
+.kamers-kast .kast-keuze.nog-schilderen .kast-prent { opacity: .55; filter: sepia(.6); }
+.kamers-kast .kast-keuze.nog-schilderen::before { content: ""; position: absolute; left: -6px; top: -6px; width: 38px; height: 38px; border-radius: 50%; border: 3px solid #FFF3D6; background: #C8553D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4L10 14M4 20c4 1 7-1 7-4l-3-2c-3 0-4 3-4 6z'/%3E%3C/svg%3E") center / 24px no-repeat; z-index: 1; }
+.kamers-kast .kast-kleur { border-color: #FFF3D6; box-shadow: 0 3px 5px rgb(40 15 5 / .45); }
+.kamers-kast .kast-kleur[aria-pressed="true"] { box-shadow: 0 0 0 4px #4A2414; }
+.kamers-kast .kast-actie { background: url('../assets/kamers/vlak-creme.webp') center / 100% 100% no-repeat; color: #4A2414; box-shadow: none; }
+.kamers-kast .kast-actie.klaar { background-image: url('../assets/kamers/vlak-groen.webp'); color: #FFF; text-shadow: 0 2px 2px rgb(20 50 10 / .6); }
+.kamers-kast .blader-knop { background: #FBEBC8; color: #4A2414; box-shadow: 0 4px 0 #A8763C; }
+/* Gsm liggend: de kast krijgt de volle hoogte, de knoppen bovenaan staan boven het figuurtje. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .kamers-kast .kleerkast { padding: 4px 12px 6px; }
+  .kamers-kast .kleerkast > .kop { position: absolute; z-index: 2; left: 12px; top: 6px; width: calc(41% - 20px); min-height: 48px; gap: 8px; }
+  .kamers-kast .kop-titel { font-size: 0; }
+  .kamers-kast .rond { width: 62px; height: 48px; min-height: 0; }
+  .kamers-kast .sterren-pil { min-height: 0; height: 46px; padding-inline: 18px; font-size: 18px; }
+  .kamers-kast .sterren-pil b { font-size: 22px; }
+  .kamers-kast .podium-figuur { height: calc(100% - 66px); margin-bottom: 8px; }
+  .kamers-kast .podium-tip { top: 56px; }
+  .kamers-kast .kast { border-width: 14px; border-image-width: 22px; padding: 0; }
+  .kamers-kast .kast-keuze { border-width: 6px; }
+  .kamers-kast .kast-kleur, .kamers-kast .prenten .kast-kleur { width: auto; height: auto; flex: 0 0 40px; aspect-ratio: 1; }
+  .kamers-kast .kast-keuze[aria-pressed="true"]::after { width: 28px; height: 28px; background-size: 16px; }
+}

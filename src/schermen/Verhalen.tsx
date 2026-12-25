@@ -13,7 +13,7 @@ import Bladzijden, { kaartMaat } from './Bladzijden.tsx'
 // Kiezen welk verhaal je leest. Elk uitgelezen verhaal levert meteen sterren op.
 export default function Verhalen() {
   return (
-    <SpelKader titel="Verhalen" scherm="verhalen" terug={(id) => `/kind/${id}`}>
+    <SpelKader titel="Verhalen" scherm="verhalen" wereldDeur terug={(id) => `/kind/${id}/leren`}>
       {(kind) => <VerhaalLijst kind={kind} />}
     </SpelKader>
   )

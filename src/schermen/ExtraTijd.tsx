@@ -55,7 +55,7 @@ export default function ExtraTijd() {
   return (
     <div className={`kind ${kleurKlasse(kind)}`}>
       <header className="balk">
-        <Link to={`/kind/${kind.id}`} className="rond" aria-label="Terug">
+        <Link to={`/kind/${kind.id}/kiezen`} className="rond" aria-label="Terug">
           <svg className="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </Link>
         <h1 className="display balk-titel">Extra tijd</h1>

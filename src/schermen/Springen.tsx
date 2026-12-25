@@ -22,7 +22,7 @@ import './springen.css'
 // Springland: lopen, springen en zweven met het eigen figuurtje door Knutselland (docs/springland.md).
 export default function Springen() {
   return (
-    <SpelKader titel="Springland" vol terug={(id) => `/kind/${id}/spelen`}>
+    <SpelKader titel="Springland" vol terug={(id) => `/kind/${id}/kiezen`}>
       {(kind) => <SpringScherm kind={kind} />}
     </SpelKader>
   )

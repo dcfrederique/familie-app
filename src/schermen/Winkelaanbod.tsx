@@ -1,3 +1,4 @@
+import { isGeschilderd } from '../data/blokvoor.ts'
 import { useState } from 'react'
 import { aanbodMetPrijzen, aanbodSleutel, leegAanbod, type AanbodItem } from '../data/aanbod.ts'
 import { useGegevens } from '../lib/gegevens.ts'
@@ -50,7 +51,7 @@ export default function Winkelaanbod() {
     return (
       <li key={sleutel} className={`aanbod-rij${open ? '' : ' is-dicht'}`}>
         <div className="aanbod-naam">
-          <strong>{i.naam}</strong>
+          <strong>{i.naam}</strong>{!isGeschilderd(i.soort, i.sleutel) && <small> (wordt nog geschilderd, ligt nog niet te koop)</small>}
           {i.standaard > 0 ? (
             <label className="aanbod-prijs">
               <input type="number" inputMode="numeric" min={0} max={500} key={`${aanbodSleutel(i)}:${i.prijs}`} defaultValue={i.prijs}
@@ -103,7 +104,7 @@ export default function Winkelaanbod() {
             {nieuw.map((i) => (
               <li key={aanbodSleutel(i)} className="aanbod-rij is-dicht">
                 <div className="aanbod-naam">
-                  <strong>{i.naam}</strong>
+                  <strong>{i.naam}</strong>{!isGeschilderd(i.soort, i.sleutel) && <small> (wordt nog geschilderd, ligt nog niet te koop)</small>}
                   <span className="tip">{i.soort === 'spel' ? 'Spelletje' : i.groep} · {i.prijs} sterren</span>
                 </div>
                 <div className="aanbod-knoppen">

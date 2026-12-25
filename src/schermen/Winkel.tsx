@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { isGeschilderd } from '../data/blokvoor.ts'
 import { inAanbod, leegAanbod, metPrijs } from '../data/aanbod.ts'
 import {
   bezitSleutel, figuurtjeVan, prijsVoor, zichtbareCategorieen, zichtbareStukken, type Bezit,
@@ -12,7 +13,7 @@ import { useGegevens } from '../lib/gegevens.ts'
 import { useSessie } from '../lib/sessie.tsx'
 import { geluid } from '../lib/spelletjes/geluid.ts'
 import { leesVoor } from '../lib/voorlezen.ts'
-import Figuurtje from './Figuurtje.tsx'
+import { StukVoorbeeld } from './Figuurtje.tsx'
 import { HuisKeuzePrent } from './HuisPrent.tsx'
 import Bladzijden from './Bladzijden.tsx'
 import KoopVraag from './KoopVraag.tsx'
@@ -76,7 +77,7 @@ function WinkelInhoud({ kind }: { kind: Gebruiker }) {
   const stukken: WinkelItem[] = zichtbareCategorieen(lezer).flatMap((c) => zichtbareStukken(c, lezer).map((s) => metPrijs(aanbod, c.id, s.id, s)).filter((s) => s.prijs > 0).map((s) => ({
     sleutel: bezitSleutel(c.id, s.id), soort: c.id, id: s.id, naam: s.naam, prijs: prijsVoor(s, v),
     eigen: prijsVoor(s, v) === 0 || data.eigen.has(bezitSleutel(c.id, s.id)),
-    prent: () => <Figuurtje figuurtje={{ ...huidig, [c.id]: s.id }} uitsnede={c.uitsnede} />,
+    prent: () => <StukVoorbeeld figuurtje={huidig} soort={c.id} stuk={s.id} uitsnede={c.uitsnede} />,
     naar: `/kind/${kind.id}/figuurtje?aandoen=${c.id}:${s.id}`,
   })))
   const huis = huisVan(kind)
@@ -90,7 +91,8 @@ function WinkelInhoud({ kind }: { kind: Gebruiker }) {
   const inGebruik = (i: WinkelItem) => isHuisCategorie(i.soort)
     ? heeftHuisStuk(huis, huisCategorie(i.soort), i.id)
     : huidig[i.soort as keyof typeof huidig] === i.id
-  const zichtbaar = (i: WinkelItem) => inAanbod(aanbod, kind.id, i.sleutel, data.eigen.has(i.sleutel) || inGebruik(i))
+  // Wat nog niet geschilderd is, ligt niet te koop; wat een kind al heeft, blijft staan.
+  const zichtbaar = (i: WinkelItem) => (i.eigen || deel !== 'figuurtje' || isGeschilderd(i.soort, i.id)) && inAanbod(aanbod, kind.id, i.sleutel, data.eigen.has(i.sleutel) || inGebruik(i))
   // Eerst wat je nu kunt kopen, dan waarvoor je spaart (goedkoopst eerst), en wat al van jou is achteraan.
   const orde = (i: WinkelItem) => (i.eigen ? 2 : vrij >= i.prijs ? 0 : 1)
   const lijst = ({ spel: spellen, figuurtje: stukken, huis: huisStukken })[deel].filter(zichtbaar)

@@ -1,22 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { inAanbod, leegAanbod, metPrijs } from '../data/aanbod.ts'
+import { isGeschilderd } from '../data/blokvoor.ts'
 import {
   bezitSleutel, categorie, figuurtjeVan, isVrij, prijsVoor, verrassing, zichtbareCategorieen, zichtbareStukken,
   type Bezit, type Categorie, type Figuurtje as FiguurtjeData, type Stuk,
 } from '../data/figuurtje.ts'
 import { kleurKlasse } from '../data/gezin.ts'
-import { themaVan } from '../data/thema.ts'
 import { useGegevens } from '../lib/gegevens.ts'
 import { foutmelding, useSessie } from '../lib/sessie.tsx'
 import { kanVoorlezen, leesVoor } from '../lib/voorlezen.ts'
 import Bladzijden, { keuzeMaat, keuzeMaatGroot } from './Bladzijden.tsx'
-import Figuurtje from './Figuurtje.tsx'
-import { ThemaKop } from './ThemaDelen.tsx'
+import Figuurtje, { StukVoorbeeld } from './Figuurtje.tsx'
 import KoopVraag from './KoopVraag.tsx'
 import { Ster, SterrenPil } from './onderdelen.tsx'
 import './figuurtje.css'
 import './schermen.css'
+import './kamers.css'
+import './kleerkast.css'
 import { zin } from '../data/zinnen.ts'
 
 // Kleerkast: links het figuurtje, rechts categorieën, keuzes en kleuren (docs/avatar.md).
@@ -31,7 +32,7 @@ export default function Kleerkast({ ouder = false }: { ouder?: boolean }) {
   // Een ouder maakt zijn eigen figuurtje voor de chat (alles vrij, geen sterren, geen winkel).
   const id = ouder ? account?.ouder_id ?? gebruikers.find((g) => g.rol === 'ouder')?.id : params.id
   const kind = (ouder ? gebruikers : kinderen).find((k) => k.id === id)
-  const terug = ouder ? '/ouder/chat' : zoek.get('van') === 'wereld' ? `/kind/${id}/wereld` : `/kind/${id}`
+  const terug = ouder ? '/ouder/chat' : zoek.get('van') === 'wereld' ? `/kind/${id}/wereld` : `/kind/${id}/ik`
   const { data: winkel, ververs } = useGegevens(bron && id && !ouder ? async () => {
     const [aankopen, saldi, aanbod] = await Promise.all([bron.aankopen(), bron.saldi(), bron.aanbod()])
     return { eigen: new Set(aankopen[id] ?? []), vrij: saldi[id]?.vrij ?? 0, aanbod }
@@ -76,6 +77,11 @@ export default function Kleerkast({ ouder = false }: { ouder?: boolean }) {
   const tel = (c: Categorie, s: Stuk) => metPrijs(aanbod, c, s.id, s)
   const teZien = (c: Categorie, s: Stuk) => ouder || tel(c, s).prijs === 0 || inAanbod(winkel?.aanbod ?? leegAanbod, kind.id,
     bezitSleutel(c, s.id), v.eigen.has(bezitSleutel(c, s.id)) || bewaard[c] === s.id)
+  // Nog niet geschilderd: te zien als het kind het al heeft (het blijft van het kind), maar nog niet te dragen of te koop.
+  const af = (c: Categorie, s: Stuk) => isGeschilderd(c, s.id)
+  const toon = (c: Categorie, s: Stuk) => teZien(c, s) && (af(c, s) || (!ouder && isVrij(c, tel(c, s), v) && tel(c, s).prijs > 0) || bewaard[c] === s.id)
+  const keuzes = (c: Categorie) => zichtbareStukken(categorie(c), lezer).filter((s) => toon(c, s)).map((s) => tel(c, s))
+    .sort((a, b) => Number(af(c, b)) - Number(af(c, a)))
   const zeg = (tekst: string) => { if (!lezer) leesVoor(tekst) }
 
   function wijzig(nieuw: FiguurtjeData) {
@@ -90,6 +96,12 @@ export default function Kleerkast({ ouder = false }: { ouder?: boolean }) {
   function kies(gekozen: Stuk) {
     const stuk = tel(cat, gekozen)
     zeg(stuk.naam)
+    if (!af(cat, stuk) && cat !== 'soort') {
+      setProef({ figuurtje: figuurtje!, tip: `${stuk.naam} is van jou en wordt nog geschilderd.` })
+      window.clearTimeout(proefKlok.current)
+      proefKlok.current = window.setTimeout(() => setProef(null), 2600)
+      return
+    }
     const nieuw = { ...figuurtje!, [cat]: stuk.id }
     if (isVrij(cat, stuk, v)) return wijzig(nieuw)
     // Genoeg sterren: meteen vragen of het kind het wil kopen.
@@ -122,7 +134,6 @@ export default function Kleerkast({ ouder = false }: { ouder?: boolean }) {
 
   const getoond = proef?.figuurtje ?? figuurtje
 
-  const thema = themaVan(kind)
   const terugKnop = (
     <Link to={terug} className="rond" aria-label="Terug zonder bewaren">
       <svg className="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 18l-6-6l6-6" /></svg>
@@ -136,20 +147,15 @@ export default function Kleerkast({ ouder = false }: { ouder?: boolean }) {
   const mijlpaalPil = winkel && !v.allesVrij && <SterrenPil aantal={vrij} />
 
   return (
-    <div className={`kind ${kleurKlasse(kind)}${thema ? ` thema thema-${thema} thema-scherm-figuurtje` : ''}`}>
+    <div className={`kind ${kleurKlasse(kind)} kamers kamers-kast`}>
       <div className={`kleerkast${lezer ? '' : ' prenten'}`}>
-        {thema ? (
-          <ThemaKop thema={thema} scherm="figuurtje" titel="Mijn figuurtje" lezer={lezer} links={terugKnop}
-                    rechts={<>{voorleesKnop}{mijlpaalPil}</>} />
-        ) : (
-          <header className="kop">
-            {terugKnop}
-            {lezer
-              ? <h1 className="kop-titel display">Mijn figuurtje</h1>
-              : <>{voorleesKnop}<span style={{ flexGrow: 1 }} /></>}
-            {mijlpaalPil}
-          </header>
-        )}
+        <header className="kop">
+          {terugKnop}
+          {lezer
+            ? <h1 className="kop-titel display">Mijn figuurtje</h1>
+            : <>{voorleesKnop}<span style={{ flexGrow: 1 }} /></>}
+          {mijlpaalPil}
+        </header>
 
         <div className="kleerkast-inhoud">
           <section className="podium" aria-label="Je figuurtje">
@@ -165,7 +171,7 @@ export default function Kleerkast({ ouder = false }: { ouder?: boolean }) {
 
           <section className="kast">
             <div className="kast-tabs" role="tablist" aria-label="Wat wil je veranderen?">
-              {zichtbareCategorieen(lezer, figuurtje.soort).map((c) => (
+              {zichtbareCategorieen(lezer, figuurtje.soort).filter((c) => c.id !== 'soort' || keuzes('soort').length > 1).map((c) => (
                 <button key={c.id} type="button" role="tab" className="kast-tab" aria-selected={c.id === cat} aria-label={c.naam}
                         onClick={() => { setCat(c.id); setProef(null); zeg(c.naam) }}>
                   <svg className="ic" viewBox="0 0 24 24" width={lezer ? 28 : 40} height={lezer ? 28 : 40} aria-hidden="true"><path d={c.icoon} /></svg>
@@ -175,14 +181,14 @@ export default function Kleerkast({ ouder = false }: { ouder?: boolean }) {
             </div>
 
             <div role="tabpanel" className="kast-vak">
-              <Bladzijden key={cat} items={zichtbareStukken(info, lezer).filter((s) => teZien(cat, s)).map(tel.bind(null, cat))}
+              <Bladzijden key={cat} items={keuzes(cat)}
                           maat={lezer ? keuzeMaat : keuzeMaatGroot} className="kast-keuzes" label="Meer keuzes" naast toon={(s) => {
                 const eigen = isVrij(cat, s, v)
                 const prijs = prijsVoor(s, v)
                 return (
-                  <button key={s.id} type="button" className={`kast-keuze${eigen ? '' : ' op-slot'}${!eigen && vrij >= prijs ? ' te-koop' : ''}`}
+                  <button key={s.id} type="button" className={`kast-keuze${af(cat, s) || cat === 'soort' ? '' : ' nog-schilderen'}${eigen ? '' : ' op-slot'}${!eigen && vrij >= prijs ? ' te-koop' : ''}`}
                           aria-pressed={figuurtje[cat] === s.id} aria-label={eigen ? s.naam : `${s.naam}, kost ${prijs} sterren`} onClick={() => kies(s)}>
-                    <Figuurtje figuurtje={{ ...figuurtje, [cat]: s.id }} uitsnede={info.uitsnede} className="kast-prent" />
+                    <StukVoorbeeld figuurtje={figuurtje} soort={cat} stuk={s.id} uitsnede={info.uitsnede} className="kast-prent" />
                     {!eigen && <span className="slotje" aria-hidden="true"><svg className="ic" viewBox="0 0 24 24" width="20" height="20"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3" /></svg></span>}
                     {!eigen && (
                       <span className="prijs-label display" aria-hidden="true"><Ster grootte={18} />{prijs}</span>
@@ -212,7 +218,7 @@ export default function Kleerkast({ ouder = false }: { ouder?: boolean }) {
                 {lezer && <span>Terug</span>}
               </button>
               <button type="button" className="kast-actie" aria-label="Verrassing"
-                      onClick={() => { zeg('Verrassing!'); wijzig(verrassing(v, figuurtje, Math.random, teZien)) }}>
+                      onClick={() => { zeg('Verrassing!'); wijzig(verrassing(v, figuurtje, Math.random, (c, s) => teZien(c, s) && af(c, s))) }}>
                 <svg className="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01" /></svg>
                 {lezer && <span>Verrassing</span>}
               </button>

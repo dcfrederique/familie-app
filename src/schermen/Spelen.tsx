@@ -41,7 +41,7 @@ const SLOT = 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2'
 // Nieuwe spelletjes koopt het kind zelf met sterren (docs/winkel.md); die gaan van het saldo af.
 export default function Spelen() {
   return (
-    <SpelKader titel="Spelen" scherm="spelen" terug={(id) => `/kind/${id}`}>
+    <SpelKader titel="Spelen" scherm="spelen" wereldDeur terug={(id) => `/kind/${id}/kiezen`}>
       {(kind) => <SpelMenu kind={kind} />}
     </SpelKader>
   )

@@ -1,0 +1,34 @@
+/* De speelgoedkamers (docs/startscherm-kamer.md): een canvas met doorzichtige knoppen erop, en de geschilderde vensters. */
+.kamers { position: fixed; inset: 0; min-height: 0; overflow: hidden; background: #2A120C; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.kamer-doek, .kamer-doek canvas { position: absolute; inset: 0; display: block; }
+.kamer-knoppen { position: absolute; inset: 0; margin: 0; padding: 0; }
+.kamer-plek { position: absolute; display: block; padding: 0; border: 0; border-radius: 22px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.kamer-plek:focus-visible { outline: 5px solid #FFD25E; outline-offset: -2px; }
+.kamer-stil { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kamer-laden { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 18px; }
+.kamer-laden span { width: 26px; height: 26px; border-radius: 50%; background: #FFD25E; animation: kamer-hup .9s ease-in-out infinite; }
+.kamer-laden span:nth-child(2) { background: #F2703F; animation-delay: .15s; }
+.kamer-laden span:nth-child(3) { background: #4FB8B0; animation-delay: .3s; }
+@keyframes kamer-hup { 40% { transform: translateY(-22px); } }
+
+/* Vensters boven de kamers: hout, papier en houten knoppen. */
+.kamers .dialoog-achtergrond { background: rgb(29 10 18 / .55); }
+.kamers .dialoog {
+  --surface: #FBEBC8; --ink: #4A2414; --muted: #7A4A2C; --soft: #F1DAB0; color: #4A2414; background: none; border-radius: 0; padding: 18px 26px 22px;
+  border: 26px solid transparent; border-image: url('../assets/kamers/vlak-bord.webp') 60 fill / 34px / 8px stretch; filter: drop-shadow(0 16px 22px rgb(20 6 4 / .5)); animation: kamer-op .32s cubic-bezier(.3, 1.5, .5, 1);
+}
+@keyframes kamer-op { from { transform: scale(.7); opacity: 0; } }
+.kamers .dialoog h2 { text-shadow: 0 2px 0 rgb(255 255 255 / .35); }
+.kamers .dialoog .taak-prent.groot { background: none; width: min(230px, 34dvh); height: min(190px, 28dvh); }
+.taak-stuk { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 5px rgb(60 25 10 / .35)); }
+.kamers .dialoog .voorlees-knop { top: 6px; left: auto; right: 6px; background: #FBEBC8; box-shadow: 0 4px 0 #C99A5B; }
+.kamers .dialoog .groot-knop { flex: 1; border: 0; color: #FFF; background: url('../assets/kamers/vlak-groen.webp') center / 100% 100% no-repeat; box-shadow: none; text-shadow: 0 2px 2px rgb(20 50 10 / .6); min-height: 84px; }
+.kamers .dialoog .groot-knop.licht { color: #4A2414; background-image: url('../assets/kamers/vlak-creme.webp'); text-shadow: none; }
+.kamers .dialoog .groot-knop:disabled { filter: grayscale(.7); opacity: .7; }
+.kamers .dialoog .foto-knop { background: #FBEBC8; border-color: #C99A5B; }
+@media (max-height: 520px) {
+  .kamers .dialoog { padding: 4px 18px 8px; gap: 6px; border-width: 18px; border-image-width: 26px; }
+  .kamers .dialoog h2 { font-size: 24px; }
+  .kamers .dialoog .groot-knop { min-height: 60px; font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .kamer-laden span, .kamers .dialoog { animation: none; } }

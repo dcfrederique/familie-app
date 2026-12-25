@@ -3,6 +3,7 @@
 // te zien krijgt (wie niet leest ziet minder stukken).
 import { inAanbod, metPrijs, type Aanbod } from './aanbod.ts'
 import { bezitSleutel, categorieen, type Stuk } from './figuurtje.ts'
+import { isGeschilderd } from './blokvoor.ts'
 import { huisCategorieen } from './huis.ts'
 
 /** Een cadeau kost in de winkel hoogstens zoveel sterren: een klein extraatje, geen torenhuis. */
@@ -19,16 +20,19 @@ export interface CadeauStuk {
 
 const alsStuk = (soort: string, s: Stuk, huis: boolean): CadeauStuk => ({ soort, sleutel: s.id, naam: s.naam, prijs: s.prijs, huis })
 
-/** Alle stukken die cadeau kunnen: figuurtje (zonder huid) en huis (zonder de grootte van het huis) dat iets kost. */
+/** Alle stukken die cadeau kunnen: figuurtje (zonder huid, en alleen wat al geschilderd is) en huis (zonder de grootte van het huis) dat iets kost. */
 export const cadeauStukken = (kanLezen: boolean): CadeauStuk[] => [
   ...categorieen.filter((c) => c.id !== 'huid' && c.id !== 'soort' && (kanLezen || c.prenten))
-    .flatMap((c) => c.stukken.filter((s) => s.prijs > 0 && (kanLezen || s.prenten)).map((s) => alsStuk(c.id, s, false))),
+    .flatMap((c) => c.stukken.filter((s) => s.prijs > 0 && isGeschilderd(c.id, s.id) && (kanLezen || s.prenten)).map((s) => alsStuk(c.id, s, false))),
   ...huisCategorieen.filter((c) => c.id !== 'huis' && (kanLezen || c.prenten))
     .flatMap((c) => c.stukken.filter((s) => s.prijs > 0 && (kanLezen || s.prenten)).map((s) => alsStuk(c.id, s, true))),
 ]
 
-export const zoekCadeau = (soort: string, sleutel: string): CadeauStuk | undefined =>
-  cadeauStukken(true).find((c) => c.soort === soort && c.sleutel === sleutel)
+/** Zoekt ook in stukken die nog niet geschilderd zijn: een cadeau van vroeger blijft van het kind. */
+export function zoekCadeau(soort: string, sleutel: string): CadeauStuk | undefined {
+  const bij = (c: { id: string; stukken: Stuk[] }, huis: boolean) => { const s = c.id === soort ? c.stukken.find((x) => x.id === sleutel) : undefined; return s ? [alsStuk(soort, s, huis)] : [] }
+  return [...categorieen.flatMap((c) => bij(c, false)), ...huisCategorieen.flatMap((c) => bij(c, true))][0]
+}
 
 /** Kiest een cadeau: een stuk in de winkel van dit kind dat het nog niet heeft en niet te duur is. */
 export function kiesCadeau(kanLezen: boolean, kindId: string, eigen: ReadonlySet<string>, aanbod: Aanbod,

@@ -55,6 +55,28 @@ test('sterrenlus: taak indienen, ouder keurt goed met pincode, tijd aanvragen en
   await expect(page.getByRole('button', { name: 'Goedkeuren' })).toHaveCount(0)
 })
 
+test('speelgoedkamers: door de deuren, een taak afvinken en terug naar dezelfde kamer', async ({ page }) => {
+  const fouten: string[] = []
+  page.on('pageerror', (e) => fouten.push(e.message))
+  await startAls(page, 'luca')
+  await doorWelkomstpad(page)
+  await expect(page.locator('.kamer-doek canvas')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Fiets binnenzetten: klaar!' }).click()
+  await page.getByRole('button', { name: /Ja, klaar!/ }).click()
+  await expect(page.getByRole('button', { name: 'Fiets binnenzetten: wacht op mama of papa' })).toBeVisible()
+  await page.getByRole('link', { name: 'Leren' }).click()
+  await expect(page).toHaveURL(/\/kind\/luca\/leren$/)
+  await page.getByRole('link', { name: 'Rekenen' }).click()
+  await expect(page).toHaveURL(/\/kind\/luca\/rekenen$/)
+  await page.getByRole('link', { name: 'Terug' }).click()
+  await expect(page).toHaveURL(/\/kind\/luca\/leren$/)
+  await page.getByRole('link', { name: 'Mijn taken' }).click()
+  await page.getByRole('link', { name: 'Mijn kamer' }).click()
+  await page.getByRole('link', { name: 'Aankleden' }).click()
+  await expect(page).toHaveURL(/\/kind\/luca\/figuurtje$/)
+  expect(fouten).toEqual([])
+})
+
 test('winkel: iets kopen met sterren', async ({ page }) => {
   await startAls(page, 'luca')
   await doorWelkomstpad(page)
@@ -80,7 +102,7 @@ test('Mijn huis en Mijn figuurtje: verrassing en bewaren', async ({ page }) => {
     await naar(page, `/kind/yuna/${scherm}`)
     await page.getByRole('button', { name: 'Verrassing' }).click()
     await page.getByRole('button', { name: 'Klaar' }).click()
-    await expect(page).toHaveURL(/\/kind\/yuna\/?$/)
+    await expect(page).toHaveURL(/\/kind\/yuna\/ik$/)
   }
 })
 
