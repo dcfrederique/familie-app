@@ -1,5 +1,6 @@
 // Springland: het figuurtje op de landkaart en op de cadeaukaart. Zelfde motor en tekenwerk als in het spel, op een klein vlak podium.
 import type { SpringlandLevel } from '../../data/springland.ts'
+import { blokBladen } from '../../data/blokfiguur.ts'
 import type { Figuurtje } from '../../data/figuurtje.ts'
 import { laadBeelden } from './beelden.ts'
 import { maakBlokPop } from './blokpop.ts'
@@ -19,7 +20,7 @@ export type Loop = -1 | 0 | 1
 /** Tekent het figuurtje op `doek`; `richting()` zegt elk beeld of het naar links of rechts loopt. Geeft een stopfunctie terug. */
 export function toonPoppetje(doek: HTMLCanvasElement, figuurtje: Figuurtje, richting: () => Loop, zweeft = false) {
   let raf = 0, gestopt = false
-  void laadBeelden(['robot', 'blok', 'blokhoofden']).then((beelden) => {
+  void laadBeelden(['robot', ...(figuurtje.soort === 'robot' ? [] : blokBladen(figuurtje))]).then((beelden) => {
     if (gestopt) return
     const m = maakMotor(podium, { stil: true, zweven: zweeft }), teken = maakTekenaar(doek, m, beelden, figuurtje.soort === 'robot' ? undefined : maakBlokPop(figuurtje, beelden)), c = teken.ctx, midden = m.h.x
     let vorige = performance.now(), rest = 0

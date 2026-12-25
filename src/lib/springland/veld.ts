@@ -1,5 +1,6 @@
 // Springland: het speelveld. Laat de klok van de motor lopen, tekent elk beeld en luistert naar tikken en toetsen.
 import type { SpringlandLevel } from '../../data/springland.ts'
+import { blokBladen } from '../../data/blokfiguur.ts'
 import type { Figuurtje } from '../../data/figuurtje.ts'
 import { laadBeelden } from './beelden.ts'
 import { maakBlokPop, type BlokPop } from './blokpop.ts'
@@ -50,7 +51,7 @@ export class SpringlandVeld {
     window.addEventListener('keyup', this.toetsOp)
     window.addEventListener('blur', this.allesLos)
     if (import.meta.env.DEV) Object.assign(window, { springlandVeld: this })
-    laadBeelden(beeldenVoor(opties.level)).then((b) => {
+    laadBeelden([...beeldenVoor(opties.level), ...(opties.figuurtje.soort === 'robot' ? [] : blokBladen(opties.figuurtje))]).then((b) => {
       if (this.gestopt) return
       this.beelden = b
       if (opties.figuurtje.soort !== 'robot') this.pop = maakBlokPop(opties.figuurtje, b)

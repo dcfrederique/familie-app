@@ -22,8 +22,8 @@ export const nieuwtjes: Nieuwtje[] = [
     versie: '0.197',
     datum: '2026-12-25',
     titel: 'Springland met je eigen figuurtje',
-    tekst: 'De kinderen spelen Springland nu met hun eigen figuurtje, geschilderd in de stijl van Knutselland: met de huid, het haar, het shirt, de broek en de schoenen die ze zelf kozen. Het loopt, springt, maakt een salto en zweeft aan zijn sjaal als aan een parachute. Wie als soort Robot koos, speelt met het robotje.',
-    open: 'Nog niet elke hoed en elk shirt uit de Kleerkast is geschilderd. Zolang iets ontbreekt, zie je het eigen haar of een effen shirt in de gekozen kleur.',
+    tekst: 'De kinderen spelen Springland nu met hun eigen figuurtje, geschilderd in de stijl van Knutselland: met de huid, het haar, de kleren en de schoenen die ze zelf kozen. Het loopt, springt, maakt een salto en zweeft aan zijn sjaal als aan een parachute. Ook het gezicht, de bril, de cape en de toverstaf doen mee. Wie als soort Robot koos, speelt met het robotje.',
+    open: 'Alles wat gratis is, is geschilderd. Nog niet elke hoed en elk shirt uit de winkel: 13 hoeden en 15 shirts zijn klaar. Zolang iets ontbreekt, zie je het eigen haar of een effen shirt in de gekozen kleur.',
   },
   {
     versie: '0.196',

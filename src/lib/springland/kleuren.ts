@@ -19,6 +19,17 @@ export const isHuid = binnen(25, 56, .55)
 export const isRood = binnen(340, 14, .45)
 export const isBlauw = binnen(200, 250, .3)
 export const isOranje = binnen(16, 40, .5)
+export const isTurkoois = binnen(160, 205, .2)
+export const isPaars = binnen(265, 335, .12)
+export const isGroen = binnen(55, 105, .3)
+export const isGlitter = binnen(300, 350, .1)
+const isBruinig = binnen(0, 36, .4)
+/** Bruin haar of bruine wol, niet het felle oranje van een helm. */
+export const isBruin: Test = (r, g, b) => Math.max(r, g, b) < 244 && isBruinig(r, g, b)
+/** Het grijze metaal van de robottrui. */
+export const isGrijs: Test = (r, g, b) => tintVan(r, g, b)[1] < .3 && (b >= g - 4)
+/** Witte en crème opdruk. */
+export const isWit: Test = (r, g, b) => Math.min(r, g, b) > 100 && tintVan(r, g, b)[1] < .36
 
 /** Welke punten horen erbij: 1 of 0 per punt. */
 export type Masker = Uint8Array
@@ -61,4 +72,14 @@ export function verf(p: Punten, m: Masker, naar: Rgb) {
       d[j + k] = d[j + k] * (1 - w) + nieuw * w
     }
   }
+}
+
+/** Ligt een punt binnen een veelhoek? */
+export function binnenVeelhoek(x: number, y: number, hoeken: [x: number, y: number][]) {
+  let erin = false
+  for (let i = 0, j = hoeken.length - 1; i < hoeken.length; j = i++) {
+    const [ax, ay] = hoeken[i], [bx, by] = hoeken[j]
+    if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) erin = !erin
+  }
+  return erin
 }

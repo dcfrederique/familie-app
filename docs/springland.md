@@ -26,14 +26,18 @@ Nu: **één wereld, Knutselland**, met vier levels en een eindbaas. Eerst kijken
 ## Het figuurtje
 
 - Elk kind speelt met wat het in de Kleerkast koos, als geschilderd blokjesmannetje. `src/data/blokfiguur.ts` koppelt elk stuk
-  aan een plek op een blad (`blok.webp`, `blokhoofden.webp`); `blokpop.ts` snijdt de stukken uit en `kleuren.ts` verft huid, haar,
+  aan een plek op een blad (`blok`, `blokhoofden`, `hoofden2`, `truien2`, `delen2` en `handen`, allemaal `.webp`; bronnen en maten staan op branch
+  `claude/project-thread-w6ts9o`, `prototypes/startscherm`); `blokpop.ts` snijdt de stukken uit en `kleuren.ts` verft huid, haar,
   shirt, broek en schoenen in de gekozen kleur, met behoud van de verfstreken.
 - **Nog niet geschilderd?** Dan komt er een vervanger: een onbekende hoed toont het eigen haar, een onbekend shirt een effen shirt in de
   juiste kleur. `blokUiterlijk(f).ontbreekt` zegt wat er mist. Een nieuw stuk = één rij in `blokfiguur.ts`.
+- Een tablet laadt alleen de bladen die dit kind nodig heeft (`blokBladen`).
+- Het gezicht van het kind blijft, behalve als er iets gebeurt: lachen bij springen, schateren aan de sjaal, schrikken bij een botsing of diepe val.
+- De cape golft mee met de snelheid. Een toverstaf, voetbal, knuffelbeer of zaklamp blijft in de hand en verdwijnt even bij een salto of het zweven.
 - Wie als soort **Robot** koos, speelt met het oorspronkelijke robotje. Katje, ridder, astronaut en draakje zijn nog niet geschilderd.
 - Alle houdingen komen uit de motor en zijn dezelfde als die van het robotje: stilstaan, zwaaien, lopen, remmen, duwen, springen,
   salto, vallen, landen, wankelen. De arm vooraan komt nooit voor het gezicht.
-- Bij het zweven houdt het figuurtje de sjaal met twee handen boven zijn hoofd als een parachute (het robotje draait hem rond als een propeller).
+- Bij het zweven houdt het figuurtje de sjaal met twee gesloten vuisten boven zijn hoofd als een parachute (het robotje draait hem rond als een propeller).
 
 ## Besturing
 

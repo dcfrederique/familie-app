@@ -1,13 +1,16 @@
 // Het geschilderde figuurtje van een kind: elk stuk een keer uitgesneden en omgekleurd, daarna alleen nog tekenen.
-import { blokDelen, blokUiterlijk, type BlokBlad, type BlokDeel, type BlokStuk } from '../../data/blokfiguur.ts'
+import { blokDelen, blokUiterlijk, type BlokBlad, type BlokDeel, type BlokStuk, type ShirtBasis } from '../../data/blokfiguur.ts'
 import type { Figuurtje } from '../../data/figuurtje.ts'
-import { isBlauw, isHuid, isOranje, isRood, maskerVan, rgb, vastAan, verf, type Punten, type Rgb } from './kleuren.ts'
+import { binnenVeelhoek, isBlauw, isBruin, isGlitter, isGrijs, isGroen, isHuid, isOranje, isPaars, isRood, isTurkoois, isWit, maskerVan, rgb, vastAan, verf, type Punten, type Rgb, type Test } from './kleuren.ts'
 
 /** De bladen zijn op deze maat bewaard. */
 const BLAD = 5 / 8
-export type PopDeel = BlokDeel | 'hoofd' | 'romp'
+/** Een wit shirt met witte opdruk krijgt een donkere opdruk. */
+const DONKER: Rgb = [58, 70, 98]
+const BASIS: Record<ShirtBasis, Test> = { blauw: isBlauw, oranje: isOranje, rood: isRood, turkoois: isTurkoois, paars: isPaars, groen: isGroen, grijs: isGrijs, bruin: isBruin, glitter: isGlitter }
+export type PopDeel = BlokDeel | 'hoofd' | 'romp' | 'slab' | 'bril' | 'cape' | 'ding'
 interface Prent { doek: HTMLCanvasElement; ver: HTMLCanvasElement; x: number; y: number; b: number; h: number }
-export type BlokPop = Record<PopDeel, Prent>
+export type BlokPop = Record<BlokDeel | 'hoofd' | 'romp', Prent> & Partial<Record<PopDeel, Prent>>
 
 export function maakBlokPop(f: Figuurtje, bladen: Record<BlokBlad, HTMLImageElement>): BlokPop {
   const u = blokUiterlijk(f), huid = rgb(u.huid), trui = rgb(u.shirtKleur), broek = rgb(u.broekKleur)
@@ -23,12 +26,23 @@ export function maakBlokPop(f: Figuurtje, bladen: Record<BlokBlad, HTMLImageElem
   const alles = (naar: Rgb) => (p: Punten) => verf(p, maskerVan(p, () => true), naar)
   const mouw = (p: Punten) => { const h = maskerVan(p, isHuid), rest = h.map((v, i) => v || p.data[i * 4 + 3] <= 8 ? 0 : 1); verf(p, h, huid); verf(p, rest, trui) }
   const uit = {} as BlokPop
-  for (const n of ['gewoon', 'blij', 'slaap'] as const) uit[n] = snij(blokDelen[n])
-  for (const n of ['bovenarm', 'mouw', 'hand'] as const) uit[n] = snij(blokDelen[n], mouw)
-  uit.heup = snij(blokDelen.heup, alles(broek)); uit.dij = snij(blokDelen.dij, alles(broek))
-  uit.scheen = snij(blokDelen.scheen, alles(u.korteBroek ? huid : broek))
-  uit.schoen = snij(blokDelen.schoen, alles(u.blootsvoets ? huid : rgb(u.schoenKleur)))
-  uit.romp = snij(u.shirt.stuk, (p) => verf(p, maskerVan(p, { blauw: isBlauw, oranje: isOranje, rood: isRood }[u.shirt.basis]), trui))
+  uit.gewoon = snij(u.gezicht)
+  for (const n of ['blij', 'slaap', 'verbaasd', 'schater'] as const) uit[n] = snij(blokDelen[n])
+  for (const n of ['bovenarm', 'mouw'] as const) uit[n] = snij(blokDelen[n], mouw)
+  uit.hand = snij(blokDelen.hand, alles(huid)); uit.greep = snij(blokDelen.greep, (p) => { verf(p, maskerVan(p, isHuid), huid); verf(p, maskerVan(p, isBlauw), trui) })
+  // broek: het blauw krijgt de gekozen kleur, het geel is blote huid; knopen en stiksels op een slab of rok blijven
+  const been = (p: Punten) => { verf(p, maskerVan(p, isHuid), huid); verf(p, maskerVan(p, isBlauw), broek) }, stof = (p: Punten) => verf(p, maskerVan(p, isBlauw), broek)
+  uit.heup = snij(u.broek.heup ?? blokDelen.heup, u.broek.heup ? stof : alles(broek))
+  uit.dij = snij(u.broek.dij ?? blokDelen.dij, u.broek.dij ? been : alles(broek)); uit.scheen = snij(u.broek.scheen ?? blokDelen.scheen, u.broek.scheen ? been : alles(broek))
+  uit.schoen = snij(u.schoen, alles(u.blootsvoets ? huid : rgb(u.schoenKleur)))
+  if (u.broek.slab) uit.slab = snij(u.broek.slab, stof)
+  for (const n of ['bril', 'cape', 'ding'] as const) { const s = u[n]; if (s) uit[n] = snij(s) }
+  uit.romp = snij(u.shirt.stuk, (p) => {
+    const [, x, y] = u.shirt.stuk, { blijf, basis, witteOpdruk } = u.shirt
+    const stofje = maskerVan(p, BASIS[basis], blijf && ((q, r) => !binnenVeelhoek(x + q / BLAD, y + r / BLAD, blijf)))
+    if (witteOpdruk && Math.min(...trui) > 200) verf(p, maskerVan(p, isWit).map((v, i) => v && !stofje[i] ? 1 : 0), DONKER)
+    verf(p, stofje, trui)
+  })
   uit.hoofd = snij(u.hoofd.stuk, (p, naar) => {
     const [, , , , , nx, ny, z] = u.hoofd.stuk, hoog = 1.26 / z
     // van in het gezicht en in de nek uitgaan: goud op een kroon of helm blijft zo goud
@@ -36,7 +50,7 @@ export function maakBlokPop(f: Figuurtje, bladen: Record<BlokBlad, HTMLImageElem
     const h = u.hoofd.haar
     if (h) {
       const vakken = h === 'alles' ? null : h.map(([x, y, b, hh]) => [...naar(x, y), ...naar(x + b, y + hh)])
-      const haar = maskerVan(p, (r, g, b) => !(u.hoofd.roodBlijft && isRood(r, g, b)), vakken ? (x, y) => vakken.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d) : undefined)
+      const haar = maskerVan(p, u.hoofd.bruin ? isBruin : (r, g, b) => !(u.hoofd.roodBlijft && isRood(r, g, b)), vakken ? (x, y) => vakken.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d) : undefined)
       verf(p, haar.map((v, i) => v && !vel[i] ? 1 : 0), rgb(u.haarKleur))
     }
     verf(p, vel, huid)
