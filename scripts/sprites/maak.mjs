@@ -191,7 +191,7 @@ Object.assign(OPDRACHTEN, {
       'Full body, FRONT VIEW, looking straight at the viewer, standing upright and symmetrical, legs slightly apart, both arms hanging straight down a little away from the body. The whole figure fits with a generous margin. Fully transparent background, no ground, no shadow, no glow, no text.'
   },
   kinddelen: {
-    soort: 'bewerk', voorbeeld: 'kind.png', size: '2048x1536', background: 'transparent',
+    soort: 'bewerk', voorbeeld: 'kind.webp', size: '2048x1536', background: 'transparent',
     prompt: `${STIJL}\nUsing exactly the boy in the reference image (same face, colours, proportions, outline and painting style), create a cut-out animation parts sheet for 2D skeletal animation, like a paper puppet. ` +
       'Everything in strict front view, all at the same scale, on a fully transparent background, with clear empty space between the parts (nothing touches or overlaps). Each part is complete with its own outline and has rounded extra material at the joints so that it can rotate without gaps. Neat grid of three rows:\n' +
       'Row 1, three heads of identical size and shape, completely BALD without any hair, with ears, without neck: 1) eyes open, gentle smile; 2) eyes open, mouth open in a happy cheer; 3) eyes closed, calm smile.\n' +
@@ -199,7 +199,7 @@ Object.assign(OPDRACHTEN, {
       'Row 3: 7) one short light grey T-shirt sleeve with rounded shoulder, hanging straight down; 8) one bare arm from upper arm to closed relaxed hand, hanging straight down; 9) one bare arm of the same length with an open waving hand, straight down; 10) one straight leg in blue jeans, without shoe; 11) one red sneaker in front view. No labels, no text.'
   },
   kleren: {
-    soort: 'bewerk', voorbeeld: 'kinddelen.png', size: '2048x1536', background: 'transparent',
+    soort: 'bewerk', voorbeeld: 'kinddelen.webp', size: '2048x1536', background: 'transparent',
     prompt: `${STIJL}\nThe reference image is the cut-out parts sheet of a paper puppet boy. Paint a WARDROBE SHEET of separate pieces that fit exactly on that puppet, strict front view, same scale as the reference, same style and outline, on a fully transparent background, with wide empty space between the pieces (nothing touches or overlaps). No head, face, skin or body visible, only the empty items. Three rows of four:\n` +
       'Row 1, wigs that fit the bald heads: 1) curly dark brown hair; 2) spiky light blond hair; 3) long straight chestnut hair with a fringe, down to the shoulders; 4) black hair with two buns.\n' +
       'Row 2, headwear worn on top of the head: 5) a red baseball cap seen from the front; 6) a green felt dinosaur hood with small spikes, open for the face; 7) a golden felt crown with buttons; 8) a silver toy knight helmet with raised visor and a red plume.\n' +
@@ -207,7 +207,7 @@ Object.assign(OPDRACHTEN, {
   },
   // Schuin van opzij, met dezelfde onderdelen als het robotje: past op het skelet van Springland en op dat van de kamers.
   schuin: {
-    soort: 'bewerk', voorbeeld: ['kinddelen.png', '../../springland-sprites/bron/delen.webp'], size: '2048x1536', background: 'transparent',
+    soort: 'bewerk', voorbeeld: ['kinddelen.webp', '../../springland-sprites/bron/delen.webp'], size: '2048x1536', background: 'transparent',
     prompt: `${STIJL}\nThe first reference is the paper-puppet parts sheet of a toy boy in front view. The second reference is the parts sheet of a toy robot that walks and jumps to the RIGHT in a side-scrolling game. ` +
       'Paint a new cut-out animation parts sheet of exactly THE BOY from the first reference (same face, colours, outline and painting style), turned to walk to the RIGHT and jointed like the robot of the second reference, with the same limb lengths and thickness as the robot parts. ' +
       'The heads are in friendly THREE-QUARTER VIEW turned to the right: both big eyes visible, nose pointing right, one ear visible at the left side. The body parts are in side view facing right. ' +
@@ -217,7 +217,7 @@ Object.assign(OPDRACHTEN, {
       'Row 3: 9) the thigh in blue jeans with rounded hip and knee, straight down; 10) the lower leg in blue jeans with rounded knee and rolled-up cuff, straight down, without shoe; 11) one chunky red sneaker in side view with the toe pointing right. No labels, no text.'
   },
   schuinkleren: {
-    soort: 'bewerk', voorbeeld: ['schuin.png', 'kleren.png'], size: '2048x1536', background: 'transparent',
+    soort: 'bewerk', voorbeeld: ['schuin.webp', 'kleren.webp'], size: '2048x1536', background: 'transparent',
     prompt: `${STIJL}\nThe first reference is the parts sheet of a paper-puppet boy turned three-quarters to the RIGHT. The second reference is his wardrobe in front view. Repaint exactly the twelve pieces of that wardrobe, in the same order and grid of three rows of four, but turned three-quarters to the RIGHT so that each piece fits exactly on the heads and on the side-view torso of the first reference, at the same scale as those parts. ` +
       'Wigs and headwear have the angle of the heads, with the opening for the face at the right. The tops cover exactly the side-view torso, without sleeves, arms or neck. Same design, colours, style and outline as the wardrobe. Fully transparent background, wide empty space between the pieces (nothing touches or overlaps). No head, face, skin or body, only the empty items. No labels, no text.'
   },
