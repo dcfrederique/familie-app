@@ -209,6 +209,6 @@
   .kamer-scherm .kleuren .kleur-gereedschap { gap: 10px; padding: 14px; }
   .kamer-scherm .kleuren .groot-knop { min-height: 60px; flex: none; }
   .kamer-scherm .kleuren .kleur-acties .rond.groot { width: 72px; height: 60px; }
-  .kamer-scherm .kleur-blad .kleurplaat { max-height: calc(100dvh - 520px); }
-  .kamer-scherm .kleur-vak { aspect-ratio: auto; height: min(6.4dvh, 80px); }
+  .kamer-scherm .kleur-blad .kleurplaat { max-height: calc(100dvh - 556px); }
+  .kamer-scherm .kleur-vak { aspect-ratio: auto; height: min(6.1dvh, 80px); }
 }
