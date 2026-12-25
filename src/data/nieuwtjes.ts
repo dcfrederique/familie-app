@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.194',
+    datum: '2026-12-25',
+    titel: 'Middernachtlampjes: lampjes die opflitsen',
+    tekst: 'In Middernachtlampjes flitst een lampje dat aangaat nu even op, zodat je goed ziet welke lampjes je tik heeft aangezet. Het nieuwe spelletje en het Springland-level De lichtjesstraat passen zonder scrollen op elke tablet en op een liggende gsm.',
+  },
+  {
     versie: '0.193',
     datum: '2026-12-25',
     titel: 'Middernachtlampjes, De wens van Oudejaarsavond en De lichtjesstraat',

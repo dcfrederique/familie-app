@@ -28,6 +28,9 @@
 .mid-lamp.aan.rood { color: #FF6A6F; } .mid-lamp.aan.rood .mid-glas { fill: #FF6A6F; stroke: #B02A33; }
 .mid-lamp.aan.goud { color: #FFD24A; } .mid-lamp.aan.goud .mid-glas { fill: #FFD24A; stroke: #B88A00; }
 .mid-lamp.aan.blauw { color: #6FB6FF; } .mid-lamp.aan.blauw .mid-glas { fill: #6FB6FF; stroke: #2A6CB0; }
+/* Detail: een lampje dat aangaat, flitst even op (scale, zodat de tik-transform blijft werken). */
+.mid-lamp.aan { animation: mid-flits .35s ease-out; }
+@keyframes mid-flits { 0% { scale: .82; } 60% { scale: 1.12; } 100% { scale: 1; } }
 .mid-lamp.kapot .mid-glas { fill: #59607A; stroke: #3A4160; stroke-width: .06; }
 .mid-lamp.kapot .mid-voet { fill: #5A6178; }
 .mid-kruis { stroke: #C9CEDD; stroke-width: .1; stroke-linecap: round; fill: none; }
@@ -40,6 +43,7 @@
 @media (prefers-reduced-motion: reduce) {
   .mid-vak.wiebel .mid-lamp { animation: none; filter: drop-shadow(0 0 .12px #fff); }
   .mid-lamp, .mid-tafel { transition: none; }
+  .mid-lamp.aan { animation: none; }
 }
 @media (orientation: portrait) {
   .mid-tafel { --cel: min(calc((100dvh - 420px) / var(--n)), calc(88vw / var(--n)), 104px); }
