@@ -181,6 +181,46 @@ Object.assign(OPDRACHTEN, {
   }
 });
 
+// De taakkamer en het figuurtje van het kind als buddy (docs/startscherm-kamer.md).
+const KINDJE = 'an original friendly eight-year-old boy as a handmade toy doll in the same premium hand-painted style: cute childlike proportions with a big round head (about 40 percent of the total height), ' +
+  'fair skin, rosy cheeks, big glossy warm brown eyes, small nose, a cheerful smile, simple small hands, sturdy short legs';
+Object.assign(OPDRACHTEN, {
+  kind: {
+    soort: 'bewerk', size: '1024x1536', background: 'transparent',
+    prompt: `${KAMER.replace('do not draw the hero or any robot', 'do not draw the robot')}\nDraw ${KINDJE}. Short tousled blond-brown hair. He wears a plain light grey T-shirt, blue jeans and red sneakers. ` +
+      'Full body, FRONT VIEW, looking straight at the viewer, standing upright and symmetrical, legs slightly apart, both arms hanging straight down a little away from the body. The whole figure fits with a generous margin. Fully transparent background, no ground, no shadow, no glow, no text.'
+  },
+  kinddelen: {
+    soort: 'bewerk', voorbeeld: 'kind.png', size: '2048x1536', background: 'transparent',
+    prompt: `${STIJL}\nUsing exactly the boy in the reference image (same face, colours, proportions, outline and painting style), create a cut-out animation parts sheet for 2D skeletal animation, like a paper puppet. ` +
+      'Everything in strict front view, all at the same scale, on a fully transparent background, with clear empty space between the parts (nothing touches or overlaps). Each part is complete with its own outline and has rounded extra material at the joints so that it can rotate without gaps. Neat grid of three rows:\n' +
+      'Row 1, three heads of identical size and shape, completely BALD without any hair, with ears, without neck: 1) eyes open, gentle smile; 2) eyes open, mouth open in a happy cheer; 3) eyes closed, calm smile.\n' +
+      'Row 2: 4) the short tousled blond-brown hair as one separate wig piece, seen from the front, exactly the size that fits these heads; 5) torso with short neck wearing the plain light grey T-shirt, WITHOUT arms, head and legs; 6) hips piece of the blue jeans with a belt line, without legs.\n' +
+      'Row 3: 7) one short light grey T-shirt sleeve with rounded shoulder, hanging straight down; 8) one bare arm from upper arm to closed relaxed hand, hanging straight down; 9) one bare arm of the same length with an open waving hand, straight down; 10) one straight leg in blue jeans, without shoe; 11) one red sneaker in front view. No labels, no text.'
+  },
+  kleren: {
+    soort: 'bewerk', voorbeeld: 'kinddelen.png', size: '2048x1536', background: 'transparent',
+    prompt: `${STIJL}\nThe reference image is the cut-out parts sheet of a paper puppet boy. Paint a WARDROBE SHEET of separate pieces that fit exactly on that puppet, strict front view, same scale as the reference, same style and outline, on a fully transparent background, with wide empty space between the pieces (nothing touches or overlaps). No head, face, skin or body visible, only the empty items. Three rows of four:\n` +
+      'Row 1, wigs that fit the bald heads: 1) curly dark brown hair; 2) spiky light blond hair; 3) long straight chestnut hair with a fringe, down to the shoulders; 4) black hair with two buns.\n' +
+      'Row 2, headwear worn on top of the head: 5) a red baseball cap seen from the front; 6) a green felt dinosaur hood with small spikes, open for the face; 7) a golden felt crown with buttons; 8) a silver toy knight helmet with raised visor and a red plume.\n' +
+      'Row 3, tops covering exactly the torso part, WITHOUT sleeves and without arms: 9) an orange hoodie with a small dinosaur silhouette; 10) a blue racing jacket with a white stripe and a blank number patch; 11) a football shirt with green and white vertical stripes; 12) a warm knitted red sweater with a cream star. No labels, no text, no numbers.'
+  },
+  prikbord: {
+    soort: 'bewerk', size: '2048x1536', background: 'transparent',
+    prompt: `${KAMER}\nPaint a SHEET OF SEPARATE OBJECTS, exactly from the front, ${LOS}: ` +
+      'Row 1: 1) one large landscape PINBOARD, about 1.7 times as wide as high: light calm cork in a chunky carved honey-wood frame with small brass corner pieces, completely EMPTY, the cork surface even and quiet; 2) a blank portrait note card, about 0.85 times as wide as high, thick cream felt-paper with a very thin stitched edge, EMPTY, WITHOUT pin; 3) one round red wooden push pin. ' +
+      'Row 2, three tall arched toy-house doors of the same size, closed, each in a wooden frame with a small round window and a brass knob: 4) a blue door with a carved wooden pencil and an open book above the arch; 5) a red door with a carved wooden puzzle piece and a ball above the arch; 6) a green door with a carved wooden house and a heart above the arch; ' +
+      '7) a round golden approval badge made of felt with a thick white check mark. No text, no letters, no numbers, no characters.'
+  },
+  taakkamer: {
+    soort: 'bewerk', size: '2048x1152', background: 'opaque',
+    prompt: `${KAMER}\nPaint a CALM, EMPTY ROOM as a stage, straight frontal view at toy height: a cosy attic toy workshop with a wide quiet wall of softly painted teal planks. The whole middle and right part of the wall is EMPTY and uncluttered, low in contrast, because a big board will hang there. ` +
+      'High on the wall at about one fifth of the image width from the left one medium round wooden window; its glass is completely filled with one flat uniform pure magenta colour (#FF00FF) without any reflection or scenery, because it will be cut out later. ' +
+      'One thin wooden shelf far left under the window with two jars of buttons and one ball of wool; carved wooden beams along the ceiling with a garland of about ten round glass light bulbs, all switched OFF, evenly spaced. ' +
+      'The lower 28 percent is a wide, EMPTY honey-coloured plank floor with a long low felt rug, seen slightly from above. Bright neutral daylight, soft and harmonious, few objects, no lamps switched on, no characters, no text, no magenta anywhere else.'
+  }
+});
+
 async function bestaat(p) { try { await access(p); return true; } catch { return false; } }
 
 async function vraag(pad, lichaam) {
@@ -204,7 +244,7 @@ async function maak(naam) {
   const lichaam = { model: MODEL, prompt, size: o.size, quality: 'high', background: o.background, output_format: 'png', n: 1 };
   let antwoord;
   if (o.soort === 'bewerk') {
-    const voorbeeld = join(HELDMAP, HELD);
+    const voorbeeld = o.voorbeeld ? join(MAP, o.voorbeeld) : join(HELDMAP, HELD);
     if (!(await bestaat(voorbeeld))) throw new Error(`${naam} heeft ${voorbeeld} nodig: draai eerst "held".`);
     const b64 = (await readFile(voorbeeld)).toString('base64');
     antwoord = await vraag('edits', { ...lichaam, images: [{ image_url: `data:image/png;base64,${b64}` }] });
