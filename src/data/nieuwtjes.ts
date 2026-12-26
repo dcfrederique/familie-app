@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.201',
+    datum: '2026-12-26',
+    titel: 'Springland en Treinrennen starten vlot',
+    tekst: 'De eerste seconden van een level haperden op de tablet. Het spel zet nu eerst alles klaar en kiest vooraf de scherpte die de tablet aankan. Het eerste level na het openen van de app laadt daardoor iets langer, maar loopt dan meteen vlot.',
+  },
+  {
     versie: '0.200',
     datum: '2026-12-25',
     titel: 'Treinrennen: oefenen op de speelgoedtrein',

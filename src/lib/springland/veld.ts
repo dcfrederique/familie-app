@@ -6,6 +6,7 @@ import { laadBeelden } from './beelden.ts'
 import { maakBlokPop, type BlokPop } from './blokpop.ts'
 import { klank, maakDeun, wekGeluid } from './geluid.ts'
 import { klem, maakMotor, STAP, T, type Gebeurtenis, type Motor } from './motor.ts'
+import { maakTraagmeter, opwarmen } from './opwarmen.ts'
 import { beeldenVoor, maakTekenaar, type Tekenaar } from './tekenen.ts'
 
 export interface VeldOpties {
@@ -38,7 +39,7 @@ export class SpringlandVeld {
   private raf = 0
   private vorige = 0
   private rest = 0
-  private traag = 0
+  private readonly teTraag = maakTraagmeter()
   private gestopt = false
 
   constructor(doek: HTMLCanvasElement, opties: VeldOpties) {
@@ -51,12 +52,16 @@ export class SpringlandVeld {
     window.addEventListener('keyup', this.toetsOp)
     window.addEventListener('blur', this.allesLos)
     if (import.meta.env.DEV) Object.assign(window, { springlandVeld: this })
-    laadBeelden([...beeldenVoor(opties.level), ...(opties.figuurtje.soort === 'robot' ? [] : blokBladen(opties.figuurtje))]).then((b) => {
+    void laadBeelden([...beeldenVoor(opties.level), ...(opties.figuurtje.soort === 'robot' ? [] : blokBladen(opties.figuurtje))]).then(async (b) => {
       if (this.gestopt) return
       this.beelden = b
       if (opties.figuurtje.soort !== 'robot') this.pop = maakBlokPop(opties.figuurtje, b)
       this.opnieuw()
+      this.tekenaar?.voorteken()
+      await opwarmen(() => this.tekenaar?.teken(), () => this.minderScherp(), () => this.gestopt)
+      if (this.gestopt) return
       this.kijker.observe(doek)
+      this.vorige = performance.now()
       opties.opGeladen()
       this.raf = requestAnimationFrame(this.lus)
     }).catch(() => { if (!this.gestopt) opties.opFout() })
@@ -98,13 +103,13 @@ export class SpringlandVeld {
     const dt = klem((nu - this.vorige) / 1000, 0, .05)
     this.vorige = nu
     // een trage tablet tekent iets minder scherp, zodat het spel vlot blijft
-    this.traag = klem(this.traag + (dt > .024 ? dt : -dt * .5), 0, 2)
-    if (this.traag > 1.2) { this.traag = 0; if (this.tekenaar?.minderScherp()) this.maat() }
+    if (this.teTraag(dt)) this.minderScherp()
     for (this.rest += dt; this.rest >= STAP; this.rest -= STAP) this.motor.stap(STAP)
     this.tekenaar?.teken()
     this.deun(!document.hidden && !this.motor.spel.klaar, this.motor.jacht.aan || this.motor.baas.aan)
     this.raf = requestAnimationFrame(this.lus)
   }
+  private minderScherp() { const kan = !!this.tekenaar?.minderScherp(); if (kan) this.maat(); return kan }
   private maat() {
     const { clientWidth: b, clientHeight: h } = this.doek
     if (b && h) { this.tekenaar?.maat(b, h, window.devicePixelRatio || 1); this.tekenaar?.teken() }

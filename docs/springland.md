@@ -39,6 +39,12 @@ Nu: **één wereld, Knutselland**, met vier levels en een eindbaas. Eerst kijken
   salto, vallen, landen, wankelen. De arm vooraan komt nooit voor het gezicht.
 - Bij het zweven houdt het figuurtje de sjaal met twee gesloten vuisten boven zijn hoofd als een parachute (het robotje draait hem rond als een propeller).
 
+## Vlot vanaf het begin
+
+`opwarmen.ts` tekent voor het spel begint, nog achter het laadscherm, het hele level een keer (alle tekeningen uitgepakt en klaar) en meet dan
+enkele beelden. Gaat dat te traag, dan verlaagt het de scherpte meteen, en die keuze blijft zolang de app openstaat. Vroeger gebeurde dat pas na
+2 à 3 seconden haperen (Yuna, 26 december 2026). Treinrennen gebruikt hetzelfde.
+
 ## Besturing
 
 - **Zelf lopen** (standaard voor lezers): pijltjes links, springknop rechts (of tik op het veld). Nog eens tikken in de

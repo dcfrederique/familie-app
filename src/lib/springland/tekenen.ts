@@ -3,6 +3,7 @@
 import type { Omgeving, SpringlandLevel } from '../../data/springland.ts'
 import type { BlokBlad } from '../../data/blokfiguur.ts'
 import type { BlokPop, PopDeel } from './blokpop.ts'
+import { minderDan, startScherpte } from './opwarmen.ts'
 import { BOVENARM, DIJ, FYS, klem, lerp, SCHEEN, T, W, type Motor } from './motor.ts'
 
 export type BeeldNaam = 'robot' | 'dingen' | 'level' | 'bal' | 'bomen' | 'grond' | 'wereld' | 'wolken' | 'werkplaats' | 'potloden' | 'tafel' | 'baas' | BlokBlad
@@ -51,7 +52,7 @@ export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden, 
   const LV = M.level, OMG = OMGEVING[LV.omgeving], c = doek.getContext('2d')!
   const { h, spel, cam, klok, veld, steun, platen, wolbollen, hommels, vlaggen, doornen, kratten, veren, sterren, tandwielen, POORT, MAXHART, RIJ, BREED } = M
   const zicht = M.zicht, VLOER = LV.vloer * T
-  let dpr = 1, S = 1, scherp = 2
+  let dpr = 1, S = 1, scherp = startScherpte()
   let gloed!: HTMLCanvasElement, tocht!: HTMLCanvasElement, pluis!: HTMLCanvasElement, robotVer!: HTMLCanvasElement
   let midden: HTMLCanvasElement | null = null, struikWaas: HTMLCanvasElement | null = null
 
@@ -537,7 +538,14 @@ export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden, 
     begin() { S = M.scherm.S; return { dpr, S } },
     tekenKrokoniet, tekenSterren, tekenDeeltjes, ding,
     /** Iets minder scherp tekenen op een trage tablet, zodat het vlot blijft; false als het al op zijn laagst staat. */
-    minderScherp() { if (dpr <= 1) return false; scherp = Math.max(1, dpr - .34); return true },
+    minderScherp() { if (dpr <= 1) return false; scherp = minderDan(dpr); dpr = scherp; return true },
+    /** Tekent het hele level een keer in een ruk, zodat alle tekeningen klaarstaan voor het spel begint. */
+    voorteken() {
+      const { x, y } = cam
+      for (let q = 0; q <= 8; q++) { cam.x = q / 8 * Math.max(0, BREED * T - zicht.w); teken() }
+      if (pop) for (const d of Object.values(pop)) { c.drawImage(d.doek, 0, 0, d.b * W * S, d.h * W * S); c.drawImage(d.ver, 0, 0, d.b * W * S, d.h * W * S) }
+      cam.x = x; cam.y = y; teken()
+    },
   }
 }
 export type Tekenaar = ReturnType<typeof maakTekenaar>

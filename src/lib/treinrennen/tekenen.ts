@@ -3,6 +3,7 @@
 import { treinKleuren, treinPrenten } from '../../data/treinrennen.ts'
 import type { BlokPop } from '../springland/blokpop.ts'
 import { klem } from '../springland/motor.ts'
+import { minderDan, startScherpte } from '../springland/opwarmen.ts'
 import { maakTekenaar } from '../springland/tekenen.ts'
 import type { TreinBeelden } from './beelden.ts'
 import { DAK, type Rit, type Wagon } from './rit.ts'
@@ -24,7 +25,7 @@ const LETTER = '"Baloo 2", Fredoka, sans-serif'
 export function maakTreinTekenaar(doek: HTMLCanvasElement, rit: Rit, beeld: TreinBeelden, land: Landschap, pop?: BlokPop) {
   const { M, wagons, kroko } = rit, S0 = rit.rit, { cam, zicht, scherm, klok, h } = M
   const tek = maakTekenaar(doek, M, beeld, pop), c = tek.ctx, L = LANDSCHAP[land]
-  let dpr = 1, S = 1, scherpte = 2
+  let dpr = 1, S = 1, scherpte = startScherpte()
   const nieuw = (b: number, hh: number, f: (x: CanvasRenderingContext2D) => void) => { const d = document.createElement('canvas'); d.width = Math.ceil(b); d.height = Math.ceil(hh); f(d.getContext('2d')!); return d }
 
   // ---------- Een keer klaarzetten ----------
@@ -264,7 +265,7 @@ export function maakTreinTekenaar(doek: HTMLCanvasElement, rit: Rit, beeld: Trei
   return {
     teken, bordVak,
     maat(b: number, hh: number, schermDpr: number) { dpr = Math.min(schermDpr, scherpte); tek.maat(b, hh, dpr); rit.kader(); void h },
-    minderScherp() { if (dpr <= 1) return false; scherpte = Math.max(1, dpr - .34); tek.minderScherp(); return true },
+    minderScherp() { if (dpr <= 1) return false; scherpte = minderDan(dpr); tek.minderScherp(); return true },
     /** Van schermpunten naar wereldpunten. */
     wereld: (x: number, y: number) => ({ x: cam.x + x / S, y: cam.y + y / S }),
   }

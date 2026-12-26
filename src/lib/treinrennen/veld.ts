@@ -1,6 +1,7 @@
 // Treinrennen: het speelveld. Laat de rit lopen, tekent elk beeld en luistert naar tikken.
 import type { Figuurtje } from '../../data/figuurtje.ts'
 import { maakBlokPop } from '../springland/blokpop.ts'
+import { maakTraagmeter, opwarmen } from '../springland/opwarmen.ts'
 import { klank as springKlank, maakDeun, wekGeluid } from '../springland/geluid.ts'
 import { klem, STAP } from '../springland/motor.ts'
 import { laadTrein } from './beelden.ts'
@@ -36,7 +37,7 @@ export class TreinVeld {
   private raf = 0
   private vorige = 0
   private rest = 0
-  private traag = 0
+  private readonly teTraag = maakTraagmeter()
   private gestopt = false
 
   constructor(doek: HTMLCanvasElement, opties: TreinOpties) {
@@ -44,12 +45,15 @@ export class TreinVeld {
     this.kijker = new ResizeObserver(() => this.maat())
     doek.addEventListener('pointerdown', this.neer)
     window.addEventListener('keydown', this.toets)
-    Promise.all([laadTrein(opties.figuurtje), document.fonts?.load('800 40px "Baloo 2"').catch(() => [])]).then(([beelden]) => {
+    Promise.all([laadTrein(opties.figuurtje), document.fonts?.load('800 40px "Baloo 2"').catch(() => [])]).then(async ([beelden]) => {
       if (this.gestopt) return
       const { vragen, kroko, figuurtje, landschap } = opties
       this.rit = maakRit({ vragen, kroko, klank, opGebeurtenis: (g) => opties.opGebeurtenis(g, this.rit) })
       this.tekenaar = maakTreinTekenaar(doek, this.rit, beelden, landschap, figuurtje.soort === 'robot' ? undefined : maakBlokPop(figuurtje, beelden))
-      this.maat(); this.kijker.observe(doek)
+      this.maat()
+      await opwarmen(() => this.tekenaar?.teken(), () => this.minderScherp(), () => this.gestopt)
+      if (this.gestopt) return
+      this.kijker.observe(doek)
       this.vorige = performance.now(); opties.opGeladen()
       this.raf = requestAnimationFrame(this.lus)
     }).catch((e) => { console.error(e); if (!this.gestopt) opties.opFout() })
@@ -67,12 +71,12 @@ export class TreinVeld {
     this.raf = requestAnimationFrame(this.lus)
     const dt = klem((nu - this.vorige) / 1000, 0, .05); this.vorige = nu
     if (this.doek.clientWidth <= 40 || this.doek.clientHeight <= 40) return
-    this.traag = klem(this.traag + (dt > .024 ? dt : -dt * .5), 0, 2)
-    if (this.traag > 1.2) { this.traag = 0; if (this.tekenaar?.minderScherp()) this.maat() }
+    if (this.teTraag(dt)) this.minderScherp()
     for (this.rest += dt; this.rest >= STAP; this.rest -= STAP) this.rit.stap(STAP)
     this.tekenaar?.teken()
     this.deun(!document.hidden && !this.rit.M.spel.klaar && !this.rit.rit.op, this.rit.kroko.aan && this.rit.kroko.dreig > .3)
   }
+  private minderScherp() { const kan = !!this.tekenaar?.minderScherp(); if (kan) this.maat(); return kan }
   /** Sommige apps openen de pagina voor ze een afmeting heeft; de kijker meldt het zodra die er is. */
   private maat() { const { clientWidth: b, clientHeight: h } = this.doek; if (b > 40 && h > 40) { this.tekenaar?.maat(b, h, window.devicePixelRatio || 1); this.tekenaar?.teken() } }
   private readonly neer = (e: PointerEvent) => {

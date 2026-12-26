@@ -27,7 +27,8 @@ function laad(naam: BeeldNaam) {
   if (!p) {
     p = new Promise<HTMLImageElement>((goed, fout) => {
       const im = new Image()
-      im.onload = () => goed(im)
+      // meteen uitpakken, anders gebeurt dat pas bij de eerste keer tekenen, midden in het spel
+      im.onload = () => { im.decode().catch(() => { /* dan pakt het tekenen hem uit */ }).then(() => goed(im)) }
       im.onerror = () => { geladen.delete(naam); fout(new Error(`Tekening ${naam} laadt niet`)) }
       im.src = urls[naam]
     })

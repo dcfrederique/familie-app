@@ -15,9 +15,11 @@ export type BlokPop = Record<BlokDeel | 'hoofd' | 'romp', Prent> & Partial<Recor
 export function maakBlokPop(f: Figuurtje, bladen: Record<BlokBlad, HTMLImageElement>): BlokPop {
   const u = blokUiterlijk(f), huid = rgb(u.huid), trui = rgb(u.shirtKleur), broek = rgb(u.broekKleur)
   function snij([blad, x, y, b, h, px, py, z]: BlokStuk, kleur?: (p: Punten, naarPunt: (x: number, y: number) => [number, number]) => void): Prent {
-    const doek = document.createElement('canvas'), w = doek.width = Math.round(b * BLAD), hh = doek.height = Math.round(h * BLAD), c = doek.getContext('2d', { willReadFrequently: true })!
+    const kladje = document.createElement('canvas'), w = kladje.width = Math.round(b * BLAD), hh = kladje.height = Math.round(h * BLAD), c = kladje.getContext('2d', { willReadFrequently: true })!
     c.drawImage(bladen[blad], x * BLAD, y * BLAD, w, hh, 0, 0, w, hh)
     if (kleur) { const p = c.getImageData(0, 0, w, hh); kleur(p, (q, r) => [(q - x) * BLAD, (r - y) * BLAD]); c.putImageData(p, 0, 0) }
+    // het kladje staat in het gewone geheugen (snel uitlezen, traag tekenen); de kopie mag naar de videokaart
+    const doek = document.createElement('canvas'); doek.width = w; doek.height = hh; doek.getContext('2d')!.drawImage(kladje, 0, 0)
     // de arm en het been aan de achterkant zijn iets donkerder
     const ver = document.createElement('canvas'); ver.width = w; ver.height = hh
     const v = ver.getContext('2d')!; v.drawImage(doek, 0, 0); v.globalCompositeOperation = 'source-atop'; v.fillStyle = 'rgba(48,30,84,.27)'; v.fillRect(0, 0, w, hh)
