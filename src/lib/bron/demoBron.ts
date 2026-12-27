@@ -38,6 +38,7 @@ interface Toestand {
   huisdierBasis: Record<string, number>
   dagboek: DagboekDag[]
   verlanglijstAan: Record<string, boolean>
+  filmstudioAan: Record<string, boolean>
   verlanglijst: Wens[]
   aanbod: Aanbod
   /** Spelletjes die de ouders net vrijgaven en kinderen nog niet hoorden; per kind de laatste dag van het hoera. */
@@ -100,6 +101,7 @@ function nieuweToestand(kinderen: Gebruiker[]): Toestand {
     huisdierBasis: {},
     dagboek: [],
     verlanglijstAan: {},
+    filmstudioAan: { luca: true, yuna: true, feline: true },
     verlanglijst: [],
     aanbod: { dicht: [], nieuw: [], verborgen: {}, prijzen: {} },
     // Twee spelletjes net vrijgegeven, zodat het dagelijkse hoera meteen te zien is.
@@ -367,6 +369,12 @@ export function demoBron(kinderen: Gebruiker[]): Bron {
     async dagboekGezien(kindId, dag) {
       const d = t.dagboek.find((x) => x.kind_id === kindId && x.dag === dag)
       if (d) d.gezien_op = new Date().toISOString()
+    },
+    async filmstudio() { return { ...t.filmstudioAan } },
+    async filmstudioInstellen(kindId, aan, pin): Promise<OuderUitkomst> {
+      if (!pinOk(pin)) return 'pincode_fout'
+      t.filmstudioAan[kindId] = aan
+      return 'ingesteld'
     },
     async verlanglijstOverzicht() { return { aan: { ...t.verlanglijstAan }, wensen: structuredClone(t.verlanglijst) } },
     async verlanglijst(kindId) {

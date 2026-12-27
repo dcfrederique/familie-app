@@ -14,10 +14,14 @@ const LEERDELEN = [
   { sleutel: 'tekenen', naam: 'Zelf tekenen', uitleg: 'Vrij tekenen', icoon: 'M3 17c3-6 5 2 8-4s5 1 10-5' },
   { sleutel: 'schrijven', naam: 'Schrijven', uitleg: 'Letters en woorden volgen', icoon: 'M5 19h14M7 15l8-8 3 3-8 8H7z' },
 ]
+const MAKEN = [
+  { sleutel: 'filmstudio', naam: 'Filmstudio', uitleg: 'Filmen, knippen en stickers plakken; de film verdwijnt als je stopt', icoon: 'M4 10h16v10H4zM4 10l-.8-3.6L18.8 3l.8 3.6zM8.5 5.4l2.4 3M13.5 4.3l2.4 3' },
+]
 
 const ONDERDELEN = [
   { titel: 'Spelletjes', lijst: spelMenu.filter((s) => s.sleutel !== 'rekenen') },
   { titel: 'Leren', lijst: [spelMenu.find((s) => s.sleutel === 'rekenen')!, ...LEERDELEN] },
+  { titel: 'Zelf maken', lijst: MAKEN },
 ]
 
 export default function Proberen() {

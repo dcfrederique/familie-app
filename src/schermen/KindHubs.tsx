@@ -11,6 +11,7 @@ import { leesVoor } from '../lib/voorlezen.ts'
 import Figuurtje, { hoofdUitsnede } from './Figuurtje.tsx'
 import HuisPrent from './HuisPrent.tsx'
 import { HuisdierPrent } from './HuisdierPrent.tsx'
+import StukPrent from './StukPrent.tsx'
 import KindBalk from './KindBalk.tsx'
 import SpelKader from './SpelKader.tsx'
 import './kindhubs.css'
@@ -85,10 +86,12 @@ function IkInhoud({ kind }: { kind: Gebruiker }) {
   const dagAan = !!dagboek?.aan[kind.id]
   const { data: verlanglijst } = useGegevens(bron ? () => bron.verlanglijstOverzicht() : null, [bron])
   const wensAan = !!verlanglijst?.aan[kind.id]
+  const { data: film } = useGegevens(bron ? () => bron.filmstudio() : null, [bron])
+  const filmAan = !!film?.[kind.id]
   const { data: huisdieren } = useGegevens(bron ? () => bron.huisdieren() : null, [bron])
   const hdKind = huisdieren?.kinderen[kind.id]
   const hdAan = !!hdKind?.aan
-  const kolommen = 3 + (dagAan ? 1 : 0) + (hdAan ? 1 : 0) + (wensAan ? 1 : 0)
+  const kolommen = 3 + (dagAan ? 1 : 0) + (hdAan ? 1 : 0) + (wensAan ? 1 : 0) + (filmAan ? 1 : 0)
   return (
     <>
       <div className="hub-raster" style={{ '--kol': kolommen } as React.CSSProperties}>
@@ -100,6 +103,7 @@ function IkInhoud({ kind }: { kind: Gebruiker }) {
         {hdAan && <HubTegel kind={kind} naar={`/kind/${kind.id}/mijn-huisdier`} naam="Mijn huisdier" uitleg="Verzorgen en groeien" kleur="oranje" icoon={HARTJE}
                                   prent={hdKind?.soort ? <span className="hub-hoofd"><HuisdierPrent soort={hdKind.soort} stadium={stadiumVan(hdKind.pootjes, huisdieren!.regels)} /></span> : undefined} />}
         {dagAan && <HubTegel kind={kind} naar={`/kind/${kind.id}/dag`} naam="Mijn dag" uitleg="Hoe voel ik me?" kleur="goud" icoon={DAG} />}
+        {filmAan && <HubTegel kind={kind} naar={`/kind/${kind.id}/filmstudio`} naam="Filmstudio" uitleg="Zelf een film maken" kleur="goud" prent={<span className="hub-huis"><StukPrent naam="film" /></span>} />}
         {wensAan && <HubTegel kind={kind} naar={`/kind/${kind.id}/verlanglijstje`} naam="Mijn verlanglijstje" uitleg="Wat wil ik graag?" kleur="oranje" icoon={HARTJE} />}
       </div>
       <div className="hub-tijd">

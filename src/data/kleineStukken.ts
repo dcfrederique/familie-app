@@ -9,7 +9,7 @@ export const kleineStukken = {
   potloden: [6, 306, 146, 288], auto: [306, 306, 288, 288], kroon: [606, 306, 216, 176],
 } satisfies Record<string, [x: number, y: number, breed: number, hoog: number]>
 export type KleinStuk = keyof typeof kleineStukken
-export type Stuk = KamerStuk | KleinStuk | 'ster'
+export type Stuk = KamerStuk | KleinStuk | 'ster' | 'film'
 
 export const spelStukken: Partial<Record<SpelSleutel, Stuk>> = {
   rekenen: 'telraam', memory: 'memory', puzzel: 'puzzel', springen: 'podium', treinrennen: 'loco', huisdier: 'hond',

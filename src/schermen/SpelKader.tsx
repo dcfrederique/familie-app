@@ -3,7 +3,7 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { figuurtjeVan } from '../data/figuurtje.ts'
 import Figuurtje, { hoofdUitsnede } from './Figuurtje.tsx'
 import { kleurKlasse, type Gebruiker } from '../data/gezin.ts'
-import type { KamerStuk } from '../data/kamers.ts'
+import type { Stuk } from '../data/kleineStukken.ts'
 import { themaVan, type ThemaScherm } from '../data/thema.ts'
 import { geluidAan, geluidBewaren } from '../lib/spelletjes/opslag.ts'
 import { useSessie } from '../lib/sessie.tsx'
@@ -22,7 +22,7 @@ export default function SpelKader({ titel, terug, scherm = 'spel', kamer, stuk, 
   /** Achter welke deur het scherm ligt: geschilderde muur, houten bord en papieren kaarten. */
   kamer?: 'leren' | 'spelen' | 'eigen'
   /** Het geschilderde voorwerp naast de titel, hetzelfde als in de kamer. */
-  stuk?: KamerStuk
+  stuk?: Stuk
   /** Rustige kop met het eigen figuurtje voor de themagalerij. */
   themaKiezer?: boolean
   titel: string; terug: (kindId: string) => string; scherm?: ThemaScherm

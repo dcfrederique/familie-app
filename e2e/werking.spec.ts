@@ -757,3 +757,38 @@ test('Treinrennen: eigen oefeningen per kind en een hele rit uitspelen door de j
   await page.getByRole('link', { name: 'Terug' }).click()
   await expect(page).toHaveURL(/\/kind\/feline\/kiezen$/)
 })
+
+test.describe('filmstudio', () => {
+  test('een stukje filmen, een sticker plakken en terugvinden op de plank', async ({ page }) => {
+    // De rode knop klopt zacht zolang de film leeg is; stil is hij te klikken.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await startAls(page, 'luca')
+    await doorWelkomstpad(page)
+    await naar(page, '/kind/luca/filmstudio')
+    await page.getByRole('button', { name: 'Een nieuwe film maken' }).click()
+    await page.getByRole('button', { name: 'Filmen', exact: true }).click()
+    await page.getByRole('button', { name: 'Opnemen' }).click()
+    await expect(page.getByRole('button', { name: 'Stoppen', exact: true })).toBeVisible({ timeout: 10_000 })
+    await page.waitForTimeout(1500)
+    await page.getByRole('button', { name: 'Stoppen', exact: true }).click()
+    await expect(page.locator('.fs-clip')).toHaveCount(1)
+    await page.getByRole('button', { name: 'Sticker Luca' }).click()
+    await expect(page.locator('.fs-sticker')).toHaveCount(1)
+    await page.getByRole('link', { name: 'Terug' }).click()
+    await page.getByRole('button', { name: /^Film 1 openen/ }).click()
+    await expect(page.locator('.fs-clip')).toHaveCount(1)
+    await expect(page.locator('.fs-sticker')).toHaveCount(1)
+  })
+
+  test('een ouder zet de filmstudio uit: het kind krijgt de vraag en het klapbord is weg', async ({ page }) => {
+    await startAls(page, 'luca')
+    await doorWelkomstpad(page)
+    await naar(page, '/kind/luca/ik')
+    await page.getByRole('link', { name: 'Voor mama of papa' }).click()
+    await pincodeAlsGevraagd(page)
+    await naar(page, '/ouder/filmstudio')
+    await page.locator('.dagboek-kind').filter({ hasText: 'Luca' }).getByRole('checkbox').uncheck()
+    await naar(page, '/kind/luca/filmstudio')
+    await expect(page.getByText('Vraag aan mama of papa')).toBeVisible()
+  })
+})

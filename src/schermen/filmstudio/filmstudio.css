@@ -1,0 +1,142 @@
+/* Filmstudio (docs/filmstudio.md), op het prikbord van de speelgoedkamers: past zonder scrollen op tablet en liggende gsm. */
+.fs-knop { flex: none; position: relative; width: 84px; height: 64px; display: grid; place-items: center; border: 0; padding: 0; background: var(--creme); color: var(--ink); filter: var(--val); cursor: pointer; }
+.fs-knop.groen { background: var(--groen); color: #FFF; }
+.fs-knop:active { transform: translateY(3px); }
+.fs-knop:disabled, .fs-knop.uit { filter: grayscale(.8) opacity(.55); }
+.fs-knop .ic { width: 32px; height: 32px; stroke-width: 2.4; }
+.fs-knop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.fs-knop:focus-within:has(input:focus-visible) { outline: 4px solid #FFC83D; }
+.fs-rij { display: flex; justify-content: center; gap: 14px; }
+.fs-rij .groot-knop { display: inline-flex; align-items: center; gap: 10px; }
+.fs-prent { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+/* De plank */
+.fs-wacht { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-size: 26px; font-weight: 800; text-align: center; }
+.fs-wacht > img { height: min(30dvh, 220px); }
+.fs-kast { flex: 1; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); gap: 18px; }
+.fs-film { position: relative; min-width: 0; min-height: 0; border: 1px solid transparent; border-image: var(--papier); padding: 12px; box-shadow: 0 6px 9px rgb(60 22 6 / .38); border-radius: 20px; }
+.fs-film.nieuw { font: inherit; color: var(--ink); background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.fs-film.nieuw:disabled { filter: grayscale(.8) opacity(.6); }
+.fs-film.nieuw b { flex: none; font-size: 22px; display: grid; }
+.fs-klap { min-height: 0; flex: 0 1 140px; max-width: 80%; object-fit: contain; }
+.leeg-kast { grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+.leeg-kast .nieuw { width: min(420px, 80%); height: min(360px, 90%); }
+.leeg-kast .fs-klap { flex-basis: 220px; }
+@media (prefers-reduced-motion: no-preference) { .leeg-kast .fs-klap { animation: fs-klop 1.1s ease-in-out infinite alternate; } }
+.fs-open { position: absolute; inset: 14px; border: 0; padding: 0; border-radius: 10px; overflow: hidden; background: #1C0D08; cursor: pointer; }
+.fs-speelmerk { position: absolute; left: 8px; bottom: 8px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 246 224 / .92); color: #4E8427; }
+.fs-weg { position: absolute; right: 6px; bottom: 6px; width: 64px; height: 64px; border: 0; display: grid; place-items: center; background: none; color: var(--ink); cursor: pointer; }
+.fs-weg::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: rgb(255 246 224 / .92); }
+.fs-weg .ic { position: relative; }
+.fs-vol { flex: none; margin: 10px 0 0; text-align: center; font-weight: 800; color: #3F1B0C; }
+.fs-zeker { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.fs-zeker .fs-prent { width: min(320px, 56dvh); height: auto; border-radius: 12px; }
+.kamer-scherm .groot-knop.fs-rood { background: var(--creme); color: var(--warn); text-shadow: none; }
+
+/* De montagetafel */
+.fs-tafel { --strook: clamp(108px, 18dvh, 150px); position: relative; flex: 1; min-height: 0; display: grid; gap: 14px; grid-template: minmax(0, 1fr) var(--strook) / minmax(0, 1fr) clamp(190px, 24vw, 280px); }
+.fs-beeldvak { grid-area: 1 / 1; min-width: 0; min-height: 0; padding: 10px; container-type: size; display: grid; place-items: center; }
+.fs-boven { z-index: 4; }
+.fs-beeld { position: relative; width: min(100cqw, 177.77cqh); aspect-ratio: 16 / 9; border-radius: 9px; background: #1C0D08; box-shadow: 0 0 0 7px #FFF6E0, 0 0 0 10px #A8643A, 0 9px 12px 9px rgb(50 18 6 / .45); touch-action: none; }
+.fs-beeld > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; opacity: 0; }
+.fs-beeld > video.aan { opacity: 1; }
+.fs-beeld > video.spiegel { transform: scaleX(-1); }
+.fs-beeld > .fs-knop { position: absolute; z-index: 3; }
+.links-boven { left: 12px; top: 12px; } .rechts-boven { right: 12px; top: 12px; } .links-onder { left: 12px; bottom: 12px; } .rechts-onder { right: 12px; bottom: 12px; }
+.fs-leeg { position: absolute; inset: 0; border-radius: inherit; display: flex; align-items: center; justify-content: center; gap: 5%; padding: 0 8%; background: #17403F; color: #FFF3D6; font-weight: 800; font-size: clamp(18px, 2.5vw, 30px); line-height: 1.2; }
+.fs-leeg img { height: 56%; flex: none; }
+.fs-leeg p { margin: 0; max-width: 11em; }
+.fs-tel { position: absolute; inset: 0; display: grid; place-items: center; color: #FFF; font: 800 40cqh/1 'Baloo 2', sans-serif; text-shadow: 0 6px 0 #C8553D, 0 0 30px rgb(0 0 0 / .6); pointer-events: none; }
+
+.fs-stickers { position: absolute; inset: 0; overflow: clip; border-radius: inherit; }
+.fs-sticker { position: absolute; translate: -50% -50%; touch-action: none; cursor: grab; }
+/* Ook een kleine sticker is met een kindervinger te pakken. */
+.fs-sticker::before { content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100%, 64px); height: max(100%, 64px); }
+.fs-sticker img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .35)); }
+.fs-sticker.nu::after { content: ''; position: absolute; inset: -4px; border: 4px dashed #FFC83D; border-radius: 16px; pointer-events: none; }
+.fs-greep { position: absolute; z-index: 1; right: -28px; bottom: -28px; width: 60px; height: 60px; display: none; place-items: center; border: 4px solid #FFF6E0; border-radius: 50%; background: #FFC83D; color: var(--ink); touch-action: none; }
+.fs-sticker.nu .fs-greep { display: grid; }
+
+.fs-bak { grid-area: 1 / 2; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid transparent; border-image: var(--papier); border-radius: 20px; box-shadow: 0 6px 9px rgb(60 22 6 / .38); }
+.fs-tabs { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fs-tabs button { height: 64px; border: 0; padding: 0; display: grid; place-items: center; border-radius: 14px; background: #EBCF9C; color: #7A4A2C; cursor: pointer; }
+.fs-tabs button[aria-selected='true'] { background: #4E8427; color: #FFF; }
+.fs-keuzes { flex: 1; min-height: 0; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fs-keuzes button { min-width: 0; min-height: 0; border: 0; padding: 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 14px; background: #FFF8E6; box-shadow: inset 0 0 0 2px #E3C592; color: var(--ink); font: inherit; cursor: pointer; }
+.fs-keuzes button:active { transform: scale(.94); }
+.fs-keuzes button:disabled { opacity: .5; }
+.fs-keuzes button[aria-pressed='true'] { box-shadow: inset 0 0 0 5px #FFC83D; background: #FFEBB0; }
+.fs-keuzes :is(img, svg) { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+.fs-keuzes.muziek { grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+.fs-keuzes b { flex: none; font-size: 17px; line-height: 1.2; }
+
+.fs-strook { grid-area: 2 / 1 / 3 / 3; position: relative; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 17px 14px; border-radius: 16px; background: #3A1A10; box-shadow: inset 0 0 0 3px #7A3F1E; color: #FFF3D6; }
+.fs-strook::before, .fs-strook::after { content: ''; position: absolute; left: 14px; right: 14px; height: 7px; border-radius: 3px; background: repeating-linear-gradient(90deg, #F3DDB2 0 14px, transparent 14px 30px); }
+.fs-strook::before { top: 5px; } .fs-strook::after { bottom: 5px; }
+.fs-rec { flex: none; position: relative; height: 100%; max-height: 104px; aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; background: #FFF6E0; cursor: pointer; }
+.fs-rec span { position: absolute; inset: 11%; border-radius: 50%; background: #D6402B; transition: inset .2s, border-radius .2s; }
+.fs-rec.neemt span { inset: 31%; border-radius: 10px; }
+.fs-rec:disabled { opacity: .45; }
+.fs-rec svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.fs-rec circle { fill: none; stroke: #FFC83D; stroke-width: 8; stroke-dasharray: 289; }
+@keyframes fs-klop { to { transform: scale(1.08); } }
+@media (prefers-reduced-motion: no-preference) { .fs-rec.klopt { animation: fs-klop 1.1s ease-in-out infinite alternate; } }
+.fs-filmstrook { gap: 22px; }
+.fs-filmstrook p { margin: 0; font-weight: 800; font-size: clamp(18px, 2.4vw, 28px); }
+.fs-clips { flex: 1; min-width: 0; height: 100%; display: flex; gap: 10px; }
+.fs-clip { position: relative; flex: 0 1 160px; min-width: 0; height: 100%; border: 0; padding: 5px; border-radius: 12px; background: #FFF6E0; color: var(--ink); touch-action: none; cursor: grab; }
+.fs-clip .fs-prent { border-radius: 8px; pointer-events: none; }
+.fs-clip.nu { box-shadow: 0 0 0 5px #FFC83D; }
+.fs-clip.sleep { z-index: 5; box-shadow: 0 12px 18px rgb(0 0 0 / .5); }
+.fs-clip b { position: absolute; left: 9px; bottom: 9px; padding: 0 7px; border-radius: 8px; background: #FFF6E0; font-size: 15px; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.fs-gereedschap { flex: none; display: flex; gap: 8px; }
+.fs-gereedschap .fs-knop { width: 72px; }
+.fs-knop.raak { transform: scale(1.25); color: #C8553D; }
+
+/* Knippen */
+.fs-knippen { gap: 44px; padding-left: 48px; }
+.fs-knipstrook { position: relative; flex: 1; min-width: 0; height: 100%; touch-action: none; }
+.fs-beeldjes { position: absolute; inset: 0; display: flex; overflow: hidden; border-radius: 8px; background: #7A3F1E; }
+.fs-beeldjes span { flex: 1; background: center / cover; }
+.fs-af { position: absolute; top: 0; bottom: 0; background: rgb(28 13 8 / .78); }
+.fs-houden { position: absolute; top: -3px; bottom: -3px; border: solid #FFC83D; border-width: 5px 0; pointer-events: none; }
+.fs-knipgreep { position: absolute; top: -5px; bottom: -5px; width: 34px; display: grid; place-items: center; background: #FFC83D; color: var(--ink); touch-action: none; cursor: ew-resize; }
+.fs-knipgreep::before { content: ''; position: absolute; inset: -8px -16px; }
+.fs-knipgreep.van { translate: -100% 0; border-radius: 12px 0 0 12px; } .fs-knipgreep.tot { border-radius: 0 12px 12px 0; }
+
+/* Meldingen en het maken van de video */
+.fs-melding { position: absolute; z-index: 8; left: 50%; bottom: 8px; translate: -50% 0; width: min(640px, 100%); display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid transparent; border-image: var(--papier); filter: drop-shadow(0 8px 14px rgb(0 0 0 / .5)); }
+.fs-melding p { flex: 1; margin: 0; font-weight: 800; font-size: 19px; }
+.fs-bezig { position: absolute; z-index: 7; grid-area: 2 / 1 / 3 / 3; inset: 0; display: flex; align-items: center; justify-content: center; gap: 22px; border-radius: 16px; background: #17403F; color: #FFF3D6; font-size: 22px; }
+.fs-bezig img { height: 74px; }
+.fs-bezig progress { width: min(380px, 40%); height: 22px; accent-color: #FFC83D; }
+.fs-uitslag { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(760px, 94vw); max-width: none; max-height: 96dvh; }
+.fs-uitslag h2 { margin: 0; }
+.kamer-scherm .dialoog.fs-uitslag { padding-bottom: 50px; }
+.fs-uitslag video { min-height: 0; flex: 0 1 auto; width: 100%; max-height: 50dvh; border-radius: 12px; background: #000; }
+.fs-uitslag small { font: 600 14px/1.3 Nunito, sans-serif; text-align: center; }
+
+@media (orientation: portrait) {
+  .fs-kast { grid-template: repeat(4, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+  .leeg-kast { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .fs-tafel { --strook: clamp(100px, 14dvh, 140px); grid-template: auto var(--strook) minmax(0, 1fr) / minmax(0, 1fr); align-content: start; }
+  .fs-beeldvak { container-type: inline-size; } .fs-beeld { width: 100cqw; } .fs-tel { font-size: 24cqw; }
+  .fs-strook, .fs-bezig { grid-area: 2 / 1; } .fs-bak { grid-area: 3 / 1; max-height: 460px; }
+  .fs-keuzes { grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); } .fs-keuzes.muziek { grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); }
+}
+@media (orientation: portrait) and (max-width: 700px) { .fs-gereedschap .fs-knop { width: 60px; } .fs-strook { gap: 8px; padding-inline: 10px; } }
+@media (orientation: landscape) and (max-height: 640px) { .fs-tafel { --strook: 100px; } .fs-tabs button { height: 52px; } }
+@media (orientation: landscape) and (max-height: 520px) {
+  .fs-tafel { --strook: 82px; gap: 8px; grid-template-columns: minmax(0, 1fr) 272px; }
+  .fs-knop { width: 62px; height: 46px; } .fs-knop .ic { width: 25px; height: 25px; }
+  .fs-gereedschap .fs-knop { width: 54px; } .fs-gereedschap { gap: 4px; }
+  .fs-beeld > .fs-knop { margin: -5px; }
+  .fs-bak { flex-direction: row; padding: 7px; gap: 6px; }
+  .fs-tabs { grid-template: 1fr 1fr / 48px; } .fs-tabs button { height: auto; }
+  .fs-keuzes { gap: 5px; } .fs-keuzes button { padding: 2px; border-radius: 9px; } .fs-keuzes b { font-size: 13px; }
+  .fs-strook { padding: 11px 10px; } .fs-strook::before { top: 3px; height: 5px; } .fs-strook::after { bottom: 3px; height: 5px; }
+  .fs-knippen { padding-left: 46px; } .fs-kast { gap: 10px; } .fs-film.nieuw { padding: 6px; gap: 2px; } .fs-film.nieuw b { font-size: 16px; }
+  .fs-klap { flex-basis: 84px; } .fs-open { inset: 8px; } .fs-speelmerk { width: 40px; height: 40px; }
+  .fs-vol { margin-top: 4px; font-size: 14px; } .fs-wacht { gap: 8px; font-size: 20px; }
+  .kamer-scherm .dialoog:is(.fs-uitslag, .fs-zeker) { padding: 24px 34px; gap: 6px; } .fs-uitslag video { max-height: 44dvh; } .fs-uitslag h2, .fs-zeker h2 { font-size: 20px; }
+}

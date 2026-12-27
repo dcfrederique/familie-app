@@ -47,15 +47,15 @@ function useKamerGegevens(kind: Gebruiker) {
     const zestigDagenTerug = dagVan(new Date(Date.now() - 60 * 86400_000)), nu = vandaag()
     // Wat niet nodig is om taken te doen, mag ontbreken: dan staat dat ene voorwerp er even niet.
     const zacht = <T,>(p: Promise<T>) => p.catch(() => null)
-    const [taken, inzendingen, saldi, verzoeken, menu, log, aankopen, aanbod, huisdieren, dagboek, wensen, potten, chat] = await Promise.all([
+    const [taken, inzendingen, saldi, verzoeken, menu, log, aankopen, aanbod, huisdieren, dagboek, wensen, potten, chat, film] = await Promise.all([
       bron.taken(), bron.inzendingenVanaf(zestigDagenTerug), bron.saldi(), bron.verzoeken(nu), zacht(bron.weekmenu(nu, nu)), bron.log(kind.id), bron.aankopen(), bron.aanbod(),
-      zacht(bron.huisdieren()), zacht(bron.dagboekOverzicht()), zacht(bron.verlanglijstOverzicht()), zacht(bron.potten()), kind.chat_aan ? zacht(bron.chatOverzicht()) : null,
+      zacht(bron.huisdieren()), zacht(bron.dagboekOverzicht()), zacht(bron.verlanglijstOverzicht()), zacht(bron.potten()), kind.chat_aan ? zacht(bron.chatOverzicht()) : null, zacht(bron.filmstudio()),
     ])
     const g: KamerGegevens = {
       taken: takenVoorKind(taken, kind.id, inzendingen, new Date()), sterren: saldi[kind.id]?.vrij ?? 0, eigen: new Set(aankopen[kind.id] ?? []), aanbod,
       tijdGevraagd: verzoeken.filter((v) => v.kind_id === kind.id && v.status === 'aangevraagd').reduce((s, v) => s + v.minuten, 0),
       eten: menu?.find((m) => m.moment === 'avond'), berichten: kind.chat_aan ? chat?.find((o) => o.kind_id === kind.id)?.ongelezen ?? 0 : null,
-      huisdier: !!huisdieren?.kinderen[kind.id]?.aan, dagboek: !!dagboek?.aan[kind.id], wensen: !!wensen?.aan[kind.id], pot: !!potten?.eigen[kind.id]?.aan || !!potten?.gezin?.aan,
+      huisdier: !!huisdieren?.kinderen[kind.id]?.aan, dagboek: !!dagboek?.aan[kind.id], wensen: !!wensen?.aan[kind.id], pot: !!potten?.eigen[kind.id]?.aan || !!potten?.gezin?.aan, film: !!film?.[kind.id],
     }
     return { g, ouderLog: log.filter((l) => l.bron === 'ouder') }
   } : null, [bron, kind.id, kind.chat_aan])

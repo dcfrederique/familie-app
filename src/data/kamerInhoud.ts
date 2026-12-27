@@ -22,9 +22,9 @@ export interface KamerGegevens {
   tijdGevraagd: number
   eten?: Maaltijd
   berichten: number | null
-  huisdier: boolean; dagboek: boolean; wensen: boolean; pot: boolean
+  huisdier: boolean; dagboek: boolean; wensen: boolean; pot: boolean; film: boolean
 }
-export const leegGegevens: KamerGegevens = { taken: [], sterren: 0, eigen: new Set(), aanbod: leegAanbod, tijdGevraagd: 0, berichten: null, huisdier: false, dagboek: false, wensen: false, pot: false }
+export const leegGegevens: KamerGegevens = { taken: [], sterren: 0, eigen: new Set(), aanbod: leegAanbod, tijdGevraagd: 0, berichten: null, huisdier: false, dagboek: false, wensen: false, pot: false, film: false }
 
 /** Alle taken op één bord, in een vaste volgorde: een kaartje blijft hangen waar het hangt als het klaar is. */
 export function kaartjes(taken: KamerGegevens['taken']): KaartInfo[] {
@@ -57,6 +57,7 @@ export function eigenSpullen(g: KamerGegevens): KaartInfo[] {
   return [
     { id: 'figuurtje', titel: 'Aankleden', prent: 'spiegel' }, { id: 'huis', titel: 'Mijn huis', prent: 'huis' }, { id: 'thema', titel: 'Mijn thema', prent: 'verf' },
     ...(g.huisdier ? [{ id: 'mijn-huisdier', titel: 'Mijn huisdier', prent: 'mand' } as const] : []), ...(g.dagboek ? [{ id: 'dag', titel: 'Mijn dag', prent: 'dagboek' } as const] : []),
+    ...(g.film ? [{ id: 'filmstudio', titel: 'Filmstudio', prent: 'film' } as const] : []),
     ...(g.wensen ? [{ id: 'verlanglijstje', titel: 'Mijn verlanglijstje', prent: 'wensen' } as const] : []), ...(g.pot ? [{ id: 'pot', titel: 'Sterrenpot', prent: 'varken' } as const] : []),
   ]
 }

@@ -2,6 +2,7 @@
 import { Container, ImageSource, NineSliceSprite, Rectangle, Sprite, Text, Texture, type TextStyleOptions } from 'pixi.js'
 import buiten from '../../assets/kamers/buiten.webp'
 import dingen from '../../assets/kamers/dingen.webp'
+import film from '../../assets/kamers/film.webp'
 import kamer from '../../assets/kamers/kamer.webp'
 import knoppen from '../../assets/kamers/knoppen.webp'
 import leren from '../../assets/kamers/leren.webp'
@@ -17,7 +18,7 @@ import { kamerStukken, type KamerBlad, type KamerStuk } from '../../data/kamers.
 /** De bladen met losse stukken zijn op deze maat bewaard. */
 const BLAD = 5 / 8
 const bladen: Record<KamerBlad, string> = { taken, trein, leren, knoppen, prikbord, dingen }
-const heel = { buiten, kamer, taakkamer, maan, ster, slot }
+const heel = { buiten, kamer, taakkamer, maan, ster, slot, film }
 export type Prent = KamerStuk | keyof typeof heel | 'gloed' | 'straal' | 'rand'
 
 async function haal(url: string) {
