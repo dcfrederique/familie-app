@@ -3,6 +3,7 @@ import klein from '../assets/kamers/klein.webp'
 import knoppen from '../assets/kamers/knoppen.webp'
 import leren from '../assets/kamers/leren.webp'
 import prikbord from '../assets/kamers/prikbord.webp'
+import film from '../assets/kamers/film.webp'
 import ster from '../assets/kamers/ster.webp'
 import taken from '../assets/kamers/taken.webp'
 import trein from '../assets/kamers/trein.webp'
@@ -13,7 +14,7 @@ const bladen: Record<KamerBlad, string> = { taken, trein, leren, knoppen, prikbo
 
 /** Eén geschilderd stuk uit de speelgoedkamers als gewoon beeld, passend in zijn vak; met `vak` als deel van een grotere svg. */
 export default function StukPrent({ naam, className, vak }: { naam: Stuk; className?: string; vak?: [x: number, y: number, breed: number, hoog: number] }) {
-  if (naam === 'ster') return <img className={className} src={ster} alt="" />
+  if (naam === 'ster' || naam === 'film') return <img className={className} src={naam === 'ster' ? ster : film} alt="" />
   if (naam in kleineStukken) {
     const [x, y, b, h] = kleineStukken[naam as KleinStuk]
     return <svg className={className} viewBox={`${x} ${y} ${b} ${h}`} aria-hidden="true"><svg x={x} y={y} width={b} height={h} viewBox={`${x} ${y} ${b} ${h}`}><image href={klein} width="1200" height="600" /></svg></svg>

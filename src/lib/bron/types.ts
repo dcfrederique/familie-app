@@ -498,6 +498,9 @@ export interface Bron {
   /** Een ouder zet de status van een wens. */
   verlanglijstStatus(wensId: string, status: WensStatus): Promise<void>
   verlanglijstInstellen(kindId: string, aan: boolean, pin: string | null): Promise<OuderUitkomst>
+  /** Filmstudio (docs/filmstudio.md): per kind aan of uit; leeg als de migratie ontbreekt. De films zelf blijven op de tablet. */
+  filmstudio(): Promise<Record<string, boolean>>
+  filmstudioInstellen(kindId: string, aan: boolean, pin: string | null): Promise<OuderUitkomst>
   /** Mijn huisdier (docs/huisdier.md): regels en per kind wat er staat; leeg als de migratie ontbreekt. */
   huisdieren(): Promise<Huisdieren>
   /** Het kind kiest zijn ei en geeft het een naam (eenmalig). */

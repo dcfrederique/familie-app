@@ -19,6 +19,13 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.203',
+    datum: '2026-12-27',
+    titel: 'Filmstudio: zelf een film maken',
+    tekst: 'De kinderen kunnen met de tablet stukjes filmen, ze in volgorde slepen, eraf knippen wat niet goed is en er stickers op plakken: de eigen figuurtjes van Luca, Yuna en Feline, de hond, de racewagen en meer. Er zijn vier muziekjes om eronder te zetten. Van de film kan één video gemaakt worden om te bewaren op de tablet. Aanzetten doe je per kind bij Kinderen → Filmstudio; daarna hangt het klapbord in de eigen kamer. Zelf eerst proberen kan bij Spelen en wereld → Spelletjes proberen. De films blijven op de tablet, er gaat niets naar het internet. Geen sterren en geen app-tijd.',
+    open: 'Het maken van één videobestand is nog niet getest op jullie eigen tablets. Lukt het daar niet, dan speelt de film nog altijd in de app zelf.',
+  },
+  {
     versie: '0.202',
     datum: '2026-12-27',
     titel: 'Huisdier, Mijn huis en de sterrenpot geschilderd',

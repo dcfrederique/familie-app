@@ -298,6 +298,15 @@ export function supabaseBron(sb: SupabaseClient, gezinId: string): Bron {
     async dagboekGezien(kindId, dag) {
       fout((await sb.rpc('dagboek_gezien', { p_kind: kindId, p_dag: dag })).error)
     },
+    async filmstudio() {
+      const { data, error } = await sb.from('filmstudio_instelling').select('kind_id, aan')
+      return error ? {} : Object.fromEntries((data ?? []).map((r) => [r.kind_id, r.aan]))
+    },
+    async filmstudioInstellen(kindId, aan, pin) {
+      const { data, error } = await sb.rpc('filmstudio_instellen', { p_kind: kindId, p_aan: aan, p_pin: pin })
+      fout(error)
+      return data as OuderUitkomst
+    },
     async verlanglijstOverzicht() {
       const leeg: VerlanglijstOverzicht = { aan: {}, wensen: [] }
       const [aan, wensen] = await Promise.all([

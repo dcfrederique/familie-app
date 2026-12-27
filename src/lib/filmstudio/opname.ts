@@ -46,3 +46,8 @@ export async function opnieuwGeopend(blob: Blob): Promise<HTMLVideoElement> {
   await new Promise<void>((goed, fout) => { v.onloadeddata = () => goed(); v.onerror = () => fout(new Error('Dit filmpje kan de tablet niet tonen')) })
   return v
 }
+
+/** Zet een video op een tijdstip en wacht tot dat beeld er staat. */
+export function spoel(v: HTMLVideoElement, t: number): Promise<void> {
+  return new Promise((goed) => { const k = setTimeout(goed, 2000); v.onseeked = () => { clearTimeout(k); v.onseeked = null; goed() }; v.currentTime = t })
+}
