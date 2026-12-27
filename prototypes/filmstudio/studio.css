@@ -1,0 +1,85 @@
+@font-face { font-family: Baloo; src: url('../../node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2'); font-weight: 800; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+:root { color-scheme: light; --ink: #4A2414; --rand: 30px; --gat: 14px; --strook: clamp(112px, 19dvh, 158px); --val: drop-shadow(0 4px 3px rgb(40 14 6 / .4)); }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { display: flex; flex-direction: column; color: var(--ink); font: 800 18px/1.25 Baloo, 'Baloo 2', system-ui, sans-serif; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  background: linear-gradient(rgb(40 12 20 / .16), rgb(40 12 20 / .42)), url('../../src/assets/kamers/kamer.webp') center / cover, #2A120C url('../../src/assets/kamers/buiten.webp') center / cover; }
+button, label { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+:focus-visible { outline: 4px solid #FFC83D; outline-offset: 3px; }
+svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+#kop { flex: none; position: relative; height: clamp(62px, 13dvh, 112px); display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(14px, 3vw, 40px); }
+#kop h1 { position: absolute; left: 50%; top: 0; bottom: 0; transform: translateX(-50%); margin: 0; display: flex; align-items: flex-end; padding: 0 40px 1.6dvh 36px; color: #FFF3D6; font-size: clamp(20px, 3.9dvh, 34px); line-height: 1.2; text-shadow: 0 3px 0 #17403F;
+  border: 1px solid transparent; border-image: url('../../src/assets/kamers/vlak-plank.webp') 0 190 0 170 fill / 0 72px 0 66px stretch; }
+.knop { flex: none; width: 88px; height: 64px; display: grid; place-items: center; background: url('../../src/assets/kamers/vlak-creme.webp') center / 100% 100%; filter: var(--val); }
+.knop.groen { background-image: url('../../src/assets/kamers/vlak-groen.webp'); color: #fff; }
+.knop:active { transform: translateY(3px); }
+.knop:disabled { filter: grayscale(.8) opacity(.55); }
+#klaar { margin-left: auto; }
+
+#bord { flex: 1; min-height: 0; width: calc(100% - 2 * clamp(10px, 2.6vw, 30px)); max-width: 1240px; margin: 0 auto clamp(8px, 2dvh, 20px); padding: var(--rand); display: grid; gap: var(--gat); grid-template: minmax(0, 1fr) var(--strook) / minmax(0, 1fr) clamp(170px, 23vw, 270px);
+  border: 1px solid transparent; border-image: url('../../src/assets/kamers/vlak-bord.webp') 60 fill / calc(var(--rand) + 6px) / 8px stretch; }
+
+#beeld { position: relative; place-self: center; overflow: hidden; background: #1c0d08; border: 7px solid #FFF6E0; border-radius: 16px; box-shadow: 0 0 0 3px #A8643A, 0 9px 12px 2px rgb(50 18 6 / .45); touch-action: none; }
+#beeld video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+#beeld video.aan { opacity: 1; }
+#camera.spiegel { transform: scaleX(-1); }
+#stickers { position: absolute; inset: 0; }
+.filmt #stickers { display: none; }
+.sticker { position: absolute; left: 0; top: 0; transform-origin: 0 0; touch-action: none; cursor: grab; }
+.sticker img { position: absolute; transform: translate(-50%, -50%); height: 100%; width: auto; max-width: none; pointer-events: none; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .35)); }
+.sticker.nu::before { content: ''; position: absolute; left: -50%; top: -50%; width: 100%; height: 100%; border: 4px dashed #FFC83D; border-radius: 16px; }
+.greep { position: absolute; width: 56px; height: 56px; margin: -28px; border-radius: 50%; background: #FFC83D; border: 4px solid #FFF6E0; display: none; place-items: center; touch-action: none; }
+.sticker.nu .greep { display: grid; }
+.speelt .sticker { pointer-events: none; }
+.speelt .sticker.nu::before, .speelt .greep { display: none; }
+#leeg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4%; padding: 0 8%; background: #17403F; color: #FFF3D6; font-size: clamp(19px, 2.6vw, 30px); }
+#leeg img { height: 74%; width: auto; flex: none; }
+#leeg p { max-width: 11em; margin: 0; }
+#tel { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 34dvh; line-height: 1; text-shadow: 0 6px 0 #C8553D, 0 0 30px rgb(0 0 0 / .6); pointer-events: none; }
+#beeld .knop { position: absolute; right: 12px; z-index: 3; }
+#speel { bottom: 12px; } #draai { top: 12px; }
+#speel .play, #speel .stop { fill: currentColor; } #speel .stop, .speelt #speel .play { display: none; } .speelt #speel .stop { display: block; }
+
+#bak { display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px; border: 1px solid transparent; border-image: url('../../src/assets/kamers/vlak-papier.webp') 36 fill / 16px / 2px stretch; box-shadow: 0 6px 9px rgb(60 22 6 / .38); }
+#bak button { background: #FFF8E6; border-radius: 14px; box-shadow: inset 0 0 0 2px #E3C592; padding: 5px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; }
+#bak button:active { transform: scale(.93); } #bak button:disabled { opacity: .45; }
+#bak img { width: 100%; height: 100%; object-fit: contain; }
+
+#strook { grid-column: 1 / 3; position: relative; display: flex; align-items: center; gap: 12px; padding: 18px 14px; background: #3A1A10; border-radius: 16px; box-shadow: inset 0 0 0 3px #7A3F1E; }
+#strook::before, #strook::after { content: ''; position: absolute; left: 14px; right: 14px; height: 7px; border-radius: 3px; background: repeating-linear-gradient(90deg, #F3DDB2 0 14px, transparent 14px 30px); }
+#strook::before { top: 6px; } #strook::after { bottom: 6px; }
+#rec { flex: none; position: relative; height: 100%; max-height: 104px; aspect-ratio: 1; border-radius: 50%; background: #FFF6E0; }
+#rec span { position: absolute; inset: 11%; border-radius: 50%; background: #D6402B; transition: inset .2s, border-radius .2s; }
+#rec:active span { inset: 15%; } .neemtop #rec span { inset: 31%; border-radius: 10px; }
+@media (prefers-reduced-motion: no-preference) { .begin #rec { animation: klop 1.1s ease-in-out infinite alternate; } @keyframes klop { to { transform: scale(1.09); box-shadow: 0 0 0 9px rgb(255 200 61 / .55); } } }
+#ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); } #ring circle { stroke: #FFC83D; stroke-width: 8; stroke-dasharray: 289; stroke-dashoffset: 289; stroke-linecap: butt; }
+#rec:disabled { opacity: .4; }
+#clips { flex: 1; height: 100%; display: flex; gap: 10px; }
+.clip { position: relative; flex: 0 1 160px; height: 100%; border-radius: 12px; background: #FFF6E0; padding: 5px; touch-action: none; }
+.clip canvas { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; pointer-events: none; }
+.clip.nu { box-shadow: 0 0 0 5px #FFC83D; }
+.clip.sleep { z-index: 5; box-shadow: 0 12px 18px rgb(0 0 0 / .5); }
+.clip b { position: absolute; left: 10px; bottom: 9px; padding: 0 9px; border-radius: 9px; background: #FFF6E0; font-size: 15px; pointer-events: none; }
+#kies, #weg { width: 72px; } #kies input { position: absolute; width: 1px; height: 1px; opacity: 0; } #kies:focus-within { outline: 4px solid #FFC83D; }
+#weg.raak { transform: scale(1.25); color: #C8553D; }
+.filmt #kies, .filmt #weg, .filmt #klaar, .speelt #weg, .speelt #kies { visibility: hidden; }
+
+#melding { position: fixed; z-index: 20; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(680px, 92vw); display: flex; align-items: center; gap: 18px; padding: 16px 22px; border: 1px solid transparent; border-image: url('../../src/assets/kamers/vlak-papier.webp') 36 fill / 16px / 2px stretch; filter: drop-shadow(0 8px 14px rgb(0 0 0 / .5)); }
+#melding p { flex: 1; margin: 0; }
+#uitslag, #bezig { position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; background: rgb(29 10 18 / .72); }
+.vak { width: min(760px, 94vw); max-height: 96dvh; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 36px; border: 1px solid transparent; border-image: url('../../src/assets/kamers/vlak-bord.webp') 60 fill / 36px / 8px stretch; }
+.vak h2 { margin: 0; font-size: clamp(20px, 4dvh, 32px); } .vak video { width: 100%; min-height: 0; max-height: 56dvh; border-radius: 12px; background: #000; }
+#cijfers { margin: 0; font: 600 15px/1.4 system-ui, sans-serif; text-align: center; user-select: text; -webkit-user-select: text; }
+.rij { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.tekstknop { min-height: 60px; padding: 0 30px; background: url('../../src/assets/kamers/vlak-groen.webp') center / 100% 100%; color: #fff; filter: var(--val); } .tekstknop.licht { background-image: url('../../src/assets/kamers/vlak-creme.webp'); color: var(--ink); }
+#bezig { align-content: center; gap: 14px; color: #FFF3D6; font-size: 26px; } #bezig p { margin: 0; } progress { width: min(420px, 70vw); height: 22px; accent-color: #FFC83D; }
+#kantel { display: none; position: fixed; inset: 0; z-index: 30; place-items: center; background: #17403F; color: #FFF3D6; font-size: 34px; }
+@media (max-aspect-ratio: 1) { #kantel { display: grid; } }
+@media (max-height: 520px) {
+  :root { --rand: 14px; --gat: 8px; --strook: 82px; } .knop { width: 64px; height: 46px; } svg { width: 25px; height: 25px; }
+  #bak { grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); padding: 7px; gap: 5px; } #bak button { padding: 2px; border-radius: 9px; } #bord { grid-template-columns: minmax(0, 1fr) 236px; }
+  #strook { padding: 11px 10px; } #strook::before { top: 3px; height: 5px; } #strook::after { bottom: 3px; height: 5px; } #kies, #weg { width: 56px; } #kop h1 { padding-bottom: 4px; font-size: 18px; }
+  .vak { padding: 18px 26px; gap: 6px; } .vak video { max-height: 46dvh; } .tekstknop { min-height: 48px; }
+}
