@@ -1,4 +1,5 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
+import sterPrent from '../assets/kamers/ster.webp'
 import { doelPrenten, potTotaal, potVol, gezinspotVol, bijdrageKleur, ruimteEigen, ruimteGezin } from '../data/sterrenpot.ts'
 import type { Gebruiker } from '../data/gezin.ts'
 import type { DoelPrent, Gezinspot, Sterrenpot } from '../lib/bron/types.ts'
@@ -23,37 +24,26 @@ export default function SterrenPotScherm() {
   )
 }
 
-/** De glazen pot: het geel stijgt met de voortgang, met een stickertje van het doel. */
+/** Waar de sterren in de pot liggen, van onder naar boven: [x, y, draai]. De pot is 469 × 600, zoals op het geschilderde blad. */
+const potPlekken = [[4, 512], [5, 458], [5, 404], [5, 350], [4, 298], [3, 250]].flatMap(([n, y], rij) =>
+  Array.from({ length: n }, (_, i) => [235 + (i - (n - 1) / 2) * 74 + (rij % 2) * 8, y + ((i * 7 + rij * 3) % 5) * 4, ((i * 47 + rij * 31) % 70) - 35] as const))
+
+/** De glazen pot: hij raakt vol sterren naarmate het doel dichterbij komt, met een kaartje van het doel eraan. */
 export function PotTekening({ vol, doel, prent, breed = 300, klein = false }: { vol: number; doel: number; prent: DoelPrent; breed?: number; klein?: boolean }) {
-  const id = useId().replace(/:/g, '')
   const p = Math.max(0, Math.min(1, doel > 0 ? vol / doel : 0))
-  const bodem = 252, top = 70, y = bodem - (bodem - top) * p
-  const plekken: [number, number][] = [[60, 238], [100, 240], [140, 238], [175, 238], [80, 218], [120, 220], [158, 216], [58, 198], [98, 198], [138, 196], [172, 198], [78, 176], [118, 176], [156, 174], [98, 154], [138, 152], [78, 132], [118, 130], [160, 128], [98, 108], [138, 106]]
-  const aantal = Math.min(plekken.length, Math.round(plekken.length * p + (p > 0 ? 1 : 0)))
-  const glas = 'M45 70h160c14 14 22 34 22 60v100c0 14-10 24-24 24H47c-14 0-24-10-24-24V130c0-26 8-46 22-60z'
+  const aantal = p > 0 ? Math.max(1, Math.round(potPlekken.length * p)) : 0
   return (
-    <svg className="pot-tekening" viewBox="0 0 250 290" width={breed} aria-hidden="true">
-      <defs><clipPath id={`glas-${id}`}><path d={glas} /></clipPath></defs>
-      <ellipse cx="125" cy="280" rx="95" ry="9" fill="rgba(0,0,0,.14)" />
-      <path d={glas} fill="rgba(255,255,255,.55)" />
-      <g clipPath={`url(#glas-${id})`}>
-        <rect x="0" y={y} width="250" height={bodem - y + 40} fill="#F7CD6B" />
-        <rect x="0" y={y} width="250" height="7" fill="#FBE2A0" />
-        {plekken.slice(0, aantal).map(([x, yy], i) => (
-          <path key={i} transform={`translate(${x} ${yy}) rotate(${(i * 37) % 40 - 20}) scale(1.25)`} d="M0 -11l3 6.3 6.8.9-5 4.7 1.3 6.8L0 6.4l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z" fill="#F2B33D" stroke="#B8800F" strokeWidth="1.4" strokeLinejoin="round" />
-        ))}
-      </g>
-      <path d={glas} fill="none" stroke="#7C8CA8" strokeWidth="5" strokeLinejoin="round" />
-      <path d="M44 96c-8 14-10 40-9 64" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity=".8" />
+    <svg className="pot-tekening" viewBox={klein ? '0 0 469 600' : '-10 0 520 610'} width={breed} aria-hidden="true">
+      <ellipse cx="235" cy="586" rx="190" ry="16" fill="rgba(60,25,10,.28)" />
+      <StukPrent naam="pot" vak={[0, 0, 469, 600]} />
+      {potPlekken.slice(0, aantal).map(([x, y, draai], i) => <image key={i} href={sterPrent} x={-46} y={-46} width="92" height="92" transform={`translate(${x} ${y}) rotate(${draai})`} />)}
+      <path d="M62 300c-22 60-18 130 14 186" fill="none" stroke="#fff" strokeWidth="16" strokeLinecap="round" opacity=".55" />
       {!klein && (
-        <g transform="translate(55 112)">
-          <circle cx="45" cy="45" r="50" fill="#fff" stroke="var(--kid)" strokeWidth="4" />
-          <svg x="10" y="10" width="70" height="70" viewBox="0 0 64 64" dangerouslySetInnerHTML={{ __html: doelPrenten[prent].svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') }} />
+        <g transform="translate(408 508) rotate(6)">
+          <circle r="98" cy="6" fill="rgba(60,25,10,.3)" /><circle r="96" fill="#C9793A" stroke="#4A1E12" strokeWidth="6" /><circle r="78" fill="#FFF3D6" stroke="#8A4A22" strokeWidth="4" />
+          <svg x="-54" y="-54" width="108" height="108" viewBox="0 0 64 64" dangerouslySetInnerHTML={{ __html: doelPrenten[prent].svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') }} />
         </g>
       )}
-      <rect x="52" y="44" width="146" height="30" rx="12" fill="var(--kid)" />
-      <rect x="62" y="30" width="126" height="18" rx="9" fill="var(--kid)" opacity=".85" />
-      <path d="M70 52h110" stroke="rgba(255,255,255,.45)" strokeWidth="4" strokeLinecap="round" />
     </svg>
   )
 }
@@ -70,9 +60,7 @@ function SterretjesRij({ n, totaal }: { n: number; totaal: number }) {
       {rijen.map((rij, r) => (
         <div key={r} className="pot-sterretjes-rij">
           {rij.map((i) => (
-            <svg key={i} viewBox="0 0 24 24" width="50" height="50" aria-hidden="true">
-              <path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" fill={i < n ? '#F2B33D' : '#FFFFFF'} stroke={i < n ? '#B8800F' : '#9AA6B5'} strokeWidth="1.5" strokeLinejoin="round" />
-            </svg>
+            <img key={i} src={sterPrent} width="50" height="50" alt="" className={i < n ? undefined : 'leeg'} />
           ))}
         </div>
       ))}

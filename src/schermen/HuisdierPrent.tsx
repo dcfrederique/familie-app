@@ -1,4 +1,11 @@
+import dingen from '../assets/kamers/dingen.webp'
+import klein from '../assets/kamers/klein.webp'
+import buiten from '../assets/kamers/buiten.webp'
+import muur from '../assets/kamers/taakkamer.webp'
+import taken from '../assets/kamers/taken.webp'
 import type { HuisdierSoort, Stadium } from '../data/huisdier.ts'
+import type { Kleur } from '../data/gezin.ts'
+import { themaIllustratie } from '../data/themaIllustraties.ts'
 import { dierSvg, eiSvg, kamerSvg, type Stemming } from '../lib/huisdierTekening.ts'
 
 /** Het huisdier zelf (ei, baby, kind of groot) als prent. */
@@ -6,18 +13,15 @@ export function HuisdierPrent({ soort, stadium, stemming = 'blij', klas = '' }: 
   return <span className={`hd-prent ${klas}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: stadium === 'ei' ? eiSvg(soort) : dierSvg(soort, stadium, stemming) }} />
 }
 
-/** Het huisdier in zijn kamer, in de stijl van het thema van het kind. */
+/** Het huisdier in zijn geschilderde kamer; door het raam zie je het thema van het kind. */
 export function HuisdierKamer({ thema, soort, stadium, stemming, bubbel, bijna }: {
-  thema: string | null; soort: HuisdierSoort; stadium: Stadium; stemming: Stemming; bubbel: 'eten' | 'hart' | null; bijna?: boolean
+  thema: Kleur | null | undefined; soort: HuisdierSoort; stadium: Stadium; stemming: Stemming; bubbel: 'eten' | 'hart' | null; bijna?: boolean
 }) {
-  return <span className="hd-kamer-prent" aria-hidden="true" dangerouslySetInnerHTML={{ __html: kamerSvg(thema ?? 'race', soort, stadium, stemming, bubbel, bijna) }} />
+  return <span className="hd-kamer-prent" aria-hidden="true" dangerouslySetInnerHTML={{ __html: kamerSvg({ muur, dingen, taken, klein, raam: (thema && themaIllustratie(thema)) || buiten }, soort, stadium, stemming, bubbel, bijna) }} />
 }
 
-const HART_PAD = 'M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z'
 export const Hartje = ({ g = 26, vol = true }: { g?: number; vol?: boolean }) => (
-  <svg viewBox="0 0 24 24" width={g} height={g} aria-hidden="true">
-    <path d={HART_PAD} fill={vol ? '#EF5A7A' : '#fff'} stroke={vol ? '#B02A4A' : '#9AA6B5'} strokeWidth="1.5" strokeLinejoin="round" />
-  </svg>
+  <svg className={vol ? undefined : 'hartje-leeg'} viewBox="906 6 232 206" width={g} height={g} aria-hidden="true"><image href={klein} width="1200" height="600" /></svg>
 )
 export const Pootje = ({ g = 30, vol = true }: { g?: number; vol?: boolean }) => (
   <svg viewBox="0 0 24 24" width={g} height={g} aria-hidden="true">

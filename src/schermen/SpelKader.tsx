@@ -12,6 +12,7 @@ import StukPrent from './StukPrent.tsx'
 import { FeestBron, ThemaBron, ThemaFeest, ThemaKop } from './ThemaDelen.tsx'
 import './schermen.css'
 import './spelletjes.css'
+import { SchilderFilter } from './Vilt.tsx'
 import './kamer-schermen.css'
 
 // Kader rond een spelletje: terugknop, titel en geluid aan of uit.
@@ -88,6 +89,7 @@ export default function SpelKader({ titel, terug, scherm = 'spel', kamer, stuk, 
             {geluidKnop}
           </header>
         )}
+        {kamer && <SchilderFilter />}
         <main className="kind-inhoud">{children(kind)}</main>
       </div>
     </FeestBron></ThemaBron>

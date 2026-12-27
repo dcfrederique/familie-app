@@ -19,6 +19,13 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.202',
+    datum: '2026-12-27',
+    titel: 'Huisdier, Mijn huis en de sterrenpot geschilderd',
+    tekst: 'Het huisdier woont nu in een geschilderde kamer, met een speelgoedkist, een eetbak en het gekozen thema door het raam. Mijn huis staat in het geschilderde landschap, met het eigen figuurtje ernaast. De sterrenpot is een glazen pot die vol echte sterren raakt. De spelletjes, de wensen en de gevoelens in Mijn dag kregen geschilderde voorwerpen of een icoontje op vilt.',
+    open: 'De dieren en het huis zelf zijn nog de vroegere tekeningen, met een geverfd laagje erover. De spelletjes zelf zien er nog uit zoals vroeger.',
+  },
+  {
     versie: '0.201',
     datum: '2026-12-26',
     titel: 'Springland en Treinrennen starten vlot',

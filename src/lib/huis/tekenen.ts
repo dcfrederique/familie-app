@@ -84,6 +84,9 @@ function lucht(id: string) {
     <g class="huis-ballon" transform="translate(150 -150)"><path d="M-40 0a40 44 0 1 1 80 0c0 22-24 34-32 48h-16c-8-14-32-26-32-48z" fill="#F2B33D"/><path d="M-14 -42c-8 20-8 50 6 90M14 -42c8 20 8 50-6 90" fill="none" stroke="#E0463A" stroke-width="9"/><path d="M-8 48l-4 18M8 48l4 18" stroke="#6E4224" stroke-width="2"/><rect x="-14" y="64" width="28" height="18" rx="4" fill="#8A5A33"/></g>`
 }
 
+/** Geschilderde grasrand (Springland) in plaats van het vlakke gras; de heuvels en de lucht staan in kamer-schermen.css. */
+const grasrand = (grond: string) => `<g style="filter:brightness(calc(1 - var(--huis-sterren) * .5))">${[-2580, -1290, 0, 1290].map((x) => `<image href="${grond}" x="${x}" y="${BASIS - 250}" width="1292" height="484"/>`).join('')}</g>`
+
 function muur(x: number, y: number, w: number, hoog: number, h: Huis, id: string) {
   const kleur = uit(muurKleuren, h.muurKleur, 'room')
   return `<rect x="${x}" y="${y}" width="${w}" height="${hoog}" fill="${kleur}"/>`
@@ -688,6 +691,10 @@ export interface TekenOpties {
   /** Alleen het huis op een grasheuvel, zonder lucht, tuin en figuurtje (voor de kleine prentjes). */
   kaal?: boolean
   figuurtje?: Figuurtje | null
+  /** Het geschilderde figuurtje (voorAdres) als beeld, met zijn vlak in de maten van het figuurtje. */
+  figuurtjeBeeld?: { adres: string; x: number; y: number; b: number; h: number }
+  /** Het geschilderde gras; de lucht komt dan uit kamer-schermen.css. */
+  grond?: string
 }
 
 /** SVG-inhoud van het huis; gebruik `sceneUitsnede` of (kaal) `huisUitsnede` als viewBox. */
@@ -697,7 +704,7 @@ export function tekenHuis(h: Huis, o: TekenOpties): string {
   const mx = m.cx - m.w / 2, my = BASIS - m.fl * VERDIEP, dx = m.cx + M.deur, heeft = (n: string) => h.extra.includes(n)
   const p = [defs(id, h, Math.min(0, e.top))]
   if (o.kaal) p.push(`<ellipse cx="${(e.x0 + e.x1) / 2}" cy="${BASIS + 26}" rx="${(e.x1 - e.x0) / 2 + 60}" ry="50" style="fill:var(--huis-gras)"/>`)
-  else p.push(lucht(id), `<ellipse cx="${(e.x0 + e.x1) / 2}" cy="${BASIS + 4}" rx="${(e.x1 - e.x0) / 2 + 40}" ry="14" fill="#000" opacity=".12"/>`)
+  else p.push(o.grond ? grasrand(o.grond) : lucht(id), `<ellipse cx="${(e.x0 + e.x1) / 2}" cy="${BASIS + 4}" rx="${(e.x1 - e.x0) / 2 + 40}" ry="14" fill="#000" opacity=".12"/>`)
   p.push(`<path d="M${dx - 34} ${BASIS}L${dx + 34} ${BASIS}L${dx + 60} ${o.kaal ? BASIS + 60 : 600}L${dx - 60} ${o.kaal ? BASIS + 60 : 600}Z" style="fill:var(--huis-pad)"/>`)
 
   const g: string[] = []
@@ -758,15 +765,20 @@ export function tekenHuis(h: Huis, o: TekenOpties): string {
   if (heeft('lampionnen')) g.push(lampionnen(mx + 10, mx + m.w - 10, my + 2))
   if (heeft('vleermuisjes')) g.push(vleermuisjes(mx + 10, mx + m.w - 10, my))
   if (heeft('vlag')) g.push(vlag(...(vlagOp ?? [m.cx, r.top])))
-  p.push(`<g class="huis-gebouw">${g.join('')}</g>`)
+  // De rook beweegt en staat daarom buiten het geverfde huis: anders tekent de tablet de verf bij elk beeld opnieuw.
+  let rook = ''
+  const huis = g.join('').replace(/<g class="huis-rook"[\s\S]*?<\/g>/, (s) => { rook = s; return '' })
+  p.push(`<g class="huis-gebouw">${huis}</g>${rook}`)
 
   if (heeft('hek')) p.push(hek(e.x0 - 20, e.x1 + 20, dx))
   if (heeft('brievenbus')) p.push(brievenbus(dx - 92))
   if (!o.kaal) {
-    h.tuin.slice(0, 2).forEach((t, i) => p.push(`<g transform="translate(${i ? 890 : 110} ${BASIS + 46})">${tuinStuk(t)}</g>`))
+    h.tuin.slice(0, 2).forEach((t, i) => p.push(`<g class="huis-tuinstuk" transform="translate(${i ? 890 : 110} ${BASIS + 46})">${tuinStuk(t)}</g>`))
     if (o.figuurtje) {
       // Het figuurtje staat naast de deur, in zijn huidige kleren.
-      p.push(`<svg x="${dx + 30}" y="${BASIS + 58 - 129}" width="91" height="132" viewBox="${volledigeUitsnede}">${tekenFiguurtje(o.figuurtje, `${id}f`)}</svg>`)
+      p.push(`<svg x="${dx + 30}" y="${BASIS + 58 - 129}" width="91" height="132" viewBox="${volledigeUitsnede}">${o.figuurtjeBeeld
+        ? `<image href="${o.figuurtjeBeeld.adres}" x="${o.figuurtjeBeeld.x}" y="${o.figuurtjeBeeld.y}" width="${o.figuurtjeBeeld.b}" height="${o.figuurtjeBeeld.h}"/>`
+        : tekenFiguurtje(o.figuurtje, `${id}f`)}</svg>`)
     }
   }
   return p.join('')

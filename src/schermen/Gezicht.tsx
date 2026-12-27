@@ -1,12 +1,14 @@
 import type { Gevoel } from '../lib/bron/types.ts'
+import stof from '../assets/kamers/vilt.webp'
 import { gevoelens } from '../data/dagboek.ts'
 
 /** Een gezichtje voor het Dagboek (eigen ontwerp, geen merken). */
-export default function Gezicht({ gevoel, grootte = 120 }: { gevoel: Gevoel; grootte?: number }) {
+export default function Gezicht({ gevoel, grootte = 120, vilt = false }: { gevoel: Gevoel; grootte?: number; vilt?: boolean }) {
   const m = gevoelens[gevoel]
   return (
-    <svg viewBox="0 0 40 40" width={grootte} height={grootte} aria-hidden="true">
-      <circle cx="20" cy="20" r="18" fill={m.kleur} stroke="#1C2433" strokeWidth="2" />
+    <svg className={vilt ? 'vilt' : undefined} viewBox="0 0 40 40" width={grootte} height={grootte} aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill={m.kleur} stroke={vilt ? 'none' : '#1C2433'} strokeWidth="2" />
+      {vilt && <image href={stof} x="1" y="1" width="38" height="38" className="vilt-stof" />}
       {m.ogen === 'dicht'
         ? <path d="M11 16q3 3 6 0M23 16q3 3 6 0" stroke="#1C2433" strokeWidth="2.4" fill="none" strokeLinecap="round" />
         : <><circle cx="14" cy="16" r="2.6" fill="#1C2433" /><circle cx="26" cy="16" r="2.6" fill="#1C2433" /></>}

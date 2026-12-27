@@ -15,9 +15,10 @@ import { spelGeopend, spelOpenen } from '../lib/spelletjes/opslag.ts'
 import { leesVoor } from '../lib/voorlezen.ts'
 import KoopVraag from './KoopVraag.tsx'
 import { Ster, SterrenPil } from './onderdelen.tsx'
-import type { KamerStuk } from '../data/kamers.ts'
+import { spelStukken, viltKleur } from '../data/kleineStukken.ts'
 import SpelKader from './SpelKader.tsx'
 import StukPrent from './StukPrent.tsx'
+import Vilt from './Vilt.tsx'
 import { ThemaNieuw, ThemaSlot, ThemaVoortgang, useThema } from './ThemaDelen.tsx'
 import { zin } from '../data/zinnen.ts'
 import Bladzijden from './Bladzijden.tsx'
@@ -30,8 +31,6 @@ const spelPrenten: Partial<Record<SpelSleutel, string>> = {
   huisdier: huisdierPrent, memory: memoryPrent, racen: racenPrent, springen: springlandPrent,
 }
 
-// Wat al geschilderd in de kamers staat, krijgt hier dezelfde tekening.
-const spelStukken: Partial<Record<SpelSleutel, KamerStuk>> = { rekenen: 'telraam', memory: 'memory', puzzel: 'puzzel', springen: 'podium', treinrennen: 'loco', huisdier: 'hond' }
 
 export function spelPrent(spel: SpelInfo, maat: number) {
   const stuk = spelStukken[spel.sleutel]
@@ -39,7 +38,7 @@ export function spelPrent(spel: SpelInfo, maat: number) {
   const prent = spelPrenten[spel.sleutel]
   return prent
     ? <img className="spel-prent" src={prent} width={maat} height={maat} decoding="async" alt="" />
-    : <svg className="ic" viewBox="0 0 24 24" width={maat} height={maat} aria-hidden="true"><path d={spel.icoon} /></svg>
+    : <Vilt className="spel-prent spel-stuk" kleur={viltKleur(spel.sleutel)} paden={[spel.icoon]} />
 }
 
 const SLOT = 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2'

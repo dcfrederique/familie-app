@@ -4,7 +4,6 @@ import {
   type HuisdierSoort, type Huisdieren, type Stadium, type Verzorging,
 } from '../data/huisdier.ts'
 import type { Gebruiker } from '../data/gezin.ts'
-import { themaVan } from '../data/thema.ts'
 import { useGegevens } from '../lib/gegevens.ts'
 import type { Stemming } from '../lib/huisdierTekening.ts'
 import { foutmelding, useSessie } from '../lib/sessie.tsx'
@@ -15,7 +14,9 @@ import { Hartje, HuisdierKamer, HuisdierPrent, Pootje, hartjes } from './Huisdie
 import KindBalk from './KindBalk.tsx'
 import { Ster } from './onderdelen.tsx'
 import SpelKader from './SpelKader.tsx'
+import StukPrent from './StukPrent.tsx'
 import { ThemaFeest } from './ThemaDelen.tsx'
+import Vilt from './Vilt.tsx'
 import './huisdier.css'
 
 const ETEN = 'M3 12h18a9 9 0 0 1-18 0zM8 8c0-2 1-2 1-4M12 8c0-2 1-2 1-4M16 8c0-2 1-2 1-4'
@@ -162,7 +163,7 @@ function Kamer({ kind, data, ververs }: { kind: Gebruiker; data: Data; ververs: 
     return (
       <button type="button" className={`hd-knop hd-${wat}`} disabled={!!nee} aria-label={naam}
               onClick={() => { if (!lezer) leesVoor(naam); void verzorg(wat) }}>
-        <Pad d={pad} g={lezer ? 38 : 48} />
+        {wat === 'wassen' ? <Vilt className="hd-knop-prent" kleur="#4482C4" paden={[pad]} /> : <StukPrent className="hd-knop-prent" naam={wat === 'eten' ? 'kom' : 'hart'} />}
         {lezer && <b className="display">{naam}</b>}
         <span className="hd-prijs">{prijs > 0 ? <><Ster grootte={22} /> {prijs}</> : <><Hartje g={22} /> {lezer ? 'gratis' : ''}</>}</span>
       </button>
@@ -171,7 +172,7 @@ function Kamer({ kind, data, ververs }: { kind: Gebruiker; data: Data; ververs: 
 
   const meter = (naam: string, pad: string, v: number, tint: string) => (
     <div className="hd-meter">
-      <span className="hd-micon" style={{ background: tint }}><Pad d={pad} g={30} /></span>
+      <Vilt className="hd-micon" kleur={tint} paden={[pad]} />
       {lezer && <b className="hd-mnaam">{naam}</b>}
       <span className="hd-harten" role="img" aria-label={`${naam}: ${v} van ${maxHartjes}`}>{hartjes(v, lezer ? 26 : 32)}</span>
     </div>
@@ -182,7 +183,7 @@ function Kamer({ kind, data, ververs }: { kind: Gebruiker; data: Data; ververs: 
       {hoera && <GroeiHoera kind={kind} naam={h.naam} soort={soort} van={hoera.van} naar={hoera.naar} sluit={sluitHoera} />}
       <div className="hd-raster">
         <div className="hd-kamer">
-          <HuisdierKamer thema={themaVan(kind)} soort={soort} stadium={stadium} stemming={stemming}
+          <HuisdierKamer thema={kind.thema} soort={soort} stadium={stadium} stemming={stemming}
                          bubbel={stemming === 'honger' ? 'eten' : actie === 'trots' ? 'hart' : null} bijna={stadium === 'ei' && !!volgende && rest <= 1} />
           {stadium !== 'ei' && <SpelenKnop kind={kind} />}
           {stemming === 'honger' && lezer && <span className="hd-zegt display">{h.naam} heeft honger</span>}
@@ -214,7 +215,7 @@ function Kamer({ kind, data, ververs }: { kind: Gebruiker; data: Data; ververs: 
           {stadium === 'ei'
             ? <div className="hd-kaart hd-wacht"><Pootje g={44} /><span className="hd-klein">{lezer ? 'Doe je taken, dan komt het ei uit.' : ''}</span></div>
             : !lezer ? null
-            : <div className="hd-kaart hd-zorg">{meter('Buikje', ETEN, buik, '#FFE3C8')}{meter('Schoon', DRUPPEL, schoon, '#DDF0FF')}{meter('Blij', HART, blij, '#FFD9E2')}</div>}
+            : <div className="hd-kaart hd-zorg">{meter('Buikje', ETEN, buik, '#E5852F')}{meter('Schoon', DRUPPEL, schoon, '#4482C4')}{meter('Blij', HART, blij, '#D9668E')}</div>}
           {stadium !== 'ei' && lezer && <div className="hd-knoppen">{knop('eten', 'Eten', ETEN)}{knop('wassen', 'Wassen', DRUPPEL)}{knop('knuffel', 'Knuffelen', HART)}</div>}
           {stadium !== 'ei' && !lezer && (
             <div className="hd-knoppen hd-f">

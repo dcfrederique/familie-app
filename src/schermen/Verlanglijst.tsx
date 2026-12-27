@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
+import { viltKleur, wensStukken } from '../data/kleineStukken.ts'
 import { MAX_FAVORIETEN, MAX_TEKST, MAX_WENSEN, wensPrentVan, wensPrenten } from '../data/verlanglijst.ts'
 import type { Gebruiker } from '../data/gezin.ts'
 import type { Tekening, Wens } from '../lib/bron/types.ts'
@@ -10,6 +11,8 @@ import { Tekenvlak } from './Dagboek.tsx'
 import { TekeningWeergave } from './Gezicht.tsx'
 import KindBalk from './KindBalk.tsx'
 import SpelKader from './SpelKader.tsx'
+import StukPrent from './StukPrent.tsx'
+import Vilt from './Vilt.tsx'
 import './dagboek.css'
 import './verlanglijst.css'
 
@@ -25,7 +28,8 @@ const MAMA_PAPA = 'Mama en papa lezen mee.'
 export function WensPrentje({ sleutel, grootte = 72 }: { sleutel: string | null; grootte?: number }) {
   const prent = wensPrentVan(sleutel)
   const paden = prent?.paden ?? ['M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z']
-  return <svg className="ic" viewBox="0 0 24 24" width={grootte} height={grootte} aria-hidden="true">{paden.map((d) => <path key={d} d={d} />)}</svg>
+  const stuk = prent && wensStukken[prent.sleutel]
+  return <span className="wens-prent" style={{ '--maat': `${grootte}px` } as CSSProperties}>{stuk ? <StukPrent naam={stuk} /> : <Vilt kleur={viltKleur(prent?.sleutel ?? 'ster')} paden={paden} />}</span>
 }
 
 /** De inhoud van een wens: prentje, tekening of tekst (ook voor de ouders). */
@@ -113,14 +117,14 @@ function Inhoud({ kind }: { kind: Gebruiker }) {
           <div className="dag-vraag display">{lezer ? 'Hoe wil je je wens laten zien?' : ''}</div>
           <div className="wens-kies" style={{ '--kol': lezer ? 3 : 2 } as React.CSSProperties}>
             <button type="button" className="vertel-knop" aria-label="Een prentje" onClick={() => { voorlezen('Een prentje'); setModus('prent') }}>
-              <Pad d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6" g={64} />{lezer && <b className="display">Een prentje</b>}
+              <StukPrent naam="kado" className="vertel-prent" />{lezer && <b className="display">Een prentje</b>}
             </button>
             <button type="button" className="vertel-knop" aria-label="Tekenen" onClick={() => { voorlezen('Tekenen'); setModus('tekenen') }}>
-              <Pad d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" g={64} />{lezer && <b className="display">Tekenen</b>}
+              <StukPrent naam="ezel" className="vertel-prent" />{lezer && <b className="display">Tekenen</b>}
             </button>
             {lezer && (
               <button type="button" className="vertel-knop" aria-label="Typen" onClick={() => setModus('typen')}>
-                <Pad d="M5 7h14M5 12h14M5 17h9" g={64} /><b className="display">Typen</b>
+                <StukPrent naam="huiswerk" className="vertel-prent" /><b className="display">Typen</b>
               </button>
             )}
           </div>

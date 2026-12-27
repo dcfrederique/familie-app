@@ -1,7 +1,9 @@
-import { useId } from 'react'
+import { useEffect, useId, useState } from 'react'
+import grond from '../assets/springland/grond.webp'
 import type { Figuurtje } from '../data/figuurtje.ts'
 import { metHuisStuk, type Huis, type HuisCategorieInfo } from '../data/huis.ts'
 import { huisUitsnede, sceneUitsnede, tekenHuis, tekenTuinStuk, tuinUitsnede } from '../lib/huis/tekenen.ts'
+import { VLAK, voorAdres } from '../lib/figuurtje/voorpop.ts'
 import './huis.css'
 
 /** Het huis van een kind: met lucht, tuin en figuurtje, of `kaal` (alleen het huis, voor de kleine prentjes). */
@@ -9,11 +11,19 @@ export default function HuisPrent({ huis, kaal = false, figuurtje, label, classN
   huis: Huis; kaal?: boolean; figuurtje?: Figuurtje | null; label?: string; className?: string
 }) {
   const id = useId()
+  const [adres, setAdres] = useState('')
+  const sleutel = !kaal && figuurtje?.soort === 'kind' ? JSON.stringify(figuurtje) : ''
+  useEffect(() => {
+    if (!sleutel) return
+    let weg = false
+    voorAdres(JSON.parse(sleutel) as Figuurtje).then((a) => { if (!weg) setAdres(a) }, () => {})
+    return () => { weg = true }
+  }, [sleutel])
   return (
-    <svg className={`huis-scene ${className}`} viewBox={kaal ? huisUitsnede(huis.model) : sceneUitsnede(huis.model)}
+    <svg className={`huis-scene${kaal ? '' : ' huis-buiten'} ${className}`} viewBox={kaal ? huisUitsnede(huis.model) : sceneUitsnede(huis.model)}
          preserveAspectRatio={kaal ? undefined : 'xMidYMax meet'}
          role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}
-         dangerouslySetInnerHTML={{ __html: tekenHuis(huis, { id: `huis${id}`, kaal, figuurtje }) }} />
+         dangerouslySetInnerHTML={{ __html: tekenHuis(huis, { id: `huis${id}`, kaal, figuurtje: sleutel && !adres ? null : figuurtje, figuurtjeBeeld: sleutel ? { adres, ...VLAK } : undefined, grond }) }} />
   )
 }
 

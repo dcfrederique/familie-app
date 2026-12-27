@@ -150,27 +150,28 @@ export function dierSvg(soort: HuisdierSoort, stadium: Stadium, stemming: Stemmi
 }
 
 
-/** De kamer van het huisdier in de stijl van het thema van het kind. */
-export function kamerSvg(thema: string, soort: HuisdierSoort, stadium: Stadium, stemming: Stemming, bubbel: 'eten' | 'hart' | null, bijna = false): string {
-  const kleur = ({ race: ['#D9E6FB', '#B7CFF3', '#8FA8D6'], kasteel: ['#F9E1EC', '#F0C3D8', '#C99BB3'], tuin: ['#E3F4D9', '#C6E8B4', '#A8CF92'], voetbal: ['#DDF2D6', '#9ED58B', '#6FB05B'] } as Record<string, string[]>)[thema] ?? ['#E7EEF8', '#C9D8EE', '#9FB3D1']
-  const fig = stadium === 'ei' ? eiSvg(soort, bijna) : dierSvg(soort, stadium, stemming)
-  const grootte = stadium === 'ei' ? 250 : 330
-  const deco = ({
-    race: `<g transform="translate(60 150)"><rect width="150" height="22" rx="8" fill="#E23B3B"/><rect x="14" y="-26" width="104" height="28" rx="12" fill="#F25555"/><circle cx="34" cy="26" r="15" fill="#2B3445"/><circle cx="116" cy="26" r="15" fill="#2B3445"/><circle cx="34" cy="26" r="6" fill="#AEB9CC"/><circle cx="116" cy="26" r="6" fill="#AEB9CC"/><rect x="34" y="-20" width="30" height="16" rx="5" fill="#BFE0FF"/><rect x="72" y="-20" width="30" height="16" rx="5" fill="#BFE0FF"/></g>`,
-    kasteel: `<g transform="translate(66 96)"><path d="M0 120V40h28v16h16V40h28v16h16V40h28v80z" fill="#E7D3F0" stroke="#8A6FB0" stroke-width="3" stroke-linejoin="round"/><rect x="48" y="78" width="28" height="42" rx="14" fill="#8A6FB0"/><path d="M0 40l14-26 14 26zM100 40l14-26 14 26z" fill="#E86AA0"/></g>`,
-    tuin: `<g transform="translate(72 118)"><path d="M54 90V40" stroke="#4E8A3D" stroke-width="7" stroke-linecap="round"/><g fill="#F6C84C" stroke="#B8800F" stroke-width="2"><circle cx="54" cy="24" r="12"/><circle cx="38" cy="34" r="12"/><circle cx="70" cy="34" r="12"/><circle cx="42" cy="50" r="12"/><circle cx="66" cy="50" r="12"/></g><circle cx="54" cy="38" r="9" fill="#C2541A"/><path d="M54 70q-22-10-30 4q18 10 30-4zM54 76q22-10 30 4q-18 10-30-4z" fill="#6FB65A"/></g>`,
-    voetbal: `<g transform="translate(80 190)"><circle r="34" fill="#fff" stroke="#1C2433" stroke-width="3"/><path d="M0 -14l13 10l-5 15h-16l-5 -15z" fill="#1C2433"/></g>`,
-  } as Record<string, string>)[thema] ?? ''
-  const kom = `<g transform="translate(468 292)"><path d="M0 0h96l-10 46H10z" fill="${stemming === 'honger' ? '#F2B33D' : '#E56A5A'}" stroke="${UIT}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="48" cy="0" rx="48" ry="9" fill="#FFF4D6" stroke="${UIT}" stroke-width="3"/><g fill="#8A5A2B"><circle cx="30" cy="-2" r="5"/><circle cx="46" cy="1" r="5"/><circle cx="62" cy="-3" r="5"/></g></g>`
+/** De beelden voor de kamer: de geschilderde muur, de voorwerpen en de prent van het thema (die staat buiten het raam). */
+export interface KamerBeelden { muur: string; dingen: string; taken: string; klein: string; raam: string }
+
+/** De geschilderde kamer van het huisdier: raam met het thema van het kind, speelgoedkist, tapijt, eetbak en (voor het ei) het mandje. */
+export function kamerSvg(beelden: KamerBeelden, soort: HuisdierSoort, stadium: Stadium, stemming: Stemming, bubbel: 'eten' | 'hart' | null, bijna = false): string {
+  const ei = stadium === 'ei', fig = ei ? eiSvg(soort, bijna) : dierSvg(soort, stadium, stemming), grootte = ei ? 210 : 320
+  // Een stuk van een blad op zijn plaats: vak [x, y, breed, hoog], uitsnede op het blad en de maat van dat blad.
+  const stuk = (href: string, [x, y, b, h]: number[], [ux, uy, ub, uh]: number[], [bb, bh]: number[]) =>
+    `<svg x="${x}" y="${y}" width="${b}" height="${h}" viewBox="${ux} ${uy} ${ub} ${uh}"><image href="${href}" width="${bb}" height="${bh}"/></svg>`
+  const schaduw = (x: number, y: number, r: number) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.16}" fill="#3A1408" opacity=".28"/>`
   const bol = bubbel === 'eten' ? `<g transform="translate(396 56)"><path d="M0 0h140a22 22 0 0 1 22 22v52a22 22 0 0 1-22 22H72l-26 26 2-26H22A22 22 0 0 1 0 74z" fill="#fff" stroke="${UIT}" stroke-width="3" stroke-linejoin="round"/><g transform="translate(40 18) scale(3)" fill="none" stroke="#E56A5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${ETEN_PAD}"/></g></g>`
     : bubbel === 'hart' ? `<g transform="translate(396 70)">${[0, 1, 2].map((i) => `<g transform="translate(${i * 44} ${i % 2 ? 12 : 0})">${hart(40)}</g>`).join('')}</g>` : ''
   return `<svg class="kamer-svg" viewBox="60 0 520 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-    <rect x="-600" y="-400" width="1800" height="700" fill="${kleur[0]}"/>
-    <rect x="-600" y="296" width="1800" height="500" fill="${kleur[1]}"/><rect x="-600" y="292" width="1800" height="8" fill="${kleur[2]}" opacity=".6"/>
-    <g transform="translate(96 30)"><rect width="120" height="110" rx="14" fill="#EAF6FF" stroke="${kleur[2]}" stroke-width="7"/><path d="M60 0v110M0 55h120" stroke="${kleur[2]}" stroke-width="5"/><circle cx="92" cy="30" r="12" fill="#F6C84C"/></g>
-    <ellipse cx="320" cy="364" rx="150" ry="26" fill="${kleur[2]}" opacity=".35"/>
-    ${deco}${kom}
-    <svg x="${320 - grootte / 2}" y="${stadium === 'ei' ? 118 : 74}" width="${grootte}" height="${grootte}" viewBox="0 0 200 200">${fig.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>
+    <rect x="-900" y="-900" width="2400" height="1500" fill="#2F7F6E"/>
+    <image href="${beelden.muur}" x="-355" y="-315" width="1351" height="760"/>
+    <defs><clipPath id="hd-ruit"><circle cx="150" cy="96" r="66"/></clipPath><clipPath id="hd-lijst"><circle cx="150" cy="96" r="78"/></clipPath></defs>
+    <image href="${beelden.raam}" x="70" y="30" width="160" height="132" preserveAspectRatio="xMidYMid slice" clip-path="url(#hd-ruit)"/>
+    <g clip-path="url(#hd-lijst)">${stuk(beelden.muur, [68, 14, 164, 164], [190, 145, 330, 330], [2048, 1152])}</g>
+    ${schaduw(142, 318, 82)}${stuk(beelden.taken, [66, 186, 150, 144], [733, 0, 555, 532], [2048, 1536])}
+    ${ei ? schaduw(330, 398, 150) + stuk(beelden.dingen, [180, 218, 300, 198], [1537, 830, 482, 319], [2048, 1536]) : schaduw(330, 366, 108)}
+    <svg class="hd-dier" x="${330 - grootte / 2}" y="${ei ? 104 : 74}" width="${grootte}" height="${grootte}" viewBox="0 0 200 200">${fig.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>
+    ${schaduw(520, 398, 62)}<g${stemming === 'honger' ? ' class="hd-kom-leeg"' : ''}>${stuk(beelden.klein, [464, 330, 112, 74], [306, 6, 288, 190], [1200, 600])}</g>
     ${bol}
   </svg>`
 }

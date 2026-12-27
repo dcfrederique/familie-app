@@ -19,6 +19,10 @@ zoals voordien. De spelletjes zelf worden later herwerkt (Frederique).
   het hangende bord en het prikbord; alles staat in `src/schermen/kamer-schermen.css`. Een nieuw rustig scherm hoeft dus geen eigen stijl: gebruik `--surface`, `--kid` enz.
   en zet een nieuwe kaart in de lijst bij *Papieren kaarten*. Spelletjes hebben (nog) geen `kamer` en houden hun themakop. De onderbalk toont zich alleen rechtop.
 - **Thema**: de prent van het gekozen thema (`themaIllustratie`) is het uitzicht door het raam, en het feest na een oefening is dat van het thema.
+- **Vlakke tekeningen laten aansluiten** (0.202, zonder nieuwe beelden): `src/data/kleineStukken.ts` zegt welk spelletje, welke wens of welke reden een geschilderd voorwerp krijgt
+  (`StukPrent`, ook de losse stukken in `klein.webp`); al de rest komt als lijnicoontje op een ronde lap vilt (`Vilt.tsx`, `vilt.webp`). Een nieuw spelletje krijgt dus vanzelf een vilten icoon.
+  Het huisdier, het huis en de tuinstukken blijven svg en krijgen met css `filter: url(#schilder)` een omlijning en korrel. Zet **nooit** iets dat beweegt in zo'n geverfde groep:
+  dan rekent de tablet de verf bij elk beeld opnieuw (daarom staat de rook van de schoorsteen erbuiten).
 - Een kind dat niet leest hoort de naam bij elke tik; het heeft grotere kaartjes en geen woorden.
 
 Hieronder staat hoe het concept groeide in de proef.

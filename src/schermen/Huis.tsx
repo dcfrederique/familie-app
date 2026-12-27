@@ -22,6 +22,7 @@ import './figuurtje.css'
 import './huis.css'
 import './schermen.css'
 import './kleerkast.css'
+import { SchilderFilter } from './Vilt.tsx'
 import './kamer-schermen.css'
 
 // Mijn huis (docs/huis.md): links het huis met de tuin en het figuurtje voor de deur, rechts wat je kunt veranderen.
@@ -140,6 +141,7 @@ export default function MijnHuis() {
 
   return (
     <div className={`kind ${kleurKlasse(kind)} kamers-kast`} style={raam ? { '--raam': `url(${raam})` } as CSSProperties : undefined}>
+      <SchilderFilter />
       <div className={`kleerkast huisbouw${lezer ? '' : ' prenten'}`}>
         <header className="kamer-kop">
           {terugKnop}

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { dagKort, gevoelVolgorde, gevoelens, redenen, snelZinnen, tekenKleuren } from '../data/dagboek.ts'
+import { redenStukken } from '../data/kleineStukken.ts'
 import type { Gebruiker } from '../data/gezin.ts'
 import type { DagboekReden, Gevoel, Tekening } from '../lib/bron/types.ts'
 import { useGegevens } from '../lib/gegevens.ts'
@@ -9,11 +10,19 @@ import { leesVoor } from '../lib/voorlezen.ts'
 import Gezicht, { TekeningWeergave } from './Gezicht.tsx'
 import KindBalk from './KindBalk.tsx'
 import SpelKader from './SpelKader.tsx'
+import StukPrent from './StukPrent.tsx'
+import Vilt from './Vilt.tsx'
 import './dagboek.css'
 
 const PIJL = 'M9 5l7 7-7 7'
 const VINK = 'M5 12.5l4.5 4.5L19 7.5'
 const Pad = ({ d, g = 30 }: { d: string; g?: number }) => <svg className="ic" viewBox="0 0 24 24" width={g} height={g} aria-hidden="true"><path d={d} /></svg>
+
+/** Waar het over ging: een geschilderd voorwerp, of het icoontje op vilt. */
+function RedenPrent({ reden }: { reden: (typeof redenen)[number] }) {
+  const stuk = redenStukken[reden.sleutel]
+  return stuk ? <StukPrent naam={stuk} className="reden-prent" /> : <Vilt className="reden-prent" kleur={reden.kleur} paden={[reden.d]} />
+}
 
 // Mijn dag (docs/sterrenpot-dagboek.md): hoe voel ik me, waarom, en eventueel iets erbij. Geen sterren; de ouders lezen mee.
 export default function DagboekScherm() {
@@ -52,12 +61,12 @@ function DagInhoud({ kind }: { kind: Gebruiker }) {
     return (
       <>
         <div className="klaar-midden">
-          <Gezicht gevoel={gevoel ?? 'blij'} grootte={170} />
+          <Gezicht vilt gevoel={gevoel ?? 'blij'} grootte={170} />
           <div className="display klaar-titel">{lezer ? `Bedankt, ${kind.naam}!` : ''}</div>
           {lezer && <div className="klaar-sub">Mama en papa kunnen het lezen. Morgen ben je weer welkom.</div>}
           {!!week?.length && (
             <div className="klaar-dagen">
-              {week.slice(-5).map((w) => <span key={w.dag}><small>{dagKort[new Date(`${w.dag}T12:00:00`).getDay()]}</small><Gezicht gevoel={w.gevoel} grootte={48} /></span>)}
+              {week.slice(-5).map((w) => <span key={w.dag}><small>{dagKort[new Date(`${w.dag}T12:00:00`).getDay()]}</small><Gezicht vilt gevoel={w.gevoel} grootte={48} /></span>)}
             </div>
           )}
         </div>
@@ -76,7 +85,7 @@ function DagInhoud({ kind }: { kind: Gebruiker }) {
             {gevoelVolgorde.map((s) => (
               <button type="button" key={s} className={`gevoel-tegel${gevoel === s ? ' gekozen' : ''}`} aria-pressed={gevoel === s} aria-label={gevoelens[s].naam}
                       onClick={() => { setGevoel(s); if (!lezer) leesVoor(gevoelens[s].naam) }}>
-                <Gezicht gevoel={s} grootte={lezer ? 118 : 138} />
+                <Gezicht vilt gevoel={s} grootte={lezer ? 118 : 138} />
                 {lezer && <b className="display">{gevoelens[s].naam}</b>}
               </button>
             ))}
@@ -85,12 +94,12 @@ function DagInhoud({ kind }: { kind: Gebruiker }) {
       )}
       {stap === 2 && gevoel && (
         <>
-          <div className="dag-vraag display"><Gezicht gevoel={gevoel} grootte={64} />{lezer ? 'Waar ging het over? (kies er één of twee)' : ''}</div>
+          <div className="dag-vraag display"><Gezicht vilt gevoel={gevoel} grootte={64} />{lezer ? 'Waar ging het over? (kies er één of twee)' : ''}</div>
           <div className="reden-raster">
             {redenen.map((r) => (
               <button type="button" key={r.sleutel} className={`reden-tegel${reden.includes(r.sleutel) ? ' gekozen' : ''}`} aria-pressed={reden.includes(r.sleutel)} aria-label={r.naam}
                       onClick={() => { kiesRedenen(r.sleutel); if (!lezer) leesVoor(r.naam) }}>
-                <span className="reden-ic" style={{ color: r.kleur }}><Pad d={r.d} g={52} /></span>
+                <RedenPrent reden={r} />
                 {lezer && <b className="display">{r.naam}</b>}
               </button>
             ))}
@@ -104,11 +113,11 @@ function DagInhoud({ kind }: { kind: Gebruiker }) {
             <div className="vertel-keuzes">
               {lezer && (
                 <button type="button" className={`vertel-knop${modus === 'schrijven' ? ' gekozen' : ''}`} onClick={() => setModus('schrijven')}>
-                  <Pad d="M5 7h14M5 12h14M5 17h9" g={52} /><b className="display">Schrijven</b>
+                  <StukPrent naam="huiswerk" className="vertel-prent" /><b className="display">Schrijven</b>
                 </button>
               )}
               <button type="button" className={`vertel-knop${modus === 'tekenen' ? ' gekozen' : ''}`} aria-label="Tekenen" onClick={() => { setModus('tekenen'); if (!lezer) leesVoor('Tekenen') }}>
-                <Pad d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" g={52} />{lezer && <b className="display">Tekenen</b>}
+                <StukPrent naam="ezel" className="vertel-prent" />{lezer && <b className="display">Tekenen</b>}
               </button>
             </div>
             {modus === 'schrijven' && lezer
