@@ -7,7 +7,7 @@ import springlandPrent from '../assets/spelen/springland.webp'
 import { inAanbod, leegAanbod, metPrijs } from '../data/aanbod.ts'
 import { bezitSleutel } from '../data/figuurtje.ts'
 import type { Gebruiker } from '../data/gezin.ts'
-import { spelIsVrij, spelPrijs, spelVolgorde, type SpelInfo, type SpelSleutel } from '../data/spelletjes.ts'
+import { gekozenSpellen, spelIsVrij, spelPrijs, type SpelInfo, type SpelSleutel } from '../data/spelletjes.ts'
 import { useGegevens } from '../lib/gegevens.ts'
 import { useSessie } from '../lib/sessie.tsx'
 import { geluid } from '../lib/spelletjes/geluid.ts'
@@ -69,7 +69,7 @@ function SpelMenu({ kind }: { kind: Gebruiker }) {
   const vrij = data?.vrij ?? 0
   // Wat de ouders niet in de winkel legden of voor dit kind verbergen, staat er niet (docs/winkelaanbod.md).
   const aanbod = data?.aanbod ?? leegAanbod
-  const spellen = spelVolgorde.map((s) => metPrijs(aanbod, 'spel', s.sleutel, s)).filter((s) => {
+  const spellen = gekozenSpellen.map((s) => metPrijs(aanbod, 'spel', s.sleutel, s)).filter((s) => {
     const sleutel = bezitSleutel('spel', s.sleutel)
     return inAanbod(aanbod, kind.id, sleutel, v.eigen.has(sleutel))
   })

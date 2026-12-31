@@ -25,7 +25,7 @@ export const metPrijs = <T extends { prijs: number }>(a: Aanbod, soort: string, 
 
 /**
  * Ziet dit kind het in de winkel? Verborgen voor dit kind: nee. Anders als het in de winkel ligt of al van het
- * kind is (`eigen`: gekocht, of het stuk dat het nu draagt). Een spelletje buiten de tien (`spelKeuze`) is er alleen nog voor wie het kocht.
+ * kind is (`eigen`: gekocht, of het stuk dat het nu draagt). Een spelletje buiten de tien (`spelKeuze`) is er niet meer; wie het kocht, kreeg de sterren terug.
  */
 export function inAanbod(a: Aanbod, kindId: string, sleutel: string, eigen: boolean): boolean {
   if (a.verborgen[kindId]?.includes(sleutel)) return false

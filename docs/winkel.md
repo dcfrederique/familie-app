@@ -25,7 +25,7 @@ staat, en die sterren gaan echt van hun saldo af. Dit vervangt optie C uit `docs
 
 Frederique wil minder en betere spelletjes. In Spelen, de winkel en Winkelaanbod staan nog Springland, Treinrennen, Memory, Puzzels, Penalty's, Racen, Koken,
 Touwspringen, Vier op een rij en Doolhof: `spelKeuze` in `src/data/spelletjes.ts` en `in_keuze` op de server (migratie 20261231000100; een test houdt ze gelijk).
-`inAanbod` en `in_aanbod` weigeren de rest, behalve voor wie het spelletje al kocht. Een spelletje wisselen: de sleutel in `spelKeuze` vervangen en een
+`inAanbod` en `in_aanbod` weigeren de rest. Wie zo'n spelletje al kocht, kreeg op 31 december 2026 één keer terug wat het betaalde (migratie 20261231000200; keuze van Frederique): één regel met bron `ouder` in het puntenlog, dus ook een melding op het startscherm. De oude aankopen staan ter controle in `aankopen_terugbetaald`. Een spelletje wisselen: de sleutel in `spelKeuze` vervangen en een
 migratie die `in_keuze` omzet.
 
 ## De winkel van een kind

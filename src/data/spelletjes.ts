@@ -850,7 +850,7 @@ export const spelMenu: SpelInfo[] = [
 
 /**
  * De tien spelletjes die blijven (Frederique, 31 december 2026), in de volgorde van het menu. De rest is niet meer te zien of te koop;
- * de code blijft bewaard, en wie zo'n spelletje kocht, houdt het. Dezelfde lijst staat op de server (`spel_prijzen.in_keuze`).
+ * de code blijft bewaard, en wie zo'n spelletje kocht, kreeg de sterren terug (migratie 20261231000200). Dezelfde lijst staat op de server (`spel_prijzen.in_keuze`).
  */
 export const spelKeuze: readonly SpelSleutel[] = ['springen', 'treinrennen', 'memory', 'puzzel', 'penalty', 'racen', 'koken', 'touwspringen', 'vieropeenrij', 'doolhof']
 
@@ -859,9 +859,6 @@ export const inKeuze = (sleutel: string) => sleutel === 'rekenen' || (spelKeuze 
 
 /** De spelletjes die een ouder te zien krijgt: de tien, in volgorde. */
 export const gekozenSpellen = spelKeuze.map((s) => spelMenu.find((x) => x.sleutel === s)!)
-
-/** Voor het kind: eerst de tien, dan wat het vroeger kocht. Rekenen staat in de leerkamer. */
-export const spelVolgorde = [...gekozenSpellen, ...spelMenu.filter((s) => !inKeuze(s.sleutel))]
 
 /** Wat dit kind voor het spelletje betaalt; 0 = gratis of alles vrij. */
 export const spelPrijs = (spel: SpelInfo, v: Pick<Bezit, 'allesVrij' | 'kanLezen'>) => prijsVoor(spel, v)

@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.207',
+    datum: '2026-12-31',
+    titel: 'Sterren terug voor oude spelletjes',
+    tekst: 'Wie een spelletje gekocht had dat niet bij de tien hoort, krijgt precies de betaalde sterren terug. Het kind ziet het in een melding op zijn startscherm, en het staat als één regel in het puntenlog. De oude spelletjes zijn nu ook voor hen weg; wat ze cadeau kregen, verdwijnt zonder sterren. Let op: wie door de teruggave aan het maximum saldo zit (standaard 300 sterren), verdient pas weer bij als er sterren uitgegeven zijn.',
+  },
+  {
     versie: '0.206',
     datum: '2026-12-31',
     titel: 'Alle tien de spelletjes in de nieuwe stijl',
