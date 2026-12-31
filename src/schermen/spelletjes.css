@@ -35,19 +35,6 @@
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
 /* Memory */
-.memory { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; justify-content: center; }
-.memory-bord { flex: 999 1 520px; display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0; }
-.memory-raster { display: grid; gap: clamp(10px, 1.6vw, 18px); width: 100%; }
-.mkaart { aspect-ratio: 1; border: 0; padding: 0; background: transparent; perspective: 900px; }
-.mkaart-binnen { position: relative; display: block; width: 100%; height: 100%; transition: transform .35s ease; transform-style: preserve-3d; }
-.mkaart.open .mkaart-binnen { transform: rotateY(180deg); }
-.mkaart-kant { position: absolute; inset: 0; border-radius: 22px; display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.mkaart-kant.achter { background: var(--achter); }
-.mkaart-kant.voor { background: var(--surface); transform: rotateY(180deg); border: 4px solid var(--line); }
-.mkaart.paar .voor { border-color: var(--ok); }
-.mkaart.paar .mkaart-binnen { opacity: .55; }
-.mkaart-kant.voor svg { width: 54%; height: 54%; }
-.memory-zijkant { flex: 1 1 240px; max-width: 320px; display: flex; flex-direction: column; gap: 14px; }
 .stat { border-radius: 28px; background: var(--surface); padding: 18px 22px; }
 .stat div:first-child { font-size: 17px; font-weight: 700; color: var(--muted); }
 .stat .getal { font-size: 48px; line-height: 1.05; }
@@ -91,10 +78,6 @@
 .klaar-uitleg { margin: 0; font-size: 22px; font-weight: 700; color: var(--muted); }
 .verdiend { display: flex; align-items: center; gap: 10px; border-radius: 24px; background: var(--gold-bg); color: var(--gold-ink); padding: 14px 22px; font-size: 22px; font-weight: 800; }
 .knoppen-rij { display: flex; gap: 12px; width: min(560px, 100%); }
-
-@media (prefers-reduced-motion: reduce) {
-  .mkaart-binnen { transition: none; }
-}
 
 /* Penalty's: keuzes bovenaan, veld vult de rest van het scherm. */
 .penalty { display: flex; flex-direction: column; gap: 12px; }
@@ -265,12 +248,6 @@
 
 /* Memory op een staande tablet: de tellers en de knop in één rij onder het bord, en het bord laat er plaats voor. */
 @media (min-width: 600px) and (min-height: 560px) and (orientation: portrait) {
-  .memory { --mem-rand: 400px; gap: 16px; }
-  .memory-zijkant { flex: 1 1 100%; max-width: none; flex-direction: row; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 12px; }
-  .memory-zijkant .stat { flex: 1 1 0; min-width: 0; padding: 10px 16px; }
-  .memory-zijkant .stat .getal { font-size: 34px; }
-  .memory-zijkant .hoera { flex: 1 1 100%; padding: 12px 18px; font-size: 22px; }
-  .memory-zijkant .groot-knop { flex: 1 1 0; min-width: 0; min-height: 64px; }
 }
 
 /* Rekenen op een lage liggende tablet: de toetsen en keuzes krimpen mee met de hoogte, zodat het klavier zonder scrollen past. */
@@ -309,17 +286,6 @@
 
 /* Memory op een liggende gsm: het bord zo groot als de hoogte toelaat, de tellers compacter ernaast. */
 @media (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
-  .memory { --mem-rand: 190px; gap: 16px; flex-wrap: nowrap; }
-  .memory-bord { gap: 10px; }
-  .memory-raster { gap: 8px; }
-  .mkaart-kant { border-radius: 14px; }
-  .memory-zijkant { flex: 0 0 240px; gap: 8px; }
-  .memory-zijkant .stat { padding: 8px 14px; border-radius: 20px; }
-  .memory-zijkant .stat div:first-child { font-size: 14px; }
-  .memory-zijkant .stat .getal { font-size: 30px; }
-  .memory-zijkant .stat .getal small { font-size: 17px; }
-  .memory-zijkant .hoera { padding: 10px 14px; font-size: 17px; border-radius: 20px; }
-  .memory-zijkant .groot-knop { min-height: 52px; font-size: 18px; }
 }
 
 /* Rekenen op een liggende gsm: kaart links, klavier of keuzes rechts zoals op de tablet, alleen kleiner. */

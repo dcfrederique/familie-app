@@ -19,6 +19,13 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.205',
+    datum: '2026-12-31',
+    titel: 'Nog tien spelletjes, Memory en Puzzels in de nieuwe stijl',
+    tekst: "In Spelen en in de winkel staan nog tien spelletjes: Springland, Treinrennen, Memory, Puzzels, Penalty's, Racen, Koken, Touwspringen, Vier op een rij en Doolhof. De andere zijn niet meer te zien of te koop. Wat een kind al kocht, houdt het voorlopig: dat staat achter de tien. In Kinderen → Winkelaanbod staan ook alleen de tien; kijk daar even of ze allemaal vrijgegeven zijn. Memory heeft nu geschilderde kaarten met 26 verschillende voorwerpen, een rekje met wat al gevonden is en een extra moeilijk bord met 15 paren. Puzzels ligt in een houten lijst op het prikbord.",
+    open: "Penalty's, Racen, Koken, Touwspringen, Vier op een rij en Doolhof krijgen de nieuwe stijl nog.",
+  },
+  {
     versie: '0.204',
     datum: '2026-12-31',
     titel: 'Huisdieren, huis en spelletjes nu ook geschilderd',

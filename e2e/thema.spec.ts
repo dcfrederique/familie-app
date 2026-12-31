@@ -22,7 +22,8 @@ async function openThemas(page: Page, kind = 'luca') {
 test('alle thema’s bereikbaar, eigen prenten laden en gekozen bladzijde blijft bewaard', async ({ page }) => {
   await page.setViewportSize({ width: 1194, height: 834 })
   await openThemas(page)
-  await expect(page.getByRole('link', { name: 'Mijn figuurtje aankleden' })).toBeVisible()
+  // De kamerkop heeft geen avatar (sinds 0.199): aankleden gaat via de eigen kamer, waar de terugknop heen gaat.
+  await expect(page.getByRole('link', { name: 'Terug' })).toHaveAttribute('href', '/kind/luca/ik')
   await expect(page.getByRole('button', { name: 'Vorige bladzijde' })).toBeDisabled()
   const gezien: string[] = []
   for (let blad = 0; blad < 5; blad++) {

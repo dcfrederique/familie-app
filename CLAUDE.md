@@ -26,6 +26,7 @@ Wij zijn met 6: twee ouders, Luca, Yuna, Feline en **Maxim** (anderhalf jaar). M
 - Afkeuren kost niets, geen strafpunten.
 - Zonder goedkeuring: de eenmalige welkomstbonus van 10 sterren op het einde van het welkomstpad, en de sterren uit lerende spelletjes (rekenen, verhalen, kleurplaten, schrijven), die er meteen bij komen binnen het dagplafond voor activiteiten (beide gevraagd door de ouders, 24 oktober 2026).
 - Nieuwe spelletjes en stukken voor het figuurtje en Mijn huis koopt het kind zelf met sterren; die gaan van het vrije saldo af (`docs/winkel.md`).
+- **Tien spelletjes** (Frederique, 31 december 2026): alleen de spelletjes in `spelKeuze` (`src/data/spelletjes.ts`, op de server `spel_prijzen.in_keuze`) staan in Spelen, de winkel en Winkelaanbod. De code van de andere blijft staan; wie er een kocht, houdt het. Bouw geen nieuw spelletje tenzij Frederique het vraagt; het nieuwe neemt dan de plaats van een ander in.
 - De ouders kiezen wat in de winkel ligt en per kind wat het ziet (Kinderen → Winkelaanbod, `docs/winkelaanbod.md`); de server controleert. Ze kunnen ook de prijs per item aanpassen. Nieuw aanbod ligt er pas na vrijgave door een ouder.
 - Elke tablet hoort bij één kind (`docs/tablet-per-kind.md`); een ander kind kiezen kan alleen met de pincode of vanaf de gsm van een ouder.
 - Elke bij- en afschrijving komt in een puntenlog met reden.
@@ -129,6 +130,7 @@ Dit gebeurt in twee fases: eerst uitdenken (ontwerp), daarna coderen (bouw).
   houden data en migratie gelijk). Ze beginnen niet vrijgegeven, net als de spelletjes. Het plan noemt ze
   apart (wat, prijs, tekening), en de bouw doet alleen de stukken uit het plan. Geen beschermde personages.
 
+- Spelletjes: sinds 31 december 2026 maakt de nacht **geen** nieuw spelletje meer (er blijven er tien, zie Kernregels); alleen als Frederique erom vraagt.
 - Springland: sinds het nieuwe Springland (25 december 2026) maakt de nacht **geen** level meer. Nieuwe werelden, levels en
   tekeningen komen er alleen als Frederique erom vraagt (`docs/springland.md`); eerst kijken wat de kinderen ervan vinden.
 - De wereld (`docs/wereld.md`): de nacht plaatst **geen** gebouw meer in De wereld (Frederique, 9 november 2026). Nieuwe spelletjes

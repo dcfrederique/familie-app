@@ -9,16 +9,16 @@ import { gekozenNiveau, niveauBewaren, puzzelAf, puzzelsAf, record, recordBeware
 import { aantalVast, laatLos, nieuwePuzzel, pakOp, PRENT_B, PRENT_H, stukjePad, veld, verschuif, type PuzzelSpel } from '../lib/spelletjes/puzzel.ts'
 import { leesVoor } from '../lib/voorlezen.ts'
 import Bladzijden, { kaartMaat } from './Bladzijden.tsx'
+import StukPrent from './StukPrent.tsx'
 import SpelKader, { Chips } from './SpelKader.tsx'
 import './puzzels.css'
 import './verhalen.css'
 import { ThemaFeest } from './ThemaDelen.tsx'
 
 export default function Puzzels() {
-  // De keuzelijst vult het scherm en bladert (vol); het puzzelbord zelf houdt zijn eigen maat.
   const [gekozen, setGekozen] = useState<Puzzel | null>(null)
   return (
-    <SpelKader titel="Puzzels" vol={!gekozen} terug={(id) => `/kind/${id}/kiezen`}>
+    <SpelKader titel="Puzzels" kamer="spelen" stuk="puzzel" terug={(id) => `/kind/${id}/kiezen`}>
       {(kind) => <PuzzelKeuze kind={kind} gekozen={gekozen} setGekozen={setGekozen} />}
     </SpelKader>
   )
@@ -126,14 +126,18 @@ function PuzzelBord({ kind, puzzel, niveau, terug }: { kind: Gebruiker; puzzel: 
           <svg className="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg>
         </button>
         <div className="puzzel-voorbeeld"><VerhaalPrent prent={puzzel.prent} label="Voorbeeld" /></div>
-        <div className="stat"><div>Op hun plek</div><div className="getal display">{aantalVast(spel)} <small>van {spel.stukjes.length}</small></div></div>
+        <div className="puzzel-teller" role="img" aria-label={`${aantalVast(spel)} van ${spel.stukjes.length} stukjes op hun plek`}>
+          <StukPrent naam="puzzel" />
+          {lezer && <b className="display">{aantalVast(spel)} <small>van {spel.stukjes.length}</small></b>}
+          <span className="spel-balk"><span style={{ width: `${Math.round(100 * aantalVast(spel) / spel.stukjes.length)}%` }} /></span>
+        </div>
         {klaar ? (
           <div className="hoera display">
             <ThemaFeest />
             {lezer ? `Af in ${tijd(klaar.seconden)}!${klaar.nieuwRecord && best !== null ? ' Nieuw record!' : ''}` : 'Hoera!'}
           </div>
         ) : lezer && best !== null && (
-          <div className="stat"><div>Jouw record</div><div className="getal display">{tijd(best)}</div></div>
+          <p className="puzzel-record">Record: <b className="display">{tijd(best)}</b></p>
         )}
         <button type="button" className="rond groot" aria-label={klaar ? 'Nog eens' : 'Opnieuw beginnen'} onClick={opnieuw}>
           <svg className="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5" /></svg>
@@ -145,6 +149,7 @@ function PuzzelBord({ kind, puzzel, niveau, terug }: { kind: Gebruiker; puzzel: 
           <g id="puzzel-beeld"><PrentTekening prent={puzzel.prent} idVoorvoegsel="pz" /></g>
           {paden.map((d, i) => <clipPath key={i} id={`puzzel-stuk-${i}`}><path d={d} /></clipPath>)}
         </defs>
+        <rect className="puzzel-lijst" x={-9} y={-9} width={PRENT_B + 18} height={PRENT_H + 18} rx={7} />
         <rect className="puzzel-bord" x={0} y={0} width={PRENT_B} height={PRENT_H} />
         {n.voorbeeld && <use href="#puzzel-beeld" opacity={0.22} />}
         {paden.map((d, i) => <path key={i} d={d} className="puzzel-naad" />)}
@@ -155,6 +160,7 @@ function PuzzelBord({ kind, puzzel, niveau, terug }: { kind: Gebruiker; puzzel: 
             <g key={i} transform={`translate(${dx.toFixed(1)} ${dy.toFixed(1)})`} className={s.vast ? 'puzzel-stuk vast' : 'puzzel-stuk'}
                onPointerDown={(e) => pak(e, i)}>
               {gesleept === i && <path d={paden[i]} className="puzzel-schaduw" transform="translate(3 5)" />}
+              {!s.vast && <path d={paden[i]} className="puzzel-onder" transform="translate(0 1.6)" />}
               <g clipPath={`url(#puzzel-stuk-${i})`}><use href="#puzzel-beeld" /></g>
               <path d={paden[i]} className="puzzel-rand" />
             </g>

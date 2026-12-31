@@ -12,8 +12,9 @@ const GSM = [['Gsm liggend', 844, 390], ['Gsm groot liggend', 915, 412]]
 const KINDEREN = ['luca', 'yuna', 'feline']
 const SCHERMEN = [
   '', 'wereld', 'taken', 'leren', 'kiezen', 'ik', 'huis', 'figuurtje', 'thema', 'spelen', 'winkel', 'tijd', 'verhalen', 'verhaal/1', 'kleurplaten', 'kleurplaat/dino', 'tekenen',
-  'schrijven', 'chat', 'rekenen', 'memory', 'penalty', 'huisdier', 'racen', 'koken', 'touwspringen', 'basket',
-  'puzzel', 'pompoen', 'bladeren', 'springen', 'treinrennen', 'sets', 'bezorgen', 'ketting', 'schoen', 'weg', 'lichtjes', 'schaduw', 'verkleed', 'doolhof', 'winterslaap', 'kastanjes', 'pakjesschuiven', 'stippen', 'inpakken', 'daken', 'delen', 'lantaarns', 'kistslot', 'buizen', 'verschillen', 'vieropeenrij', 'weegschaal', 'torens', 'rooster', 'snoeppotjes', 'nim', 'glijden', 'verfmengen', 'eenlijn', 'raadselprent', 'pijltjes', 'domino', 'eikels', 'knikkers', 'klok', 'lampionlied', 'piramide', 'patroon', 'kalaha', 'spiegel', 'slingers', 'bruggen', 'schuif', 'vlek', 'hekjes', 'zoeken', 'geheim', 'pot', 'dag', 'mijn-huisdier', 'huisdier-spelen', 'karvrij', 'snoepruilen', 'lichtstraal', 'ontwarren', 'pakjesrij', 'verlanglijstje', 'gelijkplaatje', 'linten', 'omsluiten', 'dammen', 'middernacht', 'filmstudio',
+  'schrijven', 'chat', 'rekenen', 'pot', 'dag', 'mijn-huisdier', 'huisdier-spelen', 'verlanglijstje', 'filmstudio',
+  // De tien spelletjes (spelKeuze in src/data/spelletjes.ts); de vroegere worden niet meer nagemeten.
+  'springen', 'treinrennen', 'memory', 'puzzel', 'penalty', 'racen', 'koken', 'touwspringen', 'vieropeenrij', 'doolhof',
 ]
 
 async function naarScherm(page, pad) {

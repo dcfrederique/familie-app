@@ -1,5 +1,5 @@
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { spelMenu } from '../data/spelletjes.ts'
+import { gekozenSpellen, spelMenu } from '../data/spelletjes.ts'
 import { proefStarten } from '../lib/proef.tsx'
 import { useSessie } from '../lib/sessie.tsx'
 import OuderKader, { KindAvatar } from './OuderKader.tsx'
@@ -19,7 +19,7 @@ const MAKEN = [
 ]
 
 const ONDERDELEN = [
-  { titel: 'Spelletjes', lijst: spelMenu.filter((s) => s.sleutel !== 'rekenen') },
+  { titel: 'Spelletjes', lijst: gekozenSpellen },
   { titel: 'Leren', lijst: [spelMenu.find((s) => s.sleutel === 'rekenen')!, ...LEERDELEN] },
   { titel: 'Zelf maken', lijst: MAKEN },
 ]

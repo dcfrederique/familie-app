@@ -36,23 +36,23 @@ select pg_temp.gelijk(public.dagelijks_hoera(:'lex') is null, true, 'maar één 
 \echo '3. Volgende dag: het vrijgegeven spelletje wordt gemeld, eenmalig'
 reset role;
 select set_config('app.nu', '2026-10-26 07:00+02', false);
-insert into public.aanbod (gezin_id, soort, sleutel, vrijgegeven) values (:'gezin', 'spel', 'pompoen', true);
-update public.aanbod set prijs = 30 where soort = 'spel' and sleutel = 'pompoen';
-select pg_temp.gelijk((select vrijgegeven_op from public.aanbod where sleutel = 'pompoen'), '2026-10-26 07:00+02'::timestamptz, 'tijdstip van vrijgave');
+insert into public.aanbod (gezin_id, soort, sleutel, vrijgegeven) values (:'gezin', 'spel', 'doolhof', true);
+update public.aanbod set prijs = 30 where soort = 'spel' and sleutel = 'doolhof';
+select pg_temp.gelijk((select vrijgegeven_op from public.aanbod where sleutel = 'doolhof'), '2026-10-26 07:00+02'::timestamptz, 'tijdstip van vrijgave');
 set role authenticated;
 select public.dagelijks_hoera(:'lex') as h \gset
-select pg_temp.gelijk(:'h'::jsonb -> 'nieuw', '["pompoen"]'::jsonb, 'pompoen gemeld');
+select pg_temp.gelijk(:'h'::jsonb -> 'nieuw', '["doolhof"]'::jsonb, 'doolhof gemeld');
 reset role;
 select set_config('app.nu', '2026-10-27 07:00+02', false);
-update public.aanbod set prijs = 35 where soort = 'spel' and sleutel = 'pompoen';
+update public.aanbod set prijs = 35 where soort = 'spel' and sleutel = 'doolhof';
 set role authenticated;
 select pg_temp.gelijk(public.dagelijks_hoera(:'lex') -> 'nieuw', '[]'::jsonb, 'prijswijziging is geen nieuwe vrijgave');
 
 \echo '4. Verborgen of al gekocht: niet gemeld; kandidaten beperken het cadeau'
 reset role;
 select set_config('app.nu', '2026-10-28 07:00+02', false);
-insert into public.aanbod (gezin_id, soort, sleutel, vrijgegeven) values (:'gezin', 'spel', 'basket', true);
-insert into public.aanbod_verborgen (gezin_id, kind_id, soort, sleutel) values (:'gezin', :'lex', 'spel', 'basket');
+insert into public.aanbod (gezin_id, soort, sleutel, vrijgegeven) values (:'gezin', 'spel', 'vieropeenrij', true);
+insert into public.aanbod_verborgen (gezin_id, kind_id, soort, sleutel) values (:'gezin', :'lex', 'spel', 'vieropeenrij');
 set role authenticated;
 select pg_temp.gelijk(public.dagelijks_hoera(:'lex') -> 'nieuw', '[]'::jsonb, 'verborgen spelletje niet gemeld');
 select public.dagelijks_hoera(:'pim', array['hoofd:kroon']) as h \gset

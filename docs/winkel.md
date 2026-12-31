@@ -21,6 +21,13 @@ staat, en die sterren gaan echt van hun saldo af. Dit vervangt optie C uit `docs
 - Alles wat een kind met het oude systeem al had vrijgespeeld, blijft van hem of haar zonder iets af te schrijven
   (de migratie zet dat als aankoop van 0 sterren in de tabel `aankopen`).
 
+## Tien spelletjes (31 december 2026)
+
+Frederique wil minder en betere spelletjes. In Spelen, de winkel en Winkelaanbod staan nog Springland, Treinrennen, Memory, Puzzels, Penalty's, Racen, Koken,
+Touwspringen, Vier op een rij en Doolhof: `spelKeuze` in `src/data/spelletjes.ts` en `in_keuze` op de server (migratie 20261231000100; een test houdt ze gelijk).
+`inAanbod` en `in_aanbod` weigeren de rest, behalve voor wie het spelletje al kocht. Een spelletje wisselen: de sleutel in `spelKeuze` vervangen en een
+migratie die `in_keuze` omzet.
+
 ## De winkel van een kind
 
 Op het startscherm zijn de sterren een knop naar de **Winkel** (`/kind/:id/winkel`, `src/schermen/Winkel.tsx`); wie

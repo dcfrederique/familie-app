@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Aanbod } from '../../data/aanbod.ts'
+import { inKeuze } from '../../data/spelletjes.ts'
 import { leegHuisdieren, type Huisdieren } from '../../data/huisdier.ts'
 import { maakWeergave, type WereldWeergave } from '../wereld/weergave.ts'
 import { leesOpgeslagen, type Opgeslagen as WereldKaart } from '../wereld/gebieden.ts'
@@ -146,7 +147,7 @@ export function supabaseBron(sb: SupabaseClient, gezinId: string): Bron {
         const sleutel = `${r.soort}:${r.sleutel}`
         const keuze = gekozen.get(sleutel)
         if (!(keuze ?? r.standaard_vrij)) uit.dicht.push(sleutel)
-        if (keuze === undefined && !r.standaard_vrij) uit.nieuw.push(sleutel)
+        if (keuze === undefined && !r.standaard_vrij && (r.soort !== 'spel' || inKeuze(r.sleutel))) uit.nieuw.push(sleutel)
       }
       for (const r of verborgen.data ?? []) (uit.verborgen[r.kind_id] ??= []).push(`${r.soort}:${r.sleutel}`)
       return uit

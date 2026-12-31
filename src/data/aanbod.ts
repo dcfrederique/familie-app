@@ -2,7 +2,7 @@
 // De server is leidend (public.in_aanbod); dit is dezelfde regel voor de schermen.
 import { bezitSleutel, categorieen, type Categorie } from './figuurtje.ts'
 import { huisCategorieen, type HuisCategorie } from './huis.ts'
-import { spelMenu } from './spelletjes.ts'
+import { gekozenSpellen, inKeuze, spelMenu } from './spelletjes.ts'
 
 export interface Aanbod {
   /** Sleutels als 'spel:racen' of 'hoofd:kroon' die niet in de winkel liggen. */
@@ -25,11 +25,12 @@ export const metPrijs = <T extends { prijs: number }>(a: Aanbod, soort: string, 
 
 /**
  * Ziet dit kind het in de winkel? Verborgen voor dit kind: nee. Anders als het in de winkel ligt of al van het
- * kind is (`eigen`: gekocht, of het stuk dat het nu draagt).
+ * kind is (`eigen`: gekocht, of het stuk dat het nu draagt). Een spelletje buiten de tien (`spelKeuze`) is er alleen nog voor wie het kocht.
  */
 export function inAanbod(a: Aanbod, kindId: string, sleutel: string, eigen: boolean): boolean {
   if (a.verborgen[kindId]?.includes(sleutel)) return false
-  return eigen || !a.dicht.includes(sleutel)
+  if (eigen) return true
+  return !a.dicht.includes(sleutel) && (!sleutel.startsWith('spel:') || inKeuze(sleutel.slice(5)))
 }
 
 export interface AanbodItem {
@@ -45,7 +46,7 @@ export interface AanbodItem {
 
 /** Alles wat de ouders kunnen vrijgeven: elk spelletje en elk stuk van het figuurtje of het huis dat iets kost. */
 export const aanbodItems: AanbodItem[] = [
-  ...spelMenu.map((s) => ({ soort: 'spel' as const, deel: 'spel' as const, sleutel: s.sleutel, naam: s.naam, prijs: s.prijs, groep: 'Spelletjes' })),
+  ...[...gekozenSpellen, ...spelMenu.filter((s) => s.sleutel === 'rekenen')].map((s) => ({ soort: 'spel' as const, deel: 'spel' as const, sleutel: s.sleutel, naam: s.naam, prijs: s.prijs, groep: 'Spelletjes' })),
   ...categorieen.filter((c) => c.id !== 'huid').flatMap((c) => c.stukken.filter((s) => s.prijs > 0).map((s) => ({
     soort: c.id as AanbodItem['soort'], deel: 'figuurtje' as const, sleutel: s.id, naam: s.naam, prijs: s.prijs,
     groep: `Figuurtje: ${c.naam.toLowerCase()}`,

@@ -105,7 +105,7 @@ function nieuweToestand(kinderen: Gebruiker[]): Toestand {
     verlanglijst: [],
     aanbod: { dicht: [], nieuw: [], verborgen: {}, prijzen: {} },
     // Twee spelletjes net vrijgegeven, zodat het dagelijkse hoera meteen te zien is.
-    nieuwVrij: ['pompoen', 'basket'],
+    nieuwVrij: ['treinrennen', 'doolhof'],
     hoeraDag: {}, dagschatDag: {}, glinsters: {},
     // Vandaag al iets op het menu, zodat het startscherm van de kinderen het meteen toont.
     weekmenu: [{ dag: dagVan(new Date()), moment: 'avond', gerecht: 'Spaghetti bolognese', prentje: null }],

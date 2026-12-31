@@ -17,7 +17,7 @@ zoals voordien. De spelletjes zelf worden later herwerkt (Frederique).
   een penseel in de kleerkast (`isGeschilderd`). Nog te schilderen: 49 hoeden, 49 shirts en 57 extraatjes, en 5 soorten (die blijven de oude tekening).
 - **De schermen achter de deuren** (0.199): `SpelKader` met `kamer` ('leren', 'spelen' of 'eigen') en `stuk` (het voorwerp op het titelbord) geeft een scherm de geschilderde muur,
   het hangende bord en het prikbord; alles staat in `src/schermen/kamer-schermen.css`. Een nieuw rustig scherm hoeft dus geen eigen stijl: gebruik `--surface`, `--kid` enz.
-  en zet een nieuwe kaart in de lijst bij *Papieren kaarten*. Spelletjes hebben (nog) geen `kamer` en houden hun themakop. De onderbalk toont zich alleen rechtop.
+  en zet een nieuwe kaart in de lijst bij *Papieren kaarten*. Memory en Puzzels hebben de kamer sinds 0.205; een spelletje zonder `kamer` houdt zijn themakop. De onderbalk toont zich alleen rechtop.
 - **Thema**: de prent van het gekozen thema (`themaIllustratie`) is het uitzicht door het raam, en het feest na een oefening is dat van het thema.
 - **Vlakke tekeningen laten aansluiten** (0.202, zonder nieuwe beelden): `src/data/kleineStukken.ts` zegt welk spelletje, welke wens of welke reden een geschilderd voorwerp krijgt
   (`StukPrent`, ook de losse stukken in `klein.webp` en de zelf geschilderde in `zelf.webp`); zonder schilderij komt het als lijnicoontje op een ronde lap vilt (`Vilt.tsx`).
@@ -28,6 +28,7 @@ zoals voordien. De spelletjes zelf worden later herwerkt (Frederique).
   - `dieren.js` → `kamers/dieren.webp`: twaalf huisdieren, twaalf eieren, sjaal, halsband en slurf. Ogen, mond en stemming blijven svg (`huisdierTekening.ts`); een nieuw dier staat ook in `VOLGORDE` daar.
   - `huis.js` → `assets/huis/*.webp`: naadloze tegels van enkel licht en schaduw, die `tekenHuis` met `verf` over de gekozen kleur legt. Het dorp gebruikt de vlakke tekening (daar laden geen beelden in een svg).
   - `dingen.js` → `kamers/zelf.webp`: voorwerpen voor spelletjes, wensen en redenen. Nieuw spelletje: teken het **achteraan** in `DING`, zet de sleutel achteraan in `zelfStukken` (`kleineStukken.ts`) en maak het blad opnieuw; de test bewaakt de volgorde.
+  - `spelen.js` → `assets/spelen/<naam>.webp`: losse beelden voor de spelletjes, elk met een eigen maat (bv. de kaarten van Memory). Eén opnieuw maken: `maak.cjs spelen kaart`.
 - Een kind dat niet leest hoort de naam bij elke tik; het heeft grotere kaartjes en geen woorden.
 
 Hieronder staat hoe het concept groeide in de proef.

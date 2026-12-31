@@ -1,9 +1,9 @@
 // Memory: paren zoeken; beurten tellen, record per kind en niveau.
-import { memoryPrenten } from '../../data/spelletjes.ts'
+import { memoryKaarten } from '../../data/memory.ts'
 import { schud, type Willekeur } from './kans.ts'
 
 export interface MemorySpel {
-  /** Per kaart de index van het prentje in memoryPrenten. */
+  /** Per kaart de index van het prentje in memoryKaarten. */
   kaarten: number[]
   open: number[]
   gevonden: number[]
@@ -11,7 +11,7 @@ export interface MemorySpel {
 }
 
 export function nieuwSpel(paren: number, rnd: Willekeur = Math.random): MemorySpel {
-  const prenten = schud(memoryPrenten.map((_, i) => i), rnd).slice(0, paren)
+  const prenten = schud(memoryKaarten.map((_, i) => i), rnd).slice(0, paren)
   return { kaarten: schud([...prenten, ...prenten], rnd), open: [], gevonden: [], beurten: 0 }
 }
 

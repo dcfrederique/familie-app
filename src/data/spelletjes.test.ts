@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import sql from '../../supabase/migrations/20261024000500_sterren_kopen.sql?raw'
 import { insertBlokken } from '../lib/laterMigraties.ts'
-import { spelIsVrij, spelMenu, spelPrijs } from './spelletjes.ts'
+import keuzeSql from '../../supabase/migrations/20261231000100_tien_spelletjes.sql?raw'
+import { inKeuze, spelIsVrij, spelKeuze, spelMenu, spelPrijs } from './spelletjes.ts'
 
 const spel = (s: string) => spelMenu.find((x) => x.sleutel === s)!
 const lezer = { eigen: new Set(['spel:racen']), allesVrij: false, kanLezen: true }
@@ -22,6 +23,12 @@ describe('spelletjes kopen', () => {
     expect(spelIsVrij(spel('racen'), lezer)).toBe(true)
     expect(spelIsVrij(spel('basket'), lezer)).toBe(false)
     expect(spelIsVrij(spel('memory'), lezer)).toBe(true)
+  })
+
+  it('tien spelletjes blijven, dezelfde als op de server', () => {
+    expect(new Set(spelKeuze).size).toBe(10)
+    const server = [...keuzeSql.match(/sleutel in\s*\(([^)]*)\)/)![1].matchAll(/'(\w+)'/g)].map((m) => m[1])
+    expect(server.sort()).toEqual(spelMenu.map((s) => s.sleutel).filter(inKeuze).sort())
   })
 
   it('heeft dezelfde prijzen als de server', () => {

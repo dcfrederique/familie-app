@@ -22,13 +22,14 @@ import type { OmsluitNiveau } from './omsluiten.ts'
 import type { DamNiveau } from './dammen.ts'
 import type { MiddernachtNiveau } from './middernacht.ts'
 
-export type MemoryNiveau = 'klein' | 'middel' | 'groot'
+export type MemoryNiveau = 'klein' | 'middel' | 'groot' | 'reus'
 export type RekenNiveau = 'tellen' | 'tot10' | 'tot20' | 'tot100' | 'tot1000' | 'tafels'
 
 export const memoryNiveaus: Record<MemoryNiveau, { label: string; paren: number; kolommen: number }> = {
   klein: { label: '3 paren', paren: 3, kolommen: 3 },
   middel: { label: '6 paren', paren: 6, kolommen: 4 },
   groot: { label: '10 paren', paren: 10, kolommen: 5 },
+  reus: { label: '15 paren', paren: 15, kolommen: 6 },
 }
 
 /** Tellen en Tot 10 met 3 antwoordknoppen (wie nog niet leest), de rest met een cijferklavier. */
@@ -43,7 +44,7 @@ export const rekenNiveaus: Record<RekenNiveau, { label: string; knoppen: boolean
 
 export const sommenPerRondje = 10
 
-/** Eigen prentjes voor memory: naam, kleur, SVG-pad (24 × 24). */
+/** Eenvoudige lijnprentjes (vroeger van Memory, nu voor Schrijven; de kaarten van Memory staan in memory.ts): naam, kleur, SVG-pad (24 × 24). */
 export const memoryPrenten: [string, string, string][] = [
   ['Dino', '#2E9A45', 'M4 17c0-4 3-6 7-6h4l2-5h3v3h-2l-1 4v5M7 17v3M13 17v3M4 15l-2 2'],
   ['Auto', '#D93A3A', 'M3 15l2-5h10l3 4h3v3H3zM7 18a1.5 1.5 0 1 0 0-.01M17 18a1.5 1.5 0 1 0 0-.01M7 10l1.5-3h5L15 10'],
@@ -846,6 +847,21 @@ export const spelMenu: SpelInfo[] = [
   { sleutel: 'basket', naam: 'Basket', uitleg: 'Veeg de bal in de ring', prijs: 40,
     icoon: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8' },
 ]
+
+/**
+ * De tien spelletjes die blijven (Frederique, 31 december 2026), in de volgorde van het menu. De rest is niet meer te zien of te koop;
+ * de code blijft bewaard, en wie zo'n spelletje kocht, houdt het. Dezelfde lijst staat op de server (`spel_prijzen.in_keuze`).
+ */
+export const spelKeuze: readonly SpelSleutel[] = ['springen', 'treinrennen', 'memory', 'puzzel', 'penalty', 'racen', 'koken', 'touwspringen', 'vieropeenrij', 'doolhof']
+
+/** Rekenen is een leerdeel en telt niet mee bij de tien. */
+export const inKeuze = (sleutel: string) => sleutel === 'rekenen' || (spelKeuze as readonly string[]).includes(sleutel)
+
+/** De spelletjes die een ouder te zien krijgt: de tien, in volgorde. */
+export const gekozenSpellen = spelKeuze.map((s) => spelMenu.find((x) => x.sleutel === s)!)
+
+/** Voor het kind: eerst de tien, dan wat het vroeger kocht. Rekenen staat in de leerkamer. */
+export const spelVolgorde = [...gekozenSpellen, ...spelMenu.filter((s) => !inKeuze(s.sleutel))]
 
 /** Wat dit kind voor het spelletje betaalt; 0 = gratis of alles vrij. */
 export const spelPrijs = (spel: SpelInfo, v: Pick<Bezit, 'allesVrij' | 'kanLezen'>) => prijsVoor(spel, v)

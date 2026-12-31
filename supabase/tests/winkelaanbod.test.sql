@@ -34,7 +34,8 @@ insert into auth.users values ('00000000-0000-0000-0000-000000000c01'), ('000000
                               ('00000000-0000-0000-0000-000000000c03');
 select set_config('app.nu', '2026-10-24 16:00+02', false);
 -- Een spelletje dat er na de migratie bijkomt, zoals de nachtelijke bouw doet.
-insert into public.spel_prijzen (sleutel, prijs) values ('ballonnen', 15);
+insert into public.spel_prijzen (sleutel, prijs, in_keuze) values ('ballonnen', 15, true);
+update public.spel_prijzen set in_keuze = true where sleutel = 'basket';
 set role authenticated;
 
 select pg_temp.als('00000000-0000-0000-0000-000000000c01', false);
@@ -54,6 +55,11 @@ select pg_temp.gelijk(public.in_aanbod(:'lex', 'spel', 'ballonnen'), false, 'nie
 -- Springland vroegen de kinderen zelf: dat ligt meteen in de winkel.
 select pg_temp.gelijk(public.in_aanbod(:'lex', 'spel', 'springen'), true, 'springland vrij');
 select pg_temp.fout(format('select public.kopen(%L, ''spel'', ''ballonnen'')', :'lex'), 'nog niet in de winkel');
+-- Buiten de tien spelletjes: niet te koop, ook niet als een ouder het ooit vrijgaf.
+insert into public.aanbod (gezin_id, soort, sleutel, vrijgegeven) values (:'gezin', 'spel', 'huisdier', true);
+select pg_temp.gelijk(public.in_aanbod(:'lex', 'spel', 'huisdier'), false, 'huisdier wassen is uit de winkel');
+select pg_temp.fout(format('select public.kopen(%L, ''spel'', ''huisdier'')', :'lex'), 'nog niet in de winkel');
+delete from public.aanbod where sleutel = 'huisdier';
 
 \echo '2. Een ouder geeft vrij; daarna kan het kind kopen'
 insert into public.aanbod (gezin_id, soort, sleutel, vrijgegeven) values (:'gezin', 'spel', 'ballonnen', true);

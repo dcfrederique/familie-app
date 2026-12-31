@@ -1,0 +1,44 @@
+/* Memory: geschilderde kaarten op het prikbord. De kaarten vullen precies de vrije plaats (cq-eenheden); rechts wat al gevonden is. */
+.memory { flex: 1; min-height: 0; display: grid; grid-template: "chips chips" auto "plek zij" minmax(0, 1fr) / minmax(0, 1fr) auto; gap: clamp(6px, 1.5dvh, 14px) clamp(12px, 2vw, 24px); }
+.memory > .chips { grid-area: chips; justify-self: center; }
+.memory-plek { grid-area: plek; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
+.memory-raster { --tussen: clamp(5px, 1.4cqh, 14px); --k: min(calc((100cqh - (var(--rij) - 1) * var(--tussen)) / var(--rij)), calc((100cqw - (var(--kol) - 1) * var(--tussen)) / var(--kol)), 210px);
+  display: grid; grid-template-columns: repeat(var(--kol), var(--k)); gap: var(--tussen); }
+.mkaart { width: var(--k); height: var(--k); border: 0; padding: 0; background: none; perspective: 900px; }
+.mkaart-binnen { position: relative; display: block; width: 100%; height: 100%; transition: transform .38s cubic-bezier(.4, 1.5, .6, 1); transform-style: preserve-3d; }
+.mkaart.open .mkaart-binnen { transform: rotateY(180deg); }
+.mkaart-kant { position: absolute; inset: 0; display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: url('../assets/spelen/kaart-rug.webp') center / 100% 100% no-repeat; }
+.mkaart-kant.voor { transform: rotateY(180deg); background-image: url('../assets/spelen/kaart-voor.webp'); }
+.mkaart-kant.voor > * { width: 70%; height: 70%; object-fit: contain; }
+.mkaart:active .mkaart-binnen { scale: .95; }
+.mkaart.paar { pointer-events: none; animation: mkaart-paar .5s ease-out; }
+.mkaart.paar .mkaart-kant.voor { opacity: .62; }
+@keyframes mkaart-paar { 40% { transform: scale(1.12) rotate(-3deg); } 70% { transform: scale(1.06) rotate(3deg); } }
+
+.memory-zijkant { grid-area: zij; width: clamp(150px, 19vw, 230px); min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(8px, 1.8dvh, 18px); }
+.memory-vangst { display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(34px, 5.6dvh, 50px), 1fr)); gap: 6px; padding: 12px; border: 1px solid transparent; border-image: var(--papier); box-shadow: 0 6px 9px rgb(60 22 6 / .38); border-radius: 20px; }
+.memory-vangst span { aspect-ratio: 1; min-width: 0; display: grid; place-items: center; border-radius: 26%; background: rgb(168 100 58 / .16); box-shadow: inset 0 0 0 2px rgb(168 100 58 / .35); }
+.memory-vangst span.pak { background: none; box-shadow: none; animation: mkaart-paar .5s ease-out; }
+.memory-vangst span > * { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.memory-beurten { margin: 0; text-align: center; font-size: 19px; font-weight: 800; color: #3F1B0C; text-shadow: 0 1px 0 rgb(255 224 170 / .55); }
+.memory-beurten b { font-size: 40px; line-height: 1; }
+.memory-beurten small { display: block; font-size: 16px; }
+.memory-zijkant .hoera { padding: 10px 12px; font-size: clamp(18px, 3dvh, 24px); text-align: center; }
+.memory-zijkant .groot-knop { flex: none; width: 100%; padding-inline: 10px; }
+
+@media (orientation: portrait) {
+  .memory { grid-template: "chips" auto "plek" minmax(0, 1fr) "zij" auto / minmax(0, 1fr); }
+  .memory-zijkant { width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; }
+  .memory-vangst { flex: 1 1 320px; }
+  .memory-zijkant .groot-knop { width: auto; padding-inline: 28px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .memory-raster.is-groot { --kol: 7 !important; --rij: 3 !important; }
+  .memory-raster.is-reus { --kol: 8 !important; --rij: 4 !important; }
+  .memory-zijkant { width: 150px; }
+  .memory-vangst { padding: 6px; gap: 3px; grid-template-columns: repeat(auto-fit, minmax(24px, 1fr)); }
+  .memory-beurten { font-size: 15px; line-height: 1.1; } .memory-beurten b { font-size: 24px; } .memory-beurten small { font-size: 13px; }
+  .memory-zijkant .groot-knop { min-height: 48px; font-size: 18px; }
+  .memory-zijkant .hoera { padding: 4px 8px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .mkaart-binnen { transition: none; } .mkaart.paar, .memory-vangst span.pak { animation: none; } }
