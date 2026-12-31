@@ -31,6 +31,41 @@ const modelVan = (id: string) => modellen[id] ?? modellen.hutje
 const uit = <T extends Record<string, string>>(palet: T, sleutel: string, standaard: keyof T) =>
   Object.hasOwn(palet, sleutel) ? palet[sleutel] : palet[standaard]
 
+/** De geschilderde tegels (src/assets/huis, gemaakt met scripts/schilder): licht en schaduw die over de gekozen kleur gaan. */
+export interface HuisVerf { baksteen: string; hout: string; steen: string; effen: string; pannen: string }
+const TEGEL: Record<keyof HuisVerf, [letter: string, b: number, h: number]> = { baksteen: ['b', 176, 104], hout: ['h', 240, 112], steen: ['s', 200, 132], effen: ['e', 160, 160], pannen: ['p', 144, 104] }
+const LIJN = '#3B1811', ROOM = '#FBF0D9'
+function verfDefs(id: string, verf: HuisVerf) {
+  const tegel = (n: keyof HuisVerf, letter: string, draai = '') => {
+    const [, b, h] = TEGEL[n]
+    return `<pattern id="${id}${letter}" width="${b}" height="${h}" patternUnits="userSpaceOnUse" patternTransform="translate(0 ${BASIS})${draai}"><image href="${verf[n]}" width="${b}" height="${h}"/></pattern>`
+  }
+  const verloop = (n: string, x2: number, y2: number, stops: [number, string, number][]) =>
+    `<linearGradient id="${id}${n}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, k, a]) => `<stop offset="${o}" stop-color="${k}" stop-opacity="${a}"/>`).join('')}</linearGradient>`
+  return `<defs>${(Object.keys(TEGEL) as (keyof HuisVerf)[]).map((n) => tegel(n, TEGEL[n][0])).join('')}${tegel('hout', 'd', ' rotate(90) scale(.72)')}
+    ${verloop('licht', 1, 0.25, [[0, '#FFF3CF', 0.34], [0.45, '#FFF3CF', 0], [1, '#3A1024', 0.36]])}
+    ${verloop('onderdak', 0, 1, [[0, '#2A0A14', 0.55], [1, '#2A0A14', 0]])}${verloop('ruit', 1, 1, [[0, '#FFFFFF', 0.5], [0.42, '#FFFFFF', 0.08], [0.6, '#2A2050', 0.1], [1, '#2A2050', 0.36]])}</defs>`
+}
+/** Een geschilderd vlak: dezelfde vorm nog eens met de tegel erover, het licht van links en een donkere omlijning. */
+const schilder = (vorm: string, id: string, tegel: string) => {
+  const met = (fill: string, rest = '') => vorm.replace(/ (fill|stroke|stroke-width|stroke-linejoin)="[^"]*"/g, '').replace('/>', ` fill="${fill}"${rest}/>`)
+  return vorm + (tegel ? met(`url(#${id}${tegel})`) : '') + met(`url(#${id}licht)`, ` stroke="${LIJN}" stroke-width="4" stroke-linejoin="round"`)
+}
+/** Kaders, deuren en ruiten: crème hout met een schaduw en een donkere lijn eromheen, en glas dat blinkt. */
+function schilderDelen(s: string, id: string, deurKleur: string, plank = 'd') {
+  return s.replace(/<(?:rect|path|circle)[^>]*\/>/g, (el) => {
+    const kaal = (rest: string) => el.replace(/ (fill|stroke|stroke-width|stroke-linecap|style)="[^"]*"/g, '').replace('/>', `${rest}/>`)
+    const buiten = (dik: number) => kaal(` fill="#2A0A14" opacity=".32" transform="translate(3 6)" stroke="#2A0A14" stroke-width="${dik}"`) + kaal(` fill="${LIJN}" stroke="${LIJN}" stroke-width="${dik}" stroke-linejoin="round"`)
+    const open = /fill="none"/.test(el) || (el.startsWith('<path') && !/fill/.test(el))
+    if (!open && el.includes(`stroke="${WIT}"`)) return buiten(11) + el.replaceAll(WIT, ROOM) + (el.includes('--huis-glas') ? kaal(` fill="url(#${id}ruit)"`) : kaal(` fill="url(#${id}${plank})"`) + kaal(` fill="url(#${id}licht)"`))
+    if (el.includes(`fill="${WIT}"`)) return buiten(6) + el.replaceAll(WIT, ROOM) + kaal(` fill="url(#${id}licht)"`)
+    if (el.includes('--huis-glas')) return el + kaal(` fill="url(#${id}ruit)" stroke="${LIJN}" stroke-width="2" stroke-opacity=".7"`)
+    if (!open && el.includes(`fill="${deurKleur}"`)) return buiten(5) + el + kaal(` fill="url(#${id}${plank})"`) + kaal(` fill="url(#${id}licht)"`)
+    if (/fill="(#DDE2E8|#8A5A33|#C9CFD8)"/.test(el)) return buiten(4) + el.replace('#DDE2E8', '#E9D8B4').replace('#C9CFD8', '#CDBB9C') + kaal(` fill="url(#${id}licht)"`)
+    return el.replaceAll(WIT, ROOM)
+  })
+}
+
 const patroon: Record<string, string> = { hout: 'h', baksteen: 'b', steen: 's' }
 
 function omvang(M: Model) {
@@ -55,14 +90,14 @@ export function sceneUitsnede(model: string): string {
   return `0 ${top} 1000 ${560 - top}`
 }
 
-function defs(id: string, h: Huis, top: number) {
+function defs(id: string, h: Huis, top: number, verf: boolean) {
   const kleur = uit(muurKleuren, h.muurKleur, 'room'), d = donkerder(kleur, 0.8)
   // De lucht loopt van de bovenkant van de uitsnede tot de grond; erboven vult huis.css aan met dezelfde kleur.
   return `<defs>
     <linearGradient id="${id}lucht" gradientUnits="userSpaceOnUse" x1="0" y1="${top}" x2="0" y2="${BASIS}"><stop offset="0" style="stop-color:var(--huis-lucht1)"/><stop offset="1" style="stop-color:var(--huis-lucht2)"/></linearGradient>
-    <pattern id="${id}b" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M0 1H40M0 12H40M20 1V12M2 12V22" stroke="${d}" stroke-width="2" fill="none"/></pattern>
+    ${verf ? '' : `<pattern id="${id}b" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M0 1H40M0 12H40M20 1V12M2 12V22" stroke="${d}" stroke-width="2" fill="none"/></pattern>
     <pattern id="${id}h" width="40" height="18" patternUnits="userSpaceOnUse"><path d="M0 17H40" stroke="${d}" stroke-width="2.5"/><circle cx="10" cy="9" r="1.6" fill="${d}"/></pattern>
-    <pattern id="${id}s" width="60" height="44" patternUnits="userSpaceOnUse"><g fill="${donkerder(kleur, 1.06)}" stroke="${d}" stroke-width="2"><rect x="3" y="3" width="30" height="17" rx="7"/><rect x="37" y="3" width="20" height="17" rx="7"/><rect x="3" y="24" width="18" height="17" rx="7"/><rect x="25" y="24" width="32" height="17" rx="7"/></g></pattern>
+    <pattern id="${id}s" width="60" height="44" patternUnits="userSpaceOnUse"><g fill="${donkerder(kleur, 1.06)}" stroke="${d}" stroke-width="2"><rect x="3" y="3" width="30" height="17" rx="7"/><rect x="37" y="3" width="20" height="17" rx="7"/><rect x="3" y="24" width="18" height="17" rx="7"/><rect x="25" y="24" width="32" height="17" rx="7"/></g></pattern>`}
   </defs>`
 }
 
@@ -87,8 +122,11 @@ function lucht(id: string) {
 /** Geschilderde grasrand (Springland) in plaats van het vlakke gras; de heuvels en de lucht staan in kamer-schermen.css. */
 const grasrand = (grond: string) => `<g style="filter:brightness(calc(1 - var(--huis-sterren) * .5))">${[-2580, -1290, 0, 1290].map((x) => `<image href="${grond}" x="${x}" y="${BASIS - 250}" width="1292" height="484"/>`).join('')}</g>`
 
-function muur(x: number, y: number, w: number, hoog: number, h: Huis, id: string) {
+function muur(x: number, y: number, w: number, hoog: number, h: Huis, id: string, verf?: boolean) {
   const kleur = uit(muurKleuren, h.muurKleur, 'room')
+  if (verf) return schilder(`<rect x="${x}" y="${y}" width="${w}" height="${hoog}" fill="${kleur}"/>`, id, patroon[h.muur] ?? 'e')
+    + `<rect x="${x + 2}" y="${y}" width="${w - 4}" height="30" fill="url(#${id}onderdak)"/>`
+    + schilder(`<rect x="${x - 6}" y="${BASIS - 16}" width="${w + 12}" height="17" rx="3" fill="${donkerder(kleur, 0.72)}"/>`, id, 's')
   return `<rect x="${x}" y="${y}" width="${w}" height="${hoog}" fill="${kleur}"/>`
     + (patroon[h.muur] ? `<rect x="${x}" y="${y}" width="${w}" height="${hoog}" fill="url(#${id}${patroon[h.muur]})"/>` : '')
     + `<rect x="${x - 4}" y="${BASIS - 14}" width="${w + 8}" height="14" fill="${donkerder(kleur, 0.68)}"/>`
@@ -123,6 +161,11 @@ function dak(x: number, y: number, w: number, h: Huis) {
   }
   return { s: s + rand, top: y - hoog }
 }
+
+/** Het dak met geschilderde pannen; de oude lijntjes voor de rijen vallen dan weg. */
+const pannenDak = (r: { s: string; top: number }, kleur: string, id: string) => ({ top: r.top, s: r.s
+  .replace(/<path[^>]*fill="none"[^>]*\/>|<path d="M[^"]*H[^"]*" stroke="[^"]*" stroke-width="4" stroke-linecap="round"\/>/g, '')
+  .replace(/<(?:rect|path)[^>]*\/>/g, (el) => schilder(el, id, el.includes(`fill="${kleur}"`) ? 'p' : '')) })
 
 // Het torendak volgt het gewone dak: spits, koepel of kantelen.
 function torenDak(x: number, y: number, w: number, h: Huis) {
@@ -693,6 +736,8 @@ export interface TekenOpties {
   figuurtje?: Figuurtje | null
   /** Het geschilderde figuurtje (voorAdres) als beeld, met zijn vlak in de maten van het figuurtje. */
   figuurtjeBeeld?: { adres: string; x: number; y: number; b: number; h: number }
+  /** De geschilderde tegels; zonder (het dorp, waar geen beelden in een svg laden) blijft het de vlakke tekening. */
+  verf?: HuisVerf
   /** Het geschilderde gras; de lucht komt dan uit kamer-schermen.css. */
   grond?: string
 }
@@ -702,7 +747,9 @@ export function tekenHuis(h: Huis, o: TekenOpties): string {
   const id = o.id.replace(/[^A-Za-z0-9_-]/g, '')
   const M = modelVan(h.model), m = M.hoofd, e = omvang(M)
   const mx = m.cx - m.w / 2, my = BASIS - m.fl * VERDIEP, dx = m.cx + M.deur, heeft = (n: string) => h.extra.includes(n)
-  const p = [defs(id, h, Math.min(0, e.top))]
+  const V = !!o.verf, dakKleur = uit(dakKleuren, h.dakKleur, 'rood'), deurKleur = uit(deurKleuren, h.deurKleur, 'blauw')
+  const metPannen = (r: { s: string; top: number }) => (V ? pannenDak(r, dakKleur, id) : r), delen = (t: string, plank?: string) => (V ? schilderDelen(t, id, deurKleur, plank) : t)
+  const p = [defs(id, h, Math.min(0, e.top), V) + (o.verf ? verfDefs(id, o.verf) : '')]
   if (o.kaal) p.push(`<ellipse cx="${(e.x0 + e.x1) / 2}" cy="${BASIS + 26}" rx="${(e.x1 - e.x0) / 2 + 60}" ry="50" style="fill:var(--huis-gras)"/>`)
   else p.push(o.grond ? grasrand(o.grond) : lucht(id), `<ellipse cx="${(e.x0 + e.x1) / 2}" cy="${BASIS + 4}" rx="${(e.x1 - e.x0) / 2 + 40}" ry="14" fill="#000" opacity=".12"/>`)
   p.push(`<path d="M${dx - 34} ${BASIS}L${dx + 34} ${BASIS}L${dx + 60} ${o.kaal ? BASIS + 60 : 600}L${dx - 60} ${o.kaal ? BASIS + 60 : 600}Z" style="fill:var(--huis-pad)"/>`)
@@ -711,27 +758,28 @@ export function tekenHuis(h: Huis, o: TekenOpties): string {
   let vlagOp: [number, number] | null = null
   if (M.toren) {
     const t = M.toren, ty = BASIS - t.h, tcx = t.x + t.w / 2
-    g.push(muur(t.x, ty, t.w, t.h, h, id))
+    g.push(muur(t.x, ty, t.w, t.h, h, id, V))
     for (const cy of [BASIS - 120, BASIS - 262]) {
-      g.push(`<path d="M${tcx - 17} ${cy + 28}V${cy - 6}a17 17 0 0 1 34 0V${cy + 28}Z" style="fill:var(--huis-glas)" stroke="${WIT}" stroke-width="5"/>`)
+      g.push(delen(`<path d="M${tcx - 17} ${cy + 28}V${cy - 6}a17 17 0 0 1 34 0V${cy + 28}Z" style="fill:var(--huis-glas)" stroke="${WIT}" stroke-width="5"/>`))
     }
-    const r = torenDak(t.x, ty, t.w, h)
+    const r = metPannen(torenDak(t.x, ty, t.w, h))
     g.push(r.s)
     vlagOp = [tcx, r.top]
   }
   if (M.vleugel) {
     const v = M.vleugel, vy = BASIS - VERDIEP, vcx = v.x + v.w / 2, dc = uit(deurKleuren, h.deurKleur, 'blauw')
-    g.push(muur(v.x, vy, v.w, VERDIEP, h, id), dak(v.x, vy, v.w, h).s)
-    g.push(`<rect x="${vcx - 60}" y="${BASIS - 100}" width="120" height="96" fill="${dc}" stroke="${WIT}" stroke-width="5"/><path d="M${vcx - 58} ${BASIS - 78}h116M${vcx - 58} ${BASIS - 56}h116M${vcx - 58} ${BASIS - 34}h116" stroke="${donkerder(dc, 0.72)}" stroke-width="3"/>`)
+    g.push(muur(v.x, vy, v.w, VERDIEP, h, id, V), metPannen(dak(v.x, vy, v.w, h)).s)
+    g.push(delen(`<rect x="${vcx - 60}" y="${BASIS - 100}" width="120" height="96" fill="${dc}" stroke="${WIT}" stroke-width="5"/><path d="M${vcx - 58} ${BASIS - 78}h116M${vcx - 58} ${BASIS - 56}h116M${vcx - 58} ${BASIS - 34}h116" stroke="${donkerder(dc, 0.72)}" stroke-width="3"/>`, 'h'))
     if (heeft('lichtjes')) g.push(lichtjes(v.x - 8, v.x + v.w + 12, vy + 4))
   }
-  g.push(muur(mx, my, m.w, m.fl * VERDIEP, h, id))
-  if (m.fl > 1) g.push(`<rect x="${mx - 6}" y="${BASIS - VERDIEP - 5}" width="${m.w + 12}" height="10" rx="3" fill="${donkerder(uit(muurKleuren, h.muurKleur, 'room'), 0.72)}"/>`)
-  const r = dak(mx, my, m.w, h)
-  if (heeft('schoorsteen')) g.push(schoorsteen(mx, my, m.w, r.top, h))
+  g.push(muur(mx, my, m.w, m.fl * VERDIEP, h, id, V))
+  const band = `<rect x="${mx - 6}" y="${BASIS - VERDIEP - 5}" width="${m.w + 12}" height="10" rx="3" fill="${donkerder(uit(muurKleuren, h.muurKleur, 'room'), 0.72)}"/>`
+  if (m.fl > 1) g.push(V ? schilder(band, id, 'e') : band)
+  const r = metPannen(dak(mx, my, m.w, h))
+  if (heeft('schoorsteen')) g.push(V ? schoorsteen(mx, my, m.w, r.top, h).replace(/<rect[^>]*\/>/g, (el) => schilder(el, id, 'b')) : schoorsteen(mx, my, m.w, r.top, h))
   g.push(r.s)
-  M.ramen.forEach((rij, f) => rij.forEach((wx) => g.push(raam(m.cx + wx, BASIS - f * VERDIEP - VERDIEP + 62, h, heeft('bloembakken')))))
-  g.push(deur(dx, h))
+  M.ramen.forEach((rij, f) => rij.forEach((wx) => g.push(delen(raam(m.cx + wx, BASIS - f * VERDIEP - VERDIEP + 62, h, heeft('bloembakken'))))))
+  g.push(delen(deur(dx, h)))
   if (heeft('herfstkrans')) g.push(herfstkrans(dx))
   if (heeft('pepernotenkrans')) g.push(pepernotenkrans(dx))
   if (heeft('maanlamp')) g.push(maanlamp(dx))

@@ -33,6 +33,12 @@ export function SchilderFilter() {
         <feComposite in2="SourceAlpha" operator="in" result="verf" />
         <feMerge><feMergeNode in="rand" /><feMergeNode in="verf" /></feMerge>
       </filter>
+      {/* Mijn huis is zelf al geschilderd (tegels, licht): enkel de omlijning en wat bolling voor de vlakke extraatjes. */}
+      <filter id="omlijnd" x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="dik" />
+        <feFlood floodColor="#3B1811" /><feComposite in2="dik" operator="in" result="rand" />
+        <feMerge><feMergeNode in="rand" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
     </svg>
   )
 }

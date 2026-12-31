@@ -20,9 +20,14 @@ zoals voordien. De spelletjes zelf worden later herwerkt (Frederique).
   en zet een nieuwe kaart in de lijst bij *Papieren kaarten*. Spelletjes hebben (nog) geen `kamer` en houden hun themakop. De onderbalk toont zich alleen rechtop.
 - **Thema**: de prent van het gekozen thema (`themaIllustratie`) is het uitzicht door het raam, en het feest na een oefening is dat van het thema.
 - **Vlakke tekeningen laten aansluiten** (0.202, zonder nieuwe beelden): `src/data/kleineStukken.ts` zegt welk spelletje, welke wens of welke reden een geschilderd voorwerp krijgt
-  (`StukPrent`, ook de losse stukken in `klein.webp`); al de rest komt als lijnicoontje op een ronde lap vilt (`Vilt.tsx`, `vilt.webp`). Een nieuw spelletje krijgt dus vanzelf een vilten icoon.
-  Het huisdier, het huis en de tuinstukken blijven svg en krijgen met css `filter: url(#schilder)` een omlijning en korrel. Zet **nooit** iets dat beweegt in zo'n geverfde groep:
+  (`StukPrent`, ook de losse stukken in `klein.webp` en de zelf geschilderde in `zelf.webp`); zonder schilderij komt het als lijnicoontje op een ronde lap vilt (`Vilt.tsx`).
+  De tuinstukken blijven svg en krijgen met css `filter: url(#schilder)` een omlijning en korrel. Zet **nooit** iets dat beweegt in zo'n geverfde groep:
   dan rekent de tablet de verf bij elk beeld opnieuw (daarom staat de rook van de schoorsteen erbuiten).
+- **Zelf schilderen, zonder betaalde beelden** (31 december 2026, vraag van Frederique): `scripts/schilder/` tekent met code in de stijl van de kamers.
+  `verf.js` is het gereedschap (stof uit de bestaande bladen, haartjes, licht van linksboven, donkere omlijning, steken). Opnieuw maken: `NODE_PATH=$(npm root -g) node scripts/schilder/maak.cjs dieren|dingen|huis`.
+  - `dieren.js` → `kamers/dieren.webp`: twaalf huisdieren, twaalf eieren, sjaal, halsband en slurf. Ogen, mond en stemming blijven svg (`huisdierTekening.ts`); een nieuw dier staat ook in `VOLGORDE` daar.
+  - `huis.js` → `assets/huis/*.webp`: naadloze tegels van enkel licht en schaduw, die `tekenHuis` met `verf` over de gekozen kleur legt. Het dorp gebruikt de vlakke tekening (daar laden geen beelden in een svg).
+  - `dingen.js` → `kamers/zelf.webp`: voorwerpen voor spelletjes, wensen en redenen. Nieuw spelletje: teken het **achteraan** in `DING`, zet de sleutel achteraan in `zelfStukken` (`kleineStukken.ts`) en maak het blad opnieuw; de test bewaakt de volgorde.
 - Een kind dat niet leest hoort de naam bij elke tik; het heeft grotere kaartjes en geen woorden.
 
 Hieronder staat hoe het concept groeide in de proef.

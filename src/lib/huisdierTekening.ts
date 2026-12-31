@@ -73,20 +73,28 @@ const NIEUW: Partial<Record<HuisdierSoort, (k: string, b: string, d: string) => 
   }),
 }
 const SCHAAL: Record<string, number> = { baby: 0.6, kind: 0.8, groot: 1 }
-const UIT = '#1C2433'
-export function eiSvg(soort: HuisdierSoort, bijna = false): string {
+const INKT = '#1C2433'
+// Het geschilderde blad (src/assets/kamers/dieren.webp, gemaakt met scripts/schilder): twaalf dieren, twaalf eieren, sjaal, halsband en slurf.
+const VOLGORDE: HuisdierSoort[] = ['hond', 'kat', 'konijn', 'dino', 'leeuw', 'uil', 'olifant', 'aap', 'beer', 'pinguin', 'vos', 'eenhoorn']
+const CEL = 400, KOLOM = 6, SJAAL = 24, BAND = 25, SLURF = 26
+const cel = (blad: string, n: number) =>
+  `<svg width="200" height="200" viewBox="${(n % KOLOM) * CEL} ${Math.floor(n / KOLOM) * CEL} ${CEL} ${CEL}"><image href="${blad}" width="${KOLOM * CEL}" height="${5 * CEL}"/></svg>`
+/** Met `blad` is het het geschilderde ei, zonder blad de vectortekening (voor wie geen beelden kan laden, zoals het dorp). */
+export function eiSvg(soort: HuisdierSoort, bijna = false, blad?: string): string {
+  if (blad) return `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="184" rx="48" ry="8" fill="rgba(58,20,8,.22)"/>${cel(blad, 12 + VOLGORDE.indexOf(soort))}${bijna ? '<path d="M50 104l16-10 12 16 14-18 13 19 14-17 13 14 18-10" fill="none" stroke="#3B1811" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 106.5l16-10 12 16 14-18 13 19 14-17 13 14 18-10" fill="none" stroke="#FFF3D8" stroke-width="1.6" opacity=".7" stroke-linejoin="round"/>' : ''}</svg>`
   const s = KLEUREN[soort]
   return `<svg viewBox="0 0 200 200" aria-hidden="true">
     <ellipse cx="100" cy="184" rx="48" ry="8" fill="rgba(0,0,0,.14)"/>
-    <path d="M100 18c36 0 54 54 54 94 0 36-24 70-54 70s-54-34-54-70c0-40 18-94 54-94z" fill="${s.buik}" stroke="${UIT}" stroke-width="3"/>
+    <path d="M100 18c36 0 54 54 54 94 0 36-24 70-54 70s-54-34-54-70c0-40 18-94 54-94z" fill="${s.buik}" stroke="${INKT}" stroke-width="3"/>
     <g fill="${s.kleur}" opacity=".95"><circle cx="78" cy="70" r="11"/><circle cx="124" cy="96" r="14"/><circle cx="86" cy="130" r="13"/><circle cx="122" cy="150" r="9"/><circle cx="106" cy="46" r="7"/></g>
-    ${bijna ? `<path d="M64 98l16 14 12-16 14 16 14-14 16 14" fill="none" stroke="${UIT}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+    ${bijna ? `<path d="M64 98l16 14 12-16 14 16 14-14 16 14" fill="none" stroke="${INKT}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
     <path d="M70 52q12-14 28-16" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"/>
   </svg>`
 }
 export type Stemming = 'blij' | 'honger' | 'slaap' | 'wassen' | 'eten' | 'trots'
-export function dierSvg(soort: HuisdierSoort, stadium: Stadium, stemming: Stemming = 'blij'): string {
-  if (stadium === 'ei') return eiSvg(soort)
+export function dierSvg(soort: HuisdierSoort, stadium: Stadium, stemming: Stemming = 'blij', blad?: string): string {
+  const UIT = blad ? '#3B1811' : INKT
+  if (stadium === 'ei') return eiSvg(soort, false, blad)
   const s = KLEUREN[soort], k = s.kleur, b = s.buik, d = s.donker, sc = SCHAAL[stadium]
   const nw = NIEUW[soort]?.(k, b, d)
   const staart = nw ? nw.staart ?? '' : ({
@@ -107,7 +115,9 @@ export function dierSvg(soort: HuisdierSoort, stadium: Stadium, stemming: Stemmi
     : `<ellipse cx="100" cy="110" rx="22" ry="15" fill="${b}"/><path d="M93 101q7-6 14 0q-2 7-7 7t-7-7z" fill="${soort === 'konijn' ? '#E56A9A' : UIT}"/>` +
       (soort === 'kat' ? `<path d="M64 108l-24-4M64 114l-24 6M136 108l24-4M136 114l24 6" stroke="${UIT}" stroke-width="2" stroke-linecap="round"/>` : '')
   const streep = soort === 'kat' ? `<path d="M92 52l4 14M100 50v16M108 52l-4 14" stroke="${d}" stroke-width="5" stroke-linecap="round"/>` : ''
-  const open = (dx: number) => `<ellipse cx="${dx}" cy="94" rx="7" ry="8.5" fill="${UIT}"/><circle cx="${dx + 2.5}" cy="90.5" r="2.6" fill="#fff"/>`
+  const open = (dx: number) => blad
+    ? `<ellipse cx="${dx}" cy="94.5" rx="8" ry="9" fill="${UIT}"/><ellipse cx="${dx + 0.6}" cy="97" rx="5.4" ry="5.6" fill="#7A4226"/><ellipse cx="${dx}" cy="94" rx="5" ry="6" fill="#1D0C0A"/><ellipse cx="${dx - 2.6}" cy="90.5" rx="2.7" ry="3.1" fill="#fff"/><circle cx="${dx + 3}" cy="98.5" r="1.3" fill="#fff" opacity=".7"/>`
+    : `<ellipse cx="${dx}" cy="94" rx="7" ry="8.5" fill="${UIT}"/><circle cx="${dx + 2.5}" cy="90.5" r="2.6" fill="#fff"/>`
   let ogen: string, mond: string, extra = ''
   if (stemming === 'slaap') {
     ogen = `<path d="M70 96q9 7 18 0M112 96q9 7 18 0" fill="none" stroke="${UIT}" stroke-width="3.4" stroke-linecap="round"/>`
@@ -133,6 +143,10 @@ export function dierSvg(soort: HuisdierSoort, stadium: Stadium, stemming: Stemmi
   const wangen = `<circle cx="64" cy="112" r="8" fill="#F29A9A" opacity=".6"/><circle cx="136" cy="112" r="8" fill="#F29A9A" opacity=".6"/>`
   const sjaal = stadium === 'groot' ? `<path d="M58 128q42 22 84 0l-4 16q-38 18-76 0z" fill="#E23B3B" stroke="${UIT}" stroke-width="2.5" stroke-linejoin="round"/><path d="M128 138l8 26 12-4-8-24z" fill="#E23B3B" stroke="${UIT}" stroke-width="2.5" stroke-linejoin="round"/>`
     : stadium === 'kind' ? `<path d="M64 128q36 16 72 0" fill="none" stroke="#2D6BD6" stroke-width="7" stroke-linecap="round"/>` : ''
+  if (blad) {
+    const hals = stadium === 'groot' ? cel(blad, SJAAL) : stadium === 'kind' ? cel(blad, BAND) : ''
+    return `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="184" rx="${58 * sc}" ry="${8 * sc}" fill="rgba(58,20,8,.22)"/><g transform="translate(100 183) scale(${sc}) translate(-100 -183)">${cel(blad, VOLGORDE.indexOf(soort))}${hals}${hals && soort === 'olifant' ? cel(blad, SLURF) : ''}${ogen}${nw?.zonderMond ? '' : mond}${extra}</g></svg>`
+  }
   return `<svg viewBox="0 0 200 200" aria-hidden="true">
     <ellipse cx="100" cy="184" rx="${50 * sc}" ry="${8 * sc}" fill="rgba(0,0,0,.14)"/>
     <g transform="translate(100 183) scale(${sc}) translate(-100 -183)">
@@ -151,16 +165,16 @@ export function dierSvg(soort: HuisdierSoort, stadium: Stadium, stemming: Stemmi
 
 
 /** De beelden voor de kamer: de geschilderde muur, de voorwerpen en de prent van het thema (die staat buiten het raam). */
-export interface KamerBeelden { muur: string; dingen: string; taken: string; klein: string; raam: string }
+export interface KamerBeelden { muur: string; dingen: string; taken: string; klein: string; dieren: string; raam: string }
 
 /** De geschilderde kamer van het huisdier: raam met het thema van het kind, speelgoedkist, tapijt, eetbak en (voor het ei) het mandje. */
 export function kamerSvg(beelden: KamerBeelden, soort: HuisdierSoort, stadium: Stadium, stemming: Stemming, bubbel: 'eten' | 'hart' | null, bijna = false): string {
-  const ei = stadium === 'ei', fig = ei ? eiSvg(soort, bijna) : dierSvg(soort, stadium, stemming), grootte = ei ? 210 : 320
+  const ei = stadium === 'ei', fig = ei ? eiSvg(soort, bijna, beelden.dieren) : dierSvg(soort, stadium, stemming, beelden.dieren), grootte = ei ? 210 : 320
   // Een stuk van een blad op zijn plaats: vak [x, y, breed, hoog], uitsnede op het blad en de maat van dat blad.
   const stuk = (href: string, [x, y, b, h]: number[], [ux, uy, ub, uh]: number[], [bb, bh]: number[]) =>
     `<svg x="${x}" y="${y}" width="${b}" height="${h}" viewBox="${ux} ${uy} ${ub} ${uh}"><image href="${href}" width="${bb}" height="${bh}"/></svg>`
   const schaduw = (x: number, y: number, r: number) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.16}" fill="#3A1408" opacity=".28"/>`
-  const bol = bubbel === 'eten' ? `<g transform="translate(396 56)"><path d="M0 0h140a22 22 0 0 1 22 22v52a22 22 0 0 1-22 22H72l-26 26 2-26H22A22 22 0 0 1 0 74z" fill="#fff" stroke="${UIT}" stroke-width="3" stroke-linejoin="round"/><g transform="translate(40 18) scale(3)" fill="none" stroke="#E56A5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${ETEN_PAD}"/></g></g>`
+  const bol = bubbel === 'eten' ? `<g transform="translate(396 56)"><path d="M0 0h140a22 22 0 0 1 22 22v52a22 22 0 0 1-22 22H72l-26 26 2-26H22A22 22 0 0 1 0 74z" fill="#fff" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/><g transform="translate(40 18) scale(3)" fill="none" stroke="#E56A5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${ETEN_PAD}"/></g></g>`
     : bubbel === 'hart' ? `<g transform="translate(396 70)">${[0, 1, 2].map((i) => `<g transform="translate(${i * 44} ${i % 2 ? 12 : 0})">${hart(40)}</g>`).join('')}</g>` : ''
   return `<svg class="kamer-svg" viewBox="60 0 520 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <rect x="-900" y="-900" width="2400" height="1500" fill="#2F7F6E"/>

@@ -1,3 +1,4 @@
+import dieren from '../assets/kamers/dieren.webp'
 import dingen from '../assets/kamers/dingen.webp'
 import klein from '../assets/kamers/klein.webp'
 import buiten from '../assets/kamers/buiten.webp'
@@ -10,14 +11,14 @@ import { dierSvg, eiSvg, kamerSvg, type Stemming } from '../lib/huisdierTekening
 
 /** Het huisdier zelf (ei, baby, kind of groot) als prent. */
 export function HuisdierPrent({ soort, stadium, stemming = 'blij', klas = '' }: { soort: HuisdierSoort; stadium: Stadium; stemming?: Stemming; klas?: string }) {
-  return <span className={`hd-prent ${klas}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: stadium === 'ei' ? eiSvg(soort) : dierSvg(soort, stadium, stemming) }} />
+  return <span className={`hd-prent ${klas}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: stadium === 'ei' ? eiSvg(soort, false, dieren) : dierSvg(soort, stadium, stemming, dieren) }} />
 }
 
 /** Het huisdier in zijn geschilderde kamer; door het raam zie je het thema van het kind. */
 export function HuisdierKamer({ thema, soort, stadium, stemming, bubbel, bijna }: {
   thema: Kleur | null | undefined; soort: HuisdierSoort; stadium: Stadium; stemming: Stemming; bubbel: 'eten' | 'hart' | null; bijna?: boolean
 }) {
-  return <span className="hd-kamer-prent" aria-hidden="true" dangerouslySetInnerHTML={{ __html: kamerSvg({ muur, dingen, taken, klein, raam: (thema && themaIllustratie(thema)) || buiten }, soort, stadium, stemming, bubbel, bijna) }} />
+  return <span className="hd-kamer-prent" aria-hidden="true" dangerouslySetInnerHTML={{ __html: kamerSvg({ muur, dingen, taken, klein, dieren, raam: (thema && themaIllustratie(thema)) || buiten }, soort, stadium, stemming, bubbel, bijna) }} />
 }
 
 export const Hartje = ({ g = 26, vol = true }: { g?: number; vol?: boolean }) => (

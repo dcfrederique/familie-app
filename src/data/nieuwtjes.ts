@@ -19,6 +19,13 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.204',
+    datum: '2026-12-31',
+    titel: 'Huisdieren, huis en spelletjes nu ook geschilderd',
+    tekst: 'De twaalf huisdieren en hun eieren zijn nu knuffels, in dezelfde stijl als de speelgoedkamers. Ze houden hun naam, hun groei en hun gezichtjes. Mijn huis heeft echte bakstenen, planken, natuursteen en dakpannen, in de kleuren die het kind koos. Elk spelletje, elke wens op het verlanglijstje en elke reden in Mijn dag heeft nu een eigen geschilderd voorwerp in plaats van een icoontje. Er verandert niets aan sterren, prijzen of aankopen.',
+    open: 'De tuinstukken en de versieringen aan het huis zijn nog de vroegere tekeningen. Nog niet bekeken op jullie eigen tablets.',
+  },
+  {
     versie: '0.203',
     datum: '2026-12-27',
     titel: 'Filmstudio: zelf een film maken',

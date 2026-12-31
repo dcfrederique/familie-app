@@ -225,7 +225,7 @@
 .wens-prent { display: grid; place-items: center; width: var(--maat); height: var(--maat); min-height: 0; max-width: 100%; }
 .kamer-scherm .wens-prent { width: 100%; height: 100%; }
 .wens-prent > svg { width: 100%; height: 100%; min-height: 0; }
-.kamer-scherm .hd-prent > svg, .kamer-scherm .hd-dier, .kamers-kast .huis-gebouw, .kamers-kast .huis-tuinstuk { filter: url(#schilder); }
+.kamers-kast .huis-gebouw { filter: url(#omlijnd); } .kamers-kast .huis-tuinstuk { filter: url(#schilder); }
 .kamers-kast .huis-gebouw .huis-lampje { animation: none; }
 .hartje-leeg { filter: grayscale(1) brightness(1.5); opacity: .4; }
 .hd-kom-leeg { animation: kom-roep 1.1s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }

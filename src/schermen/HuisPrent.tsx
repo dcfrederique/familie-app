@@ -1,10 +1,17 @@
 import { useEffect, useId, useState } from 'react'
+import baksteen from '../assets/huis/baksteen.webp'
+import effen from '../assets/huis/effen.webp'
+import hout from '../assets/huis/hout.webp'
+import pannen from '../assets/huis/pannen.webp'
+import steen from '../assets/huis/steen.webp'
 import grond from '../assets/springland/grond.webp'
 import type { Figuurtje } from '../data/figuurtje.ts'
 import { metHuisStuk, type Huis, type HuisCategorieInfo } from '../data/huis.ts'
 import { huisUitsnede, sceneUitsnede, tekenHuis, tekenTuinStuk, tuinUitsnede } from '../lib/huis/tekenen.ts'
 import { VLAK, voorAdres } from '../lib/figuurtje/voorpop.ts'
 import './huis.css'
+
+const verf = { baksteen, hout, steen, effen, pannen }
 
 /** Het huis van een kind: met lucht, tuin en figuurtje, of `kaal` (alleen het huis, voor de kleine prentjes). */
 export default function HuisPrent({ huis, kaal = false, figuurtje, label, className = '' }: {
@@ -23,7 +30,7 @@ export default function HuisPrent({ huis, kaal = false, figuurtje, label, classN
     <svg className={`huis-scene${kaal ? '' : ' huis-buiten'} ${className}`} viewBox={kaal ? huisUitsnede(huis.model) : sceneUitsnede(huis.model)}
          preserveAspectRatio={kaal ? undefined : 'xMidYMax meet'}
          role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}
-         dangerouslySetInnerHTML={{ __html: tekenHuis(huis, { id: `huis${id}`, kaal, figuurtje: sleutel && !adres ? null : figuurtje, figuurtjeBeeld: sleutel ? { adres, ...VLAK } : undefined, grond }) }} />
+         dangerouslySetInnerHTML={{ __html: tekenHuis(huis, { id: `huis${id}`, kaal, figuurtje: sleutel && !adres ? null : figuurtje, figuurtjeBeeld: sleutel ? { adres, ...VLAK } : undefined, grond, verf }) }} />
   )
 }
 

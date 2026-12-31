@@ -34,7 +34,7 @@
 .hd-vandaag { font: 700 16px Nunito, sans-serif; color: var(--muted); text-align: center; }
 .hd-fout { margin: 0; text-align: center; color: var(--warn-ink); background: var(--warn-bg); border-radius: 18px; padding: 8px 16px; font-weight: 800; }
 .hd-leeg { flex: 1; display: grid; place-items: center; text-align: center; font-size: 28px; }
-.hd-prent { display: block; } .hd-prent svg { width: 100%; height: 100%; display: block; }
+.hd-prent { display: block; } .hd-prent > svg { width: 100%; height: 100%; display: block; }
 .hd-groot-knop {
   min-height: 68px; border: 0; border-radius: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   font: 800 22px 'Baloo 2', Nunito, sans-serif; padding: 0 26px; background: #F2B33D; color: #3A2A00; align-self: center;
@@ -48,7 +48,7 @@
   justify-items: center; padding: 8px; min-height: 0; color: inherit; font: inherit;
 }
 .hd-ei-tegel[aria-pressed="true"] { border-color: #F2B33D; }
-.hd-ei-tegel .hd-prent { height: 100%; min-height: 0; max-height: 200px; aspect-ratio: 1; }
+.hd-ei-tegel .hd-prent { width: 100%; min-width: 0; height: 100%; min-height: 0; max-height: 220px; } .hd-ei-tegel .hd-prent > svg { transform: scale(1.3); transform-origin: 50% 72%; }
 .hd-ei-tegel b { font-size: 20px; }
 .hd-ei-voet { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 12px; }
 .hd-ei-voet:has(.hd-groot-knop:only-child) { justify-content: center; }
@@ -150,7 +150,7 @@
 .hd-spreek { position: absolute; right: 16px; top: 16px; width: 72px; height: 72px; }
 .hd-volgend { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; }
 .hd-volgend .hd-prent { display: block; width: 70px; height: 56px; }
-.hd-volgend .hd-prent svg { width: 100%; height: 100%; }
+.hd-volgend .hd-prent > svg { width: 100%; height: 100%; }
 .hd-knoppen.hd-f { align-self: stretch; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hd-f-kol { display: grid; grid-template-rows: auto 1fr; gap: 8px; min-height: 0; background: var(--surface); border-radius: 28px; padding: 10px 6px 8px; box-shadow: 0 6px 0 var(--shade); justify-items: center; }
 .hd-f-kol .hd-harten { margin: 0; gap: 2px; }
