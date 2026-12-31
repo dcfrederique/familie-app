@@ -1,0 +1,59 @@
+/* Koken in de speelgoedkamer: receptkaart van papier, een pan op het fornuis en een houten kast met het eten. */
+.recept-knop { background: none; border: 1px solid transparent; border-image: var(--papier); box-shadow: 0 6px 9px rgb(60 22 6 / .38); }
+.recept-knop:active { transform: translateY(3px); box-shadow: 0 3px 5px rgb(60 22 6 / .38); }
+.recept-knop img { width: 100%; aspect-ratio: 240 / 170; object-fit: contain; }
+.kook-klaar .gerecht { width: min(520px, 80%); height: auto; object-fit: contain; animation: huppel .6s ease-in-out 2; filter: drop-shadow(0 10px 8px rgb(50 18 6 / .4)); }
+.kook-klaar .knoppen-rij { width: min(560px, 100%); }
+.kook { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(180px, 27%) 1fr; gap: clamp(10px, 2.4vw, 26px); align-items: center; }
+.recept-kaart { border: 1px solid transparent; border-image: var(--papier); color: var(--ink); padding: clamp(10px, 2.2dvh, 22px); display: flex; flex-direction: column; gap: clamp(6px, 1.4dvh, 14px); filter: drop-shadow(0 7px 6px rgb(60 22 6 / .4)); transform: rotate(-1.5deg); }
+.recept-kaart h2 { margin: 0; font-size: clamp(22px, 3.8dvh, 32px); text-align: center; }
+.recept-lijst { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(6px, 1.4dvh, 12px); }
+.recept-ding { position: relative; aspect-ratio: 1; border-radius: 18px; background: rgb(217 178 122 / .35); box-shadow: inset 0 0 0 2px rgb(122 63 30 / .35); display: grid; place-items: center; padding: 8%; }
+.recept-ding .eten { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.recept-ding b { font-size: clamp(30px, 6dvh, 48px); color: var(--muted); }
+.recept-ding.erin { background: rgb(160 205 100 / .6); }
+.recept-ding .vink { position: absolute; right: -6px; top: -6px; width: 34px; height: 34px; padding: 4px; border-radius: 50%; background: #5E9A2F; color: #FFF; box-shadow: 0 0 0 3px #FFF3D6; }
+.kook-rechts { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.8dvh, 16px); min-width: 0; min-height: 0; }
+.pan { display: block; width: min(100%, 420px); overflow: visible; filter: drop-shadow(0 8px 6px rgb(50 18 6 / .4)); }
+.kook .pan { flex: 1 1 0; min-height: 0; width: 100%; max-height: 330px; }
+.in-pan { animation: plons .45s ease-out; }
+/* De kast: houten planken met het eten op witte lapjes. */
+.kook-kast { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(96px, 13vw, 128px), 1fr)); gap: clamp(8px, 1.4dvh, 12px); width: 100%; padding: clamp(10px, 1.8dvh, 18px); border-radius: 18px;
+  background: #A9683A url('../assets/spelen/vilt.webp') 0 0 / 180px; background-blend-mode: multiply; box-shadow: inset 0 0 0 4px #D99A5B, inset 0 0 0 7px #3B1811, inset 0 8px 14px 6px rgb(40 14 6 / .5), 0 0 0 3px #3B1811, 0 8px 9px 3px rgb(50 18 6 / .4); }
+.kast-ding { min-height: clamp(80px, 13dvh, 116px); border: 1px solid transparent; border-image: var(--papier); background: none; color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px; font-weight: 800; font-size: 15px; }
+.kast-ding .eten { width: clamp(52px, 9dvh, 84px); height: clamp(52px, 9dvh, 84px); }
+.kast-ding:active { transform: translateY(3px); }
+.kast-ding.weg { opacity: .3; }
+.kast-ding.schud { animation: schud .4s; }
+.kook-roeren { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.kook-roeren .was-uitleg { color: #3F1B0C; }
+.kook-roeren .spel-balk.groot { width: min(520px, 90%); box-shadow: 0 0 0 3px #3B1811; background: #FFF1D2; }
+.kook-roeren .spel-balk.groot span { background: #6FAE4C; }
+.roer-vlak { position: relative; width: min(640px, 90%, calc((100dvh - 330px) * 300 / 210)); touch-action: none; cursor: grab; }
+.roer-vlak .pan { width: 100%; }
+.lepel { position: absolute; width: 56px; height: auto; pointer-events: none; filter: drop-shadow(0 5px 4px rgb(50 18 6 / .4)); }
+@keyframes plons { from { transform: translateY(-60px); opacity: 0; } }
+@keyframes schud { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@media (prefers-reduced-motion: reduce) { .in-pan, .kast-ding.schud, .kook-klaar .gerecht { animation: none; } }
+
+@media (orientation: portrait) {
+  .kind-vol .recept-knop { width: min(28vw, 260px); }
+  .kook { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .recept-kaart { transform: none; }
+  .recept-lijst { grid-template-columns: repeat(5, 1fr); }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .kook { grid-template-columns: 24% 1fr; gap: 10px; }
+  .recept-kaart h2 { font-size: 18px; }
+  .recept-lijst { grid-template-columns: repeat(3, 1fr); }
+  .recept-ding .vink { width: 24px; height: 24px; }
+  .kook-rechts { flex-direction: row; }
+  .kook .pan { flex: 0 1 34%; width: 34%; height: 100%; }
+  .kook-kast { flex: 1; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 5px; padding: 9px; }
+  .kast-ding { min-height: 0; height: 70px; font-size: 12px; line-height: 1; }
+  .kast-ding .eten { width: 46px; height: 46px; }
+  .kook-roeren { gap: 6px; }
+  .kook-roeren .was-uitleg { font-size: 17px; }
+  .roer-vlak { width: min(80%, calc((100dvh - 172px) * 300 / 210)); }
+  .kook-klaar .gerecht { width: auto; height: 34dvh; }
+}

@@ -8,11 +8,12 @@ import { RaceVeld } from '../lib/spelletjes/racenVeld.ts'
 import { leesVoor } from '../lib/voorlezen.ts'
 import { Ster } from './onderdelen.tsx'
 import SpelKader, { Chips, EindKnoppen } from './SpelKader.tsx'
+import './speelveld.css'
 import { zin } from '../data/zinnen.ts'
 
 export default function Racen() {
   return (
-    <SpelKader titel="Racen" vol terug={(id) => `/kind/${id}/spelen`}>
+    <SpelKader titel="Racen" kamer="spelen" stuk="auto" vol terug={(id) => `/kind/${id}/spelen`}>
       {(kind) => <Racebaan kind={kind} />}
     </SpelKader>
   )
@@ -69,7 +70,7 @@ function Racebaan({ kind }: { kind: Gebruiker }) {
         <div className="harten" role="img" aria-label={`${stand?.levens ?? LEVENS} levens`}>
           {Array.from({ length: LEVENS }, (_, i) => (
             <svg key={i} viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
-              <path d={HART} fill={i < (stand?.levens ?? LEVENS) ? '#E53935' : 'var(--line)'} />
+              <path d={HART} fill={i < (stand?.levens ?? LEVENS) ? '#D8443A' : 'rgb(74 36 20 / .28)'} stroke="#3B1811" strokeWidth="1.6" strokeLinejoin="round" />
             </svg>
           ))}
         </div>

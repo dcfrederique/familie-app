@@ -1,5 +1,17 @@
 // Het voetbalveld van Penalty's op een canvas (tekenwerk uit prototypes/penalty.html).
 // De spelregels zelf staan in penalty.ts; dit bestand tekent, beweegt en luistert naar vegen.
+import balPrent from '../../assets/spelen/bal.webp'
+import beer from '../../assets/spelen/keeper-beer.webp'
+import beerDuik from '../../assets/spelen/keeper-beer-duik.webp'
+import leeuw from '../../assets/spelen/keeper-leeuw.webp'
+import leeuwDuik from '../../assets/spelen/keeper-leeuw-duik.webp'
+import publiek from '../../assets/spelen/publiek.webp'
+import roosPrent from '../../assets/spelen/roos.webp'
+import spitsLinks from '../../assets/spelen/spits-links.webp'
+import spitsRechts from '../../assets/spelen/spits-rechts.webp'
+import spitsTrap from '../../assets/spelen/spits-trap.webp'
+import vilt from '../../assets/spelen/vilt.webp'
+import { laadBeelden, steek, vulStof, zet } from './beelden.ts'
 import {
   beoordeelRedding, beoordeelSchot, keeperReactie, penaltyNiveaus, reeksLengte, roosPlekken, spitsLeestKeeper,
   spitsSchot, uitkomstTekst, veegNaarDuik, veegNaarSchot,
@@ -33,12 +45,19 @@ interface Bal {
 /** Snelheid van de keeper die het kind zelf bestuurt. */
 const EIGEN_KEEPER = { snelheid: 3.4, sprong: 2.6 }
 
+const PRENTEN = { bal: balPrent, beer, beerDuik, leeuw, leeuwDuik, publiek, roos: roosPrent, spitsLinks, spitsRechts, spitsTrap, vilt }
+/** Dieren op één strook publiek. */
+const HOOFDEN = 8
+
 export class PenaltyVeld {
   private ctx: CanvasRenderingContext2D
   private W = 0
   private H = 0
   private geo = { gw: 0, gh: 0, goalY: 0, cx: 0, horizon: 0, spotX: 0, spotY: 0, R: 16 }
-  private publiek: [number, number, string, number][] = []
+  private beelden = laadBeelden(PRENTEN, () => this.schilderVeld())
+  /** Het lege veld en de rijen supporters, één keer geschilderd; per beeld komt daar enkel wat beweegt bij. */
+  private veld: HTMLCanvasElement | null = null
+  private rijen: { doek: HTMLCanvasElement; y: number; h: number }[] = []
   private modus: PenaltyModus = 'schieten'
   private niveau: PenaltyNiveau = 'normaal'
   private fase: Fase = 'klaar'
@@ -111,15 +130,62 @@ export class PenaltyVeld {
     const gh = gw * 0.34
     const goalY = Math.max(H * 0.43, gh + 70)
     this.geo = { gw, gh, goalY, cx: W / 2, horizon: goalY - gh * 0.12, spotX: W / 2, spotY: H * 0.84, R: Math.max(16, Math.min(W, H) * 0.036) }
-    this.publiek = []
-    let zaad = 7
-    const rnd = () => (zaad = (zaad * 16807) % 2147483647) / 2147483647
-    const kleuren = ['#F2B33D', '#E53935', '#FFFFFF', '#7FA6F0', '#F06292', '#66CC93']
-    for (let y = 14; y < this.geo.horizon - 30; y += 13) {
-      for (let x = 6 + (y % 2) * 6; x < W; x += 13) {
-        if (rnd() < 0.82) this.publiek.push([x + rnd() * 3, y + rnd() * 3, kleuren[Math.floor(rnd() * kleuren.length)], rnd() * 6.28])
-      }
+    this.schilderVeld()
+  }
+
+  /** Tribune, reclameborden, gras en lijnen in vilt; de supporters komen op aparte stroken, zodat ze kunnen juichen. */
+  private schilderVeld() {
+    const { W, H, beelden: b } = this, { gw, goalY, cx, horizon } = this.geo
+    if (!W) return
+    const d = this.canvas.width / W
+    const nieuw = (h: number) => {
+      const doek = document.createElement('canvas')
+      doek.width = this.canvas.width; doek.height = Math.max(1, Math.round(h * d))
+      const c = doek.getContext('2d')!
+      c.setTransform(d, 0, 0, d, 0, 0)
+      return { doek, c }
     }
+    const { doek, c } = nieuw(H)
+    const bordH = Math.max(20, Math.min(34, H * 0.05)), tribune = horizon - bordH
+    vulStof(c, b.vilt, '#34507A', 0, 0, W, tribune, 160)
+    const kop = Math.max(34, Math.min(64, tribune / 2.6)), stapY = kop * 0.72
+    this.rijen = []
+    const aantal = Math.ceil(tribune / stapY)
+    for (let i = 0; i < aantal; i++) {
+      const y = tribune - kop - (aantal - 1 - i) * stapY + kop * 0.1
+      const rij = nieuw(kop * 1.1)
+      const breed = (kop * 0.92) * HOOFDEN
+      for (let x = -((i * 2.63 * kop) % breed) - (i % 2) * kop * 0.46; x < W; x += breed) zet(rij.c, b.publiek, x + breed / 2, kop * 0.62, breed)
+      // Achteraan is het wat donkerder.
+      rij.c.globalCompositeOperation = 'source-atop'
+      rij.c.fillStyle = `rgba(28, 30, 66, ${0.12 + (1 - (i + 1) / aantal) * 0.4})`
+      rij.c.fillRect(0, 0, W, kop * 1.1)
+      this.rijen.push({ doek: rij.doek, y, h: kop * 1.1 })
+    }
+    for (let x = 0, i = 0; x < W; x += 190, i++) {
+      vulStof(c, b.vilt, i % 2 ? '#3F83C0' : '#F2B632', x, tribune, 190, bordH, 120)
+      steek(c, [[x + 6, tribune + 5], [x + 184, tribune + 5]], 1.6, [6, 5])
+      c.fillStyle = i % 2 ? '#FFF6E2' : '#4A2414'
+      c.font = `800 ${Math.round(bordH * 0.58)}px 'Baloo 2', Nunito, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'
+      c.fillText(i % 2 ? 'Speel eerlijk' : 'Hup hup hup!', x + 95, tribune + bordH / 2 + 3)
+    }
+    c.fillStyle = '#3B1811'; c.fillRect(0, tribune - 2, W, 3)
+    let y = horizon, k = 0
+    while (y < H) {
+      const h = 12 + (y - horizon) * 0.18
+      vulStof(c, b.vilt, k % 2 ? '#6BA548' : '#7DB856', 0, y, W, h + 1, 170); y += h; k++
+    }
+    c.fillStyle = '#3B1811'; c.fillRect(0, horizon - 1, W, 3)
+    // De lijnen zijn met wit garen op het gras genaaid.
+    const spreid = (yy: number) => 1 + (yy - goalY) / (H - goalY) * 0.9
+    steek(c, [[0, goalY], [W, goalY]], 4, [16, 7], '#FFFBEF')
+    for (const [half, diepte] of [[gw * 0.78, 0.2], [gw * 1.55, 0.58]]) {
+      const yb = goalY + (H - goalY) * diepte, s = spreid(yb)
+      steek(c, [[cx - half, goalY], [cx - half * s, yb], [cx + half * s, yb], [cx + half, goalY]], 4, [16, 7], '#FFFBEF')
+    }
+    c.fillStyle = '#FFFBEF'
+    c.beginPath(); c.ellipse(this.geo.spotX, this.geo.spotY + this.geo.R * 0.9, 10, 5, 0, 0, 6.283); c.fill()
+    this.veld = doek
   }
   private gx = (tx: number) => this.geo.cx + tx * this.geo.gw / 2
   private gy = (ty: number) => this.geo.goalY - ty * this.geo.gh
@@ -312,44 +378,23 @@ export class PenaltyVeld {
     const c = this.ctx, { W, H } = this, { gw, gh, goalY, cx, horizon } = this.geo
     c.save()
     if (this.schok) c.translate((Math.random() - 0.5) * this.schok, (Math.random() - 0.5) * this.schok)
-    c.fillStyle = '#0F1E3A'; c.fillRect(-20, -20, W + 40, H + 40)
-    c.fillStyle = '#16294D'; c.fillRect(0, 0, W, horizon - 22)
+    c.fillStyle = '#3B1811'; c.fillRect(-20, -20, W + 40, H + 40)
     const juich = this.fase === 'uitslag' && this.gejuich
-    for (const p of this.publiek) {
-      const op = juich && !this.rustig ? Math.sin(tijd * 14 + p[3]) * 3 : Math.sin(tijd * 1.5 + p[3]) * 0.6
-      c.fillStyle = p[2]; c.globalAlpha = 0.55
-      c.beginPath(); c.arc(p[0], p[1] + op, 3.6, 0, 6.283); c.fill()
+    if (this.veld) {
+      const tribune = horizon - Math.max(20, Math.min(34, H * 0.05))
+      c.drawImage(this.veld, 0, 0, W, H)
+      c.save(); c.beginPath(); c.rect(0, 0, W, tribune - 2); c.clip()
+      this.rijen.forEach((r, i) => {
+        const op = this.rustig ? 0 : juich ? -Math.abs(Math.sin(tijd * 9 + i * 1.3)) * r.h * 0.16 : Math.sin(tijd * 1.4 + i * 2) * 1.2
+        c.drawImage(r.doek, 0, r.y + op, W, r.h)
+      })
+      c.restore()
     }
-    c.globalAlpha = 1
-    const bordH = 22
-    for (let x = 0, i = 0; x < W; x += 180, i++) {
-      c.fillStyle = i % 2 ? '#2D6BD6' : '#F2B33D'
-      c.fillRect(x, horizon - bordH, 180, bordH)
-      c.fillStyle = i % 2 ? '#FFFFFF' : '#16294D'
-      c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'
-      c.fillText(i % 2 ? 'Speel eerlijk' : 'Nummer 8 scoort', x + 90, horizon - bordH / 2 + 1)
-    }
-    let y = horizon, k = 0
-    while (y < H) {
-      const h = 10 + (y - horizon) * 0.16
-      c.fillStyle = k % 2 ? '#2B8443' : '#31924B'
-      c.fillRect(0, y, W, h + 1); y += h; k++
-    }
-    const spreid = (yy: number) => 1 + (yy - goalY) / (H - goalY) * 0.9
-    c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 3; c.lineCap = 'round'
-    c.beginPath(); c.moveTo(0, goalY); c.lineTo(W, goalY); c.stroke()
-    const vak = (half: number, diepte: number) => {
-      const yb = goalY + (H - goalY) * diepte, s = spreid(yb)
-      c.beginPath(); c.moveTo(cx - half, goalY); c.lineTo(cx - half * s, yb); c.lineTo(cx + half * s, yb); c.lineTo(cx + half, goalY); c.stroke()
-    }
-    vak(gw * 0.78, 0.2); vak(gw * 1.55, 0.58)
-    c.fillStyle = 'rgba(255,255,255,.9)'
-    c.beginPath(); c.ellipse(this.geo.spotX, this.geo.spotY + this.geo.R * 0.9, 7, 3.5, 0, 0, 6.283); c.fill()
     // net
     const Lx = cx - gw / 2, Rx = cx + gw / 2, T = goalY - gh, diepte = gh * 0.22
-    c.fillStyle = 'rgba(255,255,255,.07)'
+    c.fillStyle = 'rgba(30,20,40,.28)'
     c.beginPath(); c.moveTo(Lx, goalY); c.lineTo(Lx + diepte, goalY - diepte * 0.5); c.lineTo(Lx + diepte, T + diepte * 0.2); c.lineTo(Rx - diepte, T + diepte * 0.2); c.lineTo(Rx - diepte, goalY - diepte * 0.5); c.lineTo(Rx, goalY); c.lineTo(Rx, T); c.lineTo(Lx, T); c.closePath(); c.fill()
-    c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1
+    c.strokeStyle = 'rgba(255,251,239,.6)'; c.lineWidth = 1.6
     const bol = this.bal.uitkomst === 'goal' ? Math.max(0, 1 - this.bal.na * 1.5) : 0
     for (let i = 1; i < 14; i++) {
       const x = Lx + (gw * i) / 14
@@ -361,14 +406,16 @@ export class PenaltyVeld {
     if (this.modus === 'schieten' && (this.fase === 'klaar' || this.fase === 'vlucht')) {
       const rx = this.gx(this.roos.tx), ry = this.gy(this.roos.ty), rr = gw * 0.07
       const puls = this.rustig ? 0 : Math.sin(tijd * 5) * 2
-      c.lineWidth = 4; c.strokeStyle = '#F2B33D'
-      c.beginPath(); c.arc(rx, ry, rr + puls, 0, 6.283); c.stroke()
-      c.lineWidth = 3; c.beginPath(); c.arc(rx, ry, rr * 0.55, 0, 6.283); c.stroke()
-      c.fillStyle = '#F2B33D'; c.beginPath(); c.arc(rx, ry, rr * 0.18, 0, 6.283); c.fill()
+      zet(c, this.beelden.roos, rx, ry, (rr + puls) * 2.6)
     }
     this.tekenKeeper()
-    c.strokeStyle = '#FFFFFF'; c.lineWidth = Math.max(6, gw * 0.014); c.lineCap = 'round'
-    c.beginPath(); c.moveTo(Lx, goalY); c.lineTo(Lx, T); c.lineTo(Rx, T); c.lineTo(Rx, goalY); c.stroke()
+    // Houten palen met een donkere omlijning.
+    const dik = Math.max(8, gw * 0.02)
+    c.lineCap = 'round'; c.lineJoin = 'round'
+    for (const [kleur, l] of [['#3B1811', dik + 5], ['#FFF3DA', dik], ['rgba(190,150,100,.45)', dik * 0.3]] as [string, number][]) {
+      c.strokeStyle = kleur; c.lineWidth = l
+      c.beginPath(); c.moveTo(Lx, goalY); c.lineTo(Lx, T); c.lineTo(Rx, T); c.lineTo(Rx, goalY); c.stroke()
+    }
     // veegspoor
     if (this.spoor.length > 1) {
       c.lineCap = 'round'; c.lineJoin = 'round'
@@ -401,83 +448,38 @@ export class PenaltyVeld {
 
   private tekenBal(x: number, y: number, r: number, spin: number) {
     const c = this.ctx
-    c.save(); c.translate(x, y)
-    c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(0, 0, r, 0, 6.283); c.fill()
-    c.save(); c.beginPath(); c.arc(0, 0, r, 0, 6.283); c.clip()
-    c.rotate(spin)
-    c.fillStyle = '#1C2433'
-    const vijfhoek = (px: number, py: number, s: number) => {
-      c.beginPath()
-      for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 1.2566; if (i) c.lineTo(px + Math.cos(a) * s, py + Math.sin(a) * s); else c.moveTo(px + Math.cos(a) * s, py + Math.sin(a) * s) }
-      c.closePath(); c.fill()
-    }
-    vijfhoek(0, 0, r * 0.36)
-    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 1.2566; vijfhoek(Math.cos(a) * r * 0.95, Math.sin(a) * r * 0.95, r * 0.3) }
-    c.restore()
-    c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1.5; c.beginPath(); c.arc(0, 0, r, 0, 6.283); c.stroke()
+    c.save(); c.translate(x, y); c.rotate(spin)
+    zet(c, this.beelden.bal, 0, 0, r * 2.45)
     c.restore()
   }
 
+  /** De keeper: een pluchen beer, of de leeuw als het kind zelf keept. Hij draait rond zijn buik als hij duikt. */
   private tekenKeeper() {
-    const c = this.ctx, { gw, gh } = this.geo, k = this.keeper
-    const h = gh * 0.66, w = gw * 0.085
+    const c = this.ctx, { gh } = this.geo, k = this.keeper, b = this.beelden
+    const h = gh * 0.92, eigen = this.modus === 'keepen'
+    const grond = this.gy(k.y)
     c.save()
-    c.translate(this.gx(k.x), this.gy(k.y) - h * 0.42)
-    c.rotate(k.lean * 0.9)
-    // Bij keepen is de keeper van het kind: groen shirt.
-    const shirt = this.modus === 'keepen' ? '#2E9A45' : '#F28C28', donker = '#1C2433', huid = '#E8B98A', handschoen = '#F2E14D'
-    const armOp = k.duikt ? 1 : 0.35 + Math.sin(k.sway * 2) * 0.1
-    c.strokeStyle = donker; c.lineWidth = w * 0.32; c.lineCap = 'round'
-    c.beginPath(); c.moveTo(-w * 0.2, h * 0.12); c.lineTo(-w * 0.32, h * 0.42); c.moveTo(w * 0.2, h * 0.12); c.lineTo(w * 0.32, h * 0.42); c.stroke()
-    c.strokeStyle = shirt; c.lineWidth = w * 0.26
-    const ax = w * 0.95, ay = -h * 0.12 - armOp * h * 0.26
-    c.beginPath(); c.moveTo(-w * 0.4, -h * 0.12); c.lineTo(-ax, ay); c.moveTo(w * 0.4, -h * 0.12); c.lineTo(ax, ay); c.stroke()
-    c.fillStyle = handschoen
-    c.beginPath(); c.arc(-ax, ay, w * 0.2, 0, 6.283); c.arc(ax, ay, w * 0.2, 0, 6.283); c.fill()
-    c.fillStyle = shirt
-    c.beginPath(); c.roundRect(-w * 0.45, -h * 0.22, w * 0.9, h * 0.34, w * 0.2); c.fill()
-    c.fillStyle = donker; c.fillRect(-w * 0.42, h * 0.06, w * 0.84, h * 0.1)
-    c.fillStyle = '#FFFFFF'; c.font = `800 ${Math.round(w * 0.42)}px Nunito, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'
-    c.fillText('1', 0, -h * 0.06)
-    c.fillStyle = huid; c.beginPath(); c.arc(0, -h * 0.32, w * 0.27, 0, 6.283); c.fill()
-    c.fillStyle = '#5A3A22'; c.beginPath(); c.arc(0, -h * 0.35, w * 0.27, Math.PI * 1.05, Math.PI * 1.95); c.fill()
+    if (k.y < 0.1) { c.fillStyle = 'rgba(40,14,20,.3)'; c.beginPath(); c.ellipse(this.gx(k.x), this.gy(0), h * 0.28, h * 0.05, 0, 0, 6.283); c.fill() }
+    c.translate(this.gx(k.x), grond - h * 0.42)
+    c.rotate(k.lean * 0.9 + (k.duikt || this.rustig ? 0 : Math.sin(k.sway * 2) * 0.04))
+    zet(c, k.duikt ? (eigen ? b.leeuwDuik : b.beerDuik) : eigen ? b.leeuw : b.beer, 0, -h * 0.05, h * 220 / 280)
     c.restore()
   }
 
-  /** De computerspits: loopt aan van linksonder en trapt de bal. */
+  /** De computerspits: een vos die van linksonder aanloopt en de bal trapt. */
   private tekenSpits(tijd: number) {
-    const c = this.ctx, g = this.geo
-    const h = g.R * 6, w = h * 0.36
+    const c = this.ctx, g = this.geo, b = this.beelden
+    const h = g.R * 7.4
     const v = this.fase === 'aanloop' ? this.spits.voortgang : 1
-    const startX = g.spotX - this.W * 0.16, startY = g.spotY + h * 0.55
-    const eindX = g.spotX - g.R * 1.8, eindY = g.spotY - g.R * 0.2
+    const startX = g.spotX - this.W * 0.16, startY = g.spotY + h * 0.45
+    const eindX = g.spotX - g.R * 2.2, eindY = g.spotY + g.R * 0.6
     const x = startX + (eindX - startX) * v, y = startY + (eindY - startY) * v
-    const loopt = this.fase === 'aanloop'
-    const stap = loopt && !this.rustig ? Math.sin(tijd * 16) : 0
+    const loopt = this.fase === 'aanloop', stap = loopt && !this.rustig ? Math.sin(tijd * 16) : 0
+    c.fillStyle = 'rgba(40,14,20,.3)'; c.beginPath(); c.ellipse(x, y - h * 0.02, h * 0.24, h * 0.05, 0, 0, 6.283); c.fill()
     c.save()
-    c.translate(x, y - h * 0.5)
-    c.lineCap = 'round'
-    // benen: bij het trappen zwaait het rechterbeen naar de bal
-    c.strokeStyle = '#1C2433'; c.lineWidth = w * 0.3
-    const trap = this.fase !== 'aanloop'
-    c.beginPath()
-    c.moveTo(-w * 0.18, h * 0.12); c.lineTo(-w * 0.28 - stap * w * 0.25, h * 0.48)
-    c.moveTo(w * 0.18, h * 0.12); c.lineTo(trap ? w * 0.95 : w * 0.28 + stap * w * 0.25, trap ? h * 0.4 : h * 0.48)
-    c.stroke()
-    c.strokeStyle = '#FFFFFF'; c.lineWidth = w * 0.34
-    c.beginPath(); c.moveTo(-w * 0.28 - stap * w * 0.25, h * 0.46); c.lineTo(-w * 0.3 - stap * w * 0.25, h * 0.5); c.stroke()
-    // armen
-    c.strokeStyle = '#E53935'; c.lineWidth = w * 0.24
-    c.beginPath(); c.moveTo(-w * 0.4, -h * 0.1); c.lineTo(-w * 0.8, h * 0.08 + stap * h * 0.05); c.moveTo(w * 0.4, -h * 0.1); c.lineTo(w * 0.8, h * 0.08 - stap * h * 0.05); c.stroke()
-    // lijf met rugnummer
-    c.fillStyle = '#E53935'
-    c.beginPath(); c.roundRect(-w * 0.45, -h * 0.22, w * 0.9, h * 0.36, w * 0.2); c.fill()
-    c.fillStyle = '#FFFFFF'; c.font = `800 ${Math.round(w * 0.5)}px Nunito, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'
-    c.fillText('9', 0, -h * 0.04)
-    c.fillStyle = '#1C2433'; c.fillRect(-w * 0.42, h * 0.1, w * 0.84, h * 0.08)
-    // hoofd (van achteren: haar)
-    c.fillStyle = '#E8B98A'; c.beginPath(); c.arc(0, -h * 0.33, w * 0.28, 0, 6.283); c.fill()
-    c.fillStyle = '#3A2614'; c.beginPath(); c.arc(0, -h * 0.35, w * 0.28, Math.PI * 0.9, Math.PI * 2.1); c.fill()
+    c.translate(x, y - h * 0.46 - Math.abs(stap) * h * 0.03)
+    c.rotate(stap * 0.05)
+    zet(c, !loopt ? b.spitsTrap : stap > 0 ? b.spitsRechts : b.spitsLinks, 0, 0, h * 220 / 280)
     c.restore()
   }
 

@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.206',
+    datum: '2026-12-31',
+    titel: 'Alle tien de spelletjes in de nieuwe stijl',
+    tekst: "Ook Penalty's, Racen, Koken, Touwspringen, Vier op een rij en Doolhof liggen nu in de speelgoedkamer, met geschilderde beelden. Bij Penalty's staat een beer in het doel (of de leeuw, als het kind zelf keept) en juicht een tribune vol dieren. Racen rijdt met speelgoedauto's over een weg van vilt. Koken heeft geschilderd eten, een rode pan en een houten kast. Touwspringen speelt zich af op een speelplaats, met het eigen figuurtje. De eekhoorn van Vier op een rij en Doolhof is een knuffel geworden. Aan de regels en de niveaus is niets veranderd.",
+  },
+  {
     versie: '0.205',
     datum: '2026-12-31',
     titel: 'Nog tien spelletjes, Memory en Puzzels in de nieuwe stijl',

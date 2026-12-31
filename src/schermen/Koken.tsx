@@ -8,10 +8,14 @@ import { gekozenNiveau, niveauBewaren } from '../lib/spelletjes/opslag.ts'
 import { leesVoor } from '../lib/voorlezen.ts'
 import SpelKader, { Chips, EindKnoppen } from './SpelKader.tsx'
 import { zin } from '../data/zinnen.ts'
+import lepelPrent from '../assets/spelen/lepel.webp'
+import panLeeg from '../assets/spelen/pan.webp'
+import panVol from '../assets/spelen/pan-vol.webp'
+import './koken.css'
 
 export default function Koken() {
   return (
-    <SpelKader titel="Koken" terug={(id) => `/kind/${id}/spelen`} vol>
+    <SpelKader titel="Koken" kamer="spelen" stuk="bordEten" terug={(id) => `/kind/${id}/spelen`} vol>
       {(kind) => <Keuken kind={kind} />}
     </SpelKader>
   )
@@ -20,23 +24,25 @@ export default function Koken() {
 const VINK = 'M5 12l5 5L20 7'
 const alleIngredienten = Object.keys(ingredienten)
 
+const beelden = import.meta.glob<string>('../assets/spelen/{eten,gerecht}-*.webp', { eager: true, import: 'default' })
+const etenPrent = (id: string) => beelden[`../assets/spelen/eten-${id}.webp`]
+const gerechtPrent = (r: ReceptSleutel) => beelden[`../assets/spelen/gerecht-${r}.webp`]
+
 function Ingredient({ id }: { id: string }) {
-  return <svg viewBox="0 0 48 48" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ingredienten[id].tekening }} />
+  return <img className="eten" src={etenPrent(id)} alt="" draggable={false} />
 }
 
 /** De pan met wat er al in zit. `draai` laat alles meedraaien met het roeren. */
 function Pan({ erin, draai = 0 }: { erin: string[]; draai?: number }) {
+  const plekken = erin.map((id, i) => ({ id, a: (i / Math.max(1, erin.length)) * Math.PI * 2 + draai }))
   return (
     <svg viewBox="0 0 300 210" className="pan" aria-hidden="true">
-      <rect x="262" y="78" width="36" height="16" rx="8" fill="#3A4250" />
-      <path d="M30 76h240v34a80 80 0 0 1-80 80h-80a80 80 0 0 1-80-80z" fill="#5B6472" />
-      <ellipse cx="150" cy="76" rx="120" ry="24" fill="#3A4250" />
-      <ellipse cx="150" cy="78" rx="108" ry="18" fill={erin.length ? '#F1D3A8' : '#2B3240'} />
-      {erin.map((id, i) => {
-        const a = (i / Math.max(1, erin.length)) * Math.PI * 2 + draai
-        const x = 150 + Math.cos(a) * 62 - 22, y = 78 + Math.sin(a) * 9 - 30
-        return <g key={id} className="in-pan" transform={`translate(${x} ${y}) scale(.92)`} dangerouslySetInnerHTML={{ __html: ingredienten[id].tekening }} />
-      })}
+      <image href={erin.length ? panVol : panLeeg} width="300" height="210" />
+      {plekken.map(({ id, a }) => (
+        <g key={id} transform={`translate(${144 + Math.cos(a) * 66 - 24} ${74 + Math.sin(a) * 9 - 32})`}>
+          <image className="in-pan" href={etenPrent(id)} width="48" height="48" />
+        </g>
+      ))}
     </svg>
   )
 }
@@ -132,7 +138,7 @@ function Keuken({ kind }: { kind: Gebruiker }) {
         <div className="dier-rij">
           {(Object.keys(recepten) as ReceptSleutel[]).map((r) => (
             <button key={r} type="button" className="dier-knop recept-knop" aria-label={recepten[r].naam} onClick={() => kiesRecept(r)}>
-              <svg viewBox="0 0 200 140" aria-hidden="true" dangerouslySetInnerHTML={{ __html: recepten[r].tekening }} />
+              <img src={gerechtPrent(r)} alt="" draggable={false} />
               {lezer && <span className="display">{recepten[r].naam}</span>}
             </button>
           ))}
@@ -144,8 +150,7 @@ function Keuken({ kind }: { kind: Gebruiker }) {
   if (fase === 'klaar') {
     return (
       <div className="dier-keuze kook-klaar">
-        <svg viewBox="0 0 200 140" className="gerecht" role="img" aria-label={recepten[recept].naam}
-             dangerouslySetInnerHTML={{ __html: recepten[recept].tekening }} />
+        <img src={gerechtPrent(recept)} className="gerecht" alt={recepten[recept].naam} />
         {lezer && <h2 className="display klaar-titel">{recepten[recept].zeg}</h2>}
         <EindKnoppen kind={kind} opnieuw={() => setFase('kiezen')} />
       </div>
@@ -161,9 +166,7 @@ function Keuken({ kind }: { kind: Gebruiker }) {
              onPointerUp={() => { vorigeHoek.current = null }} onPointerLeave={() => { vorigeHoek.current = null; setLepel(null) }}>
           <Pan erin={bestelling.erin} draai={geroerd} />
           {lepel && (
-            <svg className="lepel" viewBox="0 0 40 120" style={{ left: lepel.x - 20, top: lepel.y - 100 }} aria-hidden="true">
-              <ellipse cx="20" cy="100" rx="16" ry="20" fill="#C9A06A" /><rect x="15" y="0" width="10" height="90" rx="5" fill="#B07A50" />
-            </svg>
+            <img className="lepel" src={lepelPrent} style={{ left: lepel.x - 28, top: lepel.y - 128 }} alt="" />
           )}
         </div>
         <div className="spel-balk groot" role="img" aria-label={`${Math.round(deel * 100)} procent geroerd`}>

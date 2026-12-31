@@ -1,20 +1,27 @@
 /* Doolhof van de eekhoorn: de tekening schaalt mee met de hoogte, zodat er niets scrolt; slepen met één vinger. */
-.doolhof { display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 1.6dvh, 16px); width: 100%; }
+.doolhof { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.6dvh, 16px); width: 100%; }
 .doolhof-balk { display: flex; align-items: center; gap: 24px; }
-.doolhof-teller { display: flex; gap: 6px; }
-.doolhof-teller span { width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
+.doolhof-teller { display: flex; gap: 10px; }
+.doolhof-teller span { width: 14px; height: 14px; border-radius: 50%; background: #FFF1D2; box-shadow: 0 0 0 2.5px #3B1811; }
 .doolhof-teller .af { background: var(--gold); }
-.doolhof-teller .nu { background: var(--kid); }
+.doolhof-teller .nu { background: #D8443A; }
 .doolhof-noten { display: flex; gap: 6px; min-height: 32px; }
-.doolhof-noten svg { width: 28px; height: 30px; opacity: 0.35; transition: opacity 0.2s, transform 0.2s; }
-.doolhof-noten svg.pak { opacity: 1; transform: scale(1.15); }
+.doolhof-noten img { width: 34px; height: 37px; opacity: 0.35; filter: grayscale(.6); transition: opacity 0.2s, transform 0.2s; }
+.doolhof-noten img.pak { opacity: 1; filter: none; transform: scale(1.15); }
 .doolhof-noten.schud { animation: doolhof-schud 0.4s ease-out; }
 .doolhof-veld {
-  display: block; height: clamp(200px, min(56dvh, calc(100dvh - 300px)), 520px); width: auto; max-width: 94%; touch-action: none; user-select: none; -webkit-user-select: none;
-  border-radius: 14px; cursor: pointer;
+  display: block; height: clamp(200px, calc(100dvh - 318px), 600px); width: auto; max-width: 100%; touch-action: none; user-select: none; -webkit-user-select: none;
+  border-radius: 14px; cursor: pointer; box-shadow: 0 0 0 5px #FFF1D2, 0 0 0 9px #A8643A, 0 10px 14px 6px rgb(50 18 6 / .45);
 }
-.doolhof-grond { fill: #F1E2B8; stroke: #C9B27A; stroke-width: 3; }
-.doolhof-haag line, .doolhof-haag rect { stroke: #3F8F4A; stroke-width: 9; stroke-linecap: round; }
+.doolhof-grond { fill: #EBCB94; }
+.doolhof-stof { mix-blend-mode: multiply; pointer-events: none; }
+/* De hagen: een schaduw op het zand, een donkere omlijning, groen vilt met de stof erover en een stiksel. */
+.doolhof-haag path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.doolhof-haag .schaduw { stroke: rgb(70 30 10 / .28); stroke-width: 17; transform: translate(1px, 4px); }
+.doolhof-haag .rand { stroke: #3B1811; stroke-width: 16; }
+.doolhof-haag .haag { stroke: #6FAE4C; stroke-width: 11; }
+.doolhof-haag .stof { stroke: url(#doolhof-vilt-fijn); stroke-width: 11; mix-blend-mode: multiply; }
+.doolhof-haag .steek { stroke: #D3EBA4; stroke-width: 2; stroke-dasharray: 5 6; }
 .doolhof-haag { pointer-events: none; }
 .doolhof-eek { transition: transform 0.14s ease-out; pointer-events: none; }
 .doolhof-eek.danst { animation: doolhof-dans 0.5s ease-in-out 3; }
@@ -22,7 +29,8 @@
 .doolhof-boom.open { animation: doolhof-wip 1.4s ease-in-out infinite; }
 .doolhof-spoor { fill: var(--gold); opacity: 0.9; animation: doolhof-puls 0.9s ease-in-out infinite; pointer-events: none; }
 .doolhof-eind { display: grid; justify-items: center; gap: 16px; }
-.doolhof-feest { width: clamp(180px, 40dvh, 360px); height: auto; }
+.doolhof-feest { display: flex; align-items: flex-end; justify-content: center; gap: 12px; }
+.doolhof-feest img { height: clamp(120px, 32dvh, 280px); width: auto; filter: drop-shadow(0 8px 6px rgb(50 18 6 / .4)); }
 @keyframes doolhof-schud { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @keyframes doolhof-dans { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 @keyframes doolhof-wip { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
@@ -36,24 +44,9 @@
   .doolhof { display: grid; grid-template-columns: auto auto; grid-template-areas: "chips chips" "veld balk"; justify-content: center; align-items: center; column-gap: 16px; row-gap: 6px; }
   .doolhof > .chips { grid-area: chips; justify-self: center; }
   .doolhof > .doolhof-balk { grid-area: balk; flex-direction: column; gap: 10px; }
-  .doolhof > .doolhof-veld { grid-area: veld; height: 52dvh; max-width: none; }
+  .doolhof > .doolhof-veld { grid-area: veld; height: calc(100dvh - 172px); max-width: none; }
   .doolhof > .doolhof-eind { grid-column: 1 / -1; }
   .doolhof-noten { flex-wrap: wrap; justify-content: center; max-width: 60px; }
   .doolhof-teller { flex-wrap: wrap; justify-content: center; max-width: 50px; }
-  .doolhof-noten svg { width: 22px; height: 24px; }
+  .doolhof-noten img { width: 26px; height: 28px; }
 }
-
-/* Detail: twee herfstblaadjes dwarrelen langs de zijkanten van het doolhof naar beneden (niet bij minder beweging). */
-.doolhof { position: relative; }
-.doolhof::before, .doolhof::after {
-  content: '🍂'; position: absolute; top: 18%; font-size: clamp(20px, 3.4dvh, 32px); pointer-events: none; opacity: 0;
-  animation: doolhof-blad 9s ease-in-out infinite;
-}
-.doolhof::before { left: 4%; }
-.doolhof::after { content: '🍁'; right: 4%; animation-delay: -4.5s; }
-@keyframes doolhof-blad {
-  0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: .9; }
-  50% { transform: translate(18px, 22dvh) rotate(120deg); } 90% { opacity: .8; }
-  100% { transform: translate(-10px, 48dvh) rotate(260deg); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .doolhof::before, .doolhof::after { animation: none; display: none; } }

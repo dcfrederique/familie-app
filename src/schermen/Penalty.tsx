@@ -7,10 +7,11 @@ import { penaltyNiveaus, reeksLengte, type PenaltyModus, type PenaltyNiveau } fr
 import { PenaltyVeld, type SchotUitslag } from '../lib/spelletjes/penaltyVeld.ts'
 import SpelKader, { Chips } from './SpelKader.tsx'
 import { ThemaFeest } from './ThemaDelen.tsx'
+import './speelveld.css'
 
 export default function Penalty() {
   return (
-    <SpelKader titel="Penalty's" vol terug={(id) => `/kind/${id}/spelen`}>
+    <SpelKader titel="Penalty's" kamer="spelen" stuk="zelf-penalty" vol terug={(id) => `/kind/${id}/spelen`}>
       {(kind) => <PenaltySpel kind={kind} />}
     </SpelKader>
   )

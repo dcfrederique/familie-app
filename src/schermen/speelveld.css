@@ -1,0 +1,17 @@
+/* Racen, Penalty's en Touwspringen in de speelgoedkamer: het veld zit in een houten lijst op het prikbord, de stand op een papieren kaartje. */
+.kamer-scherm :is(.spel-veld, .penalty-veld) { border-radius: 14px !important; box-shadow: 0 0 0 5px #FFF1D2, 0 0 0 9px #A8643A, 0 10px 14px 6px rgb(50 18 6 / .45); margin: 6px 9px 9px; background-color: #3B1811; }
+.kamer-scherm .touw-veld { background-color: #5E9BBE; }
+.kamer-scherm :is(.spel-boven, .penalty-keuzes) { justify-content: center; }
+.kamer-scherm :is(.spel-score, .penalty-score) { margin-left: 0; padding: 2px 22px; border: 1px solid transparent; border-image: var(--papier); filter: var(--val); color: var(--ink); }
+.kamer-scherm .harten { filter: var(--val); }
+.kamer-scherm .bolletjes { padding: 8px 14px; border: 1px solid transparent; border-image: var(--papier); filter: var(--val); }
+.kamer-scherm .penalty-einde { border-image: var(--papier); padding: clamp(14px, 3dvh, 30px) clamp(20px, 4vw, 40px); box-shadow: 0 12px 26px 6px rgb(30 10 4 / .5); }
+.kamer-scherm .penalty-hint { background: none; border: 1px solid transparent; border-image: var(--papier); color: var(--ink); font-weight: 800; top: 8px; bottom: auto; width: max-content; max-width: 94%; }
+.kamer-scherm .penalty-melding { background: none; border: 1px solid transparent; border-image: var(--papier); color: #35600F; padding: 10px 40px; filter: drop-shadow(0 8px 8px rgb(40 14 6 / .45)); }
+.kamer-scherm .penalty-melding.mis { color: #A83A20; }
+.kamer-scherm .touw-teller { color: #FFF6E2; opacity: 1; text-shadow: 0 0 6px #3B1811, 0 0 3px #3B1811, 0 4px 3px rgb(59 24 17 / .8); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .kamer-scherm :is(.spel-veld, .penalty-veld) { margin: 2px 6px 6px; box-shadow: 0 0 0 3px #FFF1D2, 0 0 0 5px #A8643A, 0 6px 9px 3px rgb(50 18 6 / .45); }
+  .kamer-scherm .penalty-hint { font-size: 16px; top: 2px; padding: 2px 16px; }
+  .kamer-scherm .harten svg { width: 28px; height: 28px; }
+}

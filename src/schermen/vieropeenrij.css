@@ -1,30 +1,39 @@
-/* Vier op een rij: het blauwe bord in het midden, jij links, de eekhoorn rechts. Een kolom is één grote knop. */
+/* Vier op een rij: het houten bord in het midden, jij links, de eekhoorn rechts. Een kolom is één grote knop. */
 .vr { display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.4dvh, 14px); width: 100%; }
 .vr-spel { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 3vw, 40px); width: 100%; }
-.vr-zij { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 90px; font-weight: 700; }
-.vr-ik { display: block; width: 52px; height: 52px; }
+@media (orientation: landscape) { .vr-spel { max-width: 165dvh; } }
+.vr-zij { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 90px; font-weight: 800; font-size: 18px; color: #3F1B0C; }
+.vr-ik { display: block; }
 .vr-wie { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .vr-stand { display: flex; gap: 6px; }
 .vr-stand span { width: 16px; height: 16px; border-radius: 50%; }
+.vr-stand span { box-shadow: 0 0 0 2.5px #3B1811, 0 2px 3px 3px rgb(50 18 6 / .3); }
 .vr-stand .mij { background: #B9773A; }
 .vr-stand .hij { background: #F08A24; }
 .vr-stand .gelijk { background: #B0BEC5; }
 .vr-bord {
   --gat: min(calc((100dvh - 250px) / var(--rij)), calc((100vw - 330px) / var(--kol)), 96px);
-  display: flex; gap: 0; padding: 8px; border-radius: 18px; background: #2F5FA8; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.2);
+  display: flex; gap: 0; padding: 8px; border-radius: 20px;
+  background: #36988F url('../assets/spelen/vilt.webp') 0 0 / 200px; background-blend-mode: multiply;
+  box-shadow: 0 0 0 4px #3B1811, 0 0 0 10px #C98A4B, 0 0 0 13px #3B1811, 0 14px 14px 10px rgb(50 18 6 / .4), inset 0 3px 3px rgb(255 243 208 / .4), inset 0 -4px 6px rgb(40 14 20 / .4);
 }
 .vr-bord.wacht { cursor: wait; }
 .vr-kolom { display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: pointer; }
 .vr-kolom:disabled { cursor: default; }
-.vr-kolom.help { background: rgba(255, 216, 77, 0.35); }
+.vr-kolom.help { background: rgba(255, 216, 77, 0.5); box-shadow: 0 0 10px 2px rgb(255 216 77 / .7); }
 .vr-gat { display: grid; place-items: center; width: var(--gat); height: var(--gat); position: relative; }
-.vr-gat::before { content: ''; position: absolute; inset: 10%; border-radius: 50%; background: #DCEAF7; box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.18); }
-.vr-in { position: relative; z-index: 1; display: grid; place-items: center; width: 84%; height: 84%; }
-.vr-stuk { width: 100%; height: 100%; }
+.vr-gat::before { content: ''; position: absolute; inset: 2%; background: url('../assets/spelen/rij-gat.webp') center / contain no-repeat; }
+.vr-in { position: relative; z-index: 1; display: grid; place-items: center; width: 80%; height: 80%; }
+.vr-stuk { display: block; width: 100%; height: 100%; object-fit: contain; }
 .vr-gat.rij .vr-in { filter: drop-shadow(0 0 6px #FFD84D); }
 .vr-gat.rij::after { content: ''; position: absolute; inset: 4%; border-radius: 50%; border: 4px solid #FFD84D; z-index: 2; }
-.vr-eekhoorn { width: clamp(70px, 12dvh, 110px); height: auto; }
+.vr-eekhoorn { width: clamp(90px, 19dvh, 170px); height: auto; filter: drop-shadow(0 6px 4px rgb(50 18 6 / .4)); }
 .vr-uitslag { font-size: 40px; }
+.vr-uitslag .vr-stuk { width: 64px; height: 64px; }
+.vr-prijzen { display: flex; justify-content: center; gap: 14px; }
+.vr-prijzen .vr-stuk, .vr-gelijk { width: clamp(56px, 13dvh, 104px); height: clamp(56px, 13dvh, 104px); }
+.vr-gelijk { border-radius: 50%; background: #CBB79A; box-shadow: inset 0 0 0 4px #3B1811; }
+.vr-ik { width: clamp(52px, 11dvh, 92px); height: clamp(52px, 11dvh, 92px); }
 @media (prefers-reduced-motion: no-preference) {
   .vr-in.val { animation: vr-val 0.28s cubic-bezier(.5, 0, 1, 1); }
   .vr-eekhoorn.denkt { animation: vr-denk 0.6s ease-in-out infinite alternate; }
@@ -42,6 +51,7 @@
   .vr-zij { gap: 4px; min-width: 70px; }
   .vr-eekhoorn { width: 60px; }
   .vr-uitslag { font-size: 28px; }
+  .vr-uitslag .vr-stuk { width: 40px; height: 40px; }
 }
 
 /* Volle opmaak (tablet, liggende gsm): het bord krijgt precies de vrije plaats (cq-eenheden); staand staan de spelers erboven. */
@@ -49,7 +59,7 @@
   .vr { flex: 1; min-height: 0; }
   .vr-spel { flex: 1; min-height: 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; }
   .vr-plek { align-self: stretch; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
-  .vr-plek .vr-bord { --gat: min(calc((100cqh - 16px) / var(--rij)), calc((100cqw - 16px) / var(--kol)), 100px); }
+  .vr-plek .vr-bord { --gat: min(calc((100cqh - 46px) / var(--rij)), calc((100cqw - 46px) / var(--kol)), 100px); }
 }
 @media (min-width: 600px) and (min-height: 560px) and (orientation: portrait) {
   .vr-spel { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }

@@ -9,50 +9,45 @@ import {
 import { geluid } from '../lib/spelletjes/geluid.ts'
 import { gekozenNiveau, niveauBewaren } from '../lib/spelletjes/opslag.ts'
 import { leesVoor } from '../lib/voorlezen.ts'
+import eekhoorn from '../assets/spelen/eekhoorn.webp'
+import herfstboom from '../assets/spelen/herfstboom.webp'
+import noot from '../assets/spelen/noot.webp'
+import vilt from '../assets/spelen/vilt.webp'
 import SpelKader, { Chips, EindKnoppen } from './SpelKader.tsx'
 import './doolhof.css'
 
 /** Grootte van één vakje in de tekening (viewBox-eenheden). */
 const C = 60
 
-/** Het nootje: een bruin hazelnootje met een dopje. */
+/** Het nootje dat de eekhoorn onderweg opraapt. */
 function Noot({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x * C + C / 2} ${y * C + C / 2})`} className="doolhof-noot">
-      <ellipse cx={0} cy={4} rx={11} ry={13} fill="#B07A3F" /><path d="M-12 -4Q0 -18 12 -4Q0 -8 -12 -4Z" fill="#7A4E2A" />
-      <ellipse cx={-4} cy={4} rx={3} ry={5} fill="#fff" opacity={0.3} />
-    </g>
-  )
+  return <image className="doolhof-noot" href={noot} x={x * C + 14} y={y * C + 12} width={32} height={35.2} />
 }
 
-/** De boom aan het einde: bruine stam en een ronde groene kruin, met een kleine nestopening. */
+/** De boom aan het einde, met een holletje als deur; zolang er nog nootjes liggen, zitten er planken voor. */
 function Boom({ x, y, open }: { x: number; y: number; open: boolean }) {
   return (
     <g transform={`translate(${x * C + C / 2} ${y * C + C / 2})`} className={open ? 'doolhof-boom open' : 'doolhof-boom'}>
-      <rect x={-6} y={6} width={12} height={22} rx={3} fill="#7A4E2A" />
-      <circle cx={0} cy={-6} r={21} fill="#E8772E" /><circle cx={-12} cy={2} r={14} fill="#D8452B" /><circle cx={12} cy={2} r={14} fill="#F2B33D" />
-      <ellipse cx={0} cy={6} rx={6} ry={8} fill="#5A3A1C" />
-      {!open && <path d="M-9 -2L9 14M9 -2L-9 14" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.9} />}
+      <image href={herfstboom} x={-25} y={-28} width={50} height={55} />
+      {!open && <g strokeLinecap="round"><path d="M-9 -5L9 9M9 -5L-9 9" stroke="#3B1811" strokeWidth={7} /><path d="M-9 -5L9 9M9 -5L-9 9" stroke="#E9C48E" strokeWidth={3.6} /></g>}
     </g>
   )
 }
 
-/** De eekhoorn: oranje lijfje, grote staart, oortjes en een lief gezichtje (kijkt naar rechts). */
-function Eekhoorn() {
-  return (
-    <g>
-      <path d="M-6 8C-26 8 -26 -22 -10 -26C-18 -12 -8 -4 -2 -4Z" fill="#B8662C" />
-      <ellipse cx={0} cy={6} rx={12} ry={15} fill="#C97A3A" /><ellipse cx={3} cy={10} rx={7} ry={9} fill="#F5E6C8" />
-      <circle cx={6} cy={-10} r={11} fill="#C97A3A" />
-      <path d="M-1 -18L-3 -28L5 -22ZM11 -21L16 -29L16 -17Z" fill="#B8662C" />
-      <circle cx={10} cy={-12} r={2.6} fill="#1C2433" /><circle cx={15} cy={-8} r={2} fill="#1C2433" />
-    </g>
-  )
+/** De pluchen eekhoorn, met zijn midden op het midden van het vakje. */
+const Eekhoorn = () => <image href={eekhoorn} x={-25} y={-26} width={50} height={50} />
+
+/** Alle hagen als één pad: de rand rondom en de muren ertussen. */
+function hagen(d: NonNullable<ReturnType<typeof huidige>>) {
+  const b = d.breed * C, h = d.hoog * C
+  return `M7 7H${b - 7}V${h - 7}H7Z`
+    + d.muurRechts.flatMap((rij, y) => rij.map((w, x) => (w && x < d.breed - 1 ? `M${(x + 1) * C} ${y * C + (y ? 0 : 7)}V${(y + 1) * C - (y < d.hoog - 1 ? 0 : 7)}` : ''))).join('')
+    + d.muurOnder.flatMap((rij, y) => rij.map((w, x) => (w && y < d.hoog - 1 ? `M${x * C + (x ? 0 : 7)} ${(y + 1) * C}H${(x + 1) * C - (x < d.breed - 1 ? 0 : 7)}` : ''))).join('')
 }
 
 export default function Doolhof() {
   return (
-    <SpelKader titel="Doolhof van de eekhoorn" terug={(id) => `/kind/${id}/spelen`} wereldDeur>
+    <SpelKader titel="Doolhof" kamer="spelen" stuk="zelf-doolhof" vol terug={(id) => `/kind/${id}/spelen`} wereldDeur>
       {(kind) => <DoolhofScherm kind={kind} />}
     </SpelKader>
   )
@@ -158,10 +153,7 @@ function DoolhofScherm({ kind }: { kind: Gebruiker }) {
       <Chips label="Niveau" opties={doolhofNiveaus} gekozen={niveau} kies={kiesNiveau} />
       {af ? (
         <div className="doolhof-eind">
-          <svg className="doolhof-feest" viewBox="0 0 160 70" aria-hidden="true">
-            <g transform="translate(30 36)"><Eekhoorn /></g>
-            <g transform="translate(100 36) scale(1.2)"><circle cx={0} cy={-6} r={21} fill="#E8772E" /><circle cx={-12} cy={2} r={14} fill="#D8452B" /><circle cx={12} cy={2} r={14} fill="#F2B33D" /><rect x={-6} y={8} width={12} height={22} rx={3} fill="#7A4E2A" /></g>
-          </svg>
+          <div className="doolhof-feest" aria-hidden="true"><img src={eekhoorn} alt="" /><img src={herfstboom} alt="" /></div>
           <div className="hoera display">{lezer ? 'De eekhoorn is thuis!' : 'Hoera!'}</div>
           <EindKnoppen kind={kind} opnieuw={() => opnieuw()} />
         </div>
@@ -173,18 +165,21 @@ function DoolhofScherm({ kind }: { kind: Gebruiker }) {
             </div>
             <div key={schud} className={`doolhof-noten${schud ? ' schud' : ''}`} aria-label={`${spel.gepakt.length} van ${nootTotaal} nootjes`}>
               {d.noten.map((_, i) => (
-                <svg key={i} viewBox="-14 -14 28 30" className={spel.gepakt.includes(i) ? 'pak' : ''} aria-hidden="true"><ellipse cx={0} cy={3} rx={9} ry={11} fill="#B07A3F" /><path d="M-10 -3Q0 -15 10 -3Q0 -6 -10 -3Z" fill="#7A4E2A" /></svg>
+                <img key={i} src={noot} className={spel.gepakt.includes(i) ? 'pak' : ''} alt="" draggable={false} />
               ))}
             </div>
           </div>
           <svg ref={svg} className="doolhof-veld" viewBox={`0 0 ${d.breed * C} ${d.hoog * C}`} style={{ aspectRatio: `${d.breed} / ${d.hoog}` }}
                onPointerDown={neer} onPointerMove={beweeg} onPointerUp={los} onPointerCancel={los} role="application" aria-label="Doolhof">
+            <defs>
+              <pattern id="doolhof-vilt" width={130} height={130} patternUnits="userSpaceOnUse"><image href={vilt} width={130} height={130} /></pattern>
+              <pattern id="doolhof-vilt-fijn" width={60} height={60} patternUnits="userSpaceOnUse"><image href={vilt} width={60} height={60} /></pattern>
+            </defs>
             <rect x={0} y={0} width={d.breed * C} height={d.hoog * C} rx={10} className="doolhof-grond" />
+            <rect x={0} y={0} width={d.breed * C} height={d.hoog * C} rx={10} fill="url(#doolhof-vilt)" className="doolhof-stof" />
             {tip.map((v, i) => <circle key={i} cx={v.x * C + C / 2} cy={v.y * C + C / 2} r={9} className="doolhof-spoor" style={{ animationDelay: `${i * 0.2}s` }} />)}
             <g className="doolhof-haag">
-              <rect x={3} y={3} width={d.breed * C - 6} height={d.hoog * C - 6} rx={10} fill="none" />
-              {d.muurRechts.flatMap((rij, y) => rij.map((w, x) => (w && x < d.breed - 1 ? <line key={`r${x}-${y}`} x1={(x + 1) * C} y1={y * C} x2={(x + 1) * C} y2={(y + 1) * C} /> : null)))}
-              {d.muurOnder.flatMap((rij, y) => rij.map((w, x) => (w && y < d.hoog - 1 ? <line key={`o${x}-${y}`} x1={x * C} y1={(y + 1) * C} x2={(x + 1) * C} y2={(y + 1) * C} /> : null)))}
+              {['schaduw', 'rand', 'haag', 'stof', 'steek'].map((laag) => <path key={laag} d={hagen(d)} className={laag} />)}
             </g>
             <Boom x={d.boom.x} y={d.boom.y} open={open} />
             {d.noten.map((n, i) => (spel.gepakt.includes(i) ? null : <Noot key={i} x={n.x} y={n.y} />))}

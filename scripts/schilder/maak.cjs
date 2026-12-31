@@ -23,8 +23,8 @@ const bladen = {
     }
     const stof = { vilt: await stofVan(vilt, [60, 60, 130, 130], 1.3), hout: await stofVan(plank, [190, 150, 300, 110], 1.5) }
     if (tegels) return Object.fromEntries(Object.keys(TEGEL).map((n) => [n, maakTegel(n, stof)]))
-    if (b.los) return Object.fromEntries(Object.entries(SPEL).filter(([n]) => !alleen || n.startsWith(alleen)).map(([n, [w, h, s, f, k = 0.86]], i) => {
-      zaad = 77 + i * 13; const v = new Verf(w, h, 3, stof); f(v); const u = Object.assign(document.createElement('canvas'), { width: Math.round(w * s), height: Math.round(h * s) }), c = u.getContext('2d')
+    if (b.los) return Object.fromEntries(Object.entries(SPEL).filter(([n]) => !alleen || n.startsWith(alleen)).map(([n, [w, h, s, f, k = 0.86, fijn = 3]], i) => {
+      zaad = 77 + i * 13; const v = new Verf(w, h, fijn, stof); f(v); const u = Object.assign(document.createElement('canvas'), { width: Math.round(w * s), height: Math.round(h * s) }), c = u.getContext('2d')
       c.imageSmoothingQuality = 'high'; c.drawImage(v.doek, 0, 0, u.width, u.height); return [n, u.toDataURL('image/webp', k)]
     }))
     const lijst = eval(b.maak), rijen = Math.ceil(lijst.length / b.kol), uit = Object.assign(document.createElement('canvas'), { width: b.kol * b.cel, height: rijen * b.cel }), c = uit.getContext('2d'); c.imageSmoothingQuality = 'high'

@@ -1,5 +1,16 @@
 // De racebaan van Racen op een canvas. De spelregels staan in racen.ts; dit bestand tekent,
 // laat de klok lopen en luistert naar tikken (links of rechts van de auto) en de pijltjestoetsen.
+import autoBlauw from '../../assets/spelen/race-blauw.webp'
+import bloem from '../../assets/spelen/race-bloem.webp'
+import boom from '../../assets/spelen/race-boom.webp'
+import autoGroen from '../../assets/spelen/race-groen.webp'
+import kegel from '../../assets/spelen/race-kegel.webp'
+import olie from '../../assets/spelen/race-olie.webp'
+import autoRood from '../../assets/spelen/race-rood.webp'
+import ster from '../../assets/spelen/race-ster.webp'
+import struik from '../../assets/spelen/race-struik.webp'
+import vilt from '../../assets/spelen/vilt.webp'
+import { laadBeelden, steek, vulStof, zet } from './beelden.ts'
 import { geluid } from './geluid.ts'
 import { AUTO_LENGTE, AUTO_Y, BANEN, DING_LENGTE, nieuweRace, stap, stuur, type Ding, type Race, type RaceNiveau } from './racen.ts'
 
@@ -8,7 +19,9 @@ interface Opties {
   opKlaar: (race: Race) => void
 }
 
-const STER = 'M12 3l2.7 5.6l6.1.9l-4.4 4.3l1 6.1L12 17l-5.4 2.9l1-6.1L3.2 9.5l6.1-.9z'
+const PRENTEN = { autoBlauw, autoGroen, autoRood, bloem, boom, kegel, olie, ster, struik, vilt }
+/** Na zoveel punten herhaalt de achtergrond zich: twee tegels vilt en één strook bomen en bloemen. */
+const HERHAAL = 480
 
 export class RaceVeld {
   private ctx: CanvasRenderingContext2D
@@ -19,7 +32,9 @@ export class RaceVeld {
   private laatst = 0
   private raf = 0
   private standKlok = 0
-  private ster = new Path2D(STER)
+  private beelden = laadBeelden(PRENTEN, () => { this.schilderBaan(); if (!this.rijdt) this.teken() })
+  /** De baan met het gras, één keer geschilderd en daarna alleen nog verschoven. */
+  private baan: HTMLCanvasElement | null = null
   private readonly maatKijker: ResizeObserver
   private readonly canvas: HTMLCanvasElement
   private readonly opties: Opties
@@ -59,6 +74,7 @@ export class RaceVeld {
     this.W = r.width; this.H = r.height
     this.canvas.width = Math.round(this.W * dpr); this.canvas.height = Math.round(this.H * dpr)
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    this.schilderBaan()
   }
 
   private get weg() {
@@ -98,91 +114,69 @@ export class RaceVeld {
   }
 
   // ---------- tekenen ----------
+  private schilderBaan() {
+    if (!this.W) return
+    const { W, beelden: b } = this, w = this.weg, d = this.canvas.width / W
+    const doek = document.createElement('canvas')
+    doek.width = this.canvas.width; doek.height = Math.round(HERHAAL * d)
+    const c = doek.getContext('2d')!
+    c.setTransform(d, 0, 0, d, 0, 0)
+    vulStof(c, b.vilt, '#7DB356', 0, 0, W, HERHAAL, 120)
+    // De baan is een lap grijs vilt, met een rood-witte rand en een stiksel.
+    const rand = Math.max(10, w.breed * 0.03)
+    c.save(); c.shadowColor = 'rgba(40, 14, 6, .5)'; c.shadowBlur = 12 * d; c.fillStyle = '#3B1811'; c.fillRect(w.links - rand - 3, -40, w.breed + 2 * rand + 6, HERHAAL + 80); c.restore()
+    vulStof(c, b.vilt, '#8B7F8C', w.links, 0, w.breed, HERHAAL, 80)
+    for (let i = 0; i < HERHAAL / 40; i++) {
+      for (const x of [w.links - rand, w.links + w.breed]) vulStof(c, b.vilt, i % 2 ? '#D8443A' : '#FFF6E2', x, i * 40, rand, 40, 120)
+    }
+    c.fillStyle = 'rgba(59, 24, 17, .8)'; c.fillRect(w.links - 1, 0, 3, HERHAAL); c.fillRect(w.links + w.breed - 2, 0, 3, HERHAAL)
+    for (let n = 1; n < BANEN; n++) {
+      for (let y = 14; y < HERHAAL; y += 60) steek(c, [[w.links + w.baan * n, y], [w.links + w.baan * n, y + 32]], Math.max(5, w.breed * 0.014), [100, 0], '#FFF6E2')
+    }
+    // Bomen, struiken en bloemen langs de kant; wat over de rand valt, komt er aan de andere kant bij.
+    const kant = w.links - rand, groot = Math.min(kant * 0.72, 130)
+    const langs: [keyof typeof PRENTEN, number, number, number][] = [
+      ['boom', 0.4, 90, 1], ['bloem', 0.78, 190, 0.32], ['struik', 0.52, 300, 0.95], ['bloem', 0.24, 215, 0.3], ['bloem', 0.76, 410, 0.32],
+    ]
+    if (kant > 24) for (const [naam, x, y, maat] of langs) for (const dy of [-HERHAAL, 0, HERHAAL]) {
+      zet(c, b[naam], kant * x, y + dy, groot * maat)
+      zet(c, b[naam], W - kant * x, ((y + 230) % HERHAAL) + dy, groot * maat)
+    }
+    this.baan = doek
+  }
+
   private teken() {
     const { ctx, W, H } = this
-    if (!W) return
-    const w = this.weg
-    const schuif = (this.race.afstand * H) % 120
-
-    // Gras met bosjes en bloemetjes langs de kant
-    ctx.fillStyle = '#5DBB63'
-    ctx.fillRect(0, 0, W, H)
-    for (let i = -1; i < H / 120 + 1; i++) {
-      const y = i * 120 + schuif
-      for (const [x, kleur, r] of [[w.links * 0.3, '#3E9A48', 26], [w.links * 0.7, '#F2C230', 6], [W - w.links * 0.4, '#3E9A48', 22], [W - w.links * 0.8, '#E46AA8', 6]] as [number, string, number][]) {
-        ctx.fillStyle = kleur
-        ctx.beginPath(); ctx.arc(x, y + (r > 10 ? 0 : 50), r, 0, Math.PI * 2); ctx.fill()
-      }
-    }
-
-    // Weg met witte randen en onderbroken strepen
-    ctx.fillStyle = '#5B6472'
-    ctx.fillRect(w.links, 0, w.breed, H)
-    ctx.fillStyle = '#F4F6F9'
-    ctx.fillRect(w.links, 0, 6, H); ctx.fillRect(w.links + w.breed - 6, 0, 6, H)
-    for (let b = 1; b < BANEN; b++) {
-      for (let i = -1; i < H / 60 + 1; i++) ctx.fillRect(w.links + w.baan * b - 3, i * 60 + (schuif % 60), 6, 32)
-    }
+    if (!W || !this.baan) return
+    const schuif = (this.race.afstand * H) % HERHAAL
+    for (let y = schuif - HERHAAL; y < H; y += HERHAAL) ctx.drawImage(this.baan, 0, y, W, HERHAAL)
 
     for (const d of this.race.dingen) this.tekenDing(d)
     const knipper = this.race.botsKlok > 0 && Math.floor(this.race.botsKlok * 10) % 2 === 0
-    if (!knipper) this.tekenAuto(this.baanX(this.race.x), AUTO_Y * H, '#D93A3A', true)
+    if (!knipper) this.tekenAuto(this.baanX(this.race.x), AUTO_Y * H, 'autoRood', AUTO_LENGTE)
   }
 
   private tekenDing(d: Ding) {
-    const { ctx, H } = this
+    const { ctx, H, beelden: b } = this
     const x = this.baanX(d.baan), y = d.y * H, s = DING_LENGTE * H
-    if (d.soort === 'kegel') {
-      ctx.fillStyle = '#E8772E'
-      ctx.beginPath(); ctx.arc(x, y, s * 0.45, 0, Math.PI * 2); ctx.fill()
-      ctx.fillStyle = '#F4F6F9'
-      ctx.beginPath(); ctx.arc(x, y, s * 0.3, 0, Math.PI * 2); ctx.fill()
-      ctx.fillStyle = '#E8772E'
-      ctx.beginPath(); ctx.arc(x, y, s * 0.16, 0, Math.PI * 2); ctx.fill()
-    } else if (d.soort === 'olie') {
-      ctx.fillStyle = '#1C2433'
-      ctx.beginPath(); ctx.ellipse(x, y, s * 0.55, s * 0.4, 0.3, 0, Math.PI * 2); ctx.fill()
-      ctx.beginPath(); ctx.arc(x + s * 0.4, y + s * 0.25, s * 0.18, 0, Math.PI * 2); ctx.fill()
-      ctx.fillStyle = 'rgba(142, 68, 201, .5)'
-      ctx.beginPath(); ctx.ellipse(x - s * 0.15, y - s * 0.1, s * 0.2, s * 0.1, 0.3, 0, Math.PI * 2); ctx.fill()
-    } else if (d.soort === 'auto') {
-      this.tekenAuto(x, y, d.baan === 1 ? '#2E9A45' : '#2D6BD6', false)
-    } else {
+    if (d.soort === 'kegel') zet(ctx, b.kegel, x, y, s * 1.15)
+    else if (d.soort === 'olie') zet(ctx, b.olie, x, y, s * 1.45)
+    else if (d.soort === 'auto') this.tekenAuto(x, y, d.baan === 1 ? 'autoGroen' : 'autoBlauw', DING_LENGTE * 1.3)
+    else {
       ctx.save()
       ctx.translate(x, y)
       ctx.rotate(Math.sin(y / 40) * 0.3)
-      ctx.scale(s / 20, s / 20)
-      ctx.translate(-12, -12)
-      ctx.fillStyle = '#F2B33D'; ctx.strokeStyle = '#B8800F'; ctx.lineWidth = 1.5
-      ctx.fill(this.ster); ctx.stroke(this.ster)
+      zet(ctx, b.ster, 0, 0, s * 1.35)
       ctx.restore()
     }
   }
 
-  /** Auto van bovenaf. De eigen auto (nr. 8) rijdt naar boven, de andere ook, maar trager. */
-  private tekenAuto(x: number, y: number, kleur: string, eigen: boolean) {
+  /** Speelgoedauto van bovenaf, met een schaduw op het vilt. */
+  private tekenAuto(x: number, y: number, beeld: 'autoRood' | 'autoGroen' | 'autoBlauw', lengte: number) {
     const { ctx, H } = this
-    const l = (eigen ? AUTO_LENGTE : DING_LENGTE * 1.3) * H, b = l * 0.55
-    ctx.save()
-    ctx.translate(x, y)
-    ctx.fillStyle = '#1C2433'
-    for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) ctx.fillRect(dx * b * 0.5 - b * 0.09, dy * l * 0.28 - l * 0.09, b * 0.18, l * 0.18)
-    ctx.fillStyle = kleur
-    ctx.beginPath(); ctx.roundRect(-b / 2, -l / 2, b, l, b * 0.3); ctx.fill()
-    ctx.fillStyle = '#BFE0F7'
-    ctx.beginPath(); ctx.roundRect(-b * 0.36, -l * 0.26, b * 0.72, l * 0.18, 4); ctx.fill()
-    ctx.fillStyle = 'rgba(0,0,0,.18)'
-    ctx.beginPath(); ctx.roundRect(-b * 0.36, l * 0.2, b * 0.72, l * 0.12, 4); ctx.fill()
-    if (eigen) {
-      ctx.fillStyle = '#FFFFFF'
-      ctx.beginPath(); ctx.arc(0, l * 0.04, b * 0.26, 0, Math.PI * 2); ctx.fill()
-      ctx.fillStyle = kleur
-      ctx.font = `800 ${Math.round(b * 0.38)}px 'Baloo 2', Nunito, sans-serif`
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
-      ctx.fillText('8', 0, l * 0.06)
-      ctx.fillStyle = '#F2C230'
-      ctx.fillRect(-b * 0.38, -l * 0.5, b * 0.18, 4); ctx.fillRect(b * 0.2, -l * 0.5, b * 0.18, 4)
-    }
-    ctx.restore()
+    const breed = lengte * H * 0.64
+    ctx.fillStyle = 'rgba(40, 14, 20, .32)'
+    ctx.beginPath(); ctx.roundRect(x - breed * 0.44, y - breed * 0.72, breed * 0.96, breed * 1.56, breed * 0.25); ctx.fill()
+    zet(ctx, this.beelden[beeld], x, y, breed)
   }
 }

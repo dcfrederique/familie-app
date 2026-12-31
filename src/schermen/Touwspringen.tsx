@@ -10,10 +10,12 @@ import { leesVoor } from '../lib/voorlezen.ts'
 import Figuurtje from './Figuurtje.tsx'
 import SpelKader, { Chips, EindKnoppen } from './SpelKader.tsx'
 import { zin } from '../data/zinnen.ts'
+import speelplaats from '../assets/spelen/speelplaats.webp'
+import './speelveld.css'
 
 export default function Touwspringen() {
   return (
-    <SpelKader titel="Touwspringen" vol terug={(id) => `/kind/${id}/spelen`}>
+    <SpelKader titel="Touwspringen" kamer="spelen" stuk="zelf-touwspringen" vol terug={(id) => `/kind/${id}/spelen`}>
       {(kind) => <Speelplaats kind={kind} />}
     </SpelKader>
   )
@@ -93,7 +95,12 @@ function Speelplaats({ kind }: { kind: Gebruiker }) {
   const apex = c >= 0 ? links.y - c * (links.y - top) : links.y - c * (onder - links.y)
   const touwPad = `M${links.x} ${links.y}Q300 ${2 * apex - links.y} ${rechts.x} ${rechts.y}`
   const vooraan = Math.sin(touw.hoek) > 0
-  const touwLijn = <path d={touwPad} fill="none" stroke="#E46AA8" strokeWidth="7" strokeLinecap="round" />
+  // Een gevlochten touw: donkere rand, rood koord en een witte draad erdoor.
+  const touwLijn = (
+    <g fill="none" strokeLinecap="round">
+      <path d={touwPad} stroke="#3B1811" strokeWidth="13" /><path d={touwPad} stroke="#D8443A" strokeWidth="8" /><path d={touwPad} stroke="#FFF0CF" strokeWidth="3.4" strokeDasharray="7 9" />
+    </g>
+  )
   const best = record(kind.id, `touwspringen-${niveau}`)
 
   return (
@@ -104,7 +111,7 @@ function Speelplaats({ kind }: { kind: Gebruiker }) {
         <div className="harten" role="img" aria-label={`${touw.levens} levens`}>
           {Array.from({ length: LEVENS }, (_, i) => (
             <svg key={i} viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
-              <path d={HART} fill={i < touw.levens ? '#E53935' : 'var(--line)'} />
+              <path d={HART} fill={i < touw.levens ? '#D8443A' : 'rgb(74 36 20 / .28)'} stroke="#3B1811" strokeWidth="1.6" strokeLinejoin="round" />
             </svg>
           ))}
         </div>
@@ -114,9 +121,9 @@ function Speelplaats({ kind }: { kind: Gebruiker }) {
       <div className="spel-veld touw-veld" onPointerDown={tik} onKeyDown={(e) => { if (e.key === ' ') tik() }} tabIndex={0}
            role="button" aria-label="Tik om te springen">
         <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-          <circle cx="520" cy="70" r="40" fill="#F2C230" />
-          <rect x="-200" y={GROND} width="1000" height="200" fill="#5DBB63" />
-          <ellipse cx="300" cy={GROND + 6} rx={70 - hoogte(touw) * 25} ry="9" fill="rgba(0,0,0,.18)" />
+          {/* 1500 × 820, ruimer dan de tekening zelf: ook een heel breed of heel hoog veld is gevuld. */}
+          <image href={speelplaats} x="-450" y={GROND - 718} width="1500" height="820" />
+          <ellipse cx="300" cy={GROND + 6} rx={70 - hoogte(touw) * 25} ry="9" fill="rgba(40,14,20,.32)" />
           {!vooraan && touwLijn}
           <g transform={touw.pauze > 0 ? `rotate(-8 300 ${GROND})` : undefined}>
             <svg x={FIG_X} y={figY} width={FIG_B} height={FIG_H} viewBox={volledigeUitsnede} overflow="visible">

@@ -9,40 +9,25 @@ import { geluid } from '../lib/spelletjes/geluid.ts'
 import { gekozenNiveau, niveauBewaren } from '../lib/spelletjes/opslag.ts'
 import { leesVoor } from '../lib/voorlezen.ts'
 import { Pluimen, RondeTeller } from './ReeksDelen.tsx'
+import eekhoornPrent from '../assets/spelen/eekhoorn.webp'
+import mandarijn from '../assets/spelen/rij-mandarijn.webp'
+import pepernoot from '../assets/spelen/rij-noot.webp'
 import SpelKader, { Chips, EindKnoppen } from './SpelKader.tsx'
 import './vieropeenrij.css'
 
 /** Een pepernoot (het kind) of een mandarijn (de eekhoorn). */
 function Stukje({ s }: { s: 1 | 2 }) {
-  return s === 1 ? (
-    <svg className="vr-stuk" viewBox="-20 -20 40 40" aria-hidden="true">
-      <circle r="17" fill="#B9773A" stroke="#7A4A20" strokeWidth="2.5" />
-      <circle cx="-6" cy="-5" r="2" fill="#7A4A20" /><circle cx="5" cy="-7" r="1.6" fill="#7A4A20" /><circle cx="7" cy="5" r="2" fill="#7A4A20" /><circle cx="-4" cy="7" r="1.6" fill="#7A4A20" />
-    </svg>
-  ) : (
-    <svg className="vr-stuk" viewBox="-20 -20 40 40" aria-hidden="true">
-      <circle r="17" fill="#F08A24" stroke="#C0661A" strokeWidth="2.5" />
-      <path d="M2 -16q6 -6 12 -3q-5 6 -12 3Z" fill="#43A047" /><circle cx="-6" cy="-5" r="3" fill="#fff" opacity=".45" />
-    </svg>
-  )
+  return <img className="vr-stuk" src={s === 1 ? pepernoot : mandarijn} alt="" draggable={false} />
 }
 
 /** De eekhoorn die tegen je speelt (eigen ontwerp). */
 function Eekhoorn({ denkt }: { denkt: boolean }) {
-  return (
-    <svg className={`vr-eekhoorn${denkt ? ' denkt' : ''}`} viewBox="0 0 80 80" aria-hidden="true">
-      <path d="M58 70Q80 52 70 28Q64 14 52 22Q62 34 54 52Z" fill="#C0661A" />
-      <ellipse cx="36" cy="54" rx="18" ry="20" fill="#D9853B" /><ellipse cx="36" cy="58" rx="10" ry="12" fill="#F6D6A8" />
-      <circle cx="36" cy="28" r="15" fill="#D9853B" /><path d="M24 18L22 6L32 14ZM48 18L50 6L40 14Z" fill="#D9853B" />
-      <circle cx="31" cy="27" r="2.5" fill="#1C2433" /><circle cx="41" cy="27" r="2.5" fill="#1C2433" /><circle cx="36" cy="33" r="2.2" fill="#5A3A22" />
-      <circle cx="44" cy="62" r="7" fill="#F08A24" />
-    </svg>
-  )
+  return <img className={`vr-eekhoorn${denkt ? ' denkt' : ''}`} src={eekhoornPrent} alt="" draggable={false} />
 }
 
 export default function Vieropeenrij() {
   return (
-    <SpelKader titel="Vier op een rij" terug={(id) => `/kind/${id}/spelen`} wereldDeur vol>
+    <SpelKader titel="Vier op een rij" kamer="spelen" stuk="zelf-vieropeenrij" terug={(id) => `/kind/${id}/spelen`} wereldDeur vol>
       {(kind) => <RijScherm kind={kind} />}
     </SpelKader>
   )
@@ -108,7 +93,7 @@ function RijScherm({ kind }: { kind: Gebruiker }) {
       <div className="vr">
         <Chips label="Niveau" opties={rijNiveaus} gekozen={niveau} kies={kiesNiveau} />
         <div className="rk-eind">
-          <svg viewBox="0 0 200 60" aria-hidden="true">{spel.uitslagen.map((u, i) => <g key={i} transform={`translate(${40 + i * 60} 30) scale(1.2)`}>{u === 'gelijk' ? <circle r="16" fill="#B0BEC5" /> : <svg x="-20" y="-20" width="40" height="40" viewBox="-20 -20 40 40"><Stukje s={u} /></svg>}</g>)}</svg>
+          <div className="vr-prijzen" aria-hidden="true">{spel.uitslagen.map((u, i) => (u === 'gelijk' ? <span key={i} className="vr-gelijk" /> : <Stukje key={i} s={u} />))}</div>
           <div className="hoera display">{lezer ? `Je won ${w} van de ${rijSpellen} spelletjes!` : w ? 'Hoera!' : 'Goed gespeeld!'}</div>
           {n.pluimen && <Pluimen pluimen={[pluimen(spel)]} max={rijSpellen * 3} />}
           <EindKnoppen kind={kind} opnieuw={() => opnieuw()} />
@@ -151,7 +136,7 @@ function RijScherm({ kind }: { kind: Gebruiker }) {
         <div className="vr-zij hij">
           <Eekhoorn denkt={spel.beurt === 2 && !spelOver(spel)} />
           {lezer && <span className="vr-wie">Eekhoorn</span>}
-          {spelOver(spel) && <div className="vr-uitslag display">{spel.winnaar === 1 ? '🎉' : spel.winnaar === 2 ? '🐿️' : '🤝'}</div>}
+          {spelOver(spel) && <div className="vr-uitslag display">{spel.winnaar ? <Stukje s={spel.winnaar as 1 | 2} /> : '='}</div>}
         </div>
       </div>
     </div>
