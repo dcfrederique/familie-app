@@ -40,7 +40,7 @@ function GetekendFiguurtje({ figuurtje, uitsnede = volledigeUitsnede, label, cla
 export function StukVoorbeeld({ soort, stuk, figuurtje, ...rest }: Props & { soort: string; stuk: string }) {
   const met = { ...figuurtje, [soort]: stuk }
   // wat het kind vasthoudt van dichtbij, anders zie je het niet op een kleine tegel
-  if (soort === 'extra' && inDeHand(stuk)) return <Figuurtje figuurtje={met} {...rest} uitsnede="88 92 136 136" />
+  if (soort === 'extra' && inDeHand(stuk)) return <Figuurtje figuurtje={met} {...rest} uitsnede="124 82 104 128" />
   return isGeschilderd(soort, stuk) ? <Figuurtje figuurtje={met} {...rest} /> : <GetekendFiguurtje figuurtje={met} {...rest} />
 }
 
