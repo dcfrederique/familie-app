@@ -45,6 +45,12 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // Kleine beelden als los bestand en niet als tekst in de hoofdbundel, en de bibliotheken apart: anders groeit de
+    // hoofdbundel voorbij de grens hierboven.
+    assetsInlineLimit: (bestand) => (bestand.endsWith('.webp') ? false : undefined),
+    rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'basis', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler|@supabase)[\\/]/ }] } } },
+  },
   test: {
     environment: 'node',
     // Playwright-tests (e2e/) draaien met `npm run test:e2e`, niet met vitest.
