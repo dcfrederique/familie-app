@@ -60,8 +60,8 @@
 .kamer-scherm .blader-stippen i { background: rgb(74 36 20 / .4); }
 .kamer-scherm .blader-stippen i.nu { background: #FFF3D6; box-shadow: 0 0 0 3px #7A3F1E; }
 
-/* De kamers hebben deuren: de onderbalk is er alleen nog als de tablet rechtop staat. */
-@media (min-aspect-ratio: 23 / 20) { .kamer-scherm .kind-balk { display: none; } }
+/* De kamers hebben deuren: de onderbalk is er alleen nog in een bijna vierkant venster (Kamers.tsx). */
+@media (min-aspect-ratio: 23 / 20), (max-aspect-ratio: 9 / 10) { .kamer-scherm .kind-balk { display: none; } }
 .kamer-scherm .kind-balk { background: none; border: 1px solid transparent; border-image: var(--papier); box-shadow: 0 5px 8px rgb(60 22 6 / .38); }
 
 /* Vensters boven een scherm. */

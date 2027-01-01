@@ -1,3 +1,11 @@
+import ster from '../assets/kamers/ster.webp'
+import buiten from '../assets/kamers/buiten.webp'
+import muur from '../assets/kamers/kamer.webp'
+import kaarsBlauw from '../assets/spelen/welkom-kaars-blauw.webp'
+import kaarsGeel from '../assets/spelen/welkom-kaars-geel.webp'
+import kaarsRood from '../assets/spelen/welkom-kaars-rood.webp'
+import taart from '../assets/spelen/welkom-taart.webp'
+import vlam from '../assets/spelen/welkom-vlam.webp'
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { isGeschilderd } from '../data/blokvoor.ts'
@@ -7,15 +15,16 @@ import {
 } from '../data/figuurtje.ts'
 import type { Gebruiker, Kleur } from '../data/gezin.ts'
 import { themaKeuzes } from '../data/thema.ts'
+import { themaIllustratie } from '../data/themaIllustraties.ts'
 import { zin } from '../data/zinnen.ts'
 import { dagenInMaand, leeftijd, nachtjesTotVerjaardag } from '../lib/datum.ts'
 import { foutmelding, useSessie } from '../lib/sessie.tsx'
 import { gebruikStem, kanVoorlezen, leesVoor } from '../lib/voorlezen.ts'
 import Figuurtje from './Figuurtje.tsx'
 import ThemaKiezen from './ThemaKiezen.tsx'
-import { Ster } from './onderdelen.tsx'
 import './figuurtje.css'
 import './schermen.css'
+import './kamer-schermen.css'
 import './welkom.css'
 
 // Welkomstpad, de eerste keer dat een kind zijn tablet opent (docs/tablet-per-kind.md):
@@ -95,7 +104,11 @@ function Pad({ kind }: { kind: Gebruiker }) {
   const volgende = stap === 'thema' ? naarFeest : () => ga(stappen[nr + 1])
 
   return (
-    <div className={`kind kleur-${thema} welkom-pad${lezer ? '' : ' prenten'}`}>
+    <div className={`kind kleur-${thema} kamer-scherm welkom-pad${lezer ? '' : ' prenten'}`}>
+      <div className="welkom-kamer" aria-hidden="true">
+        <img key={thema} className="uitzicht" src={themaIllustratie(thema) ?? buiten} alt="" />
+        <img className="muur" src={muur} alt="" />
+      </div>
       <header className="welkom-kop">
         {!lezer && kanVoorlezen() && stap !== 'feest' ? (
           <button type="button" className="rond" aria-label="Lees voor" onClick={() => leesVoor(uitleg[stap])}>
@@ -105,7 +118,7 @@ function Pad({ kind }: { kind: Gebruiker }) {
         <ol className="welkom-stappen" aria-label={`Stap ${Math.min(nr + 1, 4)} van 4`}>
           {stappen.slice(0, 4).map((s, i) => (
             <li key={s} className={i < nr ? 'gedaan' : i === nr ? 'nu' : ''}>
-              {i < nr ? <Ster grootte={26} /> : null}
+              <img src={ster} alt="" />
             </li>
           ))}
         </ol>
@@ -157,7 +170,7 @@ function Fonkel() {
     <span className="fonkel" aria-hidden="true">
       {plekken.map(([x, y], i) => (
         <span key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.27}s` } as CSSProperties}>
-          <Ster grootte={i % 3 === 0 ? 34 : 24} />
+          <img src={ster} alt="" width={i % 3 === 0 ? 40 : 28} />
         </span>
       ))}
     </span>
@@ -175,7 +188,7 @@ function Hoi({ kind, figuurtje }: { kind: Gebruiker; figuurtje: FiguurtjeData })
         <h1 className="display">Hoi {kind.naam}!</h1>
         {kind.kan_lezen
           ? <p>Welkom in jouw eigen app. Eerst maken we samen jouw figuurtje, dan kies je jouw kleur. En daarna wacht er een verrassing!</p>
-          : <p className="welkom-prent-uitleg" aria-hidden="true"><Ster grootte={48} /><Ster grootte={56} /><Ster grootte={48} /></p>}
+          : <p className="welkom-prent-uitleg" aria-hidden="true"><img src={ster} alt="" /><img src={ster} alt="" /><img src={ster} alt="" /></p>}
       </div>
     </div>
   )
@@ -213,11 +226,11 @@ function FiguurtjeMaken({ kind, figuurtje, wijzig }: {
 
   return (
     <div className="welkom-maken">
-      <section className="podium welkom-maken-podium" aria-label="Je figuurtje">
-        <Figuurtje key={huppel} figuurtje={figuurtje} className={`podium-figuur${huppel ? ' huppel' : ''}`}
+      <section className="welkom-podium" aria-label="Je figuurtje">
+        <Figuurtje key={huppel} figuurtje={figuurtje} className={`welkom-figuur${huppel ? ' huppel' : ''}`}
                    label={`Figuurtje van ${kind.naam}`} />
       </section>
-      <div className="welkom-maken-keuzes">
+      <div className="welkom-bord">
         {lezer && <h1 className="display welkom-titel">Maak je figuurtje</h1>}
         {rij('Huid', categorie('huid').icoon, kleuren('huid', huidKleuren))}
         {rij('Haar', haar.icoon, kapsels.map((s) => (
@@ -255,7 +268,7 @@ function Jarig({ kind, verjaardag, kies }: { kind: Gebruiker; verjaardag: string
 
   return (
     <div className="welkom-jarig">
-      <div className="welkom-jarig-kiezen">
+      <div className="welkom-bord welkom-jarig-kiezen">
         {lezer && <h1 className="display welkom-titel">Wanneer ben je jarig?</h1>}
         <div className="draaiers">
           <Draaier label="Dag" waarde={String(Math.min(d, dagenInMaand(j, m)))}
@@ -299,26 +312,24 @@ function Draaier({ label, waarde, min, plus, breed = false }: {
   )
 }
 
+const kaarsen = [kaarsBlauw, kaarsGeel, kaarsRood]
+/** De kaarsjes staan in een of twee rijen op de taart; de achterste eerst, zodat de voorste ervoor komen. */
 function Taart({ kaarsjes }: { kaarsjes: number }) {
-  const n = Math.min(kaarsjes, 12)
-  const breedte = 200
+  const n = Math.min(kaarsjes, 14), achter = n > 5 ? Math.floor(n / 2) : 0
   return (
-    <svg className="taart" viewBox="0 0 260 230" role="img" aria-label={kaarsjes ? `Taart met ${kaarsjes} kaarsjes` : 'Taart'}>
-      <ellipse cx="130" cy="214" rx="120" ry="12" fill="var(--shade)" />
-      <rect x="30" y="120" width="200" height="90" rx="18" fill="var(--kid)" />
-      <path d="M30 140c20 14 30-6 50 6s30-6 50 6s30-6 50 6s30-6 50 0v-18a18 18 0 0 0-18-18H48a18 18 0 0 0-18 18z" fill="var(--surface)" />
-      {[60, 100, 140, 180, 220].map((x) => <circle key={x} cx={x - 10} cy="185" r="6" fill="var(--gold)" />)}
+    <div className="taart" role="img" aria-label={kaarsjes ? `Taart met ${kaarsjes} kaarsjes` : 'Taart'}>
+      <img src={taart} alt="" />
       {Array.from({ length: n }, (_, i) => {
-        const x = 30 + breedte / (n + 1) * (i + 1)
+        const voor = i >= achter, rij = voor ? n - achter : achter, j = voor ? i - achter : i
+        const plek = { left: `${50 + (j - (rij - 1) / 2) * Math.min(14, 56 / rij)}%`, top: `${voor ? 57 : 49}%`, animationDelay: `${i * 0.06}s` }
         return (
-          <g key={`${n}-${i}`} className="kaarsje" style={{ animationDelay: `${i * 0.06}s` }}>
-            <rect x={x - 5} y="78" width="10" height="44" rx="4" fill={i % 2 ? '#7FB8F0' : '#F49AC1'} />
-            <path className="vlammetje" d={`M${x} 56c7 9 7 16 0 20c-7-4-7-11 0-20z`} fill="#F7A531"
-                  style={{ animationDelay: `${(i % 4) * 0.15}s` }} />
-          </g>
+          <span key={`${n}-${i}`} className="kaarsje" style={plek}>
+            <img className="vlammetje" src={vlam} alt="" style={{ animationDelay: `${(i % 4) * 0.15}s` }} />
+            <img src={kaarsen[i % 3]} alt="" />
+          </span>
         )
       })}
-    </svg>
+    </div>
   )
 }
 
@@ -344,7 +355,7 @@ function Feest({ kind, figuurtje, bewaren }: {
           } as CSSProperties} />
         ))}
       </span>
-      <div className="welkom-podium feest-podium">
+      <div className="welkom-podium">
         <Fonkel />
         <Figuurtje figuurtje={figuurtje} className="welkom-figuur springen" label={`Figuurtje van ${kind.naam}`} />
       </div>
@@ -384,12 +395,12 @@ function SterrenTeller({ doel }: { doel: number }) {
       <span className="vliegers" aria-hidden="true">
         {Array.from({ length: doel }, (_, i) => (
           <span key={i} style={{ animationDelay: `${i * 0.18}s`, '--van-x': `${((i * 71) % 400) - 200}px`, '--van-y': `${-120 - (i % 4) * 40}px` } as CSSProperties}>
-            <Ster grootte={40} />
+            <img src={ster} alt="" width="40" />
           </span>
         ))}
       </span>
       <span className="sterren-pil feest-pil" aria-label={`${doel} sterren`}>
-        <Ster grootte={48} />
+        <img src={ster} alt="" />
         <b className="display" key={n}>{n}</b>
       </span>
     </div>

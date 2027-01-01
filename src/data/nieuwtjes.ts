@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.210',
+    datum: '2027-01-01',
+    titel: 'Kamers rechtop, een geschilderde tuin en een nieuw welkom',
+    tekst: 'De speelgoedkamers werken nu ook als de tablet rechtop staat: het prikbord hangt bovenaan, met de deuren en het figuurtje eronder. In Mijn huis zijn alle stukken voor de tuin en alle versieringen geschilderd. Ook het welkomstpad speelt nu in de kamer, met een echte verjaardagstaart en het gekozen thema achter het raam. Dat zie je terug via Kinderen, Welkomstpad opnieuw tonen.',
+  },
+  {
     versie: '0.209',
     datum: '2027-01-01',
     titel: 'Alle kleren zijn terug',

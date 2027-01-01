@@ -31,7 +31,7 @@ Vier stappen en een feest, met grote knoppen en voor wie niet leest een voorlees
 1. **Hoi**: het figuurtje springt binnen en wiebelt, met fonkelende sterretjes.
 2. **Figuurtje**: huid, kapsel, haarkleur en kleur van het shirt (alleen de basisstukken; de rest speelt het kind vrij met sterren), en een knop **Verrassing**.
 3. **Verjaardag**: drie draaiknoppen (dag, maand, jaar), een taart met evenveel kaarsjes als het kind oud is en hoeveel nachtjes slapen tot de verjaardag. **Weet ik niet** slaat over; een ouder kan de verjaardag later invullen bij **Kinderen**.
-4. **Thema**: zes kaarten met een voorproefje (dino's en auto's, prinsessenkasteel, feeëntuin, oranje, groen, paars). De hele app kleurt meteen mee.
+4. **Thema**: bladeren door alle thema's; het gekozen thema staat meteen achter het raam van de kamer.
 5. **Feest**: confetti, het figuurtje springt, en tien sterren vliegen een voor een in de sterrenpil: *Hoera, je eerste 10 sterren!*
 
 Pas bij het feest wordt alles in één keer bewaard (`welkom_afronden`). De welkomstbonus van 10 sterren komt maar één keer per

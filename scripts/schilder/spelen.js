@@ -157,4 +157,17 @@ const SPEL = {
     v.vorm('M-20 500V330q260-96 560-44q300 52 560-4q280-62 520 32v186z', { kleur: '#DCE6FA', lijn: 4 }); v.steek('M-10 348q250-90 548-42q300 50 560-4q280-60 510 28', { kleur: '#8FA3CF', dik: 3, steek: [10, 9] })
     spar(130, 372, 1.15); spar(1490, 366, 1.2); spar(20, 420, 1.1); spar(1590, 424, 1.1)
   }, 0.84, 1],
+  // welkomstpad: de verjaardagstaart; de kaarsjes en de vlammetjes zijn los, zodat er evenveel op staan als het kind oud is
+  'welkom-taart': [300, 220, 2, (v) => {
+    v.vorm(cirkel(150, 184, 142, 24), { kleur: '#F3E6CC', mat: 'glad' }); v.streep('M22 186q128 34 256 0', '#3F83C0', 4)
+    v.vorm('M34 84v88q116 40 232 0V84z', { kleur: '#FF9EC4' }); v.vorm('M34 122q116 40 232 0v16q-116 40-232 0z', { kleur: '#FFFDF0', mat: 'glad', lijn: 1.6, schaduw: 0.3 })
+    for (const [x, y] of [[58, 165], [98, 176], [150, 180], [202, 176], [242, 165]]) v.vorm(ster5(x, y - 3, 11), { kleur: Y, lijn: 2 })
+    v.vorm('M32 82q118 46 236 0q6 24-12 30q-12 2-15-10q-8 32-24 27q-11-5-14-15q-12 32-28 21q-9-7-16-12q-16 30-30 9q-6-9-15-8q-14 20-28-2q-8 12-24 2q-9-9-12-18q-14 2-18-24z', { kleur: '#FFFFFF', mat: 'glad', lijn: 3 })
+    v.vorm(cirkel(150, 78, 118, 32), { kleur: '#FFFFFF', mat: 'glad' })
+    for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283 + 0.2; v.vorm(cirkel(150 + Math.cos(a) * 103, 78 + Math.sin(a) * 24, 7.5, 7), { kleur: i % 2 ? '#D8443A' : '#F29DC0', lijn: 1.8, schaduw: 0.5 }) }
+  }],
+  ...Object.fromEntries([['blauw', '#5B9BD8'], ['geel', '#F2B632'], ['rood', '#E0604F']].map(([n, k]) => [`welkom-kaars-${n}`, [30, 74, 2, (v) => {
+    v.vorm(blok(8, 8, 14, 60, 5), { kleur: k, mat: 'glad', lijn: 2.6 }); for (const y of [20, 36, 52]) v.streep(`M9 ${y + 5}l12 -7`, '#FFF6E6', 3.4); v.streep('M15 9V3', LIJN, 2.4)
+  }]])),
+  'welkom-vlam': [34, 46, 2, (v) => { v.vorm('M17 4q15 17 11 28q-4 10-11 10t-11-10q-4-11 11-28z', { kleur: '#F58A2C', mat: 'glad', lijn: 2.4 }); v.vorm('M17 19q8 9 5 15q-2 5-5 5t-5-5q-3-6 5-15z', { kleur: '#FFE27A', mat: 'glad', lijn: 0, schaduw: 0 }) }],
 }
