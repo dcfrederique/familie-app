@@ -18,16 +18,16 @@ import './kamers.css'
 
 // Het startscherm van een kind: de speelgoedkamers (docs/startscherm-kamer.md). PixiJS tekent de kamers op een canvas; hier
 // halen we de gegevens op en leggen we over elk voorwerp een gewone, doorzichtige knop. Zo werkt alles ook met een toets of
-// schermlezer. Op een staand scherm, zonder WebGL of als er iets misloopt, komen de eenvoudige schermen in de plaats.
+// schermlezer. In een bijna vierkant venster, zonder WebGL of als er iets misloopt, komen de eenvoudige schermen in de plaats.
 
-/** Zo breed moet het scherm minstens zijn tegenover zijn hoogte. */
-const LIGGEND = 1.15
+/** De kamers bestaan liggend en rechtop; enkel bijna vierkante vensters krijgen de eenvoudige schermen. */
+const LIGGEND = 1.15, RECHTOP = .9
 let webgl: boolean | null = null
 function heeftWebgl() {
   if (webgl === null) { try { const c = document.createElement('canvas'), gl = c.getContext('webgl2') ?? c.getContext('webgl'); webgl = !!gl; gl?.getExtension('WEBGL_lose_context')?.loseContext() } catch { webgl = false } }
   return webgl
 }
-const past = () => innerWidth / innerHeight >= LIGGEND
+const past = () => { const a = innerWidth / innerHeight; return a >= LIGGEND || a <= RECHTOP }
 
 export default function Kamers() {
   const { id } = useParams()

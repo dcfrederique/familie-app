@@ -343,8 +343,9 @@ const windwijzer = (px: number, top: number) =>
   `<g transform="translate(${px} ${top}) scale(.8) translate(${-px} ${-top})"><path d="M${px} ${top + 2}V${top - 40}" stroke="#5A6475" stroke-width="4" stroke-linecap="round"/><path d="M${px - 24} ${top - 28}H${px + 24}M${px - 24} ${top - 28}l8 -6M${px - 24} ${top - 28}l8 6" stroke="#5A6475" stroke-width="3" stroke-linecap="round" fill="none"/>`
   + `<path d="M${px - 8} ${top - 52}Q${px - 12} ${top - 66} ${px - 2} ${top - 66}Q${px + 8} ${top - 66} ${px + 8} ${top - 58}L${px + 14} ${top - 54}L${px + 8} ${top - 52}L${px + 8} ${top - 46}H${px - 8}Z" fill="#D8452B"/><path d="M${px - 8} ${top - 62}L${px - 16} ${top - 74}L${px - 4} ${top - 66}Z" fill="#B8301C"/><circle cx="${px + 2}" cy="${top - 62}" r="1.8" fill="#1C2433"/><path d="M${px + 8} ${top - 58}L${px + 16} ${top - 56}L${px + 8} ${top - 54}Z" fill="#F2B33D"/></g>`
 
-function hek(x0: number, x1: number, dx: number) {
+function hek(x0: number, x1: number, dx: number, lat1?: (x: number, y: number) => string) {
   const b = BASIS + 34
+  if (lat1) { let t = ''; for (let px = x0; px <= x1 - 14; px += 20) if (px + 17 <= dx - 64 || px >= dx + 61) t += lat1(px, b); return t }
   const lat = (a: number, z: number) => (z > a ? `<rect x="${a}" y="${b - 30}" width="${z - a}" height="6" rx="2" fill="#E9EDF2" stroke="#C3CCD7"/><rect x="${a}" y="${b - 14}" width="${z - a}" height="6" rx="2" fill="#E9EDF2" stroke="#C3CCD7"/>` : '')
   let s = lat(x0, dx - 64) + lat(dx + 64, x1)
   for (let px = x0; px <= x1 - 14; px += 20) {
@@ -725,8 +726,56 @@ export function tuinStuk(id: string): string {
 /** Uitsnede voor een prentje van één tuinstuk. */
 export const tuinUitsnede = '-100 -180 200 200'
 /** SVG-inhoud van een prentje met één tuinstuk op een stukje gras. */
-export const tekenTuinStuk = (id: string) =>
-  `<ellipse cx="0" cy="2" rx="96" ry="18" style="fill:var(--huis-gras)"/>${tuinStuk(id)}`
+const tuinMet = (id: string, beeld?: TekenOpties['beeld']) => {
+  const b = beeld?.(`tuin-${id}`)
+  return b ? `<ellipse cx="${b.vak[0] + b.vak[2] / 2 + 5}" cy="2" rx="${b.vak[2] * .5}" ry="9" fill="#2A0A14" opacity=".22"/>${beeldOp(b, 0, 0)}` : tuinStuk(id)
+}
+export const tekenTuinStuk = (id: string, beeld?: TekenOpties['beeld']) =>
+  `<ellipse cx="0" cy="2" rx="96" ry="18" style="fill:var(--huis-gras)"/>${tuinMet(id, beeld)}`
+
+/** Versiering aan het huis: aan de deur (x), langs de gevel (linkerhoek, dakrand en breedte) of op de nok (x, y). Van achter naar voor. */
+export const versiering: Record<string, [plaats: 'deur' | 'gevel' | 'top', teken: (x: number, y: number, w: number) => string]> = {
+  herfstkrans: ['deur', (x) => herfstkrans(x)],
+  pepernotenkrans: ['deur', (x) => pepernotenkrans(x)],
+  maanlamp: ['deur', (x) => maanlamp(x)],
+  reddingsboei: ['deur', (x) => reddingsboei(x)],
+  schepenbel: ['deur', (x) => schepenbel(x)],
+  deurlampje: ['deur', (x) => deurlampje(x)],
+  deurstrik: ['deur', (x) => deurstrik(x)],
+  dakpakje: ['gevel', (x, y) => dakpakje(x, y)],
+  hekkensjaal: ['deur', (x) => hekkensjaal(x)],
+  bakkersbord: ['deur', (x) => bakkersbord(x)],
+  ruitenraam: ['deur', (x) => ruitenraam(x)],
+  wimpels: ['gevel', (x, y, w) => wimpels(x, y, w)],
+  schoentje: ['deur', (x) => schoentje(x)],
+  huisnummer: ['deur', (x) => huisnummer(x)],
+  deurhoefijzer: ['deur', (x) => deurhoefijzer(x)],
+  gedichtbrief: ['deur', (x) => gedichtbrief(x)],
+  notenkrans: ['deur', (x) => notenkrans(x)],
+  raamslinger: ['deur', (x) => raamslinger(x)],
+  kerstkrans: ['deur', (x) => kerstkrans(x)],
+  goudenklok: ['deur', (x) => goudenklok(x)],
+  ijsbloemen: ['deur', (x) => ijsbloemen(x)],
+  raamkaars: ['deur', (x) => raamkaars(x)],
+  kaartenslinger: ['deur', (x) => kaartenslinger(x)],
+  kerstster: ['deur', (x) => kerstster(x)],
+  sterrenslinger: ['gevel', (x, y, w) => sterrenslinger(x + 10, x + w - 10, y + 2)],
+  windwijzer: ['top', (x, y) => windwijzer(x, y)],
+  kastanjeslinger: ['gevel', (x, y, w) => kastanjeslinger(x + 8, x + w - 8, y + 2)],
+  feestvlaggetjes: ['gevel', (x, y, w) => feestvlaggetjes(x + 6, x + w - 6, y + 2)],
+  ijspegels: ['gevel', (x, y, w) => ijspegels(x + 6, x + w - 6, y + 2)],
+  lichtjes: ['gevel', (x, y, w) => lichtjes(x - 14, x + w + 14, y + 4)],
+  lampionnen: ['gevel', (x, y, w) => lampionnen(x + 10, x + w - 10, y + 2)],
+  vleermuisjes: ['gevel', (x, y, w) => vleermuisjes(x + 10, x + w - 10, y)],
+}
+/** Breedtes van een gevel: voor elk een eigen geschilderde slinger. */
+export const gevelBreedtes = [...new Set(Object.values(modellen).map((m) => m.hoofd.w))]
+/** Een bak bloemen onder het raam, met het midden van de vensterbank op (0, 0), en een stukje hek van 20 breed. */
+export const bloembak = () => ['#E46AA8', '#F2C230', '#D93A3A', '#F4F6F9', '#E8772E'].map((k, i) => `<circle cx="${-30 + i * 15}" cy="6" r="7.5" fill="${k}"/>`).join('') + '<rect x="-34" y="8" width="68" height="16" rx="3" fill="#8A5A33"/>'
+
+/** Waar een geschilderd stuk staat en hoe groot het is (data/huismaten.ts). */
+export interface HuisBeeld { adres: string; vak: readonly [x: number, y: number, b: number, h: number] }
+const beeldOp = ({ adres, vak: [vx, vy, b, h] }: HuisBeeld, x: number, y: number) => `<image href="${adres}" x="${x + vx}" y="${y + vy}" width="${b}" height="${h}"/>`
 
 export interface TekenOpties {
   /** Uniek op de pagina (voor de patronen). */
@@ -738,6 +787,8 @@ export interface TekenOpties {
   figuurtjeBeeld?: { adres: string; x: number; y: number; b: number; h: number }
   /** De geschilderde tegels; zonder (het dorp, waar geen beelden in een svg laden) blijft het de vlakke tekening. */
   verf?: HuisVerf
+  /** Het geschilderde beeld van een stuk uit de tuin of een versiering, als het er is. */
+  beeld?: (naam: string) => HuisBeeld | undefined
   /** Het geschilderde gras; de lucht komt dan uit kamer-schermen.css. */
   grond?: string
 }
@@ -770,7 +821,7 @@ export function tekenHuis(h: Huis, o: TekenOpties): string {
     const v = M.vleugel, vy = BASIS - VERDIEP, vcx = v.x + v.w / 2, dc = uit(deurKleuren, h.deurKleur, 'blauw')
     g.push(muur(v.x, vy, v.w, VERDIEP, h, id, V), metPannen(dak(v.x, vy, v.w, h)).s)
     g.push(delen(`<rect x="${vcx - 60}" y="${BASIS - 100}" width="120" height="96" fill="${dc}" stroke="${WIT}" stroke-width="5"/><path d="M${vcx - 58} ${BASIS - 78}h116M${vcx - 58} ${BASIS - 56}h116M${vcx - 58} ${BASIS - 34}h116" stroke="${donkerder(dc, 0.72)}" stroke-width="3"/>`, 'h'))
-    if (heeft('lichtjes')) g.push(lichtjes(v.x - 8, v.x + v.w + 12, vy + 4))
+    if (heeft('lichtjes')) { const b = o.beeld?.('extra-vleugellichtjes'); g.push(b ? beeldOp({ ...b, vak: [b.vak[0], b.vak[1], b.vak[2] * ((v.w + 20) / 195), b.vak[3]] }, v.x, vy) : lichtjes(v.x - 8, v.x + v.w + 12, vy + 4)) }
   }
   g.push(muur(mx, my, m.w, m.fl * VERDIEP, h, id, V))
   const band = `<rect x="${mx - 6}" y="${BASIS - VERDIEP - 5}" width="${m.w + 12}" height="10" rx="3" fill="${donkerder(uit(muurKleuren, h.muurKleur, 'room'), 0.72)}"/>`
@@ -778,50 +829,25 @@ export function tekenHuis(h: Huis, o: TekenOpties): string {
   const r = metPannen(dak(mx, my, m.w, h))
   if (heeft('schoorsteen')) g.push(V ? schoorsteen(mx, my, m.w, r.top, h).replace(/<rect[^>]*\/>/g, (el) => schilder(el, id, 'b')) : schoorsteen(mx, my, m.w, r.top, h))
   g.push(r.s)
-  M.ramen.forEach((rij, f) => rij.forEach((wx) => g.push(delen(raam(m.cx + wx, BASIS - f * VERDIEP - VERDIEP + 62, h, heeft('bloembakken'))))))
+  const bak = heeft('bloembakken') ? o.beeld?.('extra-bloembak') : undefined
+  M.ramen.forEach((rij, f) => rij.forEach((wx) => g.push(delen(raam(m.cx + wx, BASIS - f * VERDIEP - VERDIEP + 62, h, heeft('bloembakken') && !bak)))))
+  if (bak) M.ramen.forEach((rij, f) => rij.forEach((wx) => g.push(beeldOp(bak, m.cx + wx, BASIS - f * VERDIEP - VERDIEP + 62 + (h.ramen === 'rond' ? 33 : 36)))))
   g.push(delen(deur(dx, h)))
-  if (heeft('herfstkrans')) g.push(herfstkrans(dx))
-  if (heeft('pepernotenkrans')) g.push(pepernotenkrans(dx))
-  if (heeft('maanlamp')) g.push(maanlamp(dx))
-  if (heeft('reddingsboei')) g.push(reddingsboei(dx))
-  if (heeft('schepenbel')) g.push(schepenbel(dx))
-  if (heeft('deurlampje')) g.push(deurlampje(dx))
-  if (heeft('deurstrik')) g.push(deurstrik(dx))
-  if (heeft('dakpakje')) g.push(dakpakje(mx, my))
-  if (heeft('hekkensjaal')) g.push(hekkensjaal(dx))
-  if (heeft('bakkersbord')) g.push(bakkersbord(dx))
-  if (heeft('ruitenraam')) g.push(ruitenraam(dx))
-  if (heeft('wimpels')) g.push(wimpels(mx, my, m.w))
-  if (heeft('schoentje')) g.push(schoentje(dx))
-  if (heeft('huisnummer')) g.push(huisnummer(dx))
-  if (heeft('deurhoefijzer')) g.push(deurhoefijzer(dx))
-  if (heeft('gedichtbrief')) g.push(gedichtbrief(dx))
-  if (heeft('notenkrans')) g.push(notenkrans(dx))
-  if (heeft('raamslinger')) g.push(raamslinger(dx))
-  if (heeft('kerstkrans')) g.push(kerstkrans(dx))
-  if (heeft('goudenklok')) g.push(goudenklok(dx))
-  if (heeft('ijsbloemen')) g.push(ijsbloemen(dx))
-  if (heeft('raamkaars')) g.push(raamkaars(dx))
-  if (heeft('kaartenslinger')) g.push(kaartenslinger(dx))
-  if (heeft('kerstster')) g.push(kerstster(dx))
-  if (heeft('sterrenslinger')) g.push(sterrenslinger(mx + 10, mx + m.w - 10, my + 2))
-  if (heeft('windwijzer')) g.push(windwijzer(...(vlagOp ?? [m.cx, r.top])))
-  if (heeft('kastanjeslinger')) g.push(kastanjeslinger(mx + 8, mx + m.w - 8, my + 2))
-  if (heeft('feestvlaggetjes')) g.push(feestvlaggetjes(mx + 6, mx + m.w - 6, my + 2))
-  if (heeft('ijspegels')) g.push(ijspegels(mx + 6, mx + m.w - 6, my + 2))
-  if (heeft('lichtjes')) g.push(lichtjes(mx - 14, mx + m.w + 14, my + 4))
-  if (heeft('lampionnen')) g.push(lampionnen(mx + 10, mx + m.w - 10, my + 2))
-  if (heeft('vleermuisjes')) g.push(vleermuisjes(mx + 10, mx + m.w - 10, my))
-  if (heeft('vlag')) g.push(vlag(...(vlagOp ?? [m.cx, r.top])))
+  for (const [n, [plaats, teken]] of Object.entries(versiering)) {
+    if (!heeft(n)) continue
+    const b = o.beeld?.(plaats === 'gevel' ? `extra-${n}-${m.w}` : `extra-${n}`), [x, y] = plaats === 'deur' ? [dx, 0] : plaats === 'gevel' ? [mx, my] : vlagOp ?? [m.cx, r.top]
+    g.push(b ? beeldOp(b, x, y) : teken(x, y, m.w))
+  }
+  if (heeft('vlag')) { const d = vlag(...(vlagOp ?? [m.cx, r.top])); g.push(V ? d.replace(/<path[^>]*var\(--kid\)"\/>/, (el) => schilder(el, id, 'e')) : d) }
   // De rook beweegt en staat daarom buiten het geverfde huis: anders tekent de tablet de verf bij elk beeld opnieuw.
   let rook = ''
   const huis = g.join('').replace(/<g class="huis-rook"[\s\S]*?<\/g>/, (s) => { rook = s; return '' })
   p.push(`<g class="huis-gebouw">${huis}</g>${rook}`)
 
-  if (heeft('hek')) p.push(hek(e.x0 - 20, e.x1 + 20, dx))
-  if (heeft('brievenbus')) p.push(brievenbus(dx - 92))
+  if (heeft('hek')) { const b = o.beeld?.('extra-heklat'); p.push(hek(e.x0 - 20, e.x1 + 20, dx, b && ((x, y) => beeldOp(b, x, y)))) }
+  if (heeft('brievenbus')) { const b = o.beeld?.('extra-brievenbus'); p.push(b ? beeldOp(b, dx - 92, 0) : brievenbus(dx - 92)) }
   if (!o.kaal) {
-    h.tuin.slice(0, 2).forEach((t, i) => p.push(`<g class="huis-tuinstuk" transform="translate(${i ? 890 : 110} ${BASIS + 46})">${tuinStuk(t)}</g>`))
+    h.tuin.slice(0, 2).forEach((t, i) => p.push(`<g class="huis-tuinstuk" transform="translate(${i ? 890 : 110} ${BASIS + 46})">${tuinMet(t, o.beeld)}</g>`))
     if (o.figuurtje) {
       // Het figuurtje staat naast de deur, in zijn huidige kleren.
       p.push(`<svg x="${dx + 30}" y="${BASIS + 58 - 129}" width="91" height="132" viewBox="${volledigeUitsnede}">${o.figuurtjeBeeld

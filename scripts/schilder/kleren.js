@@ -9,6 +9,7 @@ function vormenUit(svg) {
   const uit = [], n = (e, a, d = 0) => parseFloat(e.getAttribute(a) ?? d)
   const loop = (e, erf, m) => {
     const mijn = { ...erf }; for (const a of ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap']) if (e.hasAttribute(a)) mijn[a] = e.getAttribute(a)
+    const st = /fill:([^;]+)/.exec(e.getAttribute('style') ?? ''); if (st) mijn.fill = st[1]
     mijn.opacity = (erf.opacity ?? 1) * n(e, 'opacity', 1)
     const t = e.transform?.baseVal.consolidate()?.matrix, mm = t ? m.multiply(new DOMMatrix([t.a, t.b, t.c, t.d, t.e, t.f])) : m
     if (['g', 'svg'].includes(e.tagName)) return [...e.children].forEach((k) => loop(k, mijn, mm))
@@ -21,7 +22,7 @@ function vormenUit(svg) {
   }
   ;[...doc.children].forEach((k) => loop(k, {}, new DOMMatrix())); doc.remove(); return uit
 }
-const kleurVan = (k) => { if (!k || k === 'none' || k.startsWith('url') || k.startsWith('var')) return null; const c = document.createElement('canvas').getContext('2d'); c.fillStyle = k; return c.fillStyle }
+const kleurVan = (k) => { if (k?.includes('--huis-glas')) k = '#BFE3FA'; else if (k?.includes('--kid')) k = '#3D7DD8'; if (!k || k === 'none' || k.startsWith('url') || k.startsWith('var')) return null; const c = document.createElement('canvas').getContext('2d'); c.fillStyle = k; return c.fillStyle }
 const isGoud = (k) => { const [r, g, b] = hex(k); return r > 190 && g > 140 && b < 110 && r - b > 110 }
 /** Zuiver wit en zwart bestaan niet in verf. */
 const inVerf = (k) => { const [r, g, b] = hex(k), hoog = Math.max(r, g, b), laag = Math.min(r, g, b); return laag > 225 ? meng(k, '#FFF3DC', 0.6) : hoog < 50 ? meng(k, '#4A3B4A', 0.5) : k }
@@ -35,6 +36,9 @@ function schilderSvg(v, svg, { mat = 'vilt', lijn = 2, keuze = (s) => s } = {}) 
     }
     const { p, x0, x1, y0, y1 } = v.pad(s.d, s.m), g = Math.min(x1 - x0, y1 - y0), schaal = Math.hypot(s.m.a, s.m.b)
     if (vul && g > 0.5) {
+      // een schaduw op de grond legt de app er zelf onder; een gloed wordt een zacht licht
+      if (s.alfa < 0.25 && y1 - y0 < (x1 - x0) * 0.6) continue
+      if (s.alfa < 0.5 && s.klein === 'circle') { const [r, e, b] = hex(vul), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, gl = c.createRadialGradient(mx, my, 0, mx, my, g * 0.62); gl.addColorStop(0, `rgba(${r},${e},${b},.75)`); gl.addColorStop(1, `rgba(${r},${e},${b},0)`); c.fillStyle = gl; c.fillRect(mx - g, my - g, g * 2, g * 2); continue }
       if (s.alfa < 0.7) { c.save(); c.globalAlpha = s.alfa; c.fillStyle = inVerf(vul); c.fill(p); c.restore() }
       else v.vorm(s.d, { kleur: inVerf(vul), mat: s.mat ?? (isGoud(vul) || (s.klein === 'circle' && g < 26) ? 'glad' : mat), draai: s.m, lijn: Math.min(lijn, g * 0.13), schaduw: g > 12 ? 0.8 : 0.4, diep: g > 12 ? 0.9 : 0.6 })
       if (!rand || !s.streep) continue
@@ -94,6 +98,11 @@ const SOORT = {
 }
 /** Van opzij wijst de staart naar achteren. */
 for (const s of ['kat', 'draak']) SOORT[`rugzij-${s}`] = `<g transform="scale(-1 1)">${SOORT[`rug-${s}`]}</g>`
+/** Idem voor Mijn huis. */
+const BETER_HUIS = {
+  'extra-windwijzer': '<g transform="scale(.64)"><path d="M0 4V-52" stroke="#5A6475" stroke-width="5" stroke-linecap="round"/><path d="M-26 -24H26" stroke="#5A6475" stroke-width="4" stroke-linecap="round"/><path d="M26 -33L40 -24L26 -15Z" fill="#F2C530"/><path d="M-34 -32H-22L-26 -24L-22 -16H-34Z" fill="#F2C530"/><path d="M-20 -70C-34 -66 -34 -84 -24 -86C-22 -78 -14 -74 -8 -74L2 -76C0 -92 18 -94 20 -80C20 -62 10 -48 -2 -48C-12 -48 -18 -56 -20 -70Z" fill="#E0424A"/><path d="M4 -88C2 -98 8 -98 9 -92C12 -100 18 -96 16 -88Z" fill="#B92C36"/><path d="M19 -82L30 -78L19 -74Z" fill="#F2B33D"/><circle cx="12" cy="-80" r="2.4" fill="#1C2433"/><path d="M-12 -62Q-4 -52 4 -62" stroke="#B92C36" stroke-width="3" fill="none"/></g>',
+  'tuin-hobbelpaard': '<path d="M-62 -10Q0 18 62 -10" stroke="#C8323A" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-30 -42L-38 -4M26 -42L34 -4" stroke="#B5793F" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M-44 -66C-64 -68 -68 -44 -60 -30C-54 -38 -48 -44 -42 -50Z" fill="#8A4A2A"/><path d="M-46 -60C-46 -76 -26 -76 -8 -72C6 -70 14 -80 18 -98C22 -118 42 -122 52 -108L70 -88C76 -78 64 -70 54 -76L44 -80C44 -56 40 -36 18 -34H-26C-40 -34 -46 -44 -46 -60Z" fill="#E9C48C"/><path d="M24 -116C10 -106 8 -88 10 -74C20 -80 28 -96 36 -116Z" fill="#8A4A2A"/><path d="M34 -114L36 -130L46 -114Z" fill="#E9C48C"/><circle cx="48" cy="-98" r="3.5" fill="#1C2433"/><path d="M-22 -74H8L10 -50Q-6 -42 -24 -50Z" fill="#3D7DD8"/><path d="M-20 -54Q-6 -48 8 -54" stroke="#F2C530" stroke-width="3" fill="none"/><path d="M44 -82L62 -96" stroke="#C8323A" stroke-width="5" stroke-linecap="round" fill="none"/>',
+}
 const KNUFFEL = '<g><path d="M6 30L-6 22L8 38Z" fill="#2E9A45"/><ellipse cx="22" cy="32" rx="18" ry="13" fill="#3DAA60"/><circle cx="36" cy="14" r="10" fill="#3DAA60"/><circle cx="39" cy="12" r="2.5" fill="#1C2433"/><rect x="12" y="40" width="7" height="10" rx="3" fill="#2E9A45"/><rect x="26" y="40" width="7" height="10" rx="3" fill="#2E9A45"/><path d="M14 20L18 14L22 20L26 14L30 20" fill="#2A7F45"/></g>'
 /** Met de hand getekend, als 'soort-naam': (v) => ... op een vlak van 132 x 132. */
 const EIGEN = {
@@ -128,4 +137,13 @@ function bijsnijden(v) {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y }
   const [ox, oy] = v.weg ?? [0, 0], s = v.s, r = (q) => Math.round(q * 10) / 10
   return { bron: [x0, y0, x1 - x0 + 1, y1 - y0 + 1], maat: [x0 / s + ox, y0 / s + oy, (x1 - x0 + 1) / s, (y1 - y0 + 1) / s].map(r) }
+}
+
+/** Stukken van Mijn huis: tuin (voeten op y 0) en versiering, met hun eigen maat uit src/lib/huis/tekenen.ts. */
+const PLUIZIG = ['rendier', 'egel', 'hobbelpaard'], HOUTEN = ['hondenhok', 'konijnenhok', 'ladder']
+function tekenHuisstuk(naam, svg, stof, fijn) {
+  const vak = naam === 'extra-heklat' ? [0, -44, 20, 48] : (() => {
+    const m = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); m.innerHTML = `<g>${svg}</g>`; document.body.append(m); const r = m.firstChild.getBBox(); m.remove(); return [Math.floor(r.x) - 12, Math.floor(r.y) - 12, Math.ceil(r.width) + 24, Math.ceil(r.height) + 28]
+  })(), v = new Verf(vak[2], vak[3], fijn, stof), id = naam.split('-')[1], groot = naam.startsWith('tuin')
+  v.weg = [vak[0], vak[1]]; schilderSvg(v, svg, { mat: PLUIZIG.includes(id) ? 'pluche' : HOUTEN.includes(id) ? 'hout' : 'vilt', lijn: groot ? 2.2 : 1.5 }); return v
 }

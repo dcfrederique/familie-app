@@ -6,7 +6,14 @@ const uri = (p) => `data:image/webp;base64,${fs.readFileSync(path.join(activa, p
 const bladen = {
   dieren: { bestand: 'dieren.js', uit: 'kamers/dieren.webp', maat: 200, schaal: 4, cel: 400, kol: 6, kwaliteit: 0.86, maak: `[...Object.keys(DIER).map((s) => (v) => tekenDier(v, s)), ...Object.keys(DIER).map((s) => (v) => tekenEi(v, s)), tekenSjaal, tekenBand, tekenSlurf]` },
   huis: { bestand: 'huis.js', uit: 'huis', maak: '[]' },
-  kleren: { bestand: 'kleren.js', uit: 'kleren', oud: true },
+  kleren: {
+    bestand: 'kleren.js', uit: 'kleren', oud: 'figuurtje', maten: 'kledingmaten', waar: 'waar elk geschilderd stuk ligt op de maat van de lijntekening',
+    erbij: 'export const oud = { hoofd: (id: string) => hoofddeksel({ hoofd: id } as never), shirt: (id: string) => opdruk({ shirt: id } as never, kledingKleuren.blauw, ""), extra: (id: string) => { const s: string[] = []; extrasVooraan({ extra: id } as never, s); return s.join("") } }\nexport { categorieen } from "../../data/figuurtje.ts"',
+  },
+  tuin: {
+    bestand: 'kleren.js', uit: 'tuin', oud: 'huis', maten: 'huismaten', waar: 'waar elk geschilderd stuk van Mijn huis ligt',
+    erbij: 'export const stukken: Record<string, string> = { "extra-bloembak": bloembak(), "extra-brievenbus": brievenbus(0), "extra-vleugellichtjes": lichtjes(-8, 187, 4), "extra-heklat": "<rect x=\\"-20\\" y=\\"-30\\" width=\\"60\\" height=\\"7\\" fill=\\"#E6D5B0\\"/><rect x=\\"-20\\" y=\\"-14\\" width=\\"60\\" height=\\"7\\" fill=\\"#E6D5B0\\"/><path d=\\"M3 0V-34L10 -41L17 -34V0Z\\" fill=\\"#FBF0D9\\"/>" }\nfor (const [n, [plaats, teken]] of Object.entries(versiering)) { if (plaats === "gevel") for (const w of gevelBreedtes) stukken[`extra-${n}-${w}`] = teken(0, 0, w); else stukken[`extra-${n}`] = teken(0, 0, 0) }\nfor (const t of huisCategorie("tuin").stukken) stukken[`tuin-${t.id}`] = tuinStuk(t.id)\nimport { huisCategorie } from "../../data/huis.ts"',
+  },
   spelen: { bestand: 'dieren.js', ook: ['dingen.js', 'spelen.js'], uit: 'spelen', los: true },
   dingen: { bestand: 'dieren.js', ook: ['dingen.js'], uit: 'kamers/zelf.webp', maat: 200, schaal: 3, cel: 240, kol: 8, kwaliteit: 0.86, maak: `Object.values(DING)` },
 }
@@ -18,8 +25,7 @@ const geschilderd = () => [...fs.readFileSync(path.join(hier, '../../src/data/bl
   await p.setContent(`<script>${fs.readFileSync(path.join(hier, 'verf.js'))}\n${fs.readFileSync(path.join(hier, b.bestand))}\n${(b.ook ?? []).map((f) => fs.readFileSync(path.join(hier, f))).join('\n')}</script>`)
   if (b.oud) {
     // de lijntekeningen uit de app, als gewone functies in de pagina
-    const bron = fs.readFileSync(path.join(hier, '../../src/lib/figuurtje/tekenen.ts'), 'utf8') + '\nexport const oud = { hoofd: (id: string) => hoofddeksel({ hoofd: id } as never), shirt: (id: string) => opdruk({ shirt: id } as never, kledingKleuren.blauw, ""), extra: (id: string) => { const s: string[] = []; extrasVooraan({ extra: id } as never, s); return s.join("") } }\nexport { categorieen } from "../../data/figuurtje.ts"'
-    const tijdelijk = path.join(hier, '../../src/lib/figuurtje/.oud.ts'); fs.writeFileSync(tijdelijk, bron)
+    const map = path.join(hier, '../../src/lib', b.oud), bron = `${fs.readFileSync(path.join(map, 'tekenen.ts'), 'utf8')}\n${b.erbij}`, tijdelijk = path.join(map, '.oud.ts'); fs.writeFileSync(tijdelijk, bron)
     try {
       const { rolldown } = require(path.join(hier, '../../node_modules/rolldown')), bundel = await rolldown({ input: tijdelijk, moduleTypes: { '.webp': 'empty', '.png': 'empty' } })
       await p.addScriptTag({ content: (await bundel.generate({ format: 'iife', name: 'OUD' })).output[0].code })
@@ -37,6 +43,15 @@ const geschilderd = () => [...fs.readFileSync(path.join(hier, '../../src/data/bl
     if (tegels) return Object.fromEntries(Object.keys(TEGEL).map((n) => [n, maakTegel(n, stof)]))
     if (b.oud) {
       const uit = {}, maten = {}
+      if (b.oud === 'huis') {
+        for (const [naam, svg] of Object.entries(OUD.stukken)) {
+          if (alleen && !alleen.split(',').some((a) => naam.startsWith(a))) continue
+          zaad = 77 + naam.length * 13; const v = tekenHuisstuk(naam, BETER_HUIS[naam] ?? svg, stof, 4), { bron: [x, y, w, h], maat } = bijsnijden(v), f = (naam.startsWith('tuin') ? 2 : 2.4) / 4
+          const u = Object.assign(document.createElement('canvas'), { width: Math.round(w * f), height: Math.round(h * f) }), c = u.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(v.doek, x, y, w, h, 0, 0, u.width, u.height)
+          uit[naam] = u.toDataURL('image/webp', 0.84); maten[naam] = maat
+        }
+        uit.maten = maten; return uit
+      }
       const lijst = [...['hoofd', 'shirt', 'extra'].flatMap((soort) => OUD.categorieen.find((c) => c.id === soort).stukken.map((s) => [soort, s.id])), ...Object.keys(SOORT).map((n) => n.split('-'))]
       for (const [soort, id] of lijst) {
         const naam = `${soort}-${id}`, svg = SOORT[naam] ?? BETER[naam] ?? (id === 'knuffel' ? KNUFFEL : OUD.oud[soort](id)); if (!(svg || EIGEN[naam]) || al.includes(id) || (alleen && !alleen.split(',').some((a) => naam.startsWith(a)))) continue
@@ -54,12 +69,12 @@ const geschilderd = () => [...fs.readFileSync(path.join(hier, '../../src/data/bl
     const lijst = eval(b.maak), rijen = Math.ceil(lijst.length / b.kol), uit = Object.assign(document.createElement('canvas'), { width: b.kol * b.cel, height: rijen * b.cel }), c = uit.getContext('2d'); c.imageSmoothingQuality = 'high'
     lijst.forEach((f, n) => { zaad = 77 + n * 13; const v = new Verf(b.maat, b.maat, b.schaal, stof); f(v); c.drawImage(v.doek, (n % b.kol) * b.cel, Math.floor(n / b.kol) * b.cel, b.cel, b.cel) })
     return uit.toDataURL('image/webp', b.kwaliteit)
-  }, { b, al: b.oud && geschilderd(), alleen: (b.los || b.oud) && process.argv[3], tegels: process.argv[2] === 'huis', vilt: uri('kamers/vilt.webp'), plank: uri('kamers/vlak-plank.webp') })
+  }, { b, al: b.oud === 'figuurtje' && geschilderd(), alleen: (b.los || b.oud) && process.argv[3], tegels: process.argv[2] === 'huis', vilt: uri('kamers/vilt.webp'), plank: uri('kamers/vlak-plank.webp') })
   if (typeof url === 'object') {
     fs.mkdirSync(path.join(activa, b.uit), { recursive: true })
     if (url.maten) {
-      const f = path.join(hier, '../../src/data/kledingmaten.ts'), vorig = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8').match(/= (\{[^]*\})/)[1]) : {}, nu = { ...vorig, ...url.maten }; delete url.maten
-      fs.writeFileSync(f, `// Gemaakt door scripts/schilder/maak.cjs kleren: waar elk geschilderd stuk ligt op de maat van de lijntekening, [x, y, breed, hoog].\nexport const kledingmaten: Record<string, [x: number, y: number, breed: number, hoog: number]> = {\n${Object.entries(nu).map(([n, m]) => `  "${n}": [${m.join(', ')}]`).join(',\n')}\n}\n`)
+      const f = path.join(hier, `../../src/data/${b.maten}.ts`), vorig = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8').match(/= (\{[^]*\})/)[1]) : {}, nu = { ...vorig, ...url.maten }; delete url.maten
+      fs.writeFileSync(f, `// Gemaakt door scripts/schilder/maak.cjs ${process.argv[2]}: ${b.waar}, [x, y, breed, hoog].\nexport const ${b.maten}: Record<string, [x: number, y: number, breed: number, hoog: number]> = {\n${Object.entries(nu).map(([n, m]) => `  "${n}": [${m.join(', ')}]`).join(',\n')}\n}\n`)
     }
     for (const [n, u] of Object.entries(url)) { const f = path.join(activa, b.uit, `${n}.webp`); fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); console.log(f, fs.statSync(f).size) }
     return br.close()
