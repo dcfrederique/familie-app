@@ -1,5 +1,6 @@
 // Demo zonder Supabase: alles in het geheugen van de browser, met dezelfde spelregels.
 // Handig om de schermen te bekijken voor de database gekoppeld is. Pincode in de demo: 1234.
+import { isNieuwjaar, nieuwjaarStukken } from '../../data/nieuwjaar.ts'
 import { inAanbod, metPrijs, type Aanbod } from '../../data/aanbod.ts'
 import { bezitSleutel, categorieen, controleer, prijsVoor, type Figuurtje } from '../../data/figuurtje.ts'
 import { controleerHuis, huisCategorieen, type Huis } from '../../data/huis.ts'
@@ -288,6 +289,12 @@ export function demoBron(kinderen: Gebruiker[]): Bron {
       const cadeau = kiesCadeau(k.kan_lezen, kindId, new Set(eigen), t.aanbod)
       if (cadeau) eigen.push(bezitSleutel(cadeau.soort, cadeau.sleutel))
       return { nieuw, cadeau: cadeau && { soort: cadeau.soort, sleutel: cadeau.sleutel } }
+    },
+    async nieuwjaarscadeau(kindId, stukken) {
+      if (!isNieuwjaar(dagVan(new Date()))) return []
+      const geeft = stukken.filter((s) => nieuwjaarStukken.includes(s)), eigen = (t.aankopen[kindId] ??= [])
+      eigen.push(...geeft.filter((s) => !eigen.includes(s)))
+      return geeft
     },
     async wereldDagschat(kindId) {
       const k = kinderen.find((x) => x.id === kindId)

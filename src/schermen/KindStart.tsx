@@ -21,6 +21,7 @@ import { takenVoorKind, type TaakStatus } from '../lib/takenstatus.ts'
 import { gebruikStem, kanVoorlezen, leesVoor } from '../lib/voorlezen.ts'
 import { bewaarHoera, bewaardeHoera, wisHoera } from '../lib/hoeraBewaard.ts'
 import DagelijksHoera from './DagelijksHoera.tsx'
+import Nieuwjaar, { useNieuwjaar } from './Nieuwjaar.tsx'
 import Figuurtje, { hoofdUitsnede } from './Figuurtje.tsx'
 import { Ster, SterrenNaarWinkel } from './onderdelen.tsx'
 import './schermen.css'
@@ -45,6 +46,7 @@ export default function KindStart() {
   useEffect(() => { if (kind) gebruikStem(kind.voorleesstem) }, [kind])
 
   const [hoera, sluitHoera] = useHoera(bron, kind)
+  const nieuwjaar = useNieuwjaar(bron, kind)
 
   const { data, ververs } = useGegevens(bron && kind ? async () => {
     const zestigDagenTerug = dagVan(new Date(Date.now() - 60 * 86400_000))
@@ -67,7 +69,8 @@ export default function KindStart() {
         ? <StartLezer kind={kind} lijst={lijst} geladen={!!data} vrij={vrij} eten={data?.eten} kies={kies} />
         : <StartPrenten kind={kind} lijst={lijst} geladen={!!data} eten={data?.eten} kies={kies} />}
 
-      {hoera && <DagelijksHoera kind={kind} hoera={hoera} sluit={sluitHoera} />}
+      {nieuwjaar.stukken.length > 0 && <Nieuwjaar kind={kind} stukken={nieuwjaar.stukken} sluit={nieuwjaar.sluit} />}
+      {hoera && !nieuwjaar.wacht && <DagelijksHoera kind={kind} hoera={hoera} sluit={sluitHoera} />}
 
       {data && <OuderSterrenMelding kindId={kind.id} regels={data.ouderLog} />}
 

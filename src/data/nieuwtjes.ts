@@ -19,10 +19,16 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
-    versie: '0.208',
+    versie: '0.209',
     datum: '2027-01-01',
     titel: 'Alle kleren zijn terug',
     tekst: 'Alle hoeden, truien en spullen van het figuurtje zijn nu geschilderd: 49 hoeden, 49 truien en 57 spullen om vast te houden. Wat de kinderen vroeger kochten, kunnen ze meteen weer dragen, ook in de kamers en in Springland. De stukken die jullie vrijgaven, liggen weer in de winkel. Ook de robot, het katje, de ridder, de astronaut en het draakje zijn opnieuw geschilderd.',
+  },
+  {
+    versie: '0.208',
+    datum: '2027-01-01',
+    titel: 'Gelukkig nieuwjaar: een cadeau voor elk kind',
+    tekst: 'Wie tot en met 6 januari zijn startscherm opent, krijgt één keer een nieuwjaarsscherm met een pakje. Na drie tikken gaat het open en krijgt het figuurtje feestkleren aan: de Glinsterjas, gratis en voor altijd. Tikken in de lucht geeft vuurwerk. Het cadeautje van de dag blijft gewoon komen. Er gaan geen sterren of minuten bij of af.',
   },
   {
     versie: '0.207',

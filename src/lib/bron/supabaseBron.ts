@@ -114,6 +114,10 @@ export function supabaseBron(sb: SupabaseClient, gezinId: string): Bron {
       const h = data as { nieuw?: string[]; cadeau?: { soort: string; sleutel: string } | null }
       return { nieuw: h.nieuw ?? [], cadeau: h.cadeau ?? null }
     },
+    async nieuwjaarscadeau(kindId, stukken) {
+      const { data, error } = await sb.rpc('nieuwjaarscadeau', { p_kind: kindId, p_stukken: stukken })
+      return error || !Array.isArray(data) ? [] : (data as string[])
+    },
     async wereldDagschat(kindId, kandidaten) {
       const { data, error } = await sb.rpc('wereld_dagschat', { p_kind: kindId, p_kandidaten: kandidaten })
       if (error || !data) return 'al'

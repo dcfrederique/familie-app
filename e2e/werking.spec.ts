@@ -792,3 +792,24 @@ test.describe('filmstudio', () => {
     await expect(page.getByText('Vraag aan mama of papa')).toBeVisible()
   })
 })
+
+test('nieuwjaarscadeau: uitpakken, meteen aandoen, en daarna niet meer', async ({ page }) => {
+  await startAls(page, 'feline')
+  await page.clock.setFixedTime(new Date('2027-01-01T10:00:00'))
+  for (let i = 0; i < 12 && !await page.getByRole('dialog', { name: 'Gelukkig nieuwjaar!' }).count(); i++) {
+    await page.getByRole('button', { name: /^(Starten|Verder|Naar mijn startscherm)$/ }).click()
+    await page.waitForTimeout(400)
+  }
+  const pak = page.getByRole('button', { name: 'Maak je cadeau open' })
+  for (let i = 0; i < 3; i++) await pak.click()
+  await expect(page.getByRole('img', { name: 'Jouw figuurtje in feestkleren' })).toBeVisible()
+  // Het cadeautje van de dag wacht tot het feest voorbij is.
+  await expect(page.getByRole('dialog', { name: 'Hoera!' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Meteen aandoen' }).click()
+  await expect(page.getByRole('dialog', { name: 'Gelukkig nieuwjaar!' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Super!' }).click()
+  await naar(page, '/kind/feline/figuurtje')
+  await naar(page, '/kind/feline')
+  await page.waitForTimeout(1500)
+  await expect(page.getByRole('dialog', { name: 'Gelukkig nieuwjaar!' })).toHaveCount(0)
+})
