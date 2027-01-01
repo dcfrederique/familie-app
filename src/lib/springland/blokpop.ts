@@ -1,5 +1,6 @@
 // Het geschilderde figuurtje van een kind: elk stuk een keer uitgesneden en omgekleurd, daarna alleen nog tekenen.
 import { blokDelen, blokUiterlijk, type BlokBlad, type BlokDeel, type BlokStuk, type ShirtBasis } from '../../data/blokfiguur.ts'
+import { isKleedBlad, zetHoed, zetOpdruk, type Lap } from '../figuurtje/kleed.ts'
 import type { Figuurtje } from '../../data/figuurtje.ts'
 import { binnenVeelhoek, isBlauw, isBruin, isGlitter, isGrijs, isGroen, isHuid, isOranje, isPaars, isRood, isTurkoois, isWit, maskerVan, rgb, vastAan, verf, type Punten, type Rgb, type Test } from './kleuren.ts'
 
@@ -14,16 +15,17 @@ export type BlokPop = Record<BlokDeel | 'hoofd' | 'romp', Prent> & Partial<Recor
 
 export function maakBlokPop(f: Figuurtje, bladen: Record<BlokBlad, HTMLImageElement>): BlokPop {
   const u = blokUiterlijk(f), huid = rgb(u.huid), trui = rgb(u.shirtKleur), broek = rgb(u.broekKleur)
-  function snij([blad, x, y, b, h, px, py, z]: BlokStuk, kleur?: (p: Punten, naarPunt: (x: number, y: number) => [number, number]) => void): Prent {
-    const kladje = document.createElement('canvas'), w = kladje.width = Math.round(b * BLAD), hh = kladje.height = Math.round(h * BLAD), c = kladje.getContext('2d', { willReadFrequently: true })!
-    c.drawImage(bladen[blad], x * BLAD, y * BLAD, w, hh, 0, 0, w, hh)
+  function snij([blad, x, y, b, h, px, py, z]: BlokStuk, kleur?: (p: Punten, naarPunt: (x: number, y: number) => [number, number]) => void, erop?: (p: Lap) => Lap): Prent {
+    const im = bladen[blad], los = isKleedBlad(blad), kladje = document.createElement('canvas'), w = kladje.width = los ? im.naturalWidth : Math.round(b * BLAD), hh = kladje.height = los ? im.naturalHeight : Math.round(h * BLAD), c = kladje.getContext('2d', { willReadFrequently: true })!
+    c.drawImage(im, los ? 0 : x * BLAD, los ? 0 : y * BLAD, w, hh, 0, 0, w, hh)
     if (kleur) { const p = c.getImageData(0, 0, w, hh); kleur(p, (q, r) => [(q - x) * BLAD, (r - y) * BLAD]); c.putImageData(p, 0, 0) }
     // het kladje staat in het gewone geheugen (snel uitlezen, traag tekenen); de kopie mag naar de videokaart
-    const doek = document.createElement('canvas'); doek.width = w; doek.height = hh; doek.getContext('2d')!.drawImage(kladje, 0, 0)
+    const kaal: Lap = { doek: kladje, x: (x - px) * z, y: (y - py) * z, b: b * z, h: h * z }, lap = erop ? erop(kaal) : kaal
+    const doek = document.createElement('canvas'); doek.width = lap.doek.width; doek.height = lap.doek.height; doek.getContext('2d')!.drawImage(lap.doek, 0, 0)
     // de arm en het been aan de achterkant zijn iets donkerder
-    const ver = document.createElement('canvas'); ver.width = w; ver.height = hh
-    const v = ver.getContext('2d')!; v.drawImage(doek, 0, 0); v.globalCompositeOperation = 'source-atop'; v.fillStyle = 'rgba(48,30,84,.27)'; v.fillRect(0, 0, w, hh)
-    return { doek, ver, x: (x - px) * z, y: (y - py) * z, b: b * z, h: h * z }
+    const ver = document.createElement('canvas'); ver.width = doek.width; ver.height = doek.height
+    const v = ver.getContext('2d')!; v.drawImage(doek, 0, 0); v.globalCompositeOperation = 'source-atop'; v.fillStyle = 'rgba(48,30,84,.27)'; v.fillRect(0, 0, ver.width, ver.height)
+    return { ...lap, doek, ver }
   }
   const alles = (naar: Rgb) => (p: Punten) => verf(p, maskerVan(p, () => true), naar)
   const mouw = (p: Punten) => { const h = maskerVan(p, isHuid), rest = h.map((v, i) => v || p.data[i * 4 + 3] <= 8 ? 0 : 1); verf(p, h, huid); verf(p, rest, trui) }
@@ -44,7 +46,7 @@ export function maakBlokPop(f: Figuurtje, bladen: Record<BlokBlad, HTMLImageElem
     const stofje = maskerVan(p, BASIS[basis], blijf && ((q, r) => !binnenVeelhoek(x + q / BLAD, y + r / BLAD, blijf)))
     if (witteOpdruk && Math.min(...trui) > 200) verf(p, maskerVan(p, isWit).map((v, i) => v && !stofje[i] ? 1 : 0), DONKER)
     verf(p, stofje, trui)
-  })
+  }, (p) => (u.opdruk ? zetOpdruk(p, bladen[u.opdruk.blad], u.opdruk, 'schuin') : p))
   uit.hoofd = snij(u.hoofd.stuk, (p, naar) => {
     const [, , , , , nx, ny, z] = u.hoofd.stuk, hoog = 1.26 / z
     // van in het gezicht en in de nek uitgaan: goud op een kroon of helm blijft zo goud
@@ -56,6 +58,6 @@ export function maakBlokPop(f: Figuurtje, bladen: Record<BlokBlad, HTMLImageElem
       verf(p, haar.map((v, i) => v && !vel[i] ? 1 : 0), rgb(u.haarKleur))
     }
     verf(p, vel, huid)
-  })
+  }, (p) => (u.hoed ? zetHoed(p, bladen[u.hoed.blad], u.hoed, 'schuin') : p))
   return uit
 }

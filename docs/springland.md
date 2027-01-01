@@ -34,7 +34,7 @@ Nu: **één wereld, Knutselland**, met vier levels en een eindbaas. Eerst kijken
 - Een tablet laadt alleen de bladen die dit kind nodig heeft (`blokBladen`).
 - Het gezicht van het kind blijft, behalve als er iets gebeurt: lachen bij springen, schateren aan de sjaal, schrikken bij een botsing of diepe val.
 - De cape golft mee met de snelheid. Een toverstaf, voetbal, knuffelbeer of zaklamp blijft in de hand en verdwijnt even bij een salto of het zweven.
-- Wie als soort **Robot** koos, speelt met het oorspronkelijke robotje. Katje, ridder, astronaut en draakje zijn nog niet geschilderd.
+- Wie als soort **Robot** koos, speelt met het oorspronkelijke robotje. Katje, ridder, astronaut en draakje lopen mee met hun eigen kop en staart (`soortVan` in `src/data/kleren.ts`).
 - Alle houdingen komen uit de motor en zijn dezelfde als die van het robotje: stilstaan, zwaaien, lopen, remmen, duwen, springen,
   salto, vallen, landen, wankelen. De arm vooraan komt nooit voor het gezicht.
 - Bij het zweven houdt het figuurtje de sjaal met twee gesloten vuisten boven zijn hoofd als een parachute (het robotje draait hem rond als een propeller).

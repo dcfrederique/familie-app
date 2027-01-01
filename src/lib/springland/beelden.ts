@@ -17,9 +17,10 @@ import truien2 from '../../assets/springland/truien2.webp'
 import wereld from '../../assets/springland/wereld.webp'
 import werkplaats from '../../assets/springland/werkplaats.webp'
 import wolken from '../../assets/springland/wolken.webp'
+import { isKleedBlad, kleedAdres } from '../figuurtje/kleed.ts'
 import type { BeeldNaam, Beelden } from './tekenen.ts'
 
-const urls: Record<BeeldNaam, string> = { robot, dingen, level, bal, bomen, grond, wereld, wolken, werkplaats, potloden, tafel, baas, blok, blokhoofden, hoofden2, truien2, delen2, handen }
+const urls: Partial<Record<BeeldNaam, string>> = { robot, dingen, level, bal, bomen, grond, wereld, wolken, werkplaats, potloden, tafel, baas, blok, blokhoofden, hoofden2, truien2, delen2, handen }
 const geladen = new Map<BeeldNaam, Promise<HTMLImageElement>>()
 
 function laad(naam: BeeldNaam) {
@@ -30,7 +31,7 @@ function laad(naam: BeeldNaam) {
       // meteen uitpakken, anders gebeurt dat pas bij de eerste keer tekenen, midden in het spel
       im.onload = () => { im.decode().catch(() => { /* dan pakt het tekenen hem uit */ }).then(() => goed(im)) }
       im.onerror = () => { geladen.delete(naam); fout(new Error(`Tekening ${naam} laadt niet`)) }
-      im.src = urls[naam]
+      im.src = isKleedBlad(naam) ? kleedAdres(naam) : urls[naam]!
     })
     geladen.set(naam, p)
   }

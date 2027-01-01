@@ -6,19 +6,20 @@ import blokvoor from '../../assets/figuurtje/blokvoor.webp'
 import delen2voor from '../../assets/figuurtje/delen2voor.webp'
 import hoofden2voor from '../../assets/figuurtje/hoofden2voor.webp'
 import truien2voor from '../../assets/figuurtje/truien2voor.webp'
+import { isKleedBlad, kleedAdres, zetHoed, zetOpdruk, type Lap } from './kleed.ts'
 import type { ShirtBasis } from '../../data/blokfiguur.ts'
 import { voorBladen, voorDelen, voorUiterlijk, type VoorBlad, type VoorStuk } from '../../data/blokvoor.ts'
 import type { Figuurtje } from '../../data/figuurtje.ts'
 import { binnenVeelhoek, isBlauw, isBruin, isGlitter, isGrijs, isGroen, isHuid, isOranje, isPaars, isRood, isTurkoois, isWit, maskerVan, rgb, vastAan, verf, type Punten, type Rgb, type Test } from '../springland/kleuren.ts'
 
-const urls: Record<VoorBlad, string> = { blok, delen2, blokvoor, delen2voor, hoofden2voor, truien2voor }
+const urls: Partial<Record<VoorBlad, string>> = { blok, delen2, blokvoor, delen2voor, hoofden2voor, truien2voor }
 /** De bladen zijn op deze maat bewaard. */
 const BLAD = 5 / 8
 const DONKER: Rgb = [58, 70, 98]
 const BASIS: Record<ShirtBasis, Test> = { blauw: isBlauw, oranje: isOranje, rood: isRood, turkoois: isTurkoois, paars: isPaars, groen: isGroen, grijs: isGrijs, bruin: isBruin, glitter: isGlitter }
 
 /** Een stuk op zijn eigen doekje; x, y, b en h in punten van het figuurtje, met het draaipunt op (0, 0). */
-export interface VoorPrent { doek: HTMLCanvasElement; x: number; y: number; b: number; h: number }
+export type VoorPrent = Lap
 export type VoorDeel = 'hoofd' | 'gezicht' | 'romp' | 'mouw' | 'hand' | 'benen' | 'schoen' | 'slab' | 'bril' | 'cape' | 'ding'
 export type VoorPop = Record<'hoofd' | 'gezicht' | 'romp' | 'mouw' | 'hand' | 'benen' | 'schoen', VoorPrent> & Partial<Record<VoorDeel, VoorPrent>>
 
@@ -30,7 +31,7 @@ function laad(naam: VoorBlad) {
       const im = new Image()
       im.onload = () => goed(im)
       im.onerror = () => { geladen.delete(naam); fout(new Error(`Tekening ${naam} laadt niet`)) }
-      im.src = urls[naam]
+      im.src = isKleedBlad(naam) ? kleedAdres(naam) : urls[naam]!
     })
     geladen.set(naam, p)
   }
@@ -47,14 +48,14 @@ export async function maakVoorPop(f: Figuurtje): Promise<VoorPop> {
   const namen = voorBladen(f), beelden = new Map(await Promise.all(namen.map(async (n) => [n, await laad(n)] as const)))
   const u = voorUiterlijk(f), huid = rgb(u.huid), trui = rgb(u.shirtKleur), broek = rgb(u.broekKleur)
 
-  function snij(stuk: VoorStuk, kleuren = '', kleur?: Verver): VoorPrent {
+  function snij(stuk: VoorStuk, kleuren = '', kleur?: Verver, erop?: (p: VoorPrent) => VoorPrent): VoorPrent {
     const sleutel = `${stuk.join()}|${kleuren}`, al = klaar.get(sleutel)
     if (al) { klaar.delete(sleutel); klaar.set(sleutel, al); return al }
-    const [blad, x, y, b, h, px, py, z] = stuk, doek = document.createElement('canvas')
-    const w = doek.width = Math.round(b * BLAD), hh = doek.height = Math.round(h * BLAD), c = doek.getContext('2d', { willReadFrequently: true })!
-    c.drawImage(beelden.get(blad)!, x * BLAD, y * BLAD, w, hh, 0, 0, w, hh)
+    const [blad, x, y, b, h, px, py, z] = stuk, im = beelden.get(blad)!, los = isKleedBlad(blad), doek = document.createElement('canvas')
+    const w = doek.width = los ? im.naturalWidth : Math.round(b * BLAD), hh = doek.height = los ? im.naturalHeight : Math.round(h * BLAD), c = doek.getContext('2d', { willReadFrequently: true })!
+    c.drawImage(im, los ? 0 : x * BLAD, los ? 0 : y * BLAD, w, hh, 0, 0, w, hh)
     if (kleur) { const p = c.getImageData(0, 0, w, hh); kleur(p, (q, r) => [(q - x) * BLAD, (r - y) * BLAD]); c.putImageData(p, 0, 0) }
-    const prent = { doek, x: (x - px) * z, y: (y - py) * z, b: b * z, h: h * z }
+    const kaal = { doek, x: (x - px) * z, y: (y - py) * z, b: b * z, h: h * z }, prent = erop ? erop(kaal) : kaal
     klaar.set(sleutel, prent)
     if (klaar.size > KLAAR_MAX) klaar.delete(klaar.keys().next().value!)
     return prent
@@ -83,7 +84,7 @@ export async function maakVoorPop(f: Figuurtje): Promise<VoorPop> {
     verf(p, vel, huid)
   }
   return {
-    hoofd: snij(u.hoofd.stuk, u.huid + u.haarKleur, hoofd), gezicht: snij(u.gezicht), romp: snij(u.shirt.stuk, u.shirtKleur, romp),
+    hoofd: snij(u.hoofd.stuk, u.huid + u.haarKleur + (u.hoed?.blad ?? ''), hoofd, (p) => (u.hoed ? zetHoed(p, beelden.get(u.hoed.blad)!, u.hoed, 'voor') : p)), gezicht: snij(u.gezicht), romp: snij(u.shirt.stuk, u.shirtKleur + (u.opdruk?.blad ?? ''), romp, (p) => (u.opdruk ? zetOpdruk(p, beelden.get(u.opdruk.blad)!, u.opdruk, 'voor') : p)),
     mouw: snij(voorDelen.mouw, u.shirtKleur, alles(trui)), hand: snij(voorDelen.hand, u.huid, alles(huid)),
     benen: snij(u.broek.benen, u.broekKleur + u.huid, u.broek.effen ? alles(broek) : been),
     schoen: snij(u.schoen, u.blootsvoets ? u.huid : u.schoenKleur, alles(u.blootsvoets ? huid : rgb(u.schoenKleur))),

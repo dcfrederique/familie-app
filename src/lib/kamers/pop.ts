@@ -1,10 +1,8 @@
 // Het figuurtje van het kind in de kamers: schuin van opzij om te lopen en te springen, recht van voren in de eigen kamer.
-// De stukken komen van dezelfde plek als in Springland (blokpop.ts) en de kleerkast (voorpop.ts). Een dier of robot is nog
-// niet geschilderd en beweegt als één tekening.
+// De stukken komen van dezelfde plek als in Springland (blokpop.ts) en de kleerkast (voorpop.ts).
 import { Container, Sprite, Texture } from 'pixi.js'
 import { blokBladen } from '../../data/blokfiguur.ts'
 import type { Figuurtje } from '../../data/figuurtje.ts'
-import { tekenFiguurtje } from '../figuurtje/tekenen.ts'
 import { maakVoorPop, type VoorPrent } from '../figuurtje/voorpop.ts'
 import { laadBeelden } from '../springland/beelden.ts'
 import { maakBlokPop } from '../springland/blokpop.ts'
@@ -14,17 +12,6 @@ import { vanDoek, type Tekenkist } from './tekenkist.ts'
 
 export type Stand = 'rust' | 'zwaai' | 'wijs' | 'juich'
 const W = .07, px = (v: number) => v * W, DIJ = px(175), SCHEEN = px(152), ENKEL = px(155), HEUP = px(470), VER = 0xb09ab4
-const PLAT_B = 208, PLAT_H = 302
-
-/** De lijntekening van een dier of robot als één beeld. */
-async function plat(f: Figuurtje): Promise<HTMLCanvasElement> {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${PLAT_B * 2}" height="${PLAT_H * 2}" viewBox="-4 -12 ${PLAT_B} ${PLAT_H}">${tekenFiguurtje(f, 'kamerpop')}</svg>`
-  const im = new Image(); im.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
-  await im.decode()
-  const doek = document.createElement('canvas'); doek.width = PLAT_B * 2; doek.height = PLAT_H * 2
-  doek.getContext('2d')!.drawImage(im, 0, 0, doek.width, doek.height)
-  return doek
-}
 
 export function maakPop(kist: Tekenkist, beweging: Beweging) {
   const eigen: Texture[] = []
@@ -49,11 +36,9 @@ export function maakPop(kist: Tekenkist, beweging: Beweging) {
   const vL = vArm(-1), vR = vArm(1), vGez = gezicht(), vHoofd = new Sprite(), vRomp = new Sprite(), vSlab = new Sprite(), vBril = new Sprite(), vCape = new Sprite(), vBenen = new Sprite(), vSchoen = new Sprite()
   const vDoek = hang(0, -285, vCape), vSmoel = hang(0, -178, vGez.gewoon, vGez.blij, vGez.slaap, vBril), vKop = hang(0, -288, vHoofd, vSmoel); vSmoel.scale.set(.86)
   const vLijf = hang(0, -470, vL.c, vR.c, vKop, vRomp, vSlab), vRug = hang(0, -470, vDoek), voor = new Container(); voor.addChild(vRug, hang(0, -470, vBenen), hang(0, 0, vSchoen), vLijf)
-  // een dier of robot
-  const heel = new Sprite(); heel.anchor.set(.5, 298 / PLAT_H); let isPlat = false
 
   const c = new Container(), tol = new Container(), sch = kist.schaduw(74, .55), MIDDEN = px(-520)
-  tol.addChild(opzij, voor, heel); tol.pivot.y = MIDDEN; c.addChild(sch, tol)
+  tol.addChild(opzij, voor); tol.pivot.y = MIDDEN; c.addChild(sch, tol)
   const P: Record<string, number> = { vx: 2, vy: 0, ax: -2, ay: 0, vt: 0, at: 0, aF: 0, eF: .3, aB: 0, eB: .3, lean: 0, kop: 0, zak: 0 }, V: Record<string, number> = { l: .1, r: .1, k: 0, y: 0 }
   let tijd = 0, stand: Stand = 'rust', tot = 0, loopt = 0, sprong = 0, vy = 0, zelf = false, salto = 0, plof = 0, rek = 0, fase = 0, wind = 0, draai = 1, houdt = false
 
@@ -71,22 +56,16 @@ export function maakPop(kist: Tekenkist, beweging: Beweging) {
   const pop = {
     c, x: 800, y: 790, schaal: 3.3, kijk: 1, voor: false, hoog: 0, blijTot: 0,
     async kleed(f: Figuurtje) {
-      const alt = f.soort !== 'kind', oud = eigen.splice(0)
-      if (alt) {
-        const t = vanDoek(await plat(f)); eigen.push(t)
-        heel.texture = t; heel.scale.set(94 / PLAT_H / 2)
-      } else {
-        const [beelden, v] = await Promise.all([laadBeelden(blokBladen(f)), maakVoorPop(f)]), b = maakBlokPop(f, beelden)
-        for (const [q, ver] of [[bVer, true], [bBij, false]] as const) { leg(q.s.dij, b.dij, ver); leg(q.s.scheen, b.scheen, ver); leg(q.s.schoen, b.schoen, ver) }
-        for (const [q, ver] of [[armVer, true], [armBij, false]] as const) { leg(q.s.mouw, b.mouw, ver); leg(q.s.boven, b.bovenarm, ver); leg(q.s.hand, b.hand, ver); q.s.ding.visible = false }
-        leg(hoofd, b.hoofd); leg(romp, b.romp); leg(slab, b.slab); leg(heup, b.heup); leg(bril, b.bril); leg(cape, b.cape)
-        for (const g of ['gewoon', 'blij', 'slaap'] as const) { leg(gez[g], b[g]); leg(vGez[g], b[g]) }
-        leg(vHoofd, v.hoofd); leg(vRomp, v.romp); leg(vSlab, v.slab); leg(vBril, v.bril); leg(vCape, v.cape); leg(vBenen, v.benen); leg(vSchoen, v.schoen)
-        for (const a of [vL, vR]) { leg(a.s.mouw, v.mouw); leg(a.s.hand, v.hand); a.s.ding.visible = false }
-        // wat het kind vasthoudt, is van alle kanten dezelfde tekening
-        leg(armBij.s.ding, v.ding); leg(vR.s.ding, v.ding); houdt = !!v.ding
-      }
-      isPlat = alt
+      const oud = eigen.splice(0)
+      const [beelden, v] = await Promise.all([laadBeelden(blokBladen(f)), maakVoorPop(f)]), b = maakBlokPop(f, beelden)
+      for (const [q, ver] of [[bVer, true], [bBij, false]] as const) { leg(q.s.dij, b.dij, ver); leg(q.s.scheen, b.scheen, ver); leg(q.s.schoen, b.schoen, ver) }
+      for (const [q, ver] of [[armVer, true], [armBij, false]] as const) { leg(q.s.mouw, b.mouw, ver); leg(q.s.boven, b.bovenarm, ver); leg(q.s.hand, b.hand, ver); q.s.ding.visible = false }
+      leg(hoofd, b.hoofd); leg(romp, b.romp); leg(slab, b.slab); leg(heup, b.heup); leg(bril, b.bril); leg(cape, b.cape)
+      for (const g of ['gewoon', 'blij', 'slaap'] as const) { leg(gez[g], b[g]); leg(vGez[g], b[g]) }
+      leg(vHoofd, v.hoofd); leg(vRomp, v.romp); leg(vSlab, v.slab); leg(vBril, v.bril); leg(vCape, v.cape); leg(vBenen, v.benen); leg(vSchoen, v.schoen)
+      for (const a of [vL, vR]) { leg(a.s.mouw, v.mouw); leg(a.s.hand, v.hand); a.s.ding.visible = false }
+      // wat het kind vasthoudt, is van alle kanten dezelfde tekening
+      leg(armBij.s.ding, v.ding); leg(vR.s.ding, v.ding); houdt = !!v.ding
       for (const t of oud) t.destroy(true)
     },
     /** Springen op de plaats; nog eens tikken in de lucht geeft een salto. Geeft 0 (kan niet), 1 of 2 terug. */
@@ -131,12 +110,9 @@ export function maakPop(kist: Tekenkist, beweging: Beweging) {
       if (smoel === 'gewoon' && t % 3.7 < .13) smoel = 'slaap'
       const z = 1 - Math.exp(-dt * snel); for (const k in d) P[k] += (d[k] - P[k]) * z; for (const k in v) V[k] += (v[k] - V[k]) * z
 
-      opzij.visible = !isPlat && !pop.voor; voor.visible = !isPlat && pop.voor; heel.visible = isPlat
+      opzij.visible = !pop.voor; voor.visible = pop.voor
       for (const g of ['gewoon', 'blij', 'slaap'] as const) { gez[g].visible = g === smoel; vGez[g].visible = g === smoel }
-      if (isPlat) {
-        heel.rotation = loopt ? Math.sin(fase) * .07 : stand === 'zwaai' || stand === 'juich' ? Math.sin(t * 11) * .07 : Math.sin(t * 1.4) * .015
-        heel.y = loopt ? -Math.abs(Math.sin(fase)) * 5 : 0
-      } else if (pop.voor) {
+      if (pop.voor) {
         vL.c.rotation = V.l; vR.c.rotation = -V.r; vKop.rotation = V.k; vLijf.y = vRug.y = px(-470) + V.y; vDoek.rotation = Math.sin(t * 1.4) * .015; vR.houd.rotation = V.r
       } else {
         const hy = -HEUP + P.zak
@@ -148,7 +124,7 @@ export function maakPop(kist: Tekenkist, beweging: Beweging) {
         wind += (naar - wind) * (1 - Math.exp(-dt * 7)); doek.rotation = wind; doek.scale.x = 1 - wind * .25
       }
       draai += (pop.kijk - draai) * (1 - Math.exp(-dt * 14))
-      const kr = pop.voor && !isPlat ? 1 : Math.abs(draai) < .3 ? .3 * (Math.sign(draai) || 1) : draai
+      const kr = pop.voor ? 1 : Math.abs(draai) < .3 ? .3 * (Math.sign(draai) || 1) : draai
       // rekken bij het afzetten, platter bij het landen
       plof *= Math.exp(-dt * 6); rek *= Math.exp(-dt * 7)
       const q = Math.sin(plof * 9) * plof * .16, rk = Math.sin(Math.min(1, rek) * Math.PI) * .13

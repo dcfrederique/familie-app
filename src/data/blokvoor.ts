@@ -1,10 +1,12 @@
 // Het geschilderde blokjesmannetje recht van voren (kleerkast, rondjes, winkel). Zelfde stukken en id's als blokfiguur.ts,
 // maar op eigen bladen in src/assets/figuurtje/. Maten in punten van het grote blad (2048 × 1536), de bladen zijn op 5/8 bewaard.
 // Een nieuw geschilderd stuk krijgt een rij in blokfiguur.ts (schuin) en hier (van voren); blokvoor.test.ts houdt ze gelijk.
-import { huidVerf, type Hoofd, type Shirt, type ShirtBasis } from './blokfiguur.ts'
+import { huidVerf, soortKleuren, type Hoofd, type Shirt, type ShirtBasis } from './blokfiguur.ts'
 import { haarKleuren, kledingKleuren, type Figuurtje } from './figuurtje.ts'
+import { kledingmaten } from './kledingmaten.ts'
+import { hoedVan, opdrukVan, soortVan, spulVan, type Hoed, type Kleed, type KleedBlad } from './kleren.ts'
 
-export type VoorBlad = 'blok' | 'delen2' | 'blokvoor' | 'hoofden2voor' | 'truien2voor' | 'delen2voor'
+export type VoorBlad = 'blok' | 'delen2' | 'blokvoor' | 'hoofden2voor' | 'truien2voor' | 'delen2voor' | KleedBlad
 /** [blad, x, y, breed, hoog, draaipunt x, draaipunt y, schaal] */
 export type VoorStuk = [blad: VoorBlad, x: number, y: number, breed: number, hoog: number, px: number, py: number, schaal: number]
 type Vak = [x: number, y: number, breed: number, hoog: number]
@@ -74,15 +76,25 @@ const extras: Record<string, { bril?: VoorStuk; cape?: VoorStuk; ding?: VoorStuk
 /** Welk stuk van welke categorie van voren geschilderd is, voor de test die blokfiguur.ts en dit bestand gelijk houdt. */
 export const voorStukken = { haar: haren, hoofd: hoeden, shirt: shirts, broek: broeken, schoenen, gezicht: gezichten, extra: extras }
 
+export interface VoorUiterlijk {
+  hoofd: VoorHoofd; shirt: VoorShirt; broek: VoorBroek; schoen: VoorStuk; gezicht: VoorStuk; bril?: VoorStuk; cape?: VoorStuk; ding?: VoorStuk
+  hoed?: Hoed; opdruk?: Kleed
+  huid: string; haarKleur: string; shirtKleur: string; broekKleur: string; schoenKleur: string; blootsvoets: boolean
+}
 /** De stukken van voren voor dit kind; wat nog niet geschilderd is krijgt dezelfde vervanger als in blokfiguur.ts. */
-export function voorUiterlijk(f: Figuurtje) {
+export function voorUiterlijk(f: Figuurtje): VoorUiterlijk {
+  const ander = soortVan(f.soort, 'voor')
+  if (ander) {
+    const u = voorUiterlijk({ ...f, soort: 'kind', haar: 'geen', hoofd: 'geen', shirt: 'tshirt', broek: 'lang', schoenen: 'sport', gezicht: 'lach' })
+    return { ...u, ...soortKleuren(ander, u), hoed: ander.hoed, opdruk: ander.opdruk, cape: u.cape ?? ander.cape }
+  }
   return {
     hoofd: hoeden[f.hoofd] ?? haren[f.haar] ?? haren.kort, shirt: shirts[f.shirt] ?? shirts.tshirt, broek: broeken[f.broek] ?? broeken.lang,
-    schoen: schoenen[f.schoenen] ?? schoenen.sport, gezicht: gezichten[f.gezicht] ?? gezichten.lach, ...extras[f.extra],
+    schoen: schoenen[f.schoenen] ?? schoenen.sport, gezicht: gezichten[f.gezicht] ?? gezichten.lach, ...(extras[f.extra] ?? spulVan(f.extra)),
+    hoed: hoeden[f.hoofd] ? undefined : hoedVan(f.hoofd), opdruk: shirts[f.shirt] ? undefined : opdrukVan(f.shirt),
     ...voorKleuren(f),
   }
 }
-export type VoorUiterlijk = ReturnType<typeof voorUiterlijk>
 
 const kleur = (palet: Record<string, string>, k: string, anders: string) => palet[k] ?? anders
 const voorKleuren = (f: Figuurtje) => ({
@@ -94,12 +106,12 @@ const voorKleuren = (f: Figuurtje) => ({
 /** Alleen de bladen die dit figuurtje nodig heeft. */
 export function voorBladen(f: Figuurtje): VoorBlad[] {
   const u = voorUiterlijk(f)
-  return [...new Set([...Object.values(voorDelen), u.hoofd.stuk, u.shirt.stuk, u.broek.benen, u.broek.slab, u.schoen, u.gezicht, u.bril, u.cape, u.ding].flatMap((s) => (s ? [s[0] as VoorBlad] : [])))]
+  return [...new Set([...[u.hoed, u.opdruk].flatMap((k) => (k ? [k.blad] : [])), ...[...Object.values(voorDelen), u.hoofd.stuk, u.shirt.stuk, u.broek.benen, u.broek.slab, u.schoen, u.gezicht, u.bril, u.cape, u.ding].flatMap((s) => (s ? [s[0] as VoorBlad] : []))])]
 }
 
 /** Is dit stuk van de kleerkast al geschilderd? Zo niet, dan ligt het niet te koop en draagt het figuurtje iets anders. */
 export function isGeschilderd(categorie: string, id: string): boolean {
-  if (categorie === 'soort') return id === 'kind'
+  if (categorie === 'soort') return id === 'kind' || !!soortVan(id, 'voor')
   if (id === 'geen' || !(categorie in voorStukken)) return true
-  return id in voorStukken[categorie as keyof typeof voorStukken]
+  return id in voorStukken[categorie as keyof typeof voorStukken] || Object.hasOwn(kledingmaten, `${categorie}-${id}`)
 }

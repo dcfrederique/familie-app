@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.208',
+    datum: '2027-01-01',
+    titel: 'Alle kleren zijn terug',
+    tekst: 'Alle hoeden, truien en spullen van het figuurtje zijn nu geschilderd: 49 hoeden, 49 truien en 57 spullen om vast te houden. Wat de kinderen vroeger kochten, kunnen ze meteen weer dragen, ook in de kamers en in Springland. De stukken die jullie vrijgaven, liggen weer in de winkel. Ook de robot, het katje, de ridder, de astronaut en het draakje zijn opnieuw geschilderd.',
+  },
+  {
     versie: '0.207',
     datum: '2026-12-31',
     titel: 'Sterren terug voor oude spelletjes',

@@ -23,7 +23,8 @@ class Verf {
   plak(c, op = 'source-over') { const m = this.c; m.save(); m.setTransform(1, 0, 0, 1, 0, 0); m.globalCompositeOperation = op; m.drawImage(c.canvas, 0, 0); m.restore() }
   pad(d, draai) {
     let p = new Path2D(d); const el = document.createElementNS('http://www.w3.org/2000/svg', 'path'); el.setAttribute('d', d)
-    const m = new DOMMatrix(); if (draai) m.translateSelf(draai[1], draai[2]).rotateSelf(draai[0]).translateSelf(-draai[1], -draai[2])
+    // draai: [graden, x, y] of een hele matrix
+    const m = new DOMMatrix(); if (this.weg) m.translateSelf(-this.weg[0], -this.weg[1]); if (draai instanceof DOMMatrix) m.multiplySelf(draai); if (Array.isArray(draai)) m.translateSelf(draai[1], draai[2]).rotateSelf(draai[0]).translateSelf(-draai[1], -draai[2])
     const q = new Path2D(); q.addPath(p, m); p = q
     const lang = el.getTotalLength(), n = Math.max(12, Math.round(lang / 1.1)), rand = []
     for (let i = 0; i < n; i++) { const o = el.getPointAtLength((i / n) * lang), t = m.transformPoint(new DOMPoint(o.x, o.y)); rand.push([t.x, t.y]) }
