@@ -18,22 +18,11 @@ export default function Vilt({ kleur, paden, className, children }: { kleur: str
   )
 }
 
-/** De verffilter: een donkere omlijning, korrel en zacht licht over een vlakke tekening. Eén keer per scherm; css verwijst ernaar met url(#schilder). */
+/** De omlijning voor Mijn huis. Eén keer per scherm; css verwijst ernaar met url(#omlijnd). */
 export function SchilderFilter() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-      <filter id="schilder" x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
-        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="dik" />
-        <feFlood floodColor="#4A1E12" /><feComposite in2="dik" operator="in" result="rand" />
-        <feTurbulence type="fractalNoise" baseFrequency=".05 .13" numOctaves="3" seed="4" />
-        <feColorMatrix values=".5 0 0 0 .76  .5 0 0 0 .76  .5 0 0 0 .76  0 0 0 0 1" result="korrel" />
-        <feGaussianBlur in="SourceAlpha" stdDeviation="7" />
-        <feDiffuseLighting surfaceScale="7" diffuseConstant="1.3" lightingColor="#FFF4DC" result="licht"><feDistantLight azimuth="235" elevation="62" /></feDiffuseLighting>
-        <feBlend in="SourceGraphic" in2="korrel" mode="multiply" /><feBlend in2="licht" mode="multiply" />
-        <feComposite in2="SourceAlpha" operator="in" result="verf" />
-        <feMerge><feMergeNode in="rand" /><feMergeNode in="verf" /></feMerge>
-      </filter>
-      {/* Mijn huis is zelf al geschilderd (tegels, licht): enkel de omlijning en wat bolling voor de vlakke extraatjes. */}
+      {/* Mijn huis is zelf al geschilderd (tegels, licht): enkel de omlijning. */}
       <filter id="omlijnd" x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
         <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="dik" />
         <feFlood floodColor="#3B1811" /><feComposite in2="dik" operator="in" result="rand" />

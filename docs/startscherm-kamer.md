@@ -7,7 +7,9 @@ zoals voordien. De spelletjes zelf worden later herwerkt (Frederique).
 
 - `src/schermen/Kamers.tsx` (met `kamers.css`): één scherm voor `/kind/:id` (en `taken`), `leren`, `kiezen` en `ik`, zodat het canvas blijft staan als het
   kind door een deur gaat. Het legt gewone knoppen en links over het canvas (`plekken`): zo werken tikken, toetsenbord en tests zoals overal.
-- Staat het toestel rechtop of kan het geen WebGL, dan komen de vroegere schermen (`KindStart`, `KindSpelen`, `KindIk`). Laat die dus bestaan.
+- De kamers bestaan liggend en **rechtop** (sinds 0.210, `L.hoog` in `kamers.ts`): rechtop hangt het bord over de volle breedte met de drie deuren eronder, is de vloer dieper (`vloerY`) en staan de voorwerpen in twee rijen (`zetRijen`).
+  Kan het toestel geen WebGL of is het venster bijna vierkant, dan komen de vroegere schermen (`KindStart`, `KindSpelen`, `KindIk`). Laat die dus bestaan.
+- Het welkomstpad (`Welkomstpad.tsx`, `welkom.css`) speelt in dezelfde kamer, met gewone html: het gekozen thema staat meteen achter het raam, maten volgen `--maat`.
 - `src/lib/kamers/`: `kamers.ts` (tafereel), `bord.ts` (prikbord), `trein.ts`, `pop.ts` (figuurtje), `tekenkist.ts` (laden), `beweging.ts`, `klank.ts`. PixiJS wordt pas
   geladen als een kamer opengaat.
 - Gegevens: `src/data/kamers.ts` (uitsnedes, muren, licht per uur, prentje bij elke taak) en `src/data/kamerInhoud.ts` (van app naar kamer).
@@ -19,19 +21,20 @@ zoals voordien. De spelletjes zelf worden later herwerkt (Frederique).
   cadeautjes, en wie het al had ziet een penseel in de kleerkast (`isGeschilderd`).
 - **De schermen achter de deuren** (0.199): `SpelKader` met `kamer` ('leren', 'spelen' of 'eigen') en `stuk` (het voorwerp op het titelbord) geeft een scherm de geschilderde muur,
   het hangende bord en het prikbord; alles staat in `src/schermen/kamer-schermen.css`. Een nieuw rustig scherm hoeft dus geen eigen stijl: gebruik `--surface`, `--kid` enz.
-  en zet een nieuwe kaart in de lijst bij *Papieren kaarten*. Memory en Puzzels hebben de kamer sinds 0.205, Penalty's, Racen, Koken, Touwspringen, Vier op een rij en Doolhof sinds 0.206 (gedeeld veld: `speelveld.css`; op een canvas: `src/lib/spelletjes/beelden.ts`); een spelletje zonder `kamer` houdt zijn themakop. De onderbalk toont zich alleen rechtop.
+  en zet een nieuwe kaart in de lijst bij *Papieren kaarten*. Memory en Puzzels hebben de kamer sinds 0.205, Penalty's, Racen, Koken, Touwspringen, Vier op een rij en Doolhof sinds 0.206 (gedeeld veld: `speelveld.css`; op een canvas: `src/lib/spelletjes/beelden.ts`); een spelletje zonder `kamer` houdt zijn themakop. De onderbalk toont zich alleen in een bijna vierkant venster.
 - **Thema**: de prent van het gekozen thema (`themaIllustratie`) is het uitzicht door het raam, en het feest na een oefening is dat van het thema.
 - **Vlakke tekeningen laten aansluiten** (0.202, zonder nieuwe beelden): `src/data/kleineStukken.ts` zegt welk spelletje, welke wens of welke reden een geschilderd voorwerp krijgt
   (`StukPrent`, ook de losse stukken in `klein.webp` en de zelf geschilderde in `zelf.webp`); zonder schilderij komt het als lijnicoontje op een ronde lap vilt (`Vilt.tsx`).
-  De tuinstukken blijven svg en krijgen met css `filter: url(#schilder)` een omlijning en korrel. Zet **nooit** iets dat beweegt in zo'n geverfde groep:
+  Zet **nooit** iets dat beweegt in een groep met een svg-filter (`#omlijnd` rond Mijn huis):
   dan rekent de tablet de verf bij elk beeld opnieuw (daarom staat de rook van de schoorsteen erbuiten).
 - **Zelf schilderen, zonder betaalde beelden** (31 december 2026, vraag van Frederique): `scripts/schilder/` tekent met code in de stijl van de kamers.
-  `verf.js` is het gereedschap (stof uit de bestaande bladen, haartjes, licht van linksboven, donkere omlijning, steken). Opnieuw maken: `NODE_PATH=$(npm root -g) node scripts/schilder/maak.cjs dieren|dingen|huis|kleren|spelen`.
+  `verf.js` is het gereedschap (stof uit de bestaande bladen, haartjes, licht van linksboven, donkere omlijning, steken). Opnieuw maken: `NODE_PATH=$(npm root -g) node scripts/schilder/maak.cjs dieren|dingen|huis|kleren|spelen|tuin`.
   - `dieren.js` → `kamers/dieren.webp`: twaalf huisdieren, twaalf eieren, sjaal, halsband en slurf. Ogen, mond en stemming blijven svg (`huisdierTekening.ts`); een nieuw dier staat ook in `VOLGORDE` daar.
   - `huis.js` → `assets/huis/*.webp`: naadloze tegels van enkel licht en schaduw, die `tekenHuis` met `verf` over de gekozen kleur legt. Het dorp gebruikt de vlakke tekening (daar laden geen beelden in een svg).
   - `dingen.js` → `kamers/zelf.webp`: voorwerpen voor spelletjes, wensen en redenen. Nieuw spelletje: teken het **achteraan** in `DING`, zet de sleutel achteraan in `zelfStukken` (`kleineStukken.ts`) en maak het blad opnieuw; de test bewaakt de volgorde.
   - `kleren.js` → `assets/kleren/<soort>-<id>.webp` en `src/data/kledingmaten.ts`: schildert de lijntekening uit `src/lib/figuurtje/tekenen.ts` over (elke vorm wordt vilt, goud of pluche). Een nieuw
     stuk: teken het daar als svg, draai `maak.cjs kleren hoofd-<id>` en bekijk het op het figuurtje. Is de lijntekening te mager, zet dan een betere svg in `BETER`. Wat afwijkt (haarband, hoe het in de hand ligt) staat in `src/data/kleren.ts`.
+  - `maak.cjs tuin` → `assets/tuin/*.webp` en `src/data/huismaten.ts`: schildert de tuinstukken en de versieringen van Mijn huis over uit `src/lib/huis/tekenen.ts` (betere svg in `BETER_HUIS`). Een nieuw stuk: teken het daar als svg en draai `maak.cjs tuin tuin-<id>` of `extra-<naam>`. Het dorp houdt de vlakke tekening.
   - `spelen.js` → `assets/spelen/<naam>.webp`: losse beelden voor de spelletjes, elk met een eigen maat (bv. de kaarten van Memory, de auto's van Racen, de voetballers van Penalty's, het eten van Koken). Eén opnieuw maken: `maak.cjs spelen kaart`.
 - Een kind dat niet leest hoort de naam bij elke tik; het heeft grotere kaartjes en geen woorden.
 

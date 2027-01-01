@@ -1,6 +1,6 @@
 // De speelgoedkamers (docs/startscherm-kamer.md): de taakkamer met het prikbord, de leerkamer, de speelkamer en de eigen kamer.
 // PixiJS tekent en beweegt alles. Tikken gaat via gewone knoppen die Kamers.tsx eroverheen legt: `plekken` zegt waar ze horen.
-import { Application, Assets, Container, Graphics, Sprite, Texture } from 'pixi.js'
+import { Application, Assets, Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js'
 import { lichtPerUur, peertjes, zalen, type Licht, type Zaal } from '../../data/kamers.ts'
 import type { Figuurtje } from '../../data/figuurtje.ts'
 import { inuit, kans, klem, kleurMix, maakBeweging, mix, recht, uit, veer } from './beweging.ts'
@@ -32,6 +32,8 @@ export interface KamerOpdracht { plekken: (zaal: Zaal, plekken: Plek[]) => void 
 const RUSTIG = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 /** Zoveel beeldpunten tekenen we hoogstens: scherp genoeg op een tablet, en vlot. */
 const MAX_PUNTEN = 3.0e6
+/** Hoogte van de plint in de geschilderde muren, in punten van de kamer. */
+const VLOER = 722
 
 export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Zaal, op: KamerOpdracht) {
   const app = new Application()
@@ -57,7 +59,10 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
   }
   const sterretjes = Array.from({ length: 26 }, () => { const s = licht(0xfff3c8, kans(3, 8)); s.position.set(kans(610, 990), kans(150, 340)); hemel.addChild(s); return { s, fase: kans(0, 6) } })
   maan.anchor.set(.5); maan.width = maan.height = 78; maan.position.set(885, 232); maanGloed.alpha = .5; maanGloed.position.copyFrom(maan.position); hemel.addChild(maanGloed, maan)
-  const wand = new Sprite(T.taakkamer); wand.anchor.set(.5, 0); wand.x = 800; kamer.addChild(wand)
+  const wand = new Sprite(T.taakkamer); wand.anchor.set(.5, 0); wand.x = 800
+  // op een hoog scherm (tablet rechtop) rekken we de vloer uit: dit stuk van de muur komt er los onder
+  const vloerdeel = new Sprite(); vloerdeel.anchor.set(.5, 0); vloerdeel.x = 800; kamer.addChild(wand, vloerdeel)
+  const snee = (z: Zaal) => { const t = T[zalen[z].wand], y = Math.round(t.height * VLOER / 900); return new Texture({ source: t.source, frame: new Rectangle(0, y, t.width, t.height - y) }) }
   const peren = peertjes.groot.map(() => { const c = new Container(); c.addChild(licht(0xffb347, 95), licht(0xfff0b8, 26)); schijn.addChild(c); return { c, a: 0, doel: 0, aan: false } })
   const warm = licht(0xff9a3c, 640); warm.position.set(800, 560); schijn.addChild(warm)
   const straal = new Sprite(T.straal); straal.blendMode = 'add'; lucht.addChild(straal)
@@ -65,8 +70,8 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
 
   // ---------- toestand ----------
   let staat = eerste, nieuw: KamerStaat | null = null, zaal = start, bezig = true, tijd = 0, laatst = 0, wijsX = 0, wijsY = 0, doelX = 0, doelY = 0, gestopt = false, U = 1, getoond = eerste.sterren
-  const L = { k: 1, W: 1440, H: 850, links: 80, rechts: 1520, boven: 30, onder: 880, spoor: 850, t: 1, plank: 300, tekst: 21, bord: { x: 0, y: 0, w: 1, h: 1 }, eigen: { x: 0, y: 0, w: 1, h: 1 }, pop: {} as Record<Zaal, [number, number, number, number]> }
-  const cam = { x: 800, y: 455, z: 1 }, iris = { a: 1 }, VLOER = 722
+  const L = { hoog: false, k: 1, W: 1440, H: 850, links: 80, rechts: 1520, boven: 30, onder: 880, spoor: 850, t: 1, plank: 300, tekst: 21, bord: { x: 0, y: 0, w: 1, h: 1 }, eigen: { x: 0, y: 0, w: 1, h: 1 }, pop: {} as Record<Zaal, [number, number, number, number]> }
+  const cam = { x: 800, y: 455, z: 1 }, iris = { a: 1 }
   let uur = 12
   const zetUur = () => { const d = new Date(); uur = d.getHours() + d.getMinutes() / 60 }
   const breed = () => app.screen.width, hoogte = () => app.screen.height
@@ -148,30 +153,46 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
   const irisVlak = new Sprite(Texture.WHITE); irisVlak.tint = 0x2a120c; bovenop.addChild(irisVlak)
 
   // ---------- maten ----------
-  let kijkX = 800, kijkY = 455, scherpte = 0
+  const sneden: Partial<Record<'kamer' | 'taakkamer', Texture>> = {}
+  let muurX = 0, kijkX = 800, kijkY = 455, scherpte = 0
   /** Grootte van een punt in de kamer op het scherm. */
   const S = () => breed() / L.W * cam.z
   const scherm = (x: number, y: number) => ({ x: breed() / 2 + (x - kijkX) * S(), y: hoogte() / 2 + (y - kijkY) * S() })
+  /** Waar de vloer begint. Op een hoog scherm is de vloer dieper, zodat er twee rijen voorwerpen op passen. */
+  const vloerY = (z: Zaal) => (L.hoog ? L.onder - { taken: 250, leren: 400, spelen: 400, eigen: 300 }[z] * klem(L.H / 1290, 1, 1.25) : VLOER)
   const thuis = () => ({ x: 800, y: L.onder - L.H / 2, z: 1 })
+  const treinVan = () => L.links + (L.hoog ? 200 : 285 * L.k)
   function meet() {
-    const w = Math.max(320, vak.clientWidth), h = Math.max(240, vak.clientHeight), a = w / h
+    const w = Math.max(320, vak.clientWidth), h = Math.max(240, vak.clientHeight), a = w / h; L.hoog = a < 1
     const top = Math.min(window.devicePixelRatio || 1, Math.sqrt(MAX_PUNTEN / (w * h)), 2.5); scherpte = scherpte ? Math.min(scherpte, top) : top
     app.renderer.resize(w, h, scherpte)
     // op een liggende gsm komt de camera dichter, zodat de kaartjes leesbaar blijven
     L.W = Math.min(1540, 852 * a); if (h <= 560) L.W = Math.min(L.W, Math.max(640 * a, 1180))
+    if (L.hoog) L.W = klem(1290 * a, 720, 1000)
     L.H = L.W / a; L.k = klem(L.H / 850, .74, 1); L.onder = 886; L.boven = L.onder - L.H; const k = L.k
     L.links = 800 - L.W / 2 + 12; L.rechts = 800 + L.W / 2 - 12; L.spoor = L.onder - 26 * k; L.t = klem(16 / (27 * k * w / L.W), 1, 1.5)
-    U = klem(Math.min(w / 1194, h / 760), .6, 2.2)
+    U = L.hoog ? klem(w / 900, .55, 2) : klem(Math.min(w / 1194, h / 760), .6, 2.2)
     const dw = klem(L.W * .137, 140, 190) * (k < .9 ? .88 : 1), dh = dw * 768 / 470, bx = L.links + 268 * k, r = L.rechts - 2 * dw - 26, bw = Math.min(r - bx - 14, 840), bodem = L.spoor - 118 * k
     L.plank = klem(bw * .46, 250, 330) * (k < .9 ? .82 : 1); const by = L.boven + L.plank * .43
     L.bord = { x: bx + (r - 14 - bx - bw) / 2, y: by, w: bw, h: Math.min(bodem, 735) - by }; L.tekst = Math.max(21 * k, 14.5 * L.W / w)
+    if (L.hoog) L.plank = 330
     const ph = klem(L.H * .37, 230, 315) / 86
     L.pop = { taken: [L.links + 176 * k, L.onder - 44 * k, ph, 1], leren: [L.links + 116 * k, L.onder - 60 * k, ph, 1], spelen: [L.rechts - 116 * k, L.onder - 60 * k, ph, -1], eigen: [L.rechts - 335 * k, L.onder - 50 * k, klem(L.H * .56, 330, 470) / 86, -1] }
-    for (const [d, x, hh] of [[deuren.eigen, L.links + 92 * k, 330 * k], [deuren.leren, L.rechts - dw * 1.5 - 12, dh], [deuren.spelen, L.rechts - dw / 2, dh]] as const) {
-      d.c.position.set(x, VLOER); d.schaal = hh / 330; d.c.scale.set(d.schaal); d.naambord.visible = staat.leest && d !== deuren.eigen; d.naambord.scale.set(Math.max(1, 15 / (38 * d.schaal * w / L.W)))
+    const popB = 196, deurB = (L.W - 24 - popB) / 3, deurH = Math.min(deurB * .9, 230) * 768 / 470, grond = vloerY('taken')
+    if (L.hoog) {
+      const top = L.boven + 156 * U * L.W / w, pop = 375 / 86
+      L.bord = { x: L.links, y: top, w: L.W - 24, h: grond - deurH - 24 - top }; L.tekst = Math.max(23, 14.5 * L.W / w)
+      L.pop = { taken: [L.links + popB / 2, L.onder - 46, pop, 1], leren: [L.links + popB / 2, L.onder - 46, pop, 1], spelen: [L.rechts - popB / 2, L.onder - 46, pop, -1], eigen: [800 - L.W * .17, L.onder - 50, 430 / 86, 1] }
+    }
+    const rij = L.hoog ? ([[deuren.eigen, L.links + popB + deurB * .5, deurH], [deuren.leren, L.links + popB + deurB * 1.5, deurH], [deuren.spelen, L.links + popB + deurB * 2.5, deurH]] as const)
+      : ([[deuren.eigen, L.links + 92 * k, 330 * k], [deuren.leren, L.rechts - dw * 1.5 - 12, dh], [deuren.spelen, L.rechts - dw / 2, dh]] as const)
+    for (const [d, x, hh] of rij) {
+      d.c.position.set(x, grond); d.schaal = hh / 330; d.c.scale.set(d.schaal); d.naambord.visible = staat.leest && (L.hoog || d !== deuren.eigen); d.naambord.scale.set(Math.max(L.hoog ? .8 : 1, 15 / (38 * d.schaal * w / L.W)))
     }
     const ey = L.boven + 122 * Math.max(k, .8) * (h > 560 ? .84 : .9); L.eigen = { x: L.links + 6, y: ey, w: Math.min(L.W - 520 * k, 860), h: Math.min(735, L.spoor - 40 * k) - ey }
+    if (L.hoog) { const top = L.boven + 156 * U * L.W / w; L.eigen = { x: L.links, y: top, w: L.W - 24, h: L.onder - 560 - top } }
     for (const z of ['leren', 'spelen', 'eigen'] as const) {
+      if (L.hoog) { zetRijen(z, popB, w); continue }
       const lijst = dingen.filter((d) => d.zaal === z), n = lijst.length, van = z === 'leren' ? L.links + 226 * k : L.links + 14, tot = z === 'spelen' ? L.rechts - 226 * k : L.rechts - 14, vakB = (tot - van) / n
       const totaal = lijst.reduce((s, d) => s + d.info.hoog * T[d.info.prent].width / T[d.info.prent].height, 0), past = z === 'eigen' ? 1 : Math.min(1.16, (tot - van) * .9 / (totaal * k))
       let x = van + (tot - van - totaal * k * past) / (n + 1) * 1
@@ -185,16 +206,31 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
     potje.position.set(w - 74 * U, 82 * U); brief.position.set(w - 182 * U, 58 * U); eten.position.set(w - (staat.berichten === null ? 188 : 290) * U, 58 * U); sleutel.position.set(w - (staat.berichten === null ? 188 : 290) * U, 60 * U)
     terug.position.set(88 * U, 66 * U); rand.width = irisVlak.width = w; rand.height = irisVlak.height = h
   }
+  /** Op een hoog scherm staan de voorwerpen in twee rijen naast het figuurtje. */
+  function zetRijen(z: 'leren' | 'spelen' | 'eigen', popB: number, w: number) {
+    const lijst = dingen.filter((d) => d.zaal === z), achteraan = z === 'eigen' ? 0 : Math.ceil(lijst.length / 2)
+    const van = z === 'eigen' ? 800 + L.W * .1 : z === 'leren' ? L.links + popB : L.links, tot = z === 'spelen' ? L.rechts - popB : L.rechts, diep = L.onder - vloerY(z)
+    lijst.forEach((d, i) => {
+      const voor = i >= achteraan, n = voor ? lijst.length - achteraan : achteraan, j = voor ? i - achteraan : i, vakB = (tot - van) / n, t = T[d.info.prent]
+      const hh = Math.min(z === 'eigen' ? 330 : voor ? diep - 200 : 290, d.info.hoog * 1.5, vakB * .88 * t.height / t.width)
+      d.c.position.set(van + vakB * (j + .5), voor ? L.onder - 80 : vloerY(z) + 42); d.schaal = hh / 200; d.c.scale.set(d.schaal); d.c.zIndex = d.c.y
+      const m = Math.max(1, 15 / (29 * w / L.W)), smal = Math.min(1, (vakB - 6) / (d.naambord.width / d.naambord.scale.x * m))
+      d.naambord.scale.set(m * smal / d.schaal); d.naambord.y = 34 / d.schaal * m; d.naambord.visible = staat.leest
+    })
+  }
   function plaats() {
-    meet(); uithang.position.set(L.bord.x + L.bord.w / 2, L.boven - 16); plank.scale.set(L.plank / 1104); hudTekst(); zwaai.v += .3
+    meet(); uithang.position.set(L.hoog ? L.links + L.plank / 2 + 8 : L.bord.x + L.bord.w / 2, L.boven - 16); plank.scale.set(L.plank / 1104); hudTekst(); zwaai.v += .3
     bord.plaats(L.bord, L.k, L.tekst, staat.leest); eigenBord.plaats(L.eigen, L.k, L.tekst, staat.leest)
     rustig.text = staat.leest ? 'Vandaag geen taken.\nLekker spelen!' : ''; rustig.position.set(L.bord.x + L.bord.w / 2, L.bord.y + L.bord.h / 2); rustig.scale.set(L.tekst / 21)
-    trein.bouw(bord.kaarten.map((t) => (t.stand === 'wacht' ? t.prent : null)), L.links + 285 * L.k, L.rechts, L.spoor, L.k, L.W + 200)
+    trein.bouw(bord.kaarten.map((t) => (t.stand === 'wacht' ? t.prent : null)), treinVan(), L.rechts, L.spoor, L.k, L.W + 200)
   }
   /** Zet de juiste muur, het raam, de spullen en het figuurtje klaar. */
   function richtIn(z: Zaal) {
     zaal = z; const Z = zalen[z], kant = Z.spiegel ? -1 : 1, t = z === 'taken', klein = Z.slinger === 'klein'
     wand.texture = T[Z.wand]; wand.height = 900; wand.scale.x = Math.abs(wand.scale.y) * kant
+    // op een hoog scherm groeit de muur mee tot het plafond, en schuift ze zodat het raam in beeld blijft
+    const f = L.hoog ? (vloerY(z) - L.boven + 10) / VLOER : 1, lagen = [kamer, buiten, schijn, lucht]; muurX = 800 - 800 * f; for (const l of lagen) { l.scale.set(f); l.position.set(muurX, vloerY(z) - VLOER * f) }
+    vloerdeel.visible = L.hoog; if (L.hoog) { vloerdeel.texture = sneden[Z.wand] ??= snee(z); vloerdeel.y = VLOER; vloerdeel.height = (902 - vloerY(z)) / f; vloerdeel.width = wand.width; vloerdeel.scale.x = Math.abs(vloerdeel.scale.x) * kant }
     uitzicht.position.set(Z.raam[0], Z.raam[1]); uitzicht.scale.set(Z.raam[2])
     peren.forEach((p, i) => { const q = peertjes[Z.slinger][i]; p.aan = !!q; if (q) p.c.position.set(kant > 0 ? q[0] : 1600 - q[0], q[1]) })
     straal.position.set(Z.raam[0] - (klein ? 110 : 240) * kant, Z.raam[1] - (klein ? 40 : 180)); straal.width = 980; straal.height = 720; straal.scale.x = Math.abs(straal.scale.x) * kant
@@ -222,10 +258,10 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
     const los = (id: string, d: Los, hh: number, onder: number) => { const b = d.s.width / d.s.scale.x * d.basis * d.schaal * s; vakje(id, X(d.c.x), Y(d.c.y) - hh * d.schaal * s / 2 + onder / 2, b, hh * d.schaal * s + onder) }
     const p = L.pop[zaal]
     if (zaal === 'taken') {
-      const u = L.plank * s; vakje('groet', X(L.bord.x + L.bord.w / 2), u * .2, u, u * .44)
+      const u = L.plank * s; vakje('groet', X(uithang.x), u * .2, u, u * .44)
       los('deur:leren', deuren.leren, 330, 0); los('deur:spelen', deuren.spelen, 330, 0)
       { const d = deuren.eigen, b = 230 * d.schaal * s; vakje('deur:eigen', X(d.c.x), Y(d.c.y) - 165 * d.schaal * s, b, 330 * d.schaal * s) }
-      kaarten(bord.kaarten, 'taak'); vakje('trein', X((L.links + 285 * L.k + L.rechts) / 2), Y(L.spoor) - 50 * L.k * s, (L.rechts - L.links - 285 * L.k) * s, 96 * L.k * s)
+      kaarten(bord.kaarten, 'taak'); vakje('trein', X((treinVan() + L.rechts) / 2), Y(L.spoor) - 50 * L.k * s, (L.rechts - treinVan()) * s, 96 * L.k * s)
     } else {
       if (zaal === 'eigen') kaarten(eigenBord.kaarten, 'spul')
       for (const d of dingen) if (d.zaal === zaal) los(`ding:${d.info.id}`, d, 200, staat.leest ? 50 * L.k * s : 0)
@@ -305,7 +341,7 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
     if (nieuw && !bezig) { const s = nieuw; nieuw = null; void verwerk(s) }
     let i = 0; while (i < lichtPerUur.length - 2 && uur > lichtPerUur[i + 1][0]) i++
     const A = lichtPerUur[i], B = lichtPerUur[i + 1], f = klem((uur - A[0]) / (B[0] - A[0]), 0, 1), kl = lichtkleur(1, A, B, f), nacht = uur < 6 ? 1 : mix(A[6], B[6], f), lamp = uur < 6 ? 1 : mix(A[5], B[5], f)
-    wand.tint = zaal === 'eigen' ? kleurMix(kl, kleurMix(kl, 0xffd9a8, .6), .6) : kl; vloer.tint = kleurMix(kl, 0xffffff, .5); achter.tint = kleurMix(kl, 0xffffff, .4); land.tint = lichtkleur(2, A, B, f); straal.tint = lichtkleur(3, A, B, f)
+    vloerdeel.tint = wand.tint = zaal === 'eigen' ? kleurMix(kl, kleurMix(kl, 0xffd9a8, .6), .6) : kl; vloer.tint = kleurMix(kl, 0xffffff, .5); achter.tint = kleurMix(kl, 0xffffff, .4); land.tint = lichtkleur(2, A, B, f); straal.tint = lichtkleur(3, A, B, f)
     straal.alpha = mix(A[4], B[4], f) * (.92 + Math.sin(t * .7) * .08) * (zaal === 'taken' ? .7 : 1)
     hemel.visible = nacht > .02; hemel.alpha = nacht; if (hemel.visible) for (const s of sterretjes) s.s.alpha = .55 + Math.sin(t * 2 + s.fase) * .4
     let som = 0
@@ -315,7 +351,7 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
     // de camera ademt een beetje en volgt de vinger
     const adem = RUST ? 0 : 1, speel = Math.max(0, 800 - L.W / 2 / cam.z - 2); wijsX += (doelX - wijsX) * .04; wijsY += (doelY - wijsY) * .04
     kijkX = klem(cam.x + (Math.sin(t * .23) * 5 + wijsX * 9) * adem / cam.z, 800 - speel, 800 + speel); kijkY = klem(cam.y + (Math.sin(t * .31) * 2 + wijsY * 3) * adem / cam.z, Math.min(cam.y, L.H / cam.z / 2), 900 - L.H / cam.z / 2)
-    const s = S(); wereld.scale.set(s); wereld.position.set(breed() / 2 - kijkX * s, hoogte() / 2 - kijkY * s); buiten.x = (kijkX - 800) * .4
+    const s = S(); wereld.scale.set(s); wereld.position.set(breed() / 2 - kijkX * s, hoogte() / 2 - kijkY * s); buiten.x = muurX + (kijkX - 800) * .4
     trein.stap(dt, t, zaal === 'taken')
     // na een tijdje stilte wijst het figuurtje naar een taak die nog open is
     const stil = zaal === 'taken' && !bezig && t - laatst > 7, wenk = stil ? bord.kaarten.find((k) => k.stand === 'te_doen') ?? null : null

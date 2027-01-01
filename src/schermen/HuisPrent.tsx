@@ -7,10 +7,13 @@ import steen from '../assets/huis/steen.webp'
 import grond from '../assets/springland/grond.webp'
 import type { Figuurtje } from '../data/figuurtje.ts'
 import { metHuisStuk, type Huis, type HuisCategorieInfo } from '../data/huis.ts'
+import { huismaten } from '../data/huismaten.ts'
 import { huisUitsnede, sceneUitsnede, tekenHuis, tekenTuinStuk, tuinUitsnede } from '../lib/huis/tekenen.ts'
 import { VLAK, voorAdres } from '../lib/figuurtje/voorpop.ts'
 import './huis.css'
 
+const tekeningen = import.meta.glob<string>('../assets/tuin/*.webp', { eager: true, query: '?url', import: 'default' })
+const beeld = (naam: string) => { const adres = tekeningen[`../assets/tuin/${naam}.webp`]; return adres ? { adres, vak: huismaten[naam] } : undefined }
 const verf = { baksteen, hout, steen, effen, pannen }
 
 /** Het huis van een kind: met lucht, tuin en figuurtje, of `kaal` (alleen het huis, voor de kleine prentjes). */
@@ -30,7 +33,7 @@ export default function HuisPrent({ huis, kaal = false, figuurtje, label, classN
     <svg className={`huis-scene${kaal ? '' : ' huis-buiten'} ${className}`} viewBox={kaal ? huisUitsnede(huis.model) : sceneUitsnede(huis.model)}
          preserveAspectRatio={kaal ? undefined : 'xMidYMax meet'}
          role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}
-         dangerouslySetInnerHTML={{ __html: tekenHuis(huis, { id: `huis${id}`, kaal, figuurtje: sleutel && !adres ? null : figuurtje, figuurtjeBeeld: sleutel ? { adres, ...VLAK } : undefined, grond, verf }) }} />
+         dangerouslySetInnerHTML={{ __html: tekenHuis(huis, { id: `huis${id}`, kaal, figuurtje: sleutel && !adres ? null : figuurtje, figuurtjeBeeld: sleutel ? { adres, ...VLAK } : undefined, grond, verf, beeld }) }} />
   )
 }
 
@@ -38,7 +41,7 @@ export default function HuisPrent({ huis, kaal = false, figuurtje, label, classN
 export function TuinPrent({ stuk, className = '' }: { stuk: string; className?: string }) {
   return (
     <svg className={`huis-scene ${className}`} viewBox={tuinUitsnede} aria-hidden="true"
-         dangerouslySetInnerHTML={{ __html: tekenTuinStuk(stuk) }} />
+         dangerouslySetInnerHTML={{ __html: tekenTuinStuk(stuk, beeld) }} />
   )
 }
 
