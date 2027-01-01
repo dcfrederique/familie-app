@@ -11,6 +11,7 @@ import { useSessie } from '../lib/sessie.tsx'
 import { takenVoorKind } from '../lib/takenstatus.ts'
 import { gebruikStem, leesVoor } from '../lib/voorlezen.ts'
 import DagelijksHoera from './DagelijksHoera.tsx'
+import Nieuwjaar, { useNieuwjaar } from './Nieuwjaar.tsx'
 import { KindIk, KindSpelen } from './KindHubs.tsx'
 import KindStart, { Afvinken, OuderSterrenMelding, useHoera } from './KindStart.tsx'
 import './kamers.css'
@@ -66,6 +67,7 @@ function KamerScherm({ kind, zaal, opStuk }: { kind: Gebruiker; zaal: Zaal; opSt
   const navigate = useNavigate()
   const { data, ververs } = useKamerGegevens(kind)
   const [hoera, sluitHoera] = useHoera(bron, kind)
+  const nieuwjaar = useNieuwjaar(bron, kind)
   const [gekozen, setGekozen] = useState<Taak | null>(null)
   const [plekken, setPlekken] = useState<{ zaal: Zaal; lijst: Plek[] }>({ zaal, lijst: [] })
   const [klaar, setKlaar] = useState(false)
@@ -144,7 +146,8 @@ function KamerScherm({ kind, zaal, opStuk }: { kind: Gebruiker; zaal: Zaal; opSt
         <p className="kamer-stil" aria-live="polite">{data ? `${nog ? `Nog ${nog} ${nog === 1 ? 'taak' : 'taken'}. ` : ''}Je hebt ${staat.sterren} sterren.` : ''}</p>
         {plekken.zaal === zaal && plekken.lijst.map(knop)}
       </main>
-      {hoera && <DagelijksHoera kind={kind} hoera={hoera} sluit={sluitHoera} />}
+      {nieuwjaar.stukken.length > 0 && <Nieuwjaar kind={kind} stukken={nieuwjaar.stukken} sluit={nieuwjaar.sluit} />}
+      {hoera && !nieuwjaar.wacht && <DagelijksHoera kind={kind} hoera={hoera} sluit={sluitHoera} />}
       {data && <OuderSterrenMelding kindId={kind.id} regels={data.ouderLog} />}
       {gekozen && bron && (
         <Afvinken kind={kind} taak={gekozen} sluit={() => setGekozen(null)}

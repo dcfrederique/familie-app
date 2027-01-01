@@ -1,0 +1,40 @@
+/* Het nieuwjaarsscherm (docs/nieuwjaar.md): nacht, sneeuwheuvels en een pakje. Alles meet in --m, zodat een lage gsm hetzelfde beeld krijgt als een tablet. */
+.nj { --m: min(1dvh, .8vw); position: fixed; inset: 0; z-index: 40; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center;
+  color: #FFF3D6; background: linear-gradient(#101638, #26306B 55%, #6C5A97); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.nj > * { position: relative; }
+.nj .nj-sterren, .nj .nj-vuur { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nj-sterren { background: radial-gradient(circle, #FFF6D0 0 1.5px, transparent 2.5px) 0 0 / 137px 113px, radial-gradient(circle, rgb(255 246 208 / .6) 0 1px, transparent 2px) 50px 70px / 89px 97px; mask-image: linear-gradient(#000, transparent 70%); }
+.nj .nj-heuvels { position: absolute; left: 50%; bottom: 0; width: max(100%, calc(56 * var(--m) * 3.333)); height: calc(56 * var(--m)); object-fit: fill; transform: translateX(-50%); pointer-events: none; }
+.nj .nj-slinger { position: absolute; top: 0; left: 50%; width: calc(92 * var(--m)); transform: translateX(-50%); pointer-events: none; }
+.nj-titel { margin-top: calc(20 * var(--m)); padding: 0 12px; text-align: center; pointer-events: none; text-shadow: 0 3px 0 #3B1811, 0 0 14px rgb(16 22 56 / .9); }
+.nj-titel h2 { margin: 0; font-size: calc(8.4 * var(--m)); line-height: 1.05; color: #FFD25E; }
+.nj-titel p { margin: 4px 0 0; font-size: max(18px, calc(3.8 * var(--m))); line-height: 1.15; }
+.nj-toneel { display: flex; align-items: flex-end; justify-content: center; gap: calc(7 * var(--m)); align-self: end; }
+.nj-pop { height: calc(44 * var(--m)); aspect-ratio: 208 / 302; filter: drop-shadow(0 6px 6px rgb(40 50 100 / .4)); }
+.nj-pop svg { display: block; width: 100%; height: 100%; }
+.nj-open .nj-pop { animation: nj-hup .9s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes nj-hup { 0% { transform: scale(.8); } 45% { transform: translateY(-14%) scale(1.08); } 100% { transform: none; } }
+.nj-pak { position: relative; width: calc(38 * var(--m)); height: calc(42 * var(--m)); padding: 0; border: 0; background: none; cursor: pointer; }
+.nj-pak:focus-visible { outline: 5px solid #FFD25E; outline-offset: 4px; border-radius: 24px; }
+.nj-doos { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; animation: nj-lok 1.8s ease-in-out infinite; }
+.nj-open .nj-doos { animation: none; }
+.nj-onder { position: absolute; left: 7%; bottom: 0; width: 86%; filter: drop-shadow(0 6px 6px rgb(40 50 100 / .4)); }
+.nj-deksel { position: absolute; left: 2%; bottom: 48%; width: 96%; }
+.nj-open .nj-deksel { opacity: 0; transform: translate(70%, -140%) rotate(70deg); transition: transform .7s cubic-bezier(.2, .7, .5, 1), opacity .25s linear .45s; }
+@keyframes nj-lok { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-3deg) scale(1.03); } 86% { transform: rotate(3deg) scale(1.03); } }
+.nj-schud1 { animation: nj-schud1 .5s ease-out; }
+.nj-schud0 { animation: nj-schud0 .5s ease-out; }
+@keyframes nj-schud1 { 20% { transform: rotate(-9deg) translateY(-6%); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
+@keyframes nj-schud0 { 20% { transform: rotate(11deg) translateY(-10%); } 50% { transform: rotate(-10deg); } 75% { transform: rotate(5deg); } }
+.nj-straal { position: absolute; left: -8%; right: -8%; bottom: 56%; height: 110%; opacity: 0; transition: opacity .5s; clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+  background: linear-gradient(transparent, rgb(255 226 130 / .75)); }
+.nj-open .nj-straal { opacity: 1; }
+.nj-knoppen { display: flex; justify-content: center; gap: 18px; min-height: 72px; padding: calc(2.5 * var(--m)) 12px max(calc(2.5 * var(--m)), env(safe-area-inset-bottom)); }
+.nj-knop { min-width: 110px; min-height: 72px; padding: 0 34px; border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; color: #FFF; font: 800 24px 'Baloo 2', Nunito, sans-serif;
+  background: url('../assets/kamers/vlak-groen.webp') center / 100% 100% no-repeat; text-shadow: 0 2px 2px rgb(20 50 10 / .6); animation: nj-hup .5s; }
+.nj-creme { color: #4A2414; background-image: url('../assets/kamers/vlak-creme.webp'); text-shadow: none; }
+.nj-knop:disabled { opacity: .6; }
+@media (max-height: 520px) { .nj-knoppen { min-height: 56px; } .nj-knop { min-height: 56px; font-size: 18px; padding: 0 26px; } .nj-titel p { font-size: 16px; } }
+@media (orientation: portrait) { .nj { --m: min(1dvh, 1.05vw); } }
+@media (max-width: 520px) { .nj-knoppen { gap: 10px; } .nj-knop { min-width: 90px; padding: 0 18px; font-size: 18px; white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .nj-doos, .nj-open .nj-pop, .nj-knop { animation: none; } .nj-open .nj-deksel { transition: none; } }

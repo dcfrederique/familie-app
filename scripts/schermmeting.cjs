@@ -34,6 +34,8 @@ async function welkomstpad(page, themaNr) {
 }
 
 async function welkomstpadDoorlopen(page, themaNr) {
+  // Het nieuwjaarscadeau (1 tot 6 januari, docs/nieuwjaar.md) hoort niet bij de schermen zelf: als uitgepakt merken.
+  await page.evaluate((k) => { for (const id of k) localStorage.setItem(`nieuwjaar-2027:${id}`, '["shirt:glinsterjas","hoofd:nieuwjaarshoed","extra:sprankelstokje"]') }, KINDEREN)
   // Eerst laten doorsturen naar /welkom (gebeurt pas na het laden van de sessie).
   await page.waitForLoadState('networkidle')
   await page.waitForTimeout(800)
