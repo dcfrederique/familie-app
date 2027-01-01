@@ -3,17 +3,17 @@ import { springlandLevel, springlandLevels, springlandVolgorde, springlandWereld
 import { maakMotor, STAP, T } from './motor.ts'
 import { speelUit } from './testrobot.ts'
 
-const zweefNr = springlandLevels.findIndex((l) => l.geeft === 'zweven')
+const zweefNr = springlandLevels.findIndex((l) => l.geeft === 'zweven'), stampNr = springlandLevels.findIndex((l) => l.geeft === 'stampen')
 
 describe('Springland: de testrobot speelt elk level uit', () => {
   springlandLevels.forEach((level: SpringlandLevel, nr) => {
     it(`${level.naam}, zelf lopen`, { timeout: 90_000 }, () => {
-      const u = speelUit(level, { zweven: nr > zweefNr })
+      const u = speelUit(level, { zweven: nr > zweefNr, stampen: nr > stampNr })
       expect(u.klaar, `vast op tegel ${u.tegel}`).toBe(true)
     })
     // Wie nog klein is, tikt gewoon als het robotje blijft staan: ook dan moet elk level lukken, vlug of traag.
     it.each([.3, .6, 1.1])(`${level.naam}, vanzelf lopen met een tik na %s s wachten`, { timeout: 30_000 }, (reactie) => {
-      const m = maakMotor(level, { vanzelf: true, zweven: nr > zweefNr, stil: true })
+      const m = maakMotor(level, { vanzelf: true, zweven: nr > zweefNr, stampen: nr > stampNr, stil: true })
       let wacht = 0, tijd = 0
       for (; tijd < 200 && !m.spel.klaar; tijd += STAP) {
         m.stap(STAP)

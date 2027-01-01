@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Figuurtje } from '../data/figuurtje.ts'
 import kaart from '../assets/springland/kaart.webp'
+import kaart2 from '../assets/springland/kaart2.webp'
 import knop from '../assets/springland/knop.webp'
 import kroon from '../assets/springland/kroon.webp'
 import slot from '../assets/springland/slot.webp'
 import tandwiel from '../assets/springland/tandwiel.webp'
 import vinkje from '../assets/springland/ster.webp'
-import { springlandLevel, springlandVolgorde, type SpringlandLevelId, type SpringlandWereld } from '../data/springland.ts'
+import { springlandLevel, springlandVolgorde, springlandWerelden, type SpringlandLevelId, type SpringlandWereld, type SpringlandWereldId } from '../data/springland.ts'
 import { toonPoppetje, type Loop } from '../lib/springland/poppetje.ts'
 
 type Punt = readonly [x: number, y: number]
 /** Seconden om van het ene plekje naar het volgende te wandelen. */
 const STUK = 1.25
+const KAART: Record<SpringlandWereldId, string> = { knutselland: kaart, dinovallei: kaart2 }
 
 /** De getekende landkaart van een wereld: het eigen figuurtje wandelt over het pad naar het gekozen level en begint er dan aan. */
-export default function SpringlandKaart({ figuurtje, wereld, lezer, plek, meteenNaar, isAf, alles, wielen, opStart, opDicht, opPlek }: {
+export default function SpringlandKaart({ figuurtje, wereld, lezer, plek, meteenNaar, isAf, alles, wielen, opStart, opDicht, opPlek, opWereld }: {
   figuurtje: Figuurtje
   wereld: SpringlandWereld; lezer: boolean
   plek: SpringlandLevelId
@@ -25,6 +27,8 @@ export default function SpringlandKaart({ figuurtje, wereld, lezer, plek, meteen
   alles: boolean
   wielen: (l: SpringlandLevelId) => number
   opStart: (l: SpringlandLevelId) => void; opDicht: () => void; opPlek: (l: SpringlandLevelId) => void
+  /** Naar de kaart van een andere wereld varen. */
+  opWereld: (w: SpringlandWereldId) => void
 }) {
   const { plekken, bochten } = wereld
   const nrVan = (l: SpringlandLevelId) => Math.max(0, plekken.findIndex((p) => p.level === l))
@@ -71,9 +75,13 @@ export default function SpringlandKaart({ figuurtje, wereld, lezer, plek, meteen
     setSchudt(l); setTimeout(() => setSchudt(null), 450); opDicht()
   }
 
+  const nr = springlandWerelden.findIndex((w) => w.id === wereld.id)
+  const buren = ([[nr - 1, 'terug'], [nr + 1, 'verder']] as const).flatMap(([i, kant]) => springlandWerelden[i] ? [{ w: springlandWerelden[i], kant }] : [])
+  const [stoot, setStoot] = useState(false)
+
   return (
-    <div className="spring-kaart">
-      <div className="spring-land" style={{ backgroundImage: `url(${kaart})` }}>
+    <div className={`spring-kaart ${wereld.id}`}>
+      <div className="spring-land" style={{ backgroundImage: `url(${KAART[wereld.id]})` }}>
         {plekken.map(({ level: l, x, y }) => {
           const lv = springlandLevel(l), open = isOpen(l), af = isAf(l), n = wielen(l)
           return (
@@ -92,6 +100,19 @@ export default function SpringlandKaart({ figuurtje, wereld, lezer, plek, meteen
         })}
         <div className="spring-poppetje" ref={poppetje} aria-hidden="true"><canvas ref={doek} /></div>
       </div>
+      {buren.map(({ w, kant }) => {
+        const open = kant === 'terug' || isOpen(w.plekken[0].level)
+        return (
+          <button key={w.id} type="button" className={`spring-wereld ${kant} ${w.id}${open ? '' : ' dicht'}${stoot ? ' schudt' : ''}`} aria-label={`Naar ${w.naam}${open ? '' : ' (nog dicht)'}`}
+                  onClick={() => { if (open) return opWereld(w.id); setStoot(true); setTimeout(() => setStoot(false), 450); opDicht() }}>
+            <span className="spring-wereld-prent" style={{ backgroundImage: `url(${KAART[w.id]})` }} />
+            {open
+              ? <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={kant === 'terug' ? 'M20 12H5M11 5l-7 7 7 7' : 'M4 12h15M13 5l7 7-7 7'} /></svg>
+              : <img src={slot} alt="" draggable={false} />}
+            {lezer && <b>{w.naam}</b>}
+          </button>
+        )
+      })}
     </div>
   )
 }

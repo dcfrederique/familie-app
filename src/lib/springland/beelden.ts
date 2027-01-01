@@ -4,6 +4,16 @@ import baas from '../../assets/springland/baas.webp'
 import blok from '../../assets/springland/blok.webp'
 import blokhoofden from '../../assets/springland/blokhoofden.webp'
 import bomen from '../../assets/springland/bomen.webp'
+import dal from '../../assets/springland/dal.webp'
+import grot from '../../assets/springland/grot.webp'
+import vulkaan from '../../assets/springland/vulkaan.webp'
+import varens from '../../assets/springland/varens.webp'
+import kegels from '../../assets/springland/kegels.webp'
+import rotsen from '../../assets/springland/rotsen.webp'
+import mosgrond from '../../assets/springland/mosgrond.webp'
+import kristalgrond from '../../assets/springland/kristalgrond.webp'
+import lavagrond from '../../assets/springland/lavagrond.webp'
+import dino from '../../assets/springland/dino.webp'
 import delen2 from '../../assets/springland/delen2.webp'
 import dingen from '../../assets/springland/dingen.webp'
 import grond from '../../assets/springland/grond.webp'
@@ -19,7 +29,7 @@ import werkplaats from '../../assets/springland/werkplaats.webp'
 import wolken from '../../assets/springland/wolken.webp'
 import type { BeeldNaam, Beelden } from './tekenen.ts'
 
-const urls: Record<BeeldNaam, string> = { robot, dingen, level, bal, bomen, grond, wereld, wolken, werkplaats, potloden, tafel, baas, blok, blokhoofden, hoofden2, truien2, delen2, handen }
+const urls: Record<BeeldNaam, string> = { robot, dingen, level, bal, bomen, grond, wereld, wolken, werkplaats, potloden, tafel, baas, blok, blokhoofden, hoofden2, truien2, delen2, handen, dal, grot, vulkaan, varens, kegels, rotsen, mosgrond, kristalgrond, lavagrond, dino }
 const geladen = new Map<BeeldNaam, Promise<HTMLImageElement>>()
 
 function laad(naam: BeeldNaam) {

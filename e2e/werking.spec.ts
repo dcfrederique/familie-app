@@ -732,6 +732,31 @@ test('Springland: over de kaart naar het eerste level, uitspelen en het volgende
   await expect(page.getByRole('button', { name: 'Het lappenbos', exact: true })).toBeVisible()
 })
 
+test('Springland: na Krokoniet gaat de Dinovallei open, en met de dinosloffen stamp je een gebarsten steen stuk', async ({ page }) => {
+  test.setTimeout(60_000)
+  await startAls(page, 'luca')
+  await doorWelkomstpad(page)
+  await page.clock.resume()
+  await naar(page, '/kind/luca/springen')
+  await expect(page.getByRole('button', { name: 'Naar De Dinovallei (nog dicht)' })).toBeVisible()
+  await page.evaluate(() => { for (const l of ['weide', 'lappenbos', 'wolken', 'werkplaats', 'krokoniet', 'varens', 'nest']) localStorage.setItem(`springland-af-${l}-luca`, 'ja') })
+  await naar(page, '/kind/luca/kiezen')
+  await naar(page, '/kind/luca/springen')
+  await page.getByRole('button', { name: 'Naar De Dinovallei' }).click()
+  await expect(page.getByRole('button', { name: 'Zuigorex (nog dicht)' })).toBeVisible()
+  await page.getByRole('button', { name: 'De glinstergrot' }).click()
+  await expect(page.getByRole('button', { name: 'Stampen' })).toBeVisible({ timeout: 15_000 })
+  type Veld = { motor: { h: { x: number; y: number }; barsten: { x: number; y: number; n: number; weg: boolean }[] } }
+  const steen = () => page.evaluate(() => { const b = (window as unknown as { springlandVeld: Veld }).springlandVeld.motor.barsten[0]; return b.weg })
+  await page.evaluate(() => { const { h, barsten: [b] } = (window as unknown as { springlandVeld: Veld }).springlandVeld.motor; h.x = (b.x + b.n / 2) * 48; h.y = b.y * 48 })
+  expect(await steen()).toBe(false)
+  await page.getByRole('button', { name: 'Stampen' }).click()
+  await expect.poll(steen).toBe(true)
+  await page.getByRole('button', { name: 'Naar de kaart' }).click()
+  await page.getByRole('button', { name: 'Naar Knutselland' }).click()
+  await expect(page.getByRole('button', { name: 'De vilten weide (uitgespeeld)' })).toBeVisible()
+})
+
 test('Treinrennen: eigen oefeningen per kind en een hele rit uitspelen door de juiste wagons te kiezen', async ({ page }) => {
   test.setTimeout(100_000)
   await startAls(page, 'feline')

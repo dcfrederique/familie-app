@@ -8,7 +8,7 @@ export const T = 48, STAP = 1 / 120
 const ZWEEF = 1.15
 
 export type KlankNaam = 'sprong' | 'dubbel' | 'land' | 'stap' | 'veer' | 'remmen' | 'poef' | 'ster' | 'au' | 'plof' | 'kraak' | 'knap' | 'tandwiel'
-  | 'vlag' | 'feest' | 'grom' | 'dreun' | 'zweef' | 'niet' | 'klem'
+  | 'vlag' | 'feest' | 'grom' | 'dreun' | 'zweef' | 'niet' | 'klem' | 'stamp' | 'zuig' | 'hik'
 /** Wat het scherm moet weten (voorlezen voor wie niet leest). */
 export type Gebeurtenis = 'au' | 'weer' | 'baas' | 'klem' | 'verslagen'
 
@@ -17,6 +17,8 @@ export interface MotorOpties {
   vanzelf?: boolean
   /** Heeft het robotje de zweefsjaal al? */
   zweven?: boolean
+  /** Heeft het figuurtje de dinosloffen om te stampen al? */
+  stampen?: boolean
   klank?: (naam: KlankNaam, kracht?: number) => void
   opGebeurtenis?: (g: Gebeurtenis) => void
   opKlaar?: () => void
@@ -44,7 +46,7 @@ export const W = .07                       // van bladpixels naar wereldpunten
 export const DIJ = 175 * W, SCHEEN = 152 * W, ENKEL = 155 * W, HEUP = 470 * W, BOVENARM = 156 * W
 const POSE0 = { vx: 2, vy: 0, vt: 0, ax: -2, ay: 0, at: 0, aF: 0, eF: .3, aB: 0, eB: .3, lean: 0, bob: 0, kop: 0, zak: 0, draai: 0 }
 export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
-  const AUTO = !!opt.vanzelf, kracht = !!opt.zweven
+  const AUTO = !!opt.vanzelf, kracht = !!opt.zweven, stampt = !!opt.stampen
   const klank = (naam: KlankNaam, k?: number) => opt.klank?.(naam, k)
   const gebeurt = (g: Gebeurtenis) => opt.opGebeurtenis?.(g)
   const klok = { t: 0 }
@@ -68,6 +70,11 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
   for (const [x, y, n] of LV.planken) for (let i = 0; i < n; i++) veld[y][x + i] = '='
   const kratten = LV.kratten.map(([x, y]) => ({ x, y, weg: false }))
   for (const k of kratten) veld[k.y][k.x] = '#'
+  // zwevende rotsblokken (plafonds en muren van een gang) en gebarsten stenen, die een stamp laat breken
+  for (const [a, b, op, onder] of LV.blokken ?? []) for (let y = op; y <= onder; y++) for (let x = a; x <= b; x++) veld[y][x] = '#'
+  const barsten = (LV.barsten ?? []).map(([x, y, n]) => ({ x, y, n, weg: false }))
+  const zetBarst = (b: typeof barsten[number], weg: boolean) => { b.weg = weg; for (let i = 0; i < b.n; i++) veld[b.y][b.x + i] = weg ? ' ' : '#' }
+  for (const b of barsten) zetBarst(b, false)
   const veren = LV.veren.map(([x, y]) => ({ x: x * T, y: y * T, sq: 0, sqv: 0 }))
   const START = { x: LV.start[0] * T, y: LV.start[1] * T }
 
@@ -82,7 +89,7 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
     sq: 0, sqv: 0, sx: 1, sy: 1, fase: 0, idle: 0, landT: 0, landDuur: 0.2, landK: 0,
     spin: 0, spint: false, skid: false, muur: 0, knipper: 0, oog: 1, blinkT: 2,
     kuif: 0, kuifv: 0, grondMix: 1, heupY: -24, pose: { ...POSE0 }, veilig: { ...START },
-    sjaal: [] as { x: number; y: number; a: number; w: number }[], golf: 0, plaat: -1, stun: 0, zweeft: false, zweefT: 0, wacht: false, wachtT: 0, stofT: 0, balans: false, mondT: 0, voetVast: false, leanOud: 0
+    sjaal: [] as { x: number; y: number; a: number; w: number }[], golf: 0, plaat: -1, stun: 0, stamp: 0, stampT: 0, stampWil: 0, stampNa: 0, slof: 0, zweeft: false, zweefT: 0, wacht: false, wachtT: 0, stofT: 0, balans: false, mondT: 0, voetVast: false, leanOud: 0
   }
   for (let i = 0; i < 13; i++) h.sjaal.push({ x: h.x - 6 - i * 3, y: h.y - 54, a: 2.1, w: 0 })
 
@@ -150,7 +157,7 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
     return false
   }
   function zetNeer(x: number, y: number) {
-    Object.assign(h, { zweeft: false, x, y, vx: 0, vy: 0, knipper: 1.1, spint: false, spin: 0, grond: true, plaat: -1, stun: 0, sprongen: 0, facing: 1, druk: false })
+    Object.assign(h, { zweeft: false, stamp: 0, stampWil: 0, stampNa: 0, x, y, vx: 0, vy: 0, knipper: 1.1, spint: false, spin: 0, grond: true, plaat: -1, stun: 0, sprongen: 0, facing: 1, druk: false })
     cam.steun = y; cam.kijk = 0; cam.x = klem(x - zicht.w * .45, 0, BREED * T - zicht.w); cam.y = Math.min(y - zicht.h * .64, RIJ * T - zicht.h)
     for (const p of platen) if (p.soort === 'val') plaatTerug(p)
   }
@@ -162,12 +169,14 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
     for (const b of hommels) b.weg = 0
     for (const d of doornen) d.weg = false
     for (const k of kratten) { k.weg = false; veld[k.y][k.x] = '#'; }
+    for (const b of barsten) zetBarst(b, false)
+    for (const d of druipers) Object.assign(d, { staat: 0, t: 0, y: d.y0, vy: 0, in: 1 })
     Object.assign(jacht, { aan: false, klaar: false, x: 0, y: 0, vy: 0 }); baasTerug()
     poef(h.x, h.y - 30); klank('poef')
   }
   function raak(vanX: number) {
     if (h.knipper > 0 || spel.klaar || wis.fase) return
-    gebeurt('au'); h.zweeft = false; spel.harten--; klank('au'); cam.schok = .5; poefKleur(h.x, h.y - 40, ['#e8455a', '#ffd9c2'], 8)
+    gebeurt('au'); h.zweeft = false; h.stamp = 0; h.stampNa = 0; spel.harten--; klank('au'); cam.schok = .5; poefKleur(h.x, h.y - 40, ['#e8455a', '#ffd9c2'], 8)
     Object.assign(h, { knipper: 1.5, stun: .28, spint: false, spin: 0, vx: (h.x < vanX ? -1 : 1) * 260, vy: -430, grond: false, gesneden: true, sprongen: 1, coyote: 0, sq: -.2 })
     if (spel.harten <= 0) { gebeurt('weer'); wissel(naarVlag); }
   }
@@ -220,17 +229,20 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
   }
 
   // ---------- Beestjes ----------
-  const wolbollen = LV.wolbollen.map(([a, b, y, springt]) => ({ x0: (a + b) / 2 * T, a: a * T, b: b * T, x: (a + b) / 2 * T, vloer: y * T, y: y * T, vy: 0, dir: -1, keer: -1, fase: a, springt: !!springt, wacht: 1, plat: 0, weg: false }))
+  const wolbollen = [...LV.wolbollen.map((w) => ({ w, stekel: false })), ...(LV.stekels ?? []).map((w) => ({ w, stekel: true }))].map(({ w: [a, b, y, springt], stekel }) => ({ stekel, x0: (a + b) / 2 * T, a: a * T, b: b * T, x: (a + b) / 2 * T, vloer: y * T, y: y * T, vy: 0, dir: -1, keer: -1, fase: a, springt: !!springt, wacht: 1, plat: 0, weg: false }))
   const hommels = LV.hommels.map(([x, y, ux, uy, per], i) => ({ x0: x * T, y0: y * T, ux: ux * T, uy: uy * T, per, fase: i * .37, x: x * T, y: y * T, weg: 0, val: 0 }))
-  /** Van boven op een beestje? Dan stuiter je; anders kost het een hartje. */
-  function bots(b: { x: number }, midY: number, r: number) {
+  /** Van boven op een beestje? Dan stuiter je; anders kost het een hartje. Op stekels helpt alleen een stamp. */
+  function bots(b: { x: number; stekel?: boolean }, midY: number, r: number) {
     if (Math.abs(h.x - b.x) > r + 13 || h.y < midY - r || h.y - h.h + 8 > midY + r) return false
-    if (h.vy > 0 && h.y < midY + r * .55) {
+    if (h.stamp === 2) return true
+    if (h.vy > 0 && h.y < midY + r * .55 && (!b.stekel || AUTO)) {
       Object.assign(h, { y: midY - r, vy: inv.sp ? -860 : -600, sprongen: 1, veer: true, gesneden: true, grond: false, spint: false, spin: 0, sq: -.24, sqv: 0, blij: .6 })
       return true
     }
     raak(b.x); return false
   }
+  const pluisKleur = LV.wereld === 'dinovallei' ? ['#e88a3c', '#45b0a2'] : ['#9a58b0', '#7b3f96']
+  const plet = (b: typeof wolbollen[number]) => { b.plat = .42; stof(b.x, b.y, 6, 1); poefKleur(b.x, b.y - 20, b.stekel ? ['#5c8fc4', '#f2c24b'] : pluisKleur, 7); klank('plof') }
   function beestenStap(dt: number) {
     for (const b of wolbollen) {
       if (b.weg) continue
@@ -240,7 +252,7 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
       b.keer = klem(b.keer + b.dir * dt * 9, -1, 1)
       if (b.springt && b.y >= b.vloer) { b.wacht -= dt; if (b.wacht <= 0) { b.wacht = 1.05; b.vy = -640; } }
       b.vy += 1900 * dt; b.y = Math.min(b.vloer, b.y + b.vy * dt); if (b.y >= b.vloer && b.vy > 0) b.vy = 0
-      if (bots(b, b.y - 27, 25)) { b.plat = .42; stof(b.x, b.y, 6, 1); poefKleur(b.x, b.y - 20, ['#9a58b0', '#7b3f96'], 7); klank('plof'); }
+      if (bots(b, b.y - 27, 25)) plet(b)
     }
     for (const b of hommels) {
       if (b.weg > 0) { b.weg -= dt; b.val += dt; if (b.weg <= 0) poef(b.x0, b.y0); continue; }
@@ -248,6 +260,56 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
       if (Math.abs(b.x - h.x) < 90 && bots(b, b.y, 22)) { b.weg = 2.6; b.val = 0; poefKleur(b.x, b.y, ['#ffc93e', '#5a2348'], 6); klank('plof'); }
     }
   }
+
+  // ---------- Druipstenen: ze trillen als je eraan komt en vallen dan ----------
+  interface Druiper { x: number; y0: number; y: number; vy: number; ver: number; staat: 0 | 1 | 2 | 3; t: number; in: number; eenmalig?: boolean }
+  const druipers: Druiper[] = (LV.druipers ?? []).map(([x, y], i) => ({ x: x * T, y0: y * T, y: y * T, vy: 0, ver: i % 2 ? 95 : 150, staat: 0, t: 0, in: 1 }))
+  const DRUIP = 78                                      // hoe lang een druipsteen is
+  function druipStap(dt: number) {
+    for (let i = druipers.length - 1; i >= 0; i--) {
+      const d = druipers[i]; d.in = Math.min(1, d.in + dt * 2.4)
+      if (d.staat === 0) { if (Math.abs(h.x - d.x) < d.ver && h.y > d.y0 && h.y < d.y0 + 9 * T && !spel.klaar) { d.staat = 1; d.t = 0; klank('kraak'); } continue; }
+      d.t += dt
+      if (d.staat === 1) { if (kans() < dt * 14) stof(d.x, d.y + 8, 1, .5); if (d.t > (d.eenmalig ? .8 : .42)) { d.staat = 2; d.vy = 60; } continue; }
+      if (d.staat === 2) {
+        d.vy = Math.min(d.vy + 2400 * dt, 1000); d.y += d.vy * dt
+        if (!AUTO && Math.abs(h.x - d.x) < 28 && h.y > d.y + 20 && h.y - h.h + 10 < d.y + DRUIP) raak(d.x)
+        if (d.y + DRUIP >= kolomDiepte(d.x, d.y0 + 8) || d.y > RIJ * T + 200) { d.staat = 3; d.t = 0; stof(d.x, d.y + DRUIP, 6, 1.2); poefKleur(d.x, d.y + DRUIP - 14, LV.omgeving === 'vulkaan' ? ['#6a4460', '#f2832e'] : ['#8c7bd0', '#b9acf0'], 8); if (Math.abs(h.x - d.x) < 700) klank('knap'); if (d.eenmalig) druipers.splice(i, 1); }
+      } else if (d.t > 3.2 && Math.abs(h.x - d.x) > 190) Object.assign(d, { staat: 0, t: 0, y: d.y0, vy: 0, in: 0 })
+    }
+  }
+
+  // ---------- De kracht van de Dinovallei: de dinostamp ----------
+  /** Even hangen in de lucht, dan recht naar beneden: een klap die gebarsten stenen en kisten breekt en beestjes plet. */
+  function stamp() { if (stampt) h.stampWil = .18; }
+  function stampStap(dt: number) {
+    h.stampWil -= dt; h.slof = h.stamp ? .35 : Math.max(0, h.slof - dt)
+    if (h.stampNa > 0) { h.stampNa -= dt; if (h.grond) h.stampNa = 0; else if (h.stampNa <= 0) h.stampWil = .05; }
+    if (h.stampWil > 0 && !h.stamp && h.stun <= 0 && !spel.klaar && !(baas.aan && baas.fase === 'intro')) {
+      h.stampWil = 0
+      // vanaf de grond: eerst een hupje, dan de stamp
+      if (h.grond) { springOp(700); h.gesneden = true; h.stampNa = .2; return; }
+      Object.assign(h, { stamp: 1, stampT: .14, stampNa: 0, spint: false, spin: 0, zweeft: false, gesneden: true, veer: false, sq: -.3, sqv: 0 }); klank('dubbel')
+    }
+    if (!h.stamp) return
+    h.sprongen = 2
+    if (h.stamp === 1) { h.stampT -= dt; h.vy = -70; h.vx *= Math.exp(-dt * 14); if (h.stampT <= 0) h.stamp = 2; }
+    if (h.stamp === 2) { h.vy = 1250; h.vx = klem(h.vx, -110, 110); }
+  }
+  function inslag() {
+    h.stamp = 0; cam.schok = Math.max(cam.schok, .75); klank('stamp'); klank('dreun'); h.sq = .42; h.sqv = 0
+    stof(h.x - 20, h.y, 7, 1.9, -1); stof(h.x + 20, h.y, 7, 1.9, 1); ring(h.x, h.y - 6)
+    const rij = Math.round(h.y / T)
+    for (const b of barsten) if (!b.weg && b.y === rij && h.x > b.x * T - 18 && h.x < (b.x + b.n) * T + 18) {
+      zetBarst(b, true); h.grond = false; h.vy = 120; klank('knap'); h.blij = .8
+      for (let i = 0; i < b.n; i++) { poefKleur((b.x + i + .5) * T, (b.y + .5) * T, ['#e3b368', '#b9793f', '#fff0c8'], 9); stof((b.x + i + .5) * T, (b.y + .6) * T, 4, 1.4); }
+    }
+    for (const k of kratten) if (!k.weg && Math.abs((k.x + .5) * T - h.x) < 1.7 * T && (k.y === rij || k.y === rij - 1)) { k.weg = true; veld[k.y][k.x] = ' '; poefKleur((k.x + .5) * T, (k.y + .5) * T, ['#d9823b', '#b4602a'], 9); klank('knap'); if (k.y === rij) h.grond = false; }
+    for (const b of wolbollen) if (!b.weg && b.plat <= 0 && Math.abs(b.x - h.x) < 2.4 * T && Math.abs(b.y - h.y) < 50) plet(b)
+  }
+  const opBarst = () => barsten.find((b) => !b.weg && h.x > b.x * T - 6 && h.x < (b.x + b.n) * T + 6 && h.y <= b.y * T + 2 && h.y > (b.y - 5) * T)
+  /** Vanzelf lopen: boven een gebarsten steen of de volle stofzak stampt het figuurtje vanzelf. */
+  const autoStamp = () => stampt && !h.stamp && !h.grond && h.vy > -40 && (!!opBarst() || (baas.aan && baas.fase === 'vol' && Math.abs(h.x - baas.x) < 80))
 
   // ---------- De achtervolging: een reusachtige wolbol ----------
   const jacht = { aan: false, klaar: false, x: 0, y: 0, vy: 0, r: 98, hoek: 0, rust: 0 }
@@ -280,23 +342,96 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
   // ---------- De eindbaas: Krokoniet, een nietmachine-krokodil ----------
   // Hij doet een rijtje aanvallen en loopt dan vast ("klem"): alleen dan heeft een sprong op zijn kop zin.
   const BL = 122, BH = 104
-  type Fase = 'slaap' | 'intro' | 'schiet' | 'rol' | 'sprong' | 'klem' | 'geraakt' | 'weg'
-  const PLAN: Fase[][] = AUTO ? [['schiet', 'klem'], ['sprong', 'klem']] : [['schiet', 'rol', 'klem'], ['sprong', 'rol', 'schiet', 'klem'], ['rol', 'sprong', 'schiet', 'rol', 'klem']]
-  const baas = { aan: false, klaar: false, x: 0, y: 0, vy: 0, dir: -1, keer: -1, fase: 'slaap' as Fase, t: 0, nr: 0, hits: 0, nodig: PLAN.length, bek: 0, wiel: 0, zak: 0, schoten: 0, lucht: false, flits: 0 }
-  const nieten: { x: number; y: number; vx: number; weg: boolean }[] = []
+  type Fase = 'slaap' | 'intro' | 'schiet' | 'rol' | 'sprong' | 'klem' | 'geraakt' | 'weg' | 'zuig' | 'blaas' | 'vol'
+  const ZUIG = LV.baas?.soort === 'zuigorex'
+  const PLAN: Fase[][] = ZUIG ? (AUTO ? [['blaas', 'zuig', 'vol'], ['zuig', 'vol']] : [['blaas', 'zuig', 'vol'], ['sprong', 'blaas', 'zuig', 'vol'], ['blaas', 'sprong', 'zuig', 'blaas', 'sprong', 'zuig', 'vol']]) : AUTO ? [['schiet', 'klem'], ['sprong', 'klem']] : [['schiet', 'rol', 'klem'], ['sprong', 'rol', 'schiet', 'klem'], ['rol', 'sprong', 'schiet', 'rol', 'klem']]
+  const baas = { aan: false, klaar: false, x: 0, y: 0, vy: 0, dir: -1, keer: -1, fase: 'slaap' as Fase, t: 0, nr: 0, hits: 0, nodig: PLAN.length, bek: 0, wiel: 0, zak: 0, schoten: 0, lucht: false, flits: 0, vulling: 0, draai: 0 }
+  const nieten: { x: number; y: number; vx: number; weg: boolean; hup?: number }[] = []
   const golven: { x: number; vx: number; t: number; weg: boolean }[] = []
   const bVloer = LV.baas ? LV.baas.rij * T : 0
-  function baasTerug() { Object.assign(baas, { aan: false, klaar: false, fase: 'slaap', t: 0, nr: 0, hits: 0, bek: 0, zak: 0, dir: -1, keer: -1, lucht: false, vy: 0, flits: 0 }); nieten.length = 0; golven.length = 0; }
-  function baasFase(f: Fase) { Object.assign(baas, { fase: f, t: 0, schoten: 0, lucht: false }); if (f === 'schiet' || f === 'rol' || f === 'sprong') baas.dir = h.x < baas.x ? -1 : 1; if (f === 'klem') { klank('klem'); gebeurt('klem'); } }
+  function baasTerug() { Object.assign(baas, { aan: false, klaar: false, fase: 'slaap', t: 0, nr: 0, hits: 0, bek: 0, zak: 0, dir: -1, keer: -1, lucht: false, vy: 0, flits: 0, vulling: 0, draai: 0 }); for (let i = druipers.length - 1; i >= 0; i--) if (druipers[i].eenmalig) druipers.splice(i, 1); nieten.length = 0; golven.length = 0; }
+  function baasFase(f: Fase) { Object.assign(baas, { fase: f, t: 0, schoten: 0, lucht: false }); if (f === 'schiet' || f === 'rol' || f === 'sprong' || f === 'zuig' || f === 'blaas') baas.dir = h.x < baas.x ? -1 : 1; if (f === 'klem' || f === 'vol') { klank(f === 'vol' ? 'hik' : 'klem'); gebeurt('klem'); } }
   function baasVolgende() { const rij = PLAN[Math.min(baas.hits, PLAN.length - 1)]; baas.nr = (baas.nr + 1) % rij.length; baasFase(rij[baas.nr]); }
   function baasRichting() {
     const b = baas, dx = b.x - h.x, ver = Math.abs(dx)
-    if (b.fase === 'klem') { if (!h.grond) return ver < 20 ? 0 : Math.sign(dx); h.wacht = ver < BL + 60; return h.wacht ? 0 : Math.sign(dx); }
+    if (b.fase === 'klem' || b.fase === 'vol') { if (!h.grond) return ver < 20 ? 0 : Math.sign(dx); h.wacht = ver < BL + 60; return h.wacht ? 0 : Math.sign(dx); }
     h.wacht = nieten.some((n) => !n.weg && Math.abs(n.x - h.x) < 190) || golven.some((g) => !g.weg && Math.abs(g.x - h.x) < 170)
     return ver < 330 && h.grond && !h.wacht && h.x > LV.baas!.van * T + 60 && h.x < LV.baas!.tot * T - 60 ? -Math.sign(dx) : 0
   }
+  /** Zuigorex, een stofzuiger-tyrannosaurus: hij slorpt alles op, blaast stofpluisjes en springt tot er stenen vallen.
+   *  Is zijn stofzak vol, dan krijgt hij de hik: alleen een dinostamp op de zak werkt dan. */
+  const ZB = 104, ZH = 138
+  function zuigStap(dt: number) {
+    const A = LV.baas!, b = baas
+    if (!b.aan) { if (!b.klaar && h.x > (A.van + 5) * T) { Object.assign(b, { aan: true, x: (A.tot - 4) * T, y: -160, vy: 0 }); baasFase('intro'); klank('grom'); gebeurt('baas'); } return; }
+    const li = A.van * T + ZB + 16, re = A.tot * T - ZB - 16, snel = 1 + b.hits * .14
+    h.x = klem(h.x, A.van * T + 18, A.tot * T - 18)
+    b.t += dt; b.flits = Math.max(0, b.flits - dt); b.keer = klem(b.keer + b.dir * dt * 7, -1, 1)
+    let bek = 0, zak = Math.sin(klok.t * 3) * .05, vul = b.vulling
+    const loop = (v: number) => { b.x = klem(b.x + v * dt, li, re); b.wiel += Math.abs(v) * dt / 40 }
+    if (b.fase !== 'weg') {
+      b.vy += 2300 * dt; b.y += b.vy * dt
+      if (b.y >= bVloer) {
+        if (b.vy > 300) { cam.schok = .9; klank('dreun'); stof(b.x - 70, bVloer, 7, 1.6, -1); stof(b.x + 70, bVloer, 7, 1.6, 1); zak = .8
+          if (b.fase === 'sprong') for (const d of b.hits > 1 ? [-170, 0, 170] : [-110, 110]) druipers.push({ x: klem(h.x + d + (kans() - .5) * 50, A.van * T + 50, A.tot * T - 50), y0: bVloer - 9.4 * T, y: bVloer - 9.4 * T, vy: 0, ver: 1e9, staat: 1, t: -kans() * .25, in: 0, eenmalig: true }) }
+        b.y = bVloer; b.vy = 0
+      }
+    }
+    if (b.fase === 'intro') { if (b.t > .9 && b.t < 1.6) bek = .8 + Math.sin(b.t * 30) * .2; if (b.t > 1.9) { b.nr = 0; baasFase(PLAN[0][0]); } }
+    else if (b.fase === 'blaas') {
+      const n = AUTO ? 1 : 2 + Math.min(2, b.hits), eerst = .8 / snel, tussen = .72 / snel, u = b.t - eerst - b.schoten * tussen
+      bek = b.schoten < n ? .3 + .5 * klem(1 + u / tussen, 0, 1) : .1; if (b.schoten < n) zak = .35
+      if (b.schoten < n && u >= 0) { nieten.push({ x: b.x + b.dir * (ZB + 20), y: bVloer - 80, vx: b.dir * (AUTO ? 165 : 250 * snel), weg: false, hup: 0 }); b.schoten++; b.bek = 1.2; b.flits = .05; klank('plof'); }
+      if (b.schoten >= n && u > .5) baasVolgende()
+    } else if (b.fase === 'zuig') {
+      const aanloop = .7 / snel, duur = aanloop + (AUTO ? 1.6 : 2.3); bek = b.t < aanloop ? .3 : 1 + Math.sin(b.t * 40) * .12
+      if (b.t > aanloop && b.t - dt <= aanloop) klank('zuig')
+      if (b.t > aanloop) {
+        vul = klem(b.vulling + dt * .8, 0, 1); loop(b.dir * (AUTO ? 12 : 46) * snel); cam.schok = Math.max(cam.schok, .22)
+        // je wordt naar de zuigmond getrokken; weglopen lukt net
+        if ((h.x - b.x) * b.dir > 0 && h.stun <= 0) beweegX(h, -b.dir * (AUTO ? 40 : 165 + b.hits * 18) * dt)
+        if (kans() < dt * 40 && !opt.stil) deeltjes.push({ s: 'stof', x: b.x + b.dir * (ZB + 60 + kans() * 380), y: bVloer - 6 - kans() * 170, vx: -b.dir * 640, vy: 0, r: 3 + kans() * 5, leven: 0, duur: .5 })
+      }
+      if (b.t > duur) baasVolgende()
+    } else if (b.fase === 'sprong') {
+      zak = b.t < .55 ? klem(b.t / .4, 0, 1) : 0
+      if (b.t > .55 && !b.lucht) { b.lucht = true; b.vy = -820; klank('veer'); }
+      if (b.lucht && b.y < bVloer) loop(klem(h.x - b.x, -160, 160))
+      if (b.lucht && b.y >= bVloer && b.t > 2.5) baasVolgende()
+    } else if (b.fase === 'vol') {
+      const hik = (b.t * 1.5) % 1; vul = 1; zak = hik < .2 ? -.35 : .15; if (Math.floor(b.t * 1.5) !== Math.floor((b.t - dt) * 1.5)) { klank('hik'); stof(b.x + b.dir * ZB, bVloer - 86, 2, .8, b.dir) }
+      if (b.t > (AUTO ? 8 : 4.6)) { b.vulling = .2; vul = .2; baasVolgende(); }
+    } else if (b.fase === 'geraakt') {
+      zak = klem(1 - b.t * 2, 0, 1) * 1.5; vul = 0; bek = .9
+      if (kans() < dt * 26) stof(b.x - b.dir * 30 + (kans() - .5) * 90, b.y - 120, 1, 2.2)
+      if (b.t > 1.2) { if (b.hits >= b.nodig) { baasFase('weg'); klank('grom'); } else { b.nr = -1; baasVolgende(); } }
+    } else if (b.fase === 'weg') {                                   // hij loopt leeg en vliegt weg als een ballon
+      const u = b.t; b.draai = Math.sin(u * 7) * .5 + Math.max(0, u - .8) * 5; b.y = bVloer - Math.max(0, u - .25) ** 2 * 300; b.x += Math.cos(u * 9) * 420 * dt; bek = 1; vul = klem(.3 - u * .2, 0, 1)
+      if (kans() < dt * 50) poefKleur(b.x + (kans() - .5) * 120, b.y - 40 - kans() * 80, ['#45b0a2', '#ffd23e', '#e8455a', '#fff4e2'], 2)
+      if (kans() < dt * 30) stof(b.x, b.y - 30, 2, 2)
+      if (u > 1.9) { b.aan = false; b.klaar = true; cam.schok = 1; klank('dreun'); klank('feest'); spel.klaar = true; gebeurt('verslagen'); return; }
+    }
+    b.vulling = lerp(b.vulling, vul, 1 - Math.exp(-dt * 6)); b.bek = lerp(b.bek, bek, 1 - Math.exp(-dt * 18)); b.zak = lerp(b.zak, zak, 1 - Math.exp(-dt * 16))
+    // aanraken: boven op zijn rug stuiter je, maar alleen een stamp op de volle zak telt
+    const top = b.y - ZH - b.vulling * 16, open = b.fase === 'vol' || b.fase === 'geraakt', bereik = open ? ZB + 14 : (h.x - b.x) * b.dir > 0 ? 168 : ZB   // zijn kop steekt ver uit
+    if (b.fase !== 'weg' && b.fase !== 'intro' && Math.abs(h.x - b.x) < bereik && h.y > top && h.y - h.h < b.y) {
+      if (h.vy > 0 && h.y < top + 52) {
+        const raakt = b.fase === 'vol' && h.stamp === 2, zij = h.x < b.x ? -1 : 1
+        Object.assign(h, { y: top, vy: raakt ? -780 : -680, vx: zij * (raakt ? 260 : b.fase === 'vol' ? 30 : 260), stamp: 0, stampNa: 0, sprongen: 1, veer: true, gesneden: true, grond: false, spint: false, spin: 0, sq: -.26, sqv: 0 })
+        if (raakt) { b.hits++; b.flits = .3; baasFase('geraakt'); nieten.length = 0; cam.schok = .9; h.blij = 1.4; h.knipper = 0; klank('stamp'); klank('plof'); klank('tandwiel'); poefKleur(h.x, top, ['#ffd23e', '#fff4e2', '#a99bb0'], 18); for (let i = 0; i < 4; i++) poef(b.x + (i - 1.5) * 50, top); } else { b.zak = 1; klank('veer') }
+      } else if (!open) raak(b.x)
+    }
+    for (const n of nieten) {
+      n.x += n.vx * dt; n.hup = (n.hup ?? 0) + dt; n.y = bVloer - 24 - Math.abs(Math.cos(n.hup * 4.2)) * 54
+      if (n.x < A.van * T - 60 || n.x > A.tot * T + 60) n.weg = true
+      if (!n.weg && Math.abs(n.x - h.x) < 60 && bots(n, n.y, 22)) { n.weg = true; poefKleur(n.x, n.y, ['#a99bb0', '#d8cede'], 8); klank('plof'); }
+    }
+    if (nieten.length > 8) nieten.shift()
+  }
+
   function baasStap(dt: number) {
     const A = LV.baas, b = baas; if (!A) return
+    if (ZUIG) return zuigStap(dt)
     if (!b.aan) { if (!b.klaar && h.x > (A.van + 5) * T) { Object.assign(b, { aan: true, x: (A.tot - 4) * T, y: -160, vy: 0 }); baasFase('intro'); klank('grom'); gebeurt('baas'); } return; }
     const li = A.van * T + BL + 16, re = A.tot * T - BL - 16, snel = 1 + b.hits * .16
     h.x = klem(h.x, A.van * T + 18, A.tot * T - 18)
@@ -365,7 +500,7 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
   function zweefStap(dt: number) {
     const wind = inWind(), was = h.zweeft
     if (h.grond) h.zweefT = ZWEEF
-    h.zweeft = kracht && !h.grond && !spel.klaar && h.stun <= 0 && (AUTO ? !!wind || autoDiep() : inv.sp) && (h.zweefT > 0 || !!wind) && (h.vy > 60 || (was && !!wind) || (!!wind && h.vy > -200))
+    h.zweeft = kracht && !h.stamp && !h.grond && !spel.klaar && h.stun <= 0 && (AUTO ? !!wind || autoDiep() : inv.sp) && (h.zweefT > 0 || !!wind) && (h.vy > 60 || (was && !!wind) || (!!wind && h.vy > -200))
     if (!h.zweeft) return
     if (!was) klank('zweef')
     h.spint = false; h.spin = 0
@@ -382,6 +517,7 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
   function gevaarVoor(x: number, y: number) {
     const rij = Math.round(y / T)
     if (vast(Math.floor((x + 40) / T), rij - 1)) return true
+    if (stampt && h.grond && barsten.some((b) => !b.weg && b.y === rij && x > (b.x + b.n / 2) * T - 14 && x < (b.x + b.n) * T)) return true
     if (kolomDiepte(x + 36, y - 4) > y + 3.2 * T) return true
     if (doornen.some((d) => !d.weg && Math.abs(d.y - y) < 30 && d.x - d.w / 2 - x > -20 && d.x - d.w / 2 - x < 46)) return true
     if (wolbollen.some((b) => !b.weg && b.plat <= 0 && Math.abs(b.vloer - y) < 60 && b.x - x > -10 && b.x - x < 140)) return true
@@ -392,6 +528,7 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
     h.wacht = false
     if (baas.aan) return baasRichting()
     if (!h.grond) {
+      if (stampt && (h.stamp || (h.vy < 300 && opBarst()))) return 0
       const wind = kracht && inWind(); if (wind && h.zweeft && h.y > wind.op + 60) return h.x < wind.x + 10 ? 1 : -1
       for (const b of [...wolbollen.filter((q) => !q.weg && q.plat <= 0), ...hommels.filter((q) => q.weg <= 0)]) { const dx = b.x - h.x; if (dx > -40 && dx < 200 && b.y > h.y - 30 && b.y < h.y + 260) return Math.abs(dx) < 12 ? 0 : Math.sign(dx); }
       for (const v of veren) { const dx = v.x - h.x; if (dx > -50 && dx < 130 && h.y < v.y - 40 && v.y - h.y < 300 && !h.veer) return Math.abs(dx) < 10 ? 0 : Math.sign(dx); }
@@ -403,7 +540,7 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
     return h.wacht ? 0 : 1
   }
   function autoDubbel() {
-    if (baas.aan || h.vy < -60 || h.veer && h.vy < 100) return false
+    if (baas.aan || h.stamp || h.vy < -60 || h.veer && h.vy < 100 || (stampt && opBarst())) return false
     if (vast(Math.floor((h.x + 34) / T), Math.floor((h.y - 8) / T))) return true
     if (h.vy < 120) return false
     const x = h.x + 50
@@ -419,7 +556,8 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
       : h.stun > 0 ? 0 : AUTO ? autoRichting() : (inv.r ? 1 : 0) - (inv.l ? 1 : 0)
     h.wachtT = h.wacht ? h.wachtT + dt : 0
     if (dir || h.druk) spel.bezig = true
-    if (spel.klaar || h.stun > 0 || (baas.aan && baas.fase === 'intro')) h.druk = false
+    if (AUTO && autoStamp()) stamp()
+    if (spel.klaar || h.stun > 0 || h.stamp || (baas.aan && baas.fase === 'intro')) h.druk = false
     platenStap(dt)
 
     // horizontaal: snel op gang, snel tot stilstand, extra grip om te keren
@@ -455,13 +593,13 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
     let zw = h.vy < 0 ? FYS.zwOp : FYS.zwNeer
     if (inv.sp && Math.abs(h.vy) < 140) zw *= FYS.zweef
     h.vy = Math.min(h.vy + zw * dt, FYS.maxVal)
-    zweefStap(dt)
+    stampStap(dt); zweefStap(dt)
 
     // springpaddenstoel
     for (const v of veren) {
       const top = v.y - 58
       if (Math.abs(h.x - v.x) < 36 && h.y <= top + 4 && h.y + h.vy * dt >= top && h.vy > 0) {
-        h.y = top; h.vy = -FYS.veer; h.veer = true; h.grond = false; h.sprongen = 1; h.spint = false
+        h.y = top; h.vy = -FYS.veer; h.stamp = 0; h.stampNa = 0; h.veer = true; h.grond = false; h.sprongen = 1; h.spint = false
         h.sq = -.32; h.sqv = 0; v.sq = .5; v.sqv = 0; stof(v.x, v.y, 6, 1); klank('veer')
       }
       v.sqv += (-340 * v.sq - 14 * v.sqv) * dt; v.sq += v.sqv * dt
@@ -477,7 +615,7 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
     if (r !== 'grond' && h.vy >= 0) { const i = plaatOnder(oudY); if (i >= 0) { h.plaat = i; h.y = platen[i].y; r = 'grond'; } }
     if (r === 'grond') {
       h.grond = true; h.vy = 0
-      if (!wasGrond) landen(vy0)
+      if (!wasGrond) { const klap = h.stamp === 2; landen(vy0); if (klap) inslag() }
     } else {
       h.grond = false
       if (r === 'plafond') h.vy = 0
@@ -509,7 +647,7 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
       if (Math.floor(oud * 2) !== Math.floor(h.fase * 2) && (rr > .2 || h.muur > 0)) { klank('stap'); if (rr > .8) stof(h.x - h.facing * 6, h.y, 1, .45, -h.facing); }
     }
     if (h.skid) { h.stofT -= dt; if (h.stofT <= 0) { h.stofT = .035; stof(h.x + h.facing * 12, h.y, 1, .7, h.facing); } }
-    beestenStap(dt); dingenStap(dt); jachtStap(dt); baasStap(dt)
+    beestenStap(dt); druipStap(dt); dingenStap(dt); jachtStap(dt); baasStap(dt)
     h.landT = Math.max(0, h.landT - dt); h.blij = Math.max(0, h.blij - dt)
     h.idle = (h.grond && dir === 0 && Math.abs(h.vx) < 5) ? h.idle + dt : 0
 
@@ -592,7 +730,9 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
     let snel = 24, gezicht = 'gewoon'
     h.voetVast = false
     if (!h.grond) {
-      if (h.zweeft) {
+      if (h.stamp) {
+        Object.assign(d, h.stamp === 1 ? { vx: 13, vy: 17, vt: -.1, ax: -8, ay: 14, at: 0, aF: 2.5, eF: .2, aB: 2.3, eB: .2, lean: -.06, kop: .2 } : { vx: 13, vy: 1, vt: 0, ax: -12, ay: 0, at: 0, aF: 2.7, eF: .1, aB: 2.5, eB: .1, lean: 0, kop: .22 }); snel = 40; gezicht = 'blij'
+      } else if (h.zweeft) {
         const z = Math.sin(t * 9)
         Object.assign(d, { vx: 6 + z * 2, vy: 7, vt: .25, ax: -7 - z * 2, ay: 4, at: .45, aF: 2.75 + z * .06, eF: .15, aB: 2.6 - z * .06, eB: .15, lean: .12 + h.vx / 3000, kop: -.12 }); snel = 18; gezicht = 'blij'
       } else if (h.spint) {
@@ -692,7 +832,7 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
   const enkelHoogte = (t: number) => ENKEL * Math.cos(t) + (t > 0 ? 10.5 * Math.sin(t) : -6 * Math.sin(t))
 
   // ---------- Toestand bewaren en terugzetten (testrobot) ----------
-  const STAND = { h, spel, cam, wis, jacht, baas, klok, inv, platen, wolbollen, hommels, vlaggen, doornen, kratten, veren, sterren, tandwielen, nieten, golven }
+  const STAND = { h, spel, cam, wis, jacht, baas, klok, inv, platen, wolbollen, hommels, vlaggen, doornen, kratten, veren, sterren, tandwielen, nieten, golven, barsten, druipers }
   function bewaar() {
     const { daarna, ...w } = wis
     return { stand: structuredClone({ ...STAND, wis: w }) as Record<string, unknown>, daarna, veld: veld.map((r) => r.slice()) }
@@ -710,8 +850,8 @@ export function maakMotor(LV: SpringlandLevel, opt: MotorOpties = {}) {
   }
 
   return {
-    level: LV, h, inv, spel, cam, zicht, scherm, wis, klok, jacht, baas, nieten, golven, platen, wolbollen, hommels, vlaggen, doornen, kratten, veren, winden, sterren,
-    tandwielen, deeltjes, POORT, MAXHART, RIJ, BREED, veld, vast, steun, stap, druk, los, schaal, naarVlag, enkelHoogte, glad, vanzelf: AUTO, bewaar, zet,
+    level: LV, h, inv, spel, cam, zicht, scherm, wis, klok, jacht, baas, nieten, golven, platen, wolbollen, hommels, vlaggen, doornen, kratten, veren, winden, sterren, barsten, druipers, blokken: LV.blokken ?? [],
+    tandwielen, deeltjes, POORT, MAXHART, RIJ, BREED, veld, vast, steun, stap, druk, los, stamp, schaal, naarVlag, enkelHoogte, glad, vanzelf: AUTO, bewaar, zet,
   }
 }
 export type Motor = ReturnType<typeof maakMotor>

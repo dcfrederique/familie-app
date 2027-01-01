@@ -3,9 +3,9 @@
 // Enkele sprong: 3,7 tegels hoog en 5 ver. Dubbele: 6,5 hoog en 9 ver. Met de zweefsjaal: tot 14 ver.
 // Na een wijziging: `npx vitest run src/lib/springland`, daar speelt een testrobot elk level uit, op beide manieren.
 
-export type SpringlandLevelId = 'weide' | 'lappenbos' | 'wolken' | 'werkplaats' | 'krokoniet'
-export type SpringlandWereldId = 'knutselland'
-export type Omgeving = 'bos' | 'wolken' | 'werkplaats'
+export type SpringlandLevelId = 'weide' | 'lappenbos' | 'wolken' | 'werkplaats' | 'krokoniet' | 'varens' | 'nest' | 'grot' | 'vulkaan' | 'zuigorex'
+export type SpringlandWereldId = 'knutselland' | 'dinovallei'
+export type Omgeving = 'bos' | 'wolken' | 'werkplaats' | 'dal' | 'grot' | 'vulkaan'
 
 export interface SpringlandLevel {
   id: SpringlandLevelId
@@ -27,6 +27,14 @@ export interface SpringlandLevel {
   platen: { soort: 'heen' | 'val'; x: number; y: number; n: number; dx?: number; dy?: number; per?: number; fase?: number }[]
   /** [linkergrens, rechtergrens, rij, springt hij?] */
   wolbollen: [van: number, tot: number, rij: number, springt?: number][]
+  /** Stekelbollen: als wolbollen, maar op hun stekels springen doet pijn; alleen een dinostamp helpt (of eroverheen springen). */
+  stekels?: [van: number, tot: number, rij: number, springt?: number][]
+  /** Zwevende rotsblokken, als plafond of muur van een gang: [van, tot en met, bovenste rij, onderste rij] */
+  blokken?: [van: number, tot: number, boven: number, onder: number][]
+  /** Gebarsten stenen die een dinostamp laat breken: [x, rij, breedte] */
+  barsten?: [x: number, rij: number, breed: number][]
+  /** Druipstenen die vallen als je eronder komt: [x, rij van het plafond] */
+  druipers?: [x: number, rij: number][]
   /** [x, rij, uitwijking x, uitwijking y, seconden] */
   hommels: [x: number, rij: number, ux: number, uy: number, per: number][]
   /** [linkerkant, breedte, rij] */
@@ -39,20 +47,20 @@ export interface SpringlandLevel {
   /** De reusachtige wolbol: waar hij opduikt, hoeveel tegels achter het robotje, en waar hij in de put valt. */
   jacht?: { start: number; terug: number; put: number }
   /** De eindbaas: de arena van x tot x, en op welke rij de vloer ligt. */
-  baas?: { van: number; tot: number; rij: number }
+  baas?: { van: number; tot: number; rij: number; soort?: 'zuigorex' }
   /** Het eindpunt; een baaslevel heeft er geen. */
   poort?: [x: number, rij: number]
   /** Deel van het level (0 tot 1) waarin het avond wordt. */
   avond?: [van: number, tot: number]
   /** De kracht die je krijgt door dit level uit te spelen; ze werkt daarna in elk level. */
-  geeft?: 'zweven'
+  geeft?: 'zweven' | 'stampen'
   sterren: [x: number, rij: number][]
 }
 
 export interface SpringlandWereld {
   id: SpringlandWereldId
   naam: string
-  /** Plekjes op de getekende kaart (src/assets/springland/kaart.webp), in delen van de breedte en de hoogte, in speelvolgorde. */
+  /** Plekjes op de getekende kaart (kaart.webp en kaart2.webp in src/assets/springland), in delen van de breedte en de hoogte, in speelvolgorde. */
   plekken: { level: SpringlandLevelId; x: number; y: number }[]
   /** De bochten van het pad tussen elk plekje en het volgende. */
   bochten: [x: number, y: number][][]
@@ -216,6 +224,133 @@ export const springlandLevels: SpringlandLevel[] = [
     grond: [[0, 39, 12]], planken: [], kratten: [], veren: [], platen: [], wolbollen: [], hommels: [], doornen: [],
     vlaggen: [[7, 12]], tandwielen: [], baas: { van: 10, tot: 29, rij: 12 },
     sterren: [...lijn(4.5, 10.8, 2)]
+  },
+  // ---------- Wereld 2: de Dinovallei (docs/springland.md) ----------
+  {
+    id: 'varens', wereld: 'dinovallei', naam: 'De varenvallei', omgeving: 'dal', breed: 306, rijen: 14, vloer: 12, start: [4, 12],
+    grond: [
+      [0, 18, 12], [19, 26, 10], [31, 44, 12], [45, 50, 9], [62, 76, 11], [77, 84, 8], [89, 104, 12], [105, 116, 6], [126, 138, 8], [139, 150, 12],
+      [155, 158, 11], [163, 178, 12], [186, 196, 5], [197, 203, 8], [204, 216, 12], [228, 240, 11], [245, 258, 12], [259, 264, 9], [269, 305, 12]
+    ],
+    planken: [[35, 7, 4], [92, 7, 4], [143, 7, 4], [208, 7, 4], [250, 7, 3], [276, 8, 4]],
+    kratten: [[42, 11], [72, 10], [73, 10], [73, 9], [175, 11], [236, 10], [281, 11]],
+    veren: [[102.5, 12]],
+    platen: [
+      { soort: 'heen', x: 52, y: 10, n: 3, dx: 6, dy: 0, per: 5 }, { soort: 'heen', x: 120, y: 4, n: 3, dx: 0, dy: 5, per: 4.8 },
+      { soort: 'heen', x: 181, y: 5, n: 3, dx: 0, dy: 6, per: 5 }, { soort: 'val', x: 218, y: 11, n: 2 }, { soort: 'val', x: 221, y: 10, n: 2 }, { soort: 'val', x: 224, y: 10, n: 2 }
+    ],
+    wolbollen: [[12, 17, 12], [36, 41, 12], [65, 70, 11], [91, 96, 12], [130, 136, 8], [167, 173, 12], [230, 235, 11, 1], [286, 292, 12]],
+    stekels: [[109, 114, 6], [209, 215, 12], [249, 256, 12]],
+    hommels: [[28.5, 7.4, 0, 1, 2.8], [87, 6.4, .4, 1, 2.6], [152.6, 8.6, 0, 1, 2.6], [161, 8.4, .3, .9, 2.6], [242.6, 8, 0, 1, 2.6], [266.6, 6.6, .3, 1, 2.8]],
+    doornen: [[22, 2, 10], [80, 2, 8], [146, 2, 12], [191, 2, 5], [272, 2, 12]],
+    vlaggen: [[64, 11], [127.4, 8], [187.4, 5], [246.4, 12]],
+    tandwielen: [[94, 4.4], [158, 5.6], [278, 5]],
+    poort: [298, 12],
+    sterren: [
+      ...lijn(7, 10.8, 4), ...boog(20.6, 7.8, 4, .8), ...boog(26.8, 7.6, 5, 1.4), ...lijn(35.5, 5.8, 4), ...lijn(37, 10.8, 3), ...lijn(46, 7.6, 3), ...lijn(53, 8, 7), ...lijn(66, 9.8, 4), ...boog(78.8, 5.8, 4, .8), ...boog(84.6, 6.4, 5, 1.2),
+      ...lijn(98, 10.8, 3), [102.5, 9], [102.5, 7.6], [102.5, 6.2], ...lijn(107, 3.6, 3), ...lijn(111, 2.6, 3), [121.5, 3], [121.5, 4.8], [121.5, 6.6], ...lijn(131, 6.8, 4), ...lijn(143.5, 5.8, 3), ...boog(145.4, 9.6, 4, .8), ...boog(151, 8.6, 4, 1.2),
+      ...lijn(155.6, 9.6, 3), ...boog(159, 8.8, 4, 1), ...lijn(168, 10.8, 4), [182.5, 9], [182.5, 7], [182.5, 5], ...boog(190.4, 2.8, 4, .6), ...lijn(198.6, 6.6, 4), ...lijn(208.5, 5.8, 3), [219, 9.6], [222, 8.6], [225, 8.6],
+      ...lijn(231, 9.6, 4), ...boog(240.6, 8.6, 5, 1.4), ...lijn(250.5, 5.8, 2), ...lijn(260, 7.6, 4), ...boog(264.6, 7.2, 5, 1.2), ...boog(271.4, 9.6, 4, .8), ...lijn(287, 10.8, 5)
+    ]
+  },
+  {
+    id: 'nest', wereld: 'dinovallei', naam: 'Het dinonest', omgeving: 'dal', breed: 318, rijen: 14, vloer: 12, start: [4, 12], avond: [.35, .7], geeft: 'stampen',
+    grond: [
+      [0, 14, 12], [15, 19, 9], [20, 25, 6], [26, 38, 12], [43, 46, 10], [51, 54, 8], [59, 70, 6], [84, 96, 12], [97, 108, 5], [122, 134, 11], [139, 152, 12],
+      [153, 160, 8], [161, 168, 4], [188, 200, 12], [205, 218, 10], [224, 226, 8], [232, 234, 6], [240, 252, 4], [262, 276, 11], [281, 317, 12]
+    ],
+    planken: [[30, 7, 4], [64, 2, 4], [88, 8, 3], [126, 6, 4], [143, 5, 3], [193, 8, 3], [209, 5, 4], [268, 6, 4]],
+    kratten: [[36, 11], [37, 11], [37, 10], [130, 10], [148, 11], [214, 9], [290, 11], [291, 11], [291, 10]],
+    veren: [[94.5, 12], [158.5, 8]],
+    platen: [
+      { soort: 'heen', x: 72, y: 7, n: 3, dx: 7, dy: 0, per: 5.2 }, { soort: 'val', x: 110, y: 5, n: 2 }, { soort: 'val', x: 113, y: 6, n: 2 }, { soort: 'val', x: 116, y: 8, n: 2 }, { soort: 'val', x: 119, y: 9, n: 2 },
+      { soort: 'heen', x: 171, y: 4, n: 3, dx: 0, dy: 5, per: 4.8 }, { soort: 'heen', x: 176, y: 8, n: 3, dx: 7, dy: 0, per: 5 }, { soort: 'heen', x: 255, y: 4, n: 3, dx: 0, dy: 6, per: 4.8 }
+    ],
+    wolbollen: [[28, 34, 12], [62, 68, 6, 1], [86, 91, 12], [125, 129, 11, 1], [142, 147, 12], [190, 198, 12, 1], [243, 250, 4], [264, 271, 11, 1], [284, 288, 12]],
+    stekels: [[101, 107, 5], [162, 167, 4], [207, 213, 10], [295, 301, 12]],
+    hommels: [[41, 8, .2, .9, 2.6], [49, 6.6, .2, .9, 2.4], [56.8, 4.8, .2, .9, 2.6], [136.8, 8, .2, 1, 2.6], [202.8, 7.6, .2, 1, 2.4], [221.4, 6.2, .2, .8, 2.6], [229.4, 4.4, .2, .8, 2.4], [237.4, 2.4, .2, .8, 2.6], [279, 8, .2, 1, 2.6]],
+    doornen: [[17, 1.8, 9], [132, 2, 11], [156, 1.6, 8], [246, 2, 4], [274, 1.8, 11], [304, 2, 12]],
+    vlaggen: [[60.4, 6], [123.4, 11], [189.4, 12], [241.4, 4]],
+    tandwielen: [[66, -.6], [144.5, 2.2], [211, 1.8]],
+    poort: [311, 12],
+    sterren: [
+      ...lijn(7, 10.8, 4), ...lijn(21, 4.6, 4), ...lijn(30.5, 5.8, 3), ...lijn(29, 10.8, 4), ...boog(39, 8.8, 4, 1.2), ...boog(47, 6.8, 4, 1), ...boog(55, 5, 4, 1), ...lijn(61.5, 4.6, 3), ...lijn(73, 5, 8), ...lijn(88.3, 6.6, 2), [94.5, 9], [94.5, 7.4], [94.5, 5.8],
+      ...lijn(99, 2.6, 3), [111, 3.6], [114, 4.6], [117, 6.6], [120, 7.6], ...lijn(126.5, 4.8, 3), ...boog(131.4, 8.6, 4, .8), ...boog(135, 8.4, 4, 1), ...lijn(141, 10.6, 4), ...lijn(143.5, 3.6, 2), [158.5, 5], [158.5, 3.6], ...lijn(163, 2, 4),
+      [172.5, 3], [172.5, 5], [172.5, 7], ...lijn(178, 6, 7), ...lijn(190, 10.6, 4), ...lijn(193.5, 6.6, 2), ...boog(201, 8, 4, 1.2), ...lijn(209.5, 3.6, 3), ...boog(219, 7, 4, 1), ...boog(227, 5, 4, 1), ...boog(235, 3, 4, 1), ...lijn(242, 2.6, 3), ...boog(245.4, 1.8, 4, .6),
+      [256.5, 4], [256.5, 6], [256.5, 8], ...lijn(265, 9.6, 4), ...lijn(268.6, 4.8, 3), ...boog(277, 8.6, 4, 1.2), ...lijn(284, 10.6, 4), ...boog(303.4, 9.6, 4, .8)
+    ]
+  },
+  {
+    id: 'grot', wereld: 'dinovallei', naam: 'De glinstergrot', omgeving: 'grot', breed: 334, rijen: 16, vloer: 14, start: [4, 14],
+    grond: [
+      // 1. De eerste gebarsten steen: stampen, en onder de muur door
+      [0, 14, 14], [15, 23, 11], [24, 46, 14], [51, 60, 13], [61, 66, 11], [67, 80, 14],
+      // 2. Dieper: een tweede gang
+      [85, 96, 12], [97, 104, 9], [105, 133, 14],
+      // 3. Over het meer
+      [139, 150, 13], [162, 170, 12], [176, 188, 6], [189, 195, 9],
+      // 4. De reuzenammoniet komt eraan
+      [196, 222, 13], [225, 236, 12], [237, 246, 13], [250, 262, 13], [263, 270, 12], [274, 286, 13],
+      // 5. Uitbollen, met een geheim putje
+      [294, 306, 13], [307, 309, 15], [310, 333, 13]
+    ],
+    blokken: [[24, 31, 10, 10], [35, 38, 1, 10], [64, 79, 4, 5], [105, 114, 9, 9], [118, 121, 0, 9], [123, 131, 7, 8], [140, 149, 5, 6]],
+    barsten: [[32, 10, 3], [115, 9, 3], [307, 13, 3]],
+    druipers: [[37, 11], [69.5, 6], [74, 6], [78, 6], [108, 10], [112, 10], [120, 10], [126, 9], [130, 9], [143, 7], [147.5, 7]],
+    planken: [[54, 9, 3], [88, 7, 3], [164, 8, 3], [200, 8, 3], [297, 8, 4]],
+    kratten: [[44, 13], [45, 13], [45, 12], [92, 11], [92, 10], [214, 12], [256, 12], [280, 12], [318, 12], [319, 12], [319, 11]],
+    veren: [],
+    platen: [{ soort: 'heen', x: 152, y: 12, n: 3, dx: 6, dy: 0, per: 4.8 }, { soort: 'heen', x: 172, y: 6, n: 3, dx: 0, dy: 6, per: 5 }, { soort: 'val', x: 82, y: 13, n: 2 }, { soort: 'val', x: 135, y: 13, n: 2 }],
+    wolbollen: [[8, 13, 14], [40, 43, 14], [62, 66, 11], [123, 130, 14], [165, 169, 12, 1], [302, 306, 13]],
+    stekels: [[53, 59, 13], [99, 104, 9], [180, 186, 6], [322, 326, 13]],
+    hommels: [[48.5, 10, .2, 1, 2.6], [136, 9.4, .3, .8, 2.6], [159.6, 8, .3, .8, 2.4]],
+    doornen: [[18, 2, 11], [71, 1.8, 14], [88, 2, 12], [145, 1.8, 13], [191, 2, 9], [207, 2, 13], [230, 2, 12], [242, 2, 13], [266, 2, 12], [278, 1.8, 13]],
+    vlaggen: [[41.6, 14], [86.4, 12], [140.4, 13], [197.4, 13]],
+    tandwielen: [[25.5, 12.4], [165.5, 4.6], [308.5, 13.9]],
+    jacht: { start: 211, terug: 5.5, put: 287.5 },
+    poort: [328, 13],
+    sterren: [
+      ...lijn(6, 12.8, 4), ...boog(17.4, 8.6, 4, .8), ...lijn(25, 8.6, 5), ...lijn(28, 12.6, 4), ...lijn(39, 12.4, 3), ...boog(46.8, 10.6, 5, 1.4), ...lijn(54.5, 7.6, 2), ...lijn(62, 9.6, 4), ...boog(70.4, 11.6, 4, .6), ...boog(81, 11, 5, 1), ...lijn(88.5, 5.6, 2),
+      ...lijn(98, 7.6, 3), ...lijn(107, 7.4, 6), ...lijn(108, 12.6, 5), ...lijn(124, 12.6, 5), ...boog(133.6, 11, 5, 1), ...boog(144.4, 10.6, 4, .6), ...lijn(153, 10.4, 7), ...lijn(164.5, 6.6, 2), [173.5, 6], [173.5, 8], [173.5, 10], ...lijn(178, 4.4, 4), ...boog(190.4, 6.8, 4, .8),
+      ...lijn(200.5, 6.6, 2), ...boog(206.4, 10.6, 4, .8), ...lijn(216, 11.6, 4), ...boog(221.6, 10, 4, 1), ...boog(229.4, 9.4, 4, .8), ...boog(241.4, 10.6, 4, .8), ...boog(246.4, 10.4, 4, 1), ...boog(254.6, 10.4, 4, .8), ...boog(265.4, 9.4, 4, .8), ...boog(270.6, 9.8, 4, 1), ...boog(286.4, 9.4, 8, 2),
+      ...lijn(297.5, 6.6, 3), ...lijn(311, 11.6, 4)
+    ]
+  },
+  {
+    id: 'vulkaan', wereld: 'dinovallei', naam: 'De knuffelvulkaan', omgeving: 'vulkaan', breed: 332, rijen: 16, vloer: 14, start: [4, 14],
+    grond: [
+      [0, 16, 14], [17, 23, 11], [29, 40, 13], [50, 62, 8], [63, 72, 14], [73, 79, 10], [80, 102, 14], [107, 110, 12], [115, 118, 10], [123, 134, 8],
+      [152, 166, 13], [167, 174, 9], [175, 200, 14], [210, 222, 5], [223, 230, 9], [231, 242, 14], [262, 276, 13], [281, 331, 14]
+    ],
+    blokken: [[80, 87, 10, 10], [91, 94, 1, 10], [126, 133, 1, 2], [175, 181, 9, 9], [185, 188, 0, 9], [190, 198, 6, 7], [284, 298, 7, 8]],
+    barsten: [[88, 10, 3], [182, 9, 3]],
+    druipers: [[84, 11], [93, 11], [128, 3], [132, 3], [178, 10], [187, 10], [192, 8], [196, 8], [286.5, 9], [291, 9], [295.5, 9]],
+    planken: [[33, 8, 4], [67, 8, 3], [157, 8, 3], [235, 8, 4], [267, 8, 3], [304, 9, 4]],
+    kratten: [[39, 12], [70, 13], [71, 13], [71, 12], [100, 13], [163, 12], [240, 13], [311, 13], [312, 13], [312, 12]],
+    veren: [[61.4, 8]],
+    platen: [
+      { soort: 'val', x: 137, y: 9, n: 2 }, { soort: 'val', x: 140, y: 10, n: 2 }, { soort: 'heen', x: 144, y: 11, n: 3, dx: 4, dy: 0, per: 4.2 }, { soort: 'heen', x: 203, y: 5, n: 3, dx: 0, dy: 7, per: 5 },
+      { soort: 'val', x: 244, y: 13, n: 2 }, { soort: 'val', x: 247, y: 12, n: 2 }, { soort: 'heen', x: 251, y: 12, n: 3, dx: 6, dy: 0, per: 4.4 }
+    ],
+    wolbollen: [[8, 14, 14, 1], [32, 37, 13], [65, 69, 14, 1], [96, 99, 14], [155, 161, 13, 1], [233, 238, 14, 1], [264, 268, 13, 1], [301, 308, 14]],
+    stekels: [[53, 59, 8], [74, 79, 10], [125, 131, 8], [168, 174, 9], [191, 198, 14], [213, 220, 5], [314, 319, 14]],
+    hommels: [[26.4, 9, .3, .9, 2.4], [104.6, 9, .2, 1, 2.4], [112.6, 7.6, .2, 1, 2.6], [120.6, 5.6, .2, 1, 2.4], [206, 1.6, 1, .4, 2.8], [254, 8.4, 1, .4, 2.4], [278.6, 9.6, .2, 1, 2.6]],
+    doornen: [[20, 2, 11], [35, 1.8, 13], [98, 1.8, 14], [153.6, 1.8, 13], [226, 2, 9], [272, 2, 13], [290, 1.8, 14], [306, 2, 14]],
+    vlaggen: [[51.4, 8], [95.4, 14], [124, 8], [189.4, 14], [263, 13]],
+    tandwielen: [[81.4, 12.4], [158.5, 4.4], [236.8, 4.8]],
+    wind: [[43.6, 4, 5, 16]],
+    poort: [325, 14],
+    sterren: [
+      ...lijn(6, 12.6, 4), ...boog(19.4, 8.6, 4, .8), ...boog(24.4, 8.4, 5, 1.2), ...lijn(33.5, 6.6, 3), [45.6, 12], [45.6, 10], [45.6, 8], [45.6, 6.4], ...lijn(54, 6.6, 4), [61.4, 5], [61.4, 3.4], ...lijn(67.5, 6.6, 2), ...lijn(82, 8.6, 5), ...lijn(83, 12.6, 4), ...boog(97.4, 11.8, 4, .6),
+      ...boog(103.4, 10, 4, 1), ...boog(111.4, 8.4, 4, 1), ...boog(119.4, 6.6, 4, 1), ...lijn(127, 6.4, 4), [138, 7.6], [141, 8.6], ...lijn(145, 9.4, 5), ...lijn(156, 11.4, 4), ...lijn(157.5, 6.6, 2), ...lijn(169, 7.4, 4), ...lijn(177, 7.4, 4), ...lijn(178, 12.6, 4), ...lijn(192, 12.6, 5),
+      [204.5, 11], [204.5, 9], [204.5, 7], [204.5, 5], ...lijn(212, 3.4, 5), ...boog(225.4, 6.8, 4, .8), ...lijn(235.5, 6.6, 3), [245, 11.4], [248, 10.4], ...lijn(252, 10.4, 7), ...lijn(267.5, 6.6, 2), ...boog(277, 10.4, 4, 1.2), ...lijn(284, 12.6, 4), ...boog(289.4, 11.8, 4, .6), ...lijn(304.6, 7.6, 3), ...lijn(318, 12.6, 4)
+    ]
+  },
+  {
+    id: 'zuigorex', wereld: 'dinovallei', naam: 'Zuigorex', omgeving: 'vulkaan', breed: 42, rijen: 14, vloer: 12, start: [3, 12],
+    grond: [[0, 41, 12]], planken: [], kratten: [], veren: [], platen: [], wolbollen: [], hommels: [], doornen: [],
+    vlaggen: [[7, 12]], tandwielen: [], baas: { van: 10, tot: 31, rij: 12, soort: 'zuigorex' },
+    sterren: [...lijn(4.5, 10.8, 2)]
   }
 ]
 
@@ -223,6 +358,8 @@ export const springlandLevel = (id: SpringlandLevelId) => springlandLevels.find(
 export const springlandVolgorde: SpringlandLevelId[] = springlandLevels.map((l) => l.id)
 /** De levels die open moeten zijn voor de zweefsjaal: het level dat ze geeft moet uitgespeeld zijn. */
 export const zweefLevel: SpringlandLevelId = springlandLevels.find((l) => l.geeft === 'zweven')!.id
+/** Zelfde voor de dinosloffen om te stampen. */
+export const stampLevel: SpringlandLevelId = springlandLevels.find((l) => l.geeft === 'stampen')!.id
 
 export const springlandWerelden: SpringlandWereld[] = [
   {
@@ -234,6 +371,16 @@ export const springlandWerelden: SpringlandWereld[] = [
     bochten: [
       [[.184, .79], [.216, .755], [.24, .698], [.272, .662]], [[.352, .658], [.38, .627], [.4, .577], [.425, .541]],
       [[.513, .527], [.533, .563], [.569, .577], [.609, .541], [.641, .477]], [[.737, .463], [.769, .442], [.801, .392]]
+    ]
+  },
+  {
+    id: 'dinovallei', naam: 'De Dinovallei',
+    plekken: [
+      { level: 'varens', x: .1346, y: .752 }, { level: 'nest', x: .3149, y: .641 }, { level: 'grot', x: .5024, y: .679 },
+      { level: 'vulkaan', x: .6803, y: .573 }, { level: 'zuigorex', x: .8413, y: .581 }
+    ],
+    bochten: [
+      [[.184, .735], [.222, .695], [.258, .655]], [[.353, .643], [.398, .668], [.45, .692]], [[.55, .655], [.592, .62], [.637, .585]], [[.725, .575], [.765, .592], [.8, .594]]
     ]
   }
 ]

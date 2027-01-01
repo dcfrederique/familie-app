@@ -37,6 +37,9 @@ export const klank: Record<KlankNaam, (kracht?: number) => void> = {
   poef: () => { toon(500, 900, .1, 'sine', .07); toon(900, 1400, .12, 'sine', .05, .08) },
   zweef: () => [0, .09, .18, .27].forEach((w, i) => toon(300 + i * 60, 420 + i * 60, .12, 'sine', .05, w)),
   niet: () => { toon(1500, 500, .07, 'square', .03); toon(700, 260, .1, 'triangle', .07, .02) },
+  stamp: () => { toon(150, 32, .34, 'triangle', .22); toon(420, 90, .12, 'square', .03) },
+  zuig: () => { toon(120, 520, 1.1, 'sawtooth', .035); toon(240, 980, 1.3, 'triangle', .03, .1); toon(980, 900, .9, 'sine', .015, 1) },
+  hik: () => toon(300, 760, .09, 'triangle', .09),
   klem: () => { toon(120, 60, .25, 'sawtooth', .06); [0, .16, .32].forEach((w) => toon(900, 1500, .1, 'sine', .05, w)) },
 }
 

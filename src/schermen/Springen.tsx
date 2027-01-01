@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import kroon from '../assets/springland/kroon.webp'
+import stampknop from '../assets/springland/stampknop.webp'
 import ster from '../assets/springland/ster.webp'
 import tandwiel from '../assets/springland/tandwiel.webp'
 import { figuurtjeVan, type Figuurtje } from '../data/figuurtje.ts'
 import type { Gebruiker } from '../data/gezin.ts'
 import {
-  springlandBesturing, springlandLevel, springlandVolgorde, springlandWerelden, zweefLevel, type SpringlandBesturing, type SpringlandLevelId,
+  springlandBesturing, springlandLevel, springlandVolgorde, springlandWerelden, stampLevel, zweefLevel, type SpringlandBesturing, type SpringlandLevelId, type SpringlandWereldId,
 } from '../data/springland.ts'
 import { zin } from '../data/zinnen.ts'
 import { useProef } from '../lib/proef.tsx'
@@ -19,7 +20,7 @@ import SpelKader, { Chips, EindKnoppen } from './SpelKader.tsx'
 import SpringlandKaart from './SpringlandKaart.tsx'
 import './springen.css'
 
-// Springland: lopen, springen en zweven met het eigen figuurtje door Knutselland (docs/springland.md).
+// Springland: lopen, springen, zweven en stampen met het eigen figuurtje door Knutselland en de Dinovallei (docs/springland.md).
 export default function Springen() {
   return (
     <SpelKader titel="Springland" vol terug={(id) => `/kind/${id}/kiezen`}>
@@ -44,7 +45,7 @@ export function OuderSpringland() {
 }
 
 /** Wat er na een level op de eindkaart staat. */
-interface Uitslag { sterren: number; alleSterren: number; wielen: number; alleWielen: number; record: boolean; cadeau: boolean }
+interface Uitslag { sterren: number; alleSterren: number; wielen: number; alleWielen: number; record: boolean; cadeau: 'zweven' | 'stampen' | null }
 
 function SpringScherm({ kind, ouder = false }: { kind: Gebruiker; ouder?: boolean }) {
   const proef = useProef().actief
@@ -56,6 +57,8 @@ function SpringScherm({ kind, ouder = false }: { kind: Gebruiker; ouder?: boolea
   /** Na Volgend level: op de kaart meteen naar dat level wandelen en het starten. */
   const [meteenNaar, setMeteenNaar] = useState<SpringlandLevelId | null>(null)
 
+  const [wereldId, setWereldId] = useState<SpringlandWereldId>(() => springlandLevel(plek).wereld)
+
   useEffect(() => { if (!lezer && !level) leesVoor(zin.springenKiezen) }, [lezer, level])
 
   return (
@@ -63,14 +66,15 @@ function SpringScherm({ kind, ouder = false }: { kind: Gebruiker; ouder?: boolea
       <Draai terug={ouder ? '/ouder' : undefined} />
       {level ? (
         <Level key={level} id={level} kind={kind} ouder={ouder} proef={proef} besturing={besturing}
-               naarKaart={(volgend) => { setMeteenNaar(volgend ?? null); setLevel(null) }} />
+               naarKaart={(volgend) => { if (volgend) setWereldId(springlandLevel(volgend).wereld); setMeteenNaar(volgend ?? null); setLevel(null) }} />
       ) : (
         <>
           <Chips label="Lopen" opties={springlandBesturing} gekozen={besturing}
                  kies={(b) => { setBesturing(b); niveauBewaren(kind.id, 'springen', b) }} />
-          <SpringlandKaart figuurtje={figuurtjeVan(kind)} wereld={springlandWerelden[0]} lezer={lezer} plek={plek} meteenNaar={meteenNaar} alles={proef}
+          <SpringlandKaart key={wereldId} figuurtje={figuurtjeVan(kind)} wereld={springlandWerelden.find((w) => w.id === wereldId)!} lezer={lezer} plek={plek} meteenNaar={meteenNaar} alles={proef}
                            isAf={(l) => levelUitgespeeld(kind.id, l)} wielen={(l) => record(kind.id, `springland-wielen-${l}`) ?? 0}
                            opStart={(l) => { setMeteenNaar(null); setLevel(l) }} opDicht={() => { if (!lezer) leesVoor(zin.springenDicht) }}
+                           opWereld={(w) => { setMeteenNaar(null); setWereldId(w) }}
                            opPlek={(l) => { setPlek(l); if (!proef) springPlekBewaren(kind.id, l) }} />
         </>
       )}
@@ -88,7 +92,10 @@ function Level({ id, kind, ouder, proef, besturing, naarKaart }: {
   const [klaar, setKlaar] = useState<Uitslag | null>(null)
   const [laden, setLaden] = useState<'bezig' | 'klaar' | 'fout'>('bezig')
   /** De zweefsjaal is verdiend door het level uit te spelen dat hem geeft; bij proberen heeft een ouder hem altijd. */
-  const [zweven] = useState(() => proef || levelUitgespeeld(kind.id, zweefLevel))
+  const [zweven] = useState(() => proef || levelUitgespeeld(kind.id, zweefLevel)), [stampen] = useState(() => proef || levelUitgespeeld(kind.id, stampLevel))
+  const dino = level.baas?.soort === 'zuigorex'
+  /** De stampknop wipt als de stofzak van Zuigorex vol zit. */
+  const [tip, setTip] = useState(false)
   const canvas = useRef<HTMLCanvasElement>(null)
   const veld = useRef<SpringlandVeld | null>(null)
   const begin = useRef(0)
@@ -96,18 +103,19 @@ function Level({ id, kind, ouder, proef, besturing, naarKaart }: {
   useEffect(() => {
     const zeg = (tekst: string) => { if (!lezer) leesVoor(tekst) }
     const v = new SpringlandVeld(canvas.current!, {
-      level, vanzelf, zweven, figuurtje: figuurtjeVan(kind),
+      level, vanzelf, zweven, stampen, figuurtje: figuurtjeVan(kind),
       opGeladen: () => {
         begin.current = Date.now(); setLaden('klaar')
-        zeg(level.baas ? zin.springenBaas : vanzelf ? zin.springenUitleg : zin.springenZelf)
+        zeg(dino ? zin.springenBaasDino : level.baas ? zin.springenBaas : vanzelf ? zin.springenUitleg : zin.springenZelf)
       },
       opFout: () => setLaden('fout'),
       opGebeurtenis: (g) => {
+        if (g === 'klem' && dino) { setTip(true); setTimeout(() => setTip(false), 4000) }
         if (g === 'weer') zeg(zin.springenWeer)
-        if (g === 'verslagen') zeg(zin.springenBaasKlaar)
+        if (g === 'verslagen') zeg(dino ? zin.springenBaasDinoKlaar : zin.springenBaasKlaar)
       },
       opKlaar: ({ spel, sterren, tandwielen }) => {
-        const cadeau = level.geeft === 'zweven' && !zweven
+        const cadeau = level.geeft === 'zweven' && !zweven || level.geeft === 'stampen' && !stampen ? level.geeft : null
         let nieuwRecord = false
         if (!proef) {
           levelAf(kind.id, id)
@@ -115,7 +123,7 @@ function Level({ id, kind, ouder, proef, besturing, naarKaart }: {
           recordBewaren(kind.id, `springland-wielen-${id}`, spel.tandwielen, true)
         }
         setKlaar({ sterren: spel.sterren, alleSterren: sterren.length, wielen: spel.tandwielen, alleWielen: tandwielen.length, record: nieuwRecord, cadeau })
-        zeg(cadeau ? zin.springenKracht : level.baas ? zin.springenBaasKlaar : zin.springenKlaar)
+        zeg(cadeau ? (cadeau === 'zweven' ? zin.springenKracht : zin.springenStamp) : dino ? zin.springenBaasDinoKlaar : level.baas ? zin.springenBaasKlaar : zin.springenKlaar)
         // Een spelletje: geen sterren, wel in het activiteitlog voor de ouders (een ouder die zelf speelt niet).
         if (!ouder) void bron?.activiteitOpslaan(kind.id, 'springen', { titel: level.naam, punten: spel.sterren },
           Math.max(1, Math.round((Date.now() - begin.current) / 1000))).catch(() => {})
@@ -140,21 +148,28 @@ function Level({ id, kind, ouder, proef, besturing, naarKaart }: {
         <>
           {!vanzelf && <Pijltjes loop={(l, r) => veld.current?.loop(l, r)} />}
           <SpringKnop neer={() => veld.current?.spring()} op={() => veld.current?.los()} />
+          {stampen && !vanzelf && (
+            <button type="button" className={`spring-stamp${tip ? ' tip' : ''}`} aria-label="Stampen" onPointerDown={(e) => { e.preventDefault(); veld.current?.stamp() }}>
+              <img src={stampknop} alt="" draggable={false} />
+            </button>
+          )}
         </>
       )}
       {klaar?.cadeau && (
         <div className="spring-einde" role="dialog" aria-label="Nieuwe kracht">
-          <h2 className="display">{lezer ? 'Nieuwe kracht: de zweefsjaal!' : 'Hoera!'}</h2>
-          <Zwever figuurtje={figuurtjeVan(kind)} />
-          {lezer && <p>{vanzelf ? 'Bij een grote kuil gaat je sjaal vanzelf open en zweef je verder.' : 'Hou de springknop ingedrukt terwijl je valt. Je sjaal gaat open en je zweeft!'}</p>}
-          <button type="button" className="groot-knop" aria-label="Verder" onClick={() => setKlaar({ ...klaar, cadeau: false })}>
+          <h2 className="display">{lezer ? klaar.cadeau === 'zweven' ? 'Nieuwe kracht: de zweefsjaal!' : 'Nieuwe kracht: de dinosloffen!' : 'Hoera!'}</h2>
+          <Kracht figuurtje={figuurtjeVan(kind)} kracht={klaar.cadeau} />
+          {klaar.cadeau === 'stampen' && !vanzelf && <img src={stampknop} alt="Stampknop" className="spring-kracht-knop" />}
+          {lezer && klaar.cadeau === 'stampen' && <p>{vanzelf ? 'Boven een gebarsten steen stamp je vanzelf. Boem!' : 'Tik op de groene knop met de dinopoot. Zo breek je gebarsten stenen en kisten, en stekelbollen doen je niets!'}</p>}
+          {lezer && klaar.cadeau === 'zweven' && <p>{vanzelf ? 'Bij een grote kuil gaat je sjaal vanzelf open en zweef je verder.' : 'Hou de springknop ingedrukt terwijl je valt. Je sjaal gaat open en je zweeft!'}</p>}
+          <button type="button" className="groot-knop" aria-label="Verder" onClick={() => setKlaar({ ...klaar, cadeau: null })}>
             <svg className="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 13l4 4 10-10" /></svg>{lezer && 'Joepie!'}
           </button>
         </div>
       )}
       {klaar && !klaar.cadeau && (
         <div className="spring-einde" role="dialog" aria-label="Gelukt!">
-          <h2 className="display">{!lezer ? 'Hoera!' : level.baas ? 'Krokoniet is verslagen!' : 'Goed gedaan!'}</h2>
+          <h2 className="display">{!lezer ? 'Hoera!' : level.baas ? `${level.naam} is verslagen!` : 'Goed gedaan!'}</h2>
           <p className="spring-uitslag">
             <img src={level.baas ? kroon : ster} alt={level.baas ? 'Kroon' : 'Sterren'} />
             {!level.baas && <>{klaar.sterren}<small> / {klaar.alleSterren}</small><img src={tandwiel} alt="Tandwielen" />{klaar.wielen}<small> / {klaar.alleWielen}</small></>}
@@ -194,9 +209,9 @@ function Pijltjes({ loop }: { loop: (links: boolean, rechts: boolean) => void })
 }
 
 /** De nieuwe kracht op de cadeaukaart: het eigen figuurtje dat aan zijn sjaal zweeft. */
-function Zwever({ figuurtje }: { figuurtje: Figuurtje }) {
+function Kracht({ figuurtje, kracht }: { figuurtje: Figuurtje; kracht: 'zweven' | 'stampen' }) {
   const doek = useRef<HTMLCanvasElement>(null)
-  useEffect(() => toonPoppetje(doek.current!, figuurtje, () => 0, true), []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => toonPoppetje(doek.current!, figuurtje, () => 0, kracht), []) // eslint-disable-line react-hooks/exhaustive-deps
   return <canvas ref={doek} className="spring-kracht" aria-hidden="true" />
 }
 

@@ -30,7 +30,7 @@ class Verf {
     const xs = rand.map((r) => r[0]), ys = rand.map((r) => r[1])
     return { p, rand, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }
   }
-  /** Eén vorm. mat: vilt, pluche, hout, glad, breisel. lijn = dikte van de omlijning (0 = geen), diep = hoe bol. */
+  /** Eén vorm. mat: vilt, wol (fijner vilt zonder herhaling), pluche, hout, glad, breisel. lijn = dikte van de omlijning (0 = geen), diep = hoe bol. */
   vorm(d, { kleur, mat = 'vilt', lijn = 3, diep = 1, draai, schaduw = 1, haar } = {}) {
     const { p, rand, x0, x1, y0, y1 } = this.pad(d, draai), m = this.c, bw = x1 - x0, bh = y1 - y0, g = Math.min(bw, bh)
     const pluche = mat === 'pluche'; haar ??= pluche ? 2.2 : 0
@@ -59,6 +59,16 @@ class Verf {
         const x = x0 + toeval() * bw, y = y0 + toeval() * bh, a = Math.atan2((y - my) / bh + 0.35, (x - mx) / bw) + (toeval() - 0.5) * 1.1, l = 1.6 + toeval() * 2.6, t = toeval()
         c.strokeStyle = t < 0.5 ? donker(kleur, 0.14 + t * 0.3) : helder(kleur, 0.1 + (t - 0.5) * 0.7); c.globalAlpha = 0.4; c.lineWidth = 0.35 + toeval() * 0.45
         c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * l * 0.6, y + Math.sin(a) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l + 0.5); c.stroke()
+      }
+      c.globalAlpha = 1
+    } else if (mat === 'wol') {
+      // vilt van dichtbij: losse krulvezels in alle richtingen en zachte vlekken, dus nooit een patroon dat zich herhaalt
+      for (let i = 0; i < 9; i++) { const x = x0 + toeval() * bw, y = y0 + toeval() * bh, r = g * (0.18 + toeval() * 0.3), q = c.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, (i % 2 ? donker(kleur, 0.35) : helder(kleur, 0.4)) + '30'); q.addColorStop(1, kleur + '00'); c.fillStyle = q; c.fillRect(x - r, y - r, 2 * r, 2 * r) }
+      const n = Math.min(16000, Math.round(bw * bh * 0.5))
+      for (let i = 0; i < n; i++) {
+        const x = x0 + toeval() * bw, y = y0 + toeval() * bh, a = toeval() * 6.283, l = 1.2 + toeval() * 3, k = (toeval() - 0.5) * 2.4, t = toeval()
+        c.strokeStyle = t < 0.52 ? donker(kleur, 0.22 + t * 0.4) : helder(kleur, 0.15 + (t - 0.5) * 0.9); c.globalAlpha = 0.34; c.lineWidth = 0.3 + toeval() * 0.45
+        c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * l * 0.5 - Math.sin(a) * k, y + Math.sin(a) * l * 0.5 + Math.cos(a) * k, x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke()
       }
       c.globalAlpha = 1
     } else {

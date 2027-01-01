@@ -17,13 +17,15 @@ export interface VeldOpties {
   vanzelf: boolean
   /** De zweefsjaal is al verdiend. */
   zweven: boolean
+  /** De dinosloffen om te stampen zijn al verdiend. */
+  stampen: boolean
   opGebeurtenis: (g: Gebeurtenis) => void
   opKlaar: (m: Motor) => void
   opGeladen: () => void
   opFout: () => void
 }
 const LOPEN: Record<string, 'l' | 'r'> = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' }
-const SPRINGEN = ['Space', 'ArrowUp', 'KeyW']
+const SPRINGEN = ['Space', 'ArrowUp', 'KeyW'], STAMPEN = ['ArrowDown', 'KeyS']
 
 export class SpringlandVeld {
   /** Openbaar voor de schermtests en schermafdrukken (alleen in ontwikkeling te bereiken). */
@@ -52,7 +54,7 @@ export class SpringlandVeld {
     window.addEventListener('keyup', this.toetsOp)
     window.addEventListener('blur', this.allesLos)
     if (import.meta.env.DEV) Object.assign(window, { springlandVeld: this })
-    void laadBeelden([...beeldenVoor(opties.level), ...(opties.figuurtje.soort === 'robot' ? [] : blokBladen(opties.figuurtje))]).then(async (b) => {
+    void laadBeelden([...beeldenVoor(opties.level, opties.stampen), ...(opties.figuurtje.soort === 'robot' ? [] : blokBladen(opties.figuurtje))]).then(async (b) => {
       if (this.gestopt) return
       this.beelden = b
       if (opties.figuurtje.soort !== 'robot') this.pop = maakBlokPop(opties.figuurtje, b)
@@ -70,8 +72,8 @@ export class SpringlandVeld {
   /** Begint het level van voren af aan. */
   opnieuw() {
     if (!this.beelden) return
-    const { level, vanzelf, zweven, opGebeurtenis, opKlaar } = this.opties
-    this.motor = maakMotor(level, { vanzelf, zweven, opGebeurtenis, opKlaar: () => opKlaar(this.motor), klank: (n, k) => klank[n](k) })
+    const { level, vanzelf, zweven, stampen, opGebeurtenis, opKlaar } = this.opties
+    this.motor = maakMotor(level, { vanzelf, zweven, stampen, opGebeurtenis, opKlaar: () => opKlaar(this.motor), klank: (n, k) => klank[n](k) })
     this.tekenaar = maakTekenaar(this.doek, this.motor, this.beelden, this.pop)
     this.maat()
     const { cam, h, zicht, BREED, RIJ } = this.motor
@@ -98,6 +100,7 @@ export class SpringlandVeld {
   }
   spring() { wekGeluid(); this.motor?.druk() }
   los() { this.motor?.los() }
+  stamp() { wekGeluid(); this.motor?.stamp() }
 
   private readonly lus = (nu: number) => {
     const dt = klem((nu - this.vorige) / 1000, 0, .05)
@@ -126,6 +129,7 @@ export class SpringlandVeld {
     if (!this.motor || (e.target instanceof Element && e.target.closest('button, a'))) return
     if (kant) { wekGeluid(); this.motor.inv[kant] = true; e.preventDefault() }
     else if (SPRINGEN.includes(e.code)) { if (!e.repeat) this.spring(); e.preventDefault() }
+    else if (STAMPEN.includes(e.code)) { if (!e.repeat) this.stamp(); e.preventDefault() }
   }
   private readonly toetsOp = (e: KeyboardEvent) => {
     const kant = LOPEN[e.code]
