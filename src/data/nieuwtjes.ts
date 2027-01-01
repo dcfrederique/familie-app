@@ -28,7 +28,7 @@ export const nieuwtjes: Nieuwtje[] = [
     versie: '0.208',
     datum: '2027-01-01',
     titel: 'Gelukkig nieuwjaar: een cadeau voor elk kind',
-    tekst: 'Wie tot en met 6 januari zijn startscherm opent, krijgt één keer een nieuwjaarsscherm met een pakje. Na drie tikken gaat het open en krijgt het figuurtje feestkleren aan: de Glinsterjas, gratis en voor altijd. Tikken in de lucht geeft vuurwerk. Het cadeautje van de dag blijft gewoon komen. Er gaan geen sterren of minuten bij of af.',
+    tekst: 'Wie tot en met 6 januari zijn startscherm opent, krijgt één keer een nieuwjaarsscherm met een pakje. Na drie tikken gaat het open en krijgt het figuurtje feestkleren aan: de Glinsterjas, de Nieuwjaarshoed en het Sprankelstokje, gratis en voor altijd. Tikken in de lucht geeft vuurwerk. Het cadeautje van de dag blijft gewoon komen. Er gaan geen sterren of minuten bij of af.',
   },
   {
     versie: '0.207',
