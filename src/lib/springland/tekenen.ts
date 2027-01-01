@@ -82,7 +82,7 @@ export function maakTekenaar(doek: HTMLCanvasElement, M: Motor, beeld: Beelden, 
     const basis = Math.atan2(-dx, dy), kn = Math.acos(klem((DIJ * DIJ + d * d - SCHEEN * SCHEEN) / (2 * DIJ * d), -1, 1))
     const a1 = basis - kn, kx = hx - Math.sin(a1) * DIJ, ky = hy + Math.cos(a1) * DIJ, a2 = Math.atan2(-(hx + dx - kx), hy + dy - ky)
     const schoen = () => { c.save(); c.translate(hx + dx, hy + dy); c.rotate(t)
-      if (h.slof > 0 && beeld.dino) { const k = Math.min(1, h.slof * 6 + (h.stamp ? .4 : 0)); dino('slof', 5, M.enkelHoogte(0) + 3, 42 * k, .5, 1) } else if (pop) blok('schoen', ver); else stuk('schoen', ver)
+      if (h.slof > 0 && beeld.dino) { const k = Math.min(1, h.slof * 6 + (h.stamp ? .4 : 0)); dino('slof', ver ? -5 : 5, M.enkelHoogte(0) + 3, 42 * k, .5, 1) } else if (pop) blok('schoen', ver); else stuk('schoen', ver)
       c.restore() }
     if (!pop) schoen()
     c.save(); c.translate(kx, ky); c.rotate(a2); if (pop) blok('scheen', ver); else stuk('scheen', ver); c.restore()
