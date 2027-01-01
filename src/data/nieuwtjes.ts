@@ -19,6 +19,24 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.210',
+    datum: '2027-01-01',
+    titel: 'Springland: een tweede wereld, de Dinovallei',
+    tekst: 'Na Krokoniet gaat in Springland een nieuwe wereld open: de Dinovallei, met vier levels (varenvallei, dinonest, glinstergrot en knuffelvulkaan) en een eindbaas, de stofzuiger-dino Zuigorex. Onderweg krijgen de kinderen een nieuwe kracht: dinosloffen om te stampen. Daarmee breken ze gebarsten stenen en kisten, ook in Knutselland. Op de landkaart ga je met een rond knopje van de ene wereld naar de andere. Wie vanzelf loopt, stampt ook vanzelf.',
+  },
+  {
+    versie: '0.209',
+    datum: '2027-01-01',
+    titel: 'Alle kleren zijn terug',
+    tekst: 'Alle hoeden, truien en spullen van het figuurtje zijn nu geschilderd: 49 hoeden, 49 truien en 57 spullen om vast te houden. Wat de kinderen vroeger kochten, kunnen ze meteen weer dragen, ook in de kamers en in Springland. De stukken die jullie vrijgaven, liggen weer in de winkel. Ook de robot, het katje, de ridder, de astronaut en het draakje zijn opnieuw geschilderd.',
+  },
+  {
+    versie: '0.208',
+    datum: '2027-01-01',
+    titel: 'Gelukkig nieuwjaar: een cadeau voor elk kind',
+    tekst: 'Wie tot en met 6 januari zijn startscherm opent, krijgt één keer een nieuwjaarsscherm met een pakje. Na drie tikken gaat het open en krijgt het figuurtje feestkleren aan: de Glinsterjas, de Nieuwjaarshoed en het Sprankelstokje, gratis en voor altijd. Tikken in de lucht geeft vuurwerk. Het cadeautje van de dag blijft gewoon komen. Er gaan geen sterren of minuten bij of af.',
+  },
+  {
     versie: '0.207',
     datum: '2026-12-31',
     titel: 'Sterren terug voor oude spelletjes',

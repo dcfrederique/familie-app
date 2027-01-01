@@ -169,6 +169,10 @@ export const zin = {
   hoeraDag: 'Hoera! Een nieuwe dag!',
   hoeraNieuwSpel: 'Er is een nieuw spelletje in de winkel.',
   hoeraCadeau: 'En kijk, een cadeautje voor jou!',
+  nieuwjaar: 'Gelukkig nieuwjaar!',
+  nieuwjaarTik: 'Tik op je cadeau!',
+  nieuwjaarOpen: 'Hoera! Nieuwe feestkleren voor jou!',
+  nieuwjaarVuurwerk: 'Tik in de lucht voor vuurwerk.',
   welkomFeest: 'Hoera! Je hebt je eerste tien sterren!',
 }
 

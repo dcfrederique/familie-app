@@ -19,7 +19,7 @@ export default function HuisPrent({ huis, kaal = false, figuurtje, label, classN
 }) {
   const id = useId()
   const [adres, setAdres] = useState('')
-  const sleutel = !kaal && figuurtje?.soort === 'kind' ? JSON.stringify(figuurtje) : ''
+  const sleutel = !kaal && figuurtje ? JSON.stringify(figuurtje) : ''
   useEffect(() => {
     if (!sleutel) return
     let weg = false

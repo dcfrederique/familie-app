@@ -2,8 +2,9 @@
 // Maten in punten van het grote blad (2048 × 1536); de bladen in src/assets/springland/ zijn op 5/8 bewaard.
 // Een nieuw geschilderd stuk toevoegen = hier een rij; wat er nog niet is, krijgt vanzelf de beste vervanger.
 import { haarKleuren, huidKleuren, kledingKleuren, type Figuurtje } from './figuurtje.ts'
+import { hoedVan, opdrukVan, soortVan, spulVan, type Hoed, type Kleed, type KleedBlad, type SoortVerf } from './kleren.ts'
 
-export type BlokBlad = 'blok' | 'blokhoofden' | 'hoofden2' | 'truien2' | 'delen2' | 'handen'
+export type BlokBlad = 'blok' | 'blokhoofden' | 'hoofden2' | 'truien2' | 'delen2' | 'handen' | KleedBlad
 /** [blad, x, y, breed, hoog, draaipunt x, draaipunt y, schaal] */
 export type BlokStuk = [blad: BlokBlad, x: number, y: number, breed: number, hoog: number, px: number, py: number, schaal: number]
 type Vak = [x: number, y: number, breed: number, hoog: number]
@@ -113,6 +114,8 @@ const extras: Record<string, Extra> = {
 /** Alles wat het tekenwerk nodig heeft om het figuurtje van dit kind te schilderen. */
 export interface BlokUiterlijk {
   hoofd: Hoofd; shirt: Shirt; broek: Broek; schoen: BlokStuk; gezicht: BlokStuk
+  /** Zelfgeschilderde hoed op het eigen haar en opdruk op een effen shirt (kleren.ts). */
+  hoed?: Hoed; opdruk?: Kleed
   bril?: BlokStuk; cape?: BlokStuk
   /** Wat het kind in zijn hand houdt. */
   ding?: BlokStuk
@@ -126,31 +129,41 @@ export const huidVerf = (huid: string) => (huid === 'licht' ? '#F2C7A6' : kleur(
 const kleur = (palet: Record<string, string>, k: string, anders: string) => palet[k] ?? anders
 
 export function blokUiterlijk(f: Figuurtje): BlokUiterlijk {
+  const ander = soortVan(f.soort, 'schuin')
+  if (ander) {
+    // de kop gaat over een kaal hoofd; een cape van het kind zelf komt in de plaats van de staart of vleugels
+    const u = blokUiterlijk({ ...f, soort: 'kind', haar: 'geen', hoofd: 'geen', shirt: 'tshirt', broek: 'lang', schoenen: 'sport', gezicht: 'lach' })
+    return { ...u, ...soortKleuren(ander, u), hoed: ander.hoed, opdruk: ander.opdruk, cape: u.cape ?? ander.cape }
+  }
   const ontbreekt: string[] = []
   const mist = (soort: string, id: string) => { ontbreekt.push(`${soort}:${id}`) }
   if (f.soort !== 'kind') mist('soort', f.soort)
   let kop = f.hoofd === 'geen' ? undefined : hoeden[f.hoofd]
-  if (f.hoofd !== 'geen' && !kop) mist('hoofd', f.hoofd)
+  const hoed = kop ? undefined : hoedVan(f.hoofd), opdruk = shirts[f.shirt] ? undefined : opdrukVan(f.shirt), spul = extras[f.extra] ?? spulVan(f.extra)
+  if (f.hoofd !== 'geen' && !kop && !hoed) mist('hoofd', f.hoofd)
   if (!kop) {
     if (!haren[f.haar]) mist('haar', f.haar)
     kop = haren[f.haar] ?? haren.kort
   }
-  if (!shirts[f.shirt]) mist('shirt', f.shirt)
+  if (!shirts[f.shirt] && !opdruk) mist('shirt', f.shirt)
   if (!broeken[f.broek]) mist('broek', f.broek)
   if (!schoenen[f.schoenen]) mist('schoenen', f.schoenen)
   if (!gezichten[f.gezicht]) mist('gezicht', f.gezicht)
-  if (f.extra !== 'geen' && !extras[f.extra]) mist('extra', f.extra)
+  if (f.extra !== 'geen' && !spul) mist('extra', f.extra)
   return {
     hoofd: kop, shirt: shirts[f.shirt] ?? effen, broek: broeken[f.broek] ?? broeken.lang, schoen: schoenen[f.schoenen] ?? schoenen.sport,
-    gezicht: gezichten[f.gezicht] ?? gezichten.lach, ...extras[f.extra], ontbreekt,
+    gezicht: gezichten[f.gezicht] ?? gezichten.lach, ...spul, hoed, opdruk, ontbreekt,
     huid: huidVerf(f.huid), haarKleur: kleur(haarKleuren, f.haarKleur, haarKleuren.bruin),
     shirtKleur: kleur(kledingKleuren, f.shirtKleur, kledingKleuren.blauw), broekKleur: kleur(kledingKleuren, f.broekKleur, kledingKleuren.jeans),
     schoenKleur: kleur(kledingKleuren, f.schoenKleur, kledingKleuren.wit), blootsvoets: f.schoenen === 'bloot',
   }
 }
 
+/** Een andere soort heeft vaste kleuren; zonder eigen vel (ridder, astronaut) houdt het kind zijn huid. */
+export const soortKleuren = (s: SoortVerf, u: { huid: string }) => ({ huid: s.huid ?? u.huid, shirtKleur: s.shirt, broekKleur: s.broek, schoenKleur: s.schoen })
+
 /** Alleen de bladen die dit kind nodig heeft, zodat een tablet niet alles hoeft te laden. */
 export function blokBladen(f: Figuurtje): BlokBlad[] {
   const u = blokUiterlijk(f), stukken = [...Object.values(blokDelen), u.hoofd.stuk, u.shirt.stuk, u.schoen, u.gezicht, u.bril, u.cape, u.ding, ...Object.values(u.broek) as BlokStuk[]]
-  return [...new Set(stukken.flatMap((s) => (s ? [s[0] as BlokBlad] : [])))]
+  return [...new Set([...stukken.flatMap((s) => (s ? [s[0] as BlokBlad] : [])), ...[u.hoed, u.opdruk].flatMap((k) => (k ? [k.blad] : []))])]
 }

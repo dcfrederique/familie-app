@@ -12,9 +12,11 @@ zoals voordien. De spelletjes zelf worden later herwerkt (Frederique).
   geladen als een kamer opengaat.
 - Gegevens: `src/data/kamers.ts` (uitsnedes, muren, licht per uur, prentje bij elke taak) en `src/data/kamerInhoud.ts` (van app naar kamer).
   Een nieuw spelletje komt vanzelf in de speelkamer. Hoogstens 12 kaartjes: wat nog te doen is, hangt er altijd.
-- Het figuurtje van voren: `src/data/blokvoor.ts` en `src/lib/figuurtje/voorpop.ts`; schuin (Springland): `src/data/blokfiguur.ts`. **Een nieuw stuk** krijgt een rij
-  in allebei. Zolang een stuk in `blokvoor.ts` ontbreekt, ligt het niet in de winkel of bij de cadeautjes; wie het al had, houdt het en ziet
-  een penseel in de kleerkast (`isGeschilderd`). Nog te schilderen: 49 hoeden, 49 shirts en 57 extraatjes, en 5 soorten (die blijven de oude tekening).
+- Het figuurtje van voren: `src/data/blokvoor.ts` en `src/lib/figuurtje/voorpop.ts`; schuin (Springland): `src/data/blokfiguur.ts`. Hoeden, shirts en spullen die niet op
+  die bladen staan (49, 49 en 57 stuks, 1 januari 2027) zijn zelf geschilderd en liggen los in `src/assets/kleren/`: `src/data/kleren.ts` zegt hoe ze zitten, `src/lib/figuurtje/kleed.ts` legt
+  een hoed op het eigen haar en een opdruk op een effen shirt (één tekening voor van voren en van opzij). De robot, het katje, de ridder, de astronaut en het draakje zijn hetzelfde
+  figuurtje met een eigen kop, buik, rug en vaste kleuren (`soortVan`). **Een nieuw stuk**: zie *Zelf schilderen* (`kleren.js`); zonder tekening ligt het niet in de winkel of bij de
+  cadeautjes, en wie het al had ziet een penseel in de kleerkast (`isGeschilderd`).
 - **De schermen achter de deuren** (0.199): `SpelKader` met `kamer` ('leren', 'spelen' of 'eigen') en `stuk` (het voorwerp op het titelbord) geeft een scherm de geschilderde muur,
   het hangende bord en het prikbord; alles staat in `src/schermen/kamer-schermen.css`. Een nieuw rustig scherm hoeft dus geen eigen stijl: gebruik `--surface`, `--kid` enz.
   en zet een nieuwe kaart in de lijst bij *Papieren kaarten*. Memory en Puzzels hebben de kamer sinds 0.205, Penalty's, Racen, Koken, Touwspringen, Vier op een rij en Doolhof sinds 0.206 (gedeeld veld: `speelveld.css`; op een canvas: `src/lib/spelletjes/beelden.ts`); een spelletje zonder `kamer` houdt zijn themakop. De onderbalk toont zich alleen rechtop.
@@ -24,10 +26,12 @@ zoals voordien. De spelletjes zelf worden later herwerkt (Frederique).
   De tuinstukken blijven svg en krijgen met css `filter: url(#schilder)` een omlijning en korrel. Zet **nooit** iets dat beweegt in zo'n geverfde groep:
   dan rekent de tablet de verf bij elk beeld opnieuw (daarom staat de rook van de schoorsteen erbuiten).
 - **Zelf schilderen, zonder betaalde beelden** (31 december 2026, vraag van Frederique): `scripts/schilder/` tekent met code in de stijl van de kamers.
-  `verf.js` is het gereedschap (stof uit de bestaande bladen, haartjes, licht van linksboven, donkere omlijning, steken). Opnieuw maken: `NODE_PATH=$(npm root -g) node scripts/schilder/maak.cjs dieren|dingen|huis`.
+  `verf.js` is het gereedschap (stof uit de bestaande bladen, haartjes, licht van linksboven, donkere omlijning, steken). Opnieuw maken: `NODE_PATH=$(npm root -g) node scripts/schilder/maak.cjs dieren|dingen|huis|kleren|spelen`.
   - `dieren.js` → `kamers/dieren.webp`: twaalf huisdieren, twaalf eieren, sjaal, halsband en slurf. Ogen, mond en stemming blijven svg (`huisdierTekening.ts`); een nieuw dier staat ook in `VOLGORDE` daar.
   - `huis.js` → `assets/huis/*.webp`: naadloze tegels van enkel licht en schaduw, die `tekenHuis` met `verf` over de gekozen kleur legt. Het dorp gebruikt de vlakke tekening (daar laden geen beelden in een svg).
   - `dingen.js` → `kamers/zelf.webp`: voorwerpen voor spelletjes, wensen en redenen. Nieuw spelletje: teken het **achteraan** in `DING`, zet de sleutel achteraan in `zelfStukken` (`kleineStukken.ts`) en maak het blad opnieuw; de test bewaakt de volgorde.
+  - `kleren.js` → `assets/kleren/<soort>-<id>.webp` en `src/data/kledingmaten.ts`: schildert de lijntekening uit `src/lib/figuurtje/tekenen.ts` over (elke vorm wordt vilt, goud of pluche). Een nieuw
+    stuk: teken het daar als svg, draai `maak.cjs kleren hoofd-<id>` en bekijk het op het figuurtje. Is de lijntekening te mager, zet dan een betere svg in `BETER`. Wat afwijkt (haarband, hoe het in de hand ligt) staat in `src/data/kleren.ts`.
   - `spelen.js` → `assets/spelen/<naam>.webp`: losse beelden voor de spelletjes, elk met een eigen maat (bv. de kaarten van Memory, de auto's van Racen, de voetballers van Penalty's, het eten van Koken). Eén opnieuw maken: `maak.cjs spelen kaart`.
 - Een kind dat niet leest hoort de naam bij elke tik; het heeft grotere kaartjes en geen woorden.
 

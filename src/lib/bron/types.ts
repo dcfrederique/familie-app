@@ -430,6 +430,8 @@ export interface Bron {
    * daarna en zonder migratie 20261025000400_dagelijks_hoera null. `kandidaten` ('soort:sleutel') = wat het kind te zien krijgt.
    */
   dagelijksHoera(kindId: string, kandidaten: string[]): Promise<Hoera | null>
+  /** Het nieuwjaarscadeau (docs/nieuwjaar.md): de gevraagde stukken die nu van het kind zijn; buiten de feestdagen en zonder migratie leeg. */
+  nieuwjaarscadeau(kindId: string, stukken: string[]): Promise<string[]>
   /**
    * De dagschat van het Dorpsbord (docs/wereld-nieuw.md): een gratis stuk, één keer per dag. Geeft het stuk (of null als er
    * niets meer te geven is); 'al' als de dagschat van vandaag al opgehaald is. Zonder migratie 20261110000600 'al'.

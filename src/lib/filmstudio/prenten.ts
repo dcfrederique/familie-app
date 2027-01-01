@@ -8,7 +8,6 @@ import { filmStickers } from '../../data/filmstudio.ts'
 import type { Gebruiker } from '../../data/gezin.ts'
 import { kamerStukken, type KamerBlad, type KamerStuk } from '../../data/kamers.ts'
 import { kleineStukken, type KleinStuk } from '../../data/kleineStukken.ts'
-import { tekenFiguurtje, volledigeUitsnede } from '../figuurtje/tekenen.ts'
 import { voorAdres } from '../figuurtje/voorpop.ts'
 import { wiebel, type Sticker } from './film.ts'
 
@@ -18,13 +17,7 @@ export type Prenten = ReadonlyMap<string, Prent>
 const laad = (src: string) => new Promise<HTMLImageElement>((goed, fout) => { const i = new Image(); i.onload = () => goed(i); i.onerror = () => fout(new Error('Een tekening laadt niet')); i.src = src })
 const bladen: Partial<Record<KamerBlad, string>> = { dingen, taken }
 
-/** Een figuurtje dat nog niet geschilderd is (een robot, een dino...), krijgt zijn vroegere tekening. */
-async function pop(f: Figuurtje) {
-  if (f.soort === 'kind') return laad(await voorAdres(f))
-  const [, , b, h] = volledigeUitsnede.split(' ').map(Number)
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${volledigeUitsnede}" width="${b * 2}" height="${h * 2}">${tekenFiguurtje(f, 'film')}</svg>`
-  return laad(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`)
-}
+const pop = async (f: Figuurtje) => laad(await voorAdres(f))
 
 /** Knipt een stuk uit en haalt de lege rand eraf, zodat een sticker vastzit waar het kind hem ziet. */
 function maak(id: string, naam: string, im: HTMLImageElement, vak?: readonly [number, number, number, number]): Prent {

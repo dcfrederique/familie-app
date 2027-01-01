@@ -132,4 +132,29 @@ const SPEL = {
   'gerecht-taart': [240, 170, 1.7, (v) => { plaat(v); v.vorm('M50 66v56q70 24 140 0V66z', { kleur: '#7A4628', lijn: 4 }); v.vorm('M50 92q70 22 140 0v10q-70 22-140 0z', { kleur: '#F7E3C4', lijn: 1.4, schaduw: 0 }); v.vorm(cirkel(120, 62, 71, 20), { kleur: '#F29DC0' }); v.vorm('M49 62q71 38 142 0q2 14-8 20q-8 2-10-6q-6 24-16 18q-6-6-10-10q-8 26-18 16q-4-10-12-10q-10 18-18 4q-6-12-14-6q-10 10-16-4q-10 10-16-4z', { kleur: '#F29DC0', lijn: 2.4 }); for (const x of [72, 104, 136, 168]) v.vorm(cirkel(x, 56 + Math.abs(x - 120) * -0.06, 11, 9), { kleur: W, mat: 'pluche', haar: 2, lijn: 2 }); v.vorm(cirkel(120, 36, 14), { kleur: '#CC2B33', mat: 'glad' }); v.streep('M121 24q4-12 14-14', LIJN, 5); v.streep('M121 24q4-12 14-14', '#6E9A3C', 2.4) }],
   ...Object.fromEntries([['pan', '#4A3438'], ['pan-vol', '#F2CF94']].map(([n, k]) => [n, [300, 210, 1.7, (v) => { v.vorm(blok(236, 72, 62, 24, 11), { kleur: HOUT, mat: 'hout', lijn: 4 }); v.vorm('M28 76h232q4 60-18 90q-14 24-50 26h-96q-36-2-50-26q-22-30-18-90z', { kleur: R, mat: 'glad', lijn: 4 }); v.steek('M42 116q102 26 204 0', { dik: 3, steek: [10, 8] }); v.vorm(cirkel(144, 76, 119, 28), { kleur: '#E8685A', mat: 'glad', lijn: 4 }); v.vorm(cirkel(144, 78, 104, 20), { kleur: k, lijn: 2.4, schaduw: 0 }) }]])),
   lepel: [60, 170, 1.3, (v) => { v.vorm(blok(23, 6, 14, 110, 7), { kleur: HOUT, mat: 'hout', lijn: 3.4 }); v.vorm(cirkel(30, 134, 22, 28), { kleur: '#D79A58', mat: 'hout', lijn: 3.4 }); v.vorm(cirkel(30, 134, 13, 18), { kleur: '#B9783C', mat: 'hout', lijn: 0, schaduw: 0 }) }],
+  // Nieuwjaar (docs/nieuwjaar.md): het cadeau in twee stukken, de slinger met het jaar en de sneeuwheuvels
+  'nieuwjaar-pak': [320, 250, 1.6, (v) => {
+    v.vorm('M34 22h252l-10 200q-116 24-232 0z', { kleur: '#8E3B8C', lijn: 5 }); for (const [x, y, r] of [[76, 70, 15], [92, 168, 13], [246, 78, 13], [232, 176, 15], [66, 122, 8], [256, 128, 8]]) { v.vorm(ster5(x, y, r), { kleur: Y, lijn: 1.8, schaduw: 0.5 }) }
+    v.vorm('M132 22h56l-3 211q-25 2-50 0z', { kleur: Y, lijn: 3.4 }); v.steek('M141 30l3 198M179 30l-3 198', { kleur: '#FFF6D8', dik: 2.4, steek: [8, 6] })
+  }],
+  'nieuwjaar-deksel': [360, 210, 1.6, (v) => {
+    for (const s of [1, -1]) { v.vorm(`M180 118q${s * 30}-96 ${s * 96}-92q${s * 42} 8 ${s * 20} 58q${s * -24} 40 ${s * -116} 34z`, { kleur: Y, lijn: 4 }); v.vorm(`M${180 + s * 30} 100q${s * 30}-48 ${s * 60}-44q${s * 18} 8 ${s * 2} 26q${s * -20} 18 ${s * -62} 18z`, { kleur: '#B87B18', lijn: 2, schaduw: 0 }) }
+    v.vorm(blok(16, 128, 328, 62, 12), { kleur: '#A64AA2', lijn: 5 }); v.steek('M30 178h300', { dik: 2.4, steek: [8, 6] }); v.vorm('M150 128h60v62h-60z', { kleur: Y, lijn: 3.4 }); v.vorm(blok(152, 84, 56, 50, 18), { kleur: '#F7C64A', lijn: 4 })
+  }],
+  'nieuwjaar-slinger': [900, 190, 1.2, (v) => {
+    v.streep('M0 18Q450 120 900 18', LIJN, 9); v.streep('M0 18Q450 120 900 18', '#F6E3B8', 5)
+    ;[[84, 32, R], [194, 50, Y], [306, 62, '#4BA39B'], [402, 67, P], [498, 67, O], [594, 62, B], [706, 50, ROZE], [816, 32, G]].forEach(([x, y, k], i) => {
+      const r = (450 - x) / 36; v.vorm(`M${x - 44} ${y}h88l-6 92l-38-16l-38 16z`, { kleur: k, draai: [r, x, y] }); v.steek(`M${x - 34} ${y + 9}h68`, { dik: 2.2, draai: [r, x, y] })
+      if (i > 1 && i < 6) tekst(v, '2027'[i - 2], x, y + 47, 62); else v.vorm(ster5(x + (i < 2 ? -4 : 4), y + 46, 18), { kleur: W, lijn: 2 })
+    })
+  }, 0.86, 2],
+  'nieuwjaar-heuvels': [1600, 480, 0.95, (v) => {
+    const spar = (x, y, s) => { v.vorm(blok(x - 9 * s, y - 16 * s, 18 * s, 34 * s, 3), { kleur: '#6A4028', mat: 'hout' }); for (const [a, b, h] of [[62, -10, 62], [48, -48, 56], [34, -84, 52]]) v.vorm(`M${x} ${y + (b - h) * s}L${x + a * s} ${y + b * s}q${-a * s} ${16 * s} ${-2 * a * s} 0z`, { kleur: '#3E7A66', mat: 'pluche', haar: 3 }); v.vorm(`M${x} ${y - 138 * s}l${18 * s} ${26 * s}q${-9 * s} ${9 * s} ${-18 * s} 0q${-9 * s} ${9 * s} ${-18 * s} 0z`, { kleur: '#F4F6FF', lijn: 2, schaduw: 0.4 }) }
+    const huis = (x, y, s, k, d) => { v.vorm(blok(x + 22 * s, y - 132 * s, 20 * s, 46 * s, 3), { kleur: '#9A4B3A' }); v.vorm(blok(x - 54 * s, y - 72 * s, 108 * s, 84 * s, 5), { kleur: k }); v.vorm(`M${x - 72 * s} ${y - 66 * s}L${x} ${y - 132 * s}L${x + 72 * s} ${y - 66 * s}z`, { kleur: d }); v.vorm(`M${x - 74 * s} ${y - 68 * s}L${x} ${y - 138 * s}L${x + 74 * s} ${y - 68 * s}q${-12 * s} ${10 * s} ${-24 * s} ${-6 * s}L${x} ${y - 106 * s}L${x - 50 * s} ${y - 74 * s}q${-12 * s} ${16 * s} ${-24 * s} ${6 * s}z`, { kleur: '#F4F6FF', lijn: 2.4 }); for (const a of [-30, 30]) { gloed(v, x + a * s, y - 40 * s, 44 * s); v.vorm(blok(x + (a - 13) * s, y - 54 * s, 26 * s, 28 * s, 4), { kleur: '#FFD76A', mat: 'glad', lijn: 2.6 }) } v.vorm(blok(x - 11 * s, y - 28 * s, 22 * s, 40 * s, 6), { kleur: '#7A4630', mat: 'hout', lijn: 2.6 }) }
+    v.vorm('M-20 500V210q200-90 420-20q220 60 400-16q240-90 420 0q220 60 400-20v346z', { kleur: '#8FA3CF', lijn: 4 }); v.steek('M-10 226q200-88 410-20q220 60 400-16q240-88 420 0q220 60 390-18', { dik: 3, steek: [10, 9] })
+    for (const [x, y, s] of [[60, 208, 0.8], [620, 218, 0.7], [985, 172, 0.7], [1540, 200, 0.85]]) spar(x, y, s)
+    huis(250, 186, 0.9, '#D8695A', '#7A3B4E'); huis(430, 212, 0.75, '#E3B45A', '#8A4A36'); huis(1160, 166, 0.85, '#5FA79F', '#4A4470'); huis(1340, 196, 0.95, '#D9835A', '#6A3C58')
+    v.vorm('M-20 500V330q260-96 560-44q300 52 560-4q280-62 520 32v186z', { kleur: '#DCE6FA', lijn: 4 }); v.steek('M-10 348q250-90 548-42q300 50 560-4q280-60 510 28', { kleur: '#8FA3CF', dik: 3, steek: [10, 9] })
+    spar(130, 372, 1.15); spar(1490, 366, 1.2); spar(20, 420, 1.1); spar(1590, 424, 1.1)
+  }, 0.84, 1],
 }
