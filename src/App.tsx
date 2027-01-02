@@ -84,6 +84,8 @@ import Verhaal from './schermen/Verhaal.tsx'
 import Verhalen from './schermen/Verhalen.tsx'
 import OuderStart from './schermen/OuderStart.tsx'
 import Racen from './schermen/Racen.tsx'
+import Oefening from './schermen/Oefening.tsx'
+import OefeningOuder from './schermen/OefeningOuder.tsx'
 import Rekenen from './schermen/Rekenen.tsx'
 import Spelen from './schermen/Spelen.tsx'
 import TakenBeheer from './schermen/TakenBeheer.tsx'
@@ -167,6 +169,7 @@ export default function App() {
         <Route path="verlanglijstje" element={<Verlanglijst />} />
         <Route path="mijn-huisdier" element={<MijnHuisdier />} />
         <Route path="huisdier-spelen" element={<HuisdierSpelen />} />
+        <Route path="oefening" element={<Oefening />} />
         <Route path="rekenen" element={<Rekenen />} />
         <Route path="memory" element={<Memory />} />
         <Route path="penalty" element={<Penalty />} />
@@ -258,6 +261,7 @@ export default function App() {
       <Route path="/ouder/spelregels" element={<Spelregels />} />
       <Route path="/ouder/proberen" element={<Proberen />} />
       <Route path="/ouder/dagboek" element={<DagboekOuder />} />
+      <Route path="/ouder/oefening" element={<OefeningOuder />} />
       <Route path="/ouder/filmstudio" element={<FilmstudioOuder />} />
       <Route path="/ouder/verlanglijstjes" element={<VerlanglijstOuder />} />
       <Route path="/ouder/huisdier" element={<HuisdierBeheer />} />

@@ -53,6 +53,8 @@ const iconen: Record<MenuIcoon | 'menu' | 'bel' | 'terug', ReactNode> = {
   // Een lachend gezichtje.
   huisdier: <><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" /></>,
   verlanglijst: <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />,
+  // Schoolbord met een plus en een min.
+  oefening: <><rect x="3.5" y="4.5" width="17" height="12" rx="1.5" /><path d="M7 10.5h4M9 8.5v4M13.5 10.5h4M8 16.5l-1.5 4M16 16.5l1.5 4" /></>,
   // Klapbord.
   filmstudio: <><path d="M4 10h16v10H4zM4 10l-.8-3.6L18.8 3l.8 3.6zM8.5 5.4l2.4 3M13.5 4.3l2.4 3" /></>,
   dagboek: <><circle cx="12" cy="12" r="8.5" /><path d="M9 10h.01M15 10h.01M8.5 14c1 1.5 2.2 2.2 3.5 2.2s2.5-.7 3.5-2.2" /></>,

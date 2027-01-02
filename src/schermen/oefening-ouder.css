@@ -1,0 +1,10 @@
+.oefo-lijst { list-style: none; margin: 0; padding: 0; display: grid; }
+.oefo-lijst li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding: 4px 0 8px; border-top: 1px solid var(--line); }
+.oefo-lijst label { display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 600; }
+.oefo-lijst input { width: 24px; height: 24px; flex: none; }
+.oefo-lijst small { color: var(--muted); text-align: right; max-width: 150px; }
+.oefo-balk { grid-column: 1 / -1; height: 6px; background: var(--line); }
+.oefo-balk i { display: block; height: 100%; background: var(--ok); }
+.oefo-kop { margin: 4px 0 0; font-size: 16px; }
+.oefo-terug { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.oefo-terug li { padding: 4px 10px; background: var(--soft); font-variant-numeric: tabular-nums; }

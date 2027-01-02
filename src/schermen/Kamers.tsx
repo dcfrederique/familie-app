@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { kleurKlasse, type Gebruiker } from '../data/gezin.ts'
-import { eigenSpullen, kamerStaat, speelkamer, type KamerGegevens } from '../data/kamerInhoud.ts'
+import { eigenSpullen, OEFENKAART, kamerStaat, speelkamer, type KamerGegevens } from '../data/kamerInhoud.ts'
 import { zaalVanPad, zalen, type Zaal } from '../data/kamers.ts'
 import type { Taak } from '../lib/bron/types.ts'
 import { dagVan, vandaag } from '../lib/datum.ts'
@@ -48,15 +48,15 @@ function useKamerGegevens(kind: Gebruiker) {
     const zestigDagenTerug = dagVan(new Date(Date.now() - 60 * 86400_000)), nu = vandaag()
     // Wat niet nodig is om taken te doen, mag ontbreken: dan staat dat ene voorwerp er even niet.
     const zacht = <T,>(p: Promise<T>) => p.catch(() => null)
-    const [taken, inzendingen, saldi, verzoeken, menu, log, aankopen, aanbod, huisdieren, dagboek, wensen, potten, chat, film] = await Promise.all([
+    const [taken, inzendingen, saldi, verzoeken, menu, log, aankopen, aanbod, huisdieren, dagboek, wensen, potten, chat, film, oefening] = await Promise.all([
       bron.taken(), bron.inzendingenVanaf(zestigDagenTerug), bron.saldi(), bron.verzoeken(nu), zacht(bron.weekmenu(nu, nu)), bron.log(kind.id), bron.aankopen(), bron.aanbod(),
-      zacht(bron.huisdieren()), zacht(bron.dagboekOverzicht()), zacht(bron.verlanglijstOverzicht()), zacht(bron.potten()), kind.chat_aan ? zacht(bron.chatOverzicht()) : null, zacht(bron.filmstudio()),
+      zacht(bron.huisdieren()), zacht(bron.dagboekOverzicht()), zacht(bron.verlanglijstOverzicht()), zacht(bron.potten()), kind.chat_aan ? zacht(bron.chatOverzicht()) : null, zacht(bron.filmstudio()), zacht(bron.oefeningVandaag(kind.id)),
     ])
     const g: KamerGegevens = {
       taken: takenVoorKind(taken, kind.id, inzendingen, new Date()), sterren: saldi[kind.id]?.vrij ?? 0, eigen: new Set(aankopen[kind.id] ?? []), aanbod,
       tijdGevraagd: verzoeken.filter((v) => v.kind_id === kind.id && v.status === 'aangevraagd').reduce((s, v) => s + v.minuten, 0),
       eten: menu?.find((m) => m.moment === 'avond'), berichten: kind.chat_aan ? chat?.find((o) => o.kind_id === kind.id)?.ongelezen ?? 0 : null,
-      huisdier: !!huisdieren?.kinderen[kind.id]?.aan, dagboek: !!dagboek?.aan[kind.id], wensen: !!wensen?.aan[kind.id], pot: !!potten?.eigen[kind.id]?.aan || !!potten?.gezin?.aan, film: !!film?.[kind.id],
+      huisdier: !!huisdieren?.kinderen[kind.id]?.aan, dagboek: !!dagboek?.aan[kind.id], wensen: !!wensen?.aan[kind.id], pot: !!potten?.eigen[kind.id]?.aan || !!potten?.gezin?.aan, film: !!film?.[kind.id], oefening: oefening?.aan ? (oefening.klaar ? 'gedaan' : 'te_doen') : null,
     }
     return { g, ouderLog: log.filter((l) => l.bron === 'ouder') }
   } : null, [bron, kind.id, kind.chat_aan])
@@ -121,6 +121,7 @@ function KamerScherm({ kind, zaal, opStuk }: { kind: Gebruiker; zaal: Zaal; opSt
       const d = [...staat.leren, ...dingen, ...staat.eigen].find((q) => q.id === naam)
       return link(`${basis}/${d?.opSlot ? 'spelen' : naam}`, d?.opSlot ? `${d.naam}, nog op slot` : d?.naam ?? naam)
     }
+    if (soort === 'taak' && naam === OEFENKAART) return link(`${basis}/oefening`, data?.g.oefening === 'gedaan' ? 'Oefening van vandaag: gedaan' : 'Oefening van vandaag')
     if (soort === 'taak') {
       const t = taken.find((q) => q.taak.id === naam)
       if (!t) return null

@@ -77,6 +77,44 @@ test('speelgoedkamers: door de deuren, een taak afvinken en terug naar dezelfde 
   expect(fouten).toEqual([])
 })
 
+test('oefening van vandaag: van het prikbord tot 5 sterren, een fout komt terug', async ({ page }) => {
+  await startAls(page, 'luca')
+  await doorWelkomstpad(page)
+  await page.getByRole('link', { name: 'Oefening van vandaag' }).click()
+  await expect(page).toHaveURL(/\/kind\/luca\/oefening$/)
+  await expect(page.locator('.bolletjes > span')).toHaveCount(10)
+  for (let i = 0; i < 11; i++) {
+    await expect(page.getByLabel(`Vraag ${i + 1} van ${i ? 11 : 10}`)).toBeVisible()
+    // De app bewaart onderweg welke vraag aan de beurt is; het antwoord rekent de test met dezelfde code uit.
+    const goed = await page.evaluate(async () => {
+      const b = JSON.parse(localStorage.getItem('oefening-luca')!), pad = '/src/lib/oefening/vragen.ts'
+      return (await import(pad)).vraagUit(b.nr < 10 ? b.plan[b.nr].sleutel : b.nogEens[b.nr - 10]).antwoord as string
+    })
+    const geef = async (a: string) => {
+      if (!await page.locator('.klavier').count()) return page.getByRole('button', { name: a, exact: true }).click()
+      for (const c of a) await page.getByRole('button', { name: c, exact: true }).click()
+      await page.getByRole('button', { name: 'Controleer' }).click()
+    }
+    if (i === 0) {
+      if (await page.locator('.klavier').count()) await geef(goed === '1' ? '2' : '1')
+      else await page.locator('.keuze').filter({ hasNotText: goed }).first().click()
+      await expect(page.getByText(/^Bijna!/)).toBeVisible()
+    }
+    await geef(goed)
+  }
+  await expect(page.getByText('Klaar voor vandaag!')).toBeVisible()
+  await expect(page.getByText('9 van 10 in één keer goed. De andere komen morgen terug.')).toBeVisible()
+  await expect(page.getByText('5 sterren erbij!')).toBeVisible()
+  // Een tweede keer kan niet: morgen staat er een nieuwe.
+  await page.getByRole('link', { name: 'Naar mijn kamer' }).click()
+  await expect(page.getByText('Hoi Luca!')).toBeVisible()
+  await naar(page, '/kind/luca/oefening')
+  await expect(page.getByText('Vandaag al klaar!')).toBeVisible()
+  await naar(page, '/ouder/oefening')
+  await pincodeAlsGevraagd(page)
+  await expect(page.getByText('Komt nog terug (1)')).toBeVisible()
+})
+
 test('winkel: iets kopen met sterren', async ({ page }) => {
   await startAls(page, 'luca')
   await doorWelkomstpad(page)

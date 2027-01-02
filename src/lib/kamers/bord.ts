@@ -5,7 +5,7 @@ import { klem, uit, veer, type Beweging } from './beweging.ts'
 import { leeg, type Prent, type Tekenkist } from './tekenkist.ts'
 
 export type KaartStand = 'te_doen' | 'wacht' | 'gedaan'
-export interface KaartInfo { id: string; titel: string; prent: Prent; sterren?: number; stand?: KaartStand; teller?: number }
+export interface KaartInfo { id: string; titel: string; prent: Prent; sterren?: number; stand?: KaartStand; teller?: number; /** Hangt erbij, maar telt niet als taak (de oefening van vandaag). */ geenTaak?: boolean }
 export interface Kaart extends KaartInfo {
   c: Container; x: number; y: number; w: number; h: number; sprong: number; basis: number; prentX: number; prentY: number; keurt?: boolean
 }

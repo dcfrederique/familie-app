@@ -6,6 +6,7 @@ import { foutmelding, useSessie } from '../lib/sessie.tsx'
 import { geluid } from '../lib/spelletjes/geluid.ts'
 import { gekozenNiveau, niveauBewaren } from '../lib/spelletjes/opslag.ts'
 import { beantwoord, inEenKeerGoed, isKlaar, nieuwRondje, startRondje, sterrenVoor, volgendeSom, type Rondje } from '../lib/spelletjes/rekenen.ts'
+import { sleutelVanSom } from '../lib/oefening/plan.ts'
 import { kanVoorlezen, leesVoor } from '../lib/voorlezen.ts'
 import { Ster } from './onderdelen.tsx'
 import SpelKader, { Chips } from './SpelKader.tsx'
@@ -54,6 +55,9 @@ function RekenSpel({ kind }: { kind: Gebruiker }) {
     if (!klaar || bewaard.current || !bron) return
     bewaard.current = true
     const goed = inEenKeerGoed(rondje)
+    // Wat fout ging, komt terug in de oefening van vandaag (docs/oefening.md); lukt dat niet, dan is het rondje er niet minder om.
+    const mis = rondje.sommen.flatMap((s, i) => (rondje.uitslagen[i] ? [] : sleutelVanSom(s, niveau) ?? []))
+    if (mis.length) void bron.oefeningFouten(kind.id, mis).catch(() => {})
     if (sterrenVoor(goed) > 0) geluid.hoera()
     bron.activiteitOpslaan(kind.id, 'rekenen', { goed, sommen: sommenPerRondje, niveau }, (Date.now() - begin.current) / 1000)
       .then((sterren) => setOpgeslagen({ sterren }), (e: Error) => setOpgeslagen({ fout: foutmelding(e) }))

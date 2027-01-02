@@ -92,14 +92,14 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
   const bord = maakBord(kist, beweging), uithang = new Container(), stijl = (w: number) => ({ stroke: { color: 0x17403f, width: w, join: 'round' as const } })
   const plank = prent('plank', 0, .5, 0), groet = letter('', 40, 0xfff3d6, stijl(6)), sub = letter('', 27, 0xffe08a, stijl(5)), rustig = letter('', 34, 0x5a3018, { wordWrap: true, wordWrapWidth: 460 })
   uithang.addChild(plank, groet, sub); achter.addChild(bord.c, uithang, rustig); const zwaai = { a: .05, v: 0 }
-  const tellen = () => bord.kaarten.filter((t) => t.stand === 'te_doen').length
+  const opBord = () => bord.kaarten.filter((t) => !t.geenTaak), tellen = () => opBord().filter((t) => t.stand === 'te_doen').length
   function hudTekst(vast = '') {
     const n = tellen(); groet.text = `Hoi ${staat.naam}!`
-    sub.text = vast || (!staat.geladen || !bord.kaarten.length ? '' : n ? `Nog ${n} ${n === 1 ? 'taak' : 'taken'}` : 'Alles klaar!'); sub.visible = staat.leest && !!sub.text
+    sub.text = vast || (!staat.geladen || !opBord().length ? '' : n ? `Nog ${n} ${n === 1 ? 'taak' : 'taken'}` : 'Alles klaar!'); sub.visible = staat.leest && !!sub.text
     groet.scale.set(1); groet.scale.set(Math.min(1, 236 / groet.width) * L.plank / 330); sub.scale.set(L.plank / 330)
     groet.y = sub.visible ? L.plank * .295 : L.plank * .345; sub.y = L.plank * .395
   }
-  function lampjes() { const n = bord.kaarten.length, aan = Math.round((n ? 1 - tellen() / n : 0) * peertjes[zalen[zaal].slinger].length); peren.forEach((p, i) => { p.doel = i < aan ? 1 : 0 }) }
+  function lampjes() { const n = opBord().length, aan = Math.round((n ? 1 - tellen() / n : 0) * peertjes[zalen[zaal].slinger].length); peren.forEach((p, i) => { p.doel = i < aan ? 1 : 0 }) }
   const eigenBord = maakBord(kist, beweging); achter.addChild(eigenBord.c)
 
   // ---------- deuren en dingen ----------
@@ -222,7 +222,7 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
     meet(); uithang.position.set(L.hoog ? L.links + L.plank / 2 + 8 : L.bord.x + L.bord.w / 2, L.boven - 16); plank.scale.set(L.plank / 1104); hudTekst(); zwaai.v += .3
     bord.plaats(L.bord, L.k, L.tekst, staat.leest); eigenBord.plaats(L.eigen, L.k, L.tekst, staat.leest)
     rustig.text = staat.leest ? 'Vandaag geen taken.\nLekker spelen!' : ''; rustig.position.set(L.bord.x + L.bord.w / 2, L.bord.y + L.bord.h / 2); rustig.scale.set(L.tekst / 21)
-    trein.bouw(bord.kaarten.map((t) => (t.stand === 'wacht' ? t.prent : null)), treinVan(), L.rechts, L.spoor, L.k, L.W + 200)
+    trein.bouw(opBord().map((t) => (t.stand === 'wacht' ? t.prent : null)), treinVan(), L.rechts, L.spoor, L.k, L.W + 200)
   }
   /** Zet de juiste muur, het raam, de spullen en het figuurtje klaar. */
   function richtIn(z: Zaal) {
@@ -279,7 +279,7 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
   async function keurGoed(goed: Kaart[], sterren: number) {
     const beloftes: Promise<void>[] = [], erbij = Math.max(0, sterren - getoond), totaal = goed.reduce((s, t) => s + (t.sterren ?? 0), 0) || 1; let nr = 0
     goed.forEach((t, v) => {
-      void pauze(.01 + v * .16).then(() => { if (!t.c.destroyed) { bord.stempel(t, 'gedaan'); trein.leegmaken(bord.kaarten.indexOf(t)); klank.plof() } })
+      void pauze(.01 + v * .16).then(() => { if (!t.c.destroyed) { bord.stempel(t, 'gedaan'); if (!t.geenTaak) trein.leegmaken(bord.kaarten.indexOf(t)); klank.plof() } })
       const van = zaal === 'taken' ? scherm(t.x, t.y) : { x: breed() / 2, y: hoogte() }, naar = potPlek()
       for (let j = 0; j < 5; j++) {
         const s = prent('ster', 0, .5, .5), n = nr++, b = { p: 0 }; s.scale.set(.36 * U); s.alpha = 0; bovenop.addChildAt(s, 0)
@@ -297,7 +297,7 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
     const s = prent(t.prent, 0, .5, .5), s0 = t.basis, naar = trein.plek(i), s1 = kist.maat(t.prent, naar.maat), van = { x: t.x + t.prentX, y: t.y + t.prentY }, b = { p: 0 }; teksten.addChild(s)
     const stap = () => { const p = b.p; s.position.set(mix(van.x, naar.x, p), mix(van.y, naar.y, p) - Math.sin(p * Math.PI) * 60 * L.k); s.scale.set(mix(s0, s1, p)); s.rotation = Math.sin(p * Math.PI) * .3 }
     stap(); vliegers.add(stap); await loop(b, { p: 1 }, .55, (p) => p * p * .6 + p * .4); vliegers.delete(stap); s.destroy()
-    trein.laad(i, t.prent); trein.plof(i); klank.plof(); const q = scherm(naar.x, naar.y); vonk(q.x, q.y, 9, .7); klank.ster(bord.kaarten.length - tellen())
+    trein.laad(i, t.prent); trein.plof(i); klank.plof(); const q = scherm(naar.x, naar.y); vonk(q.x, q.y, 9, .7); klank.ster(opBord().length - tellen())
     if (tellen()) return zegBallon(tellen() === 1 ? 'Nog eentje!' : 'Goed bezig!', 1.6)
     klank.fluit(); klank.feest(); hudTekst('Alles klaar!'); vonk(breed() / 2, hoogte() * .35, 40, 1.5); pop.doe('juich', 3.4); zegBallon('De trein rijdt naar mama en papa', 4)
     await pauze(.8); await trein.rit()
@@ -398,7 +398,7 @@ export async function maakKamers(vak: HTMLElement, eerste: KamerStaat, start: Za
     },
     /** Een voorwerp, deur of kaartje opent iets: de camera gaat ernaartoe en het licht gaat uit. */
     async open(id: string) {
-      wekGeluid(); klank.tik(); bezig = true; const d = losBij(id), k = eigenBord.kaarten.find((x) => `spul:${x.id}` === id), p = d ? { x: d.c.x, y: d.c.y - 100 * d.schaal } : k
+      wekGeluid(); klank.tik(); bezig = true; const d = losBij(id), k = eigenBord.kaarten.find((x) => `spul:${x.id}` === id) ?? bord.kaarten.find((x) => `taak:${x.id}` === id), p = d ? { x: d.c.x, y: d.c.y - 100 * d.schaal } : k
       if (d) d.sprong = 1; if (k) k.sprong = 1
       if (p && !RUST) void loop(cam, { x: klem(p.x, 330, 1270), y: p.y, z: 1.6 }, .42, inuit)
       await loop(iris, { a: 1 }, .3, inuit, p ? .1 : 0)

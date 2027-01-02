@@ -12,7 +12,7 @@ const GSM = [['Gsm liggend', 844, 390], ['Gsm groot liggend', 915, 412]]
 const KINDEREN = ['luca', 'yuna', 'feline']
 const SCHERMEN = [
   '', 'wereld', 'taken', 'leren', 'kiezen', 'ik', 'huis', 'figuurtje', 'thema', 'spelen', 'winkel', 'tijd', 'verhalen', 'verhaal/1', 'kleurplaten', 'kleurplaat/dino', 'tekenen',
-  'schrijven', 'chat', 'rekenen', 'pot', 'dag', 'mijn-huisdier', 'huisdier-spelen', 'verlanglijstje', 'filmstudio',
+  'schrijven', 'chat', 'rekenen', 'oefening', 'pot', 'dag', 'mijn-huisdier', 'huisdier-spelen', 'verlanglijstje', 'filmstudio',
   // De tien spelletjes (spelKeuze in src/data/spelletjes.ts); de vroegere worden niet meer nagemeten.
   'springen', 'treinrennen', 'memory', 'puzzel', 'penalty', 'racen', 'koken', 'touwspringen', 'vieropeenrij', 'doolhof',
 ]

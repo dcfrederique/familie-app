@@ -9,13 +9,14 @@ import { kiesCadeau } from '../../data/cadeau.ts'
 import { demoGebruikers, type Gebruiker } from '../../data/gezin.ts'
 import { standaardRegels as huisdierRegels, verzorgenKan, type HuisdierKind, type HuisdierRegels } from '../../data/huisdier.ts'
 import { dagVan } from '../datum.ts'
+import { TERUG_NA } from '../oefening/plan.ts'
 import { weekBegin } from '../dorp/gezinsdoel.ts'
 import { maakWeergave, standaardWeergave, type WereldWeergave } from '../wereld/weergave.ts'
 import { leesOpgeslagen, leegOpgeslagen, type Opgeslagen as WereldKaart } from '../wereld/gebieden.ts'
 import { activiteitOmschrijving, activiteitSterren, blokKeuzes, limietVoor, regels as standaardRegels } from '../regels.ts'
 import type { Weging } from '../gewicht.ts'
 import { etersVoor, kookSleutel, standaardVoor, verbruikMetDelen } from '../voorraad.ts'
-import type { WeekmenuInstellingen, ActiviteitLimiet, ActiviteitRegel, Bericht, Boodschap, Bron, Categorie, GezondheidProfiel, Inzending, LogRegel, Maaltijd, NieuweTaak, Notitie, OuderTaak, OuderUitkomst, Spelregels, Potten, DagboekDag, Wens, Taak, Tijdverzoek, VoorraadArtikel, VoorraadLogRegel, Recept, Winkel } from './types.ts'
+import type { OefeningStand, WeekmenuInstellingen, ActiviteitLimiet, ActiviteitRegel, Bericht, Boodschap, Bron, Categorie, GezondheidProfiel, Inzending, LogRegel, Maaltijd, NieuweTaak, Notitie, OuderTaak, OuderUitkomst, Spelregels, Potten, DagboekDag, Wens, Taak, Tijdverzoek, VoorraadArtikel, VoorraadLogRegel, Recept, Winkel } from './types.ts'
 
 const DEMO_PIN = '1234'
 const WELKOM = 'Welkom! Je eerste sterren'
@@ -40,6 +41,7 @@ interface Toestand {
   dagboek: DagboekDag[]
   verlanglijstAan: Record<string, boolean>
   filmstudioAan: Record<string, boolean>
+  oefening: Record<string, OefeningStand>
   verlanglijst: Wens[]
   aanbod: Aanbod
   /** Spelletjes die de ouders net vrijgaven en kinderen nog niet hoorden; per kind de laatste dag van het hoera. */
@@ -102,6 +104,7 @@ function nieuweToestand(kinderen: Gebruiker[]): Toestand {
     huisdierBasis: {},
     dagboek: [],
     verlanglijstAan: {},
+    oefening: {},
     filmstudioAan: { luca: true, yuna: true, feline: true },
     verlanglijst: [],
     aanbod: { dicht: [], nieuw: [], verborgen: {}, prijzen: {} },
@@ -240,6 +243,9 @@ export function demoBron(kinderen: Gebruiker[]): Bron {
   const goedgekeurd = (kind: string) => t.inzendingen.filter((i) => i.kind_id === kind && i.status === 'goedgekeurd').length
   const boek = (kind: string, delta: number, reden: string, bron?: string) =>
     t.log.push({ id: ++volgnr, kind_id: kind, delta, reden, tijdstip: new Date().toISOString(), bron })
+  const oefenStand = (kind: string) => (t.oefening[kind] ??= { aan: true, niveau: null, uit: [], trappen: {}, fouten: [], dagen: [], antwoorden: [] })
+  const overDagen = (n: number) => dagVan(new Date(Date.now() + n * 86400_000))
+  const oefenFout = (o: OefeningStand, sleutel: string) => { o.fouten = [...o.fouten.filter((f) => f.sleutel !== sleutel), { sleutel, doos: 0, terug_op: overDagen(TERUG_NA[0]) }] }
   const pinOk = (pin: string | null) => pin === null || pin === DEMO_PIN
 
   return {
@@ -376,6 +382,26 @@ export function demoBron(kinderen: Gebruiker[]): Bron {
     async dagboekGezien(kindId, dag) {
       const d = t.dagboek.find((x) => x.kind_id === kindId && x.dag === dag)
       if (d) d.gezien_op = new Date().toISOString()
+    },
+    async oefeningVandaag(kindId) { const o = oefenStand(kindId); return { aan: o.aan, klaar: o.dagen.includes(dagVan(new Date())) } },
+    async oefening(kindId) { return structuredClone(oefenStand(kindId)) },
+    async oefeningOpslaan(kindId, antwoorden, trappen, duurSeconden) {
+      const o = oefenStand(kindId), dag = dagVan(new Date())
+      if (o.dagen.includes(dag)) return 0
+      o.dagen.push(dag); o.trappen = structuredClone(trappen); o.antwoorden.push(...antwoorden.map((a) => ({ ...a, dag })))
+      for (const a of antwoorden) {
+        const f = o.fouten.find((x) => x.sleutel === a.sleutel)
+        if (!a.goed) oefenFout(o, a.sleutel)
+        else if (f && f.doos + 1 >= TERUG_NA.length) o.fouten = o.fouten.filter((x) => x !== f)
+        else if (f) { f.doos++; f.terug_op = overDagen(TERUG_NA[f.doos]) }
+      }
+      return this.activiteitOpslaan(kindId, 'oefening', { goed: antwoorden.filter((a) => a.goed).length, sommen: antwoorden.length }, duurSeconden)
+    },
+    async oefeningFouten(kindId, sleutels) { for (const s of sleutels) oefenFout(oefenStand(kindId), s) },
+    async oefeningInstellen(kindId, inst, pin): Promise<OuderUitkomst> {
+      if (!pinOk(pin)) return 'pincode_fout'
+      Object.assign(oefenStand(kindId), structuredClone(inst))
+      return 'ingesteld'
     },
     async filmstudio() { return { ...t.filmstudioAan } },
     async filmstudioInstellen(kindId, aan, pin): Promise<OuderUitkomst> {
