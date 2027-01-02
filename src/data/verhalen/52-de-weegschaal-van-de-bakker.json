@@ -13,7 +13,8 @@
           "bakker",
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-weegschaal-van-de-bakker-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "bakker",
           "daan"
-        ]
+        ],
+        "beeld": "de-weegschaal-van-de-bakker-2.webp"
       }
     },
     {
@@ -32,7 +34,8 @@
         "decor": "bakkerij",
         "figuren": [
           "daan"
-        ]
+        ],
+        "beeld": "de-weegschaal-van-de-bakker-3.webp"
       }
     },
     {
@@ -42,7 +45,8 @@
         "figuren": [
           "noor",
           "bakker"
-        ]
+        ],
+        "beeld": "de-weegschaal-van-de-bakker-4.webp"
       }
     },
     {
@@ -52,7 +56,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-weegschaal-van-de-bakker-5.webp"
       }
     },
     {
@@ -63,7 +68,8 @@
           "daan",
           "noor",
           "hond"
-        ]
+        ],
+        "beeld": "de-weegschaal-van-de-bakker-6.webp"
       }
     },
     {
@@ -74,7 +80,8 @@
           "bakker",
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-weegschaal-van-de-bakker-7.webp"
       }
     },
     {
@@ -85,7 +92,8 @@
           "daan",
           "noor",
           "hond"
-        ]
+        ],
+        "beeld": "de-weegschaal-van-de-bakker-8.webp"
       }
     }
   ]

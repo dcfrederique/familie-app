@@ -12,7 +12,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-pakjes-op-de-schappen-1.webp"
       }
     },
     {
@@ -21,7 +22,8 @@
         "decor": "kamer",
         "figuren": [
           "noor"
-        ]
+        ],
+        "beeld": "de-pakjes-op-de-schappen-2.webp"
       }
     },
     {
@@ -30,7 +32,8 @@
         "decor": "kamer",
         "figuren": [
           "daan"
-        ]
+        ],
+        "beeld": "de-pakjes-op-de-schappen-3.webp"
       }
     },
     {
@@ -40,7 +43,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-pakjes-op-de-schappen-4.webp"
       }
     },
     {
@@ -50,7 +54,8 @@
         "figuren": [
           "noor",
           "hond"
-        ]
+        ],
+        "beeld": "de-pakjes-op-de-schappen-5.webp"
       }
     },
     {
@@ -59,7 +64,8 @@
         "decor": "kamer",
         "figuren": [
           "daan"
-        ]
+        ],
+        "beeld": "de-pakjes-op-de-schappen-6.webp"
       }
     },
     {
@@ -69,7 +75,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-pakjes-op-de-schappen-7.webp"
       }
     },
     {
@@ -80,7 +87,8 @@
           "daan",
           "noor",
           "hond"
-        ]
+        ],
+        "beeld": "de-pakjes-op-de-schappen-8.webp"
       }
     }
   ]

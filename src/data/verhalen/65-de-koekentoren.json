@@ -13,7 +13,8 @@
           "noor",
           "daan",
           "bakker"
-        ]
+        ],
+        "beeld": "de-koekentoren-1.webp"
       }
     },
     {
@@ -24,7 +25,8 @@
           "daan",
           "bakker",
           "doos"
-        ]
+        ],
+        "beeld": "de-koekentoren-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
           "noor",
           "daan",
           "bakker"
-        ]
+        ],
+        "beeld": "de-koekentoren-3.webp"
       }
     },
     {
@@ -45,7 +48,8 @@
         "figuren": [
           "noor",
           "bakker"
-        ]
+        ],
+        "beeld": "de-koekentoren-4.webp"
       }
     },
     {
@@ -56,7 +60,8 @@
           "noor",
           "daan",
           "doos"
-        ]
+        ],
+        "beeld": "de-koekentoren-5.webp"
       }
     },
     {
@@ -67,7 +72,8 @@
           "daan",
           "noor",
           "doos"
-        ]
+        ],
+        "beeld": "de-koekentoren-6.webp"
       }
     },
     {
@@ -77,7 +83,8 @@
         "figuren": [
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "de-koekentoren-7.webp"
       }
     },
     {
@@ -89,7 +96,8 @@
           "daan",
           "bakker",
           "taart"
-        ]
+        ],
+        "beeld": "de-koekentoren-8.webp"
       }
     }
   ]

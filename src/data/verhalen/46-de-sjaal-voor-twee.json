@@ -12,7 +12,8 @@
         "figuren": [
           "noor",
           "jongen"
-        ]
+        ],
+        "beeld": "de-sjaal-voor-twee-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
           "noor",
           "jongen",
           "hond"
-        ]
+        ],
+        "beeld": "de-sjaal-voor-twee-2.webp"
       }
     },
     {
@@ -32,7 +34,8 @@
         "decor": "straat",
         "figuren": [
           "meisje"
-        ]
+        ],
+        "beeld": "de-sjaal-voor-twee-3.webp"
       }
     },
     {
@@ -42,7 +45,8 @@
         "figuren": [
           "noor",
           "meisje"
-        ]
+        ],
+        "beeld": "de-sjaal-voor-twee-4.webp"
       }
     },
     {
@@ -52,7 +56,8 @@
         "figuren": [
           "noor",
           "meisje"
-        ]
+        ],
+        "beeld": "de-sjaal-voor-twee-5.webp"
       }
     },
     {
@@ -64,7 +69,8 @@
           "meisje",
           "jongen",
           "hond"
-        ]
+        ],
+        "beeld": "de-sjaal-voor-twee-6.webp"
       }
     },
     {
@@ -75,7 +81,8 @@
           "noor",
           "meisje",
           "buurvrouw"
-        ]
+        ],
+        "beeld": "de-sjaal-voor-twee-7.webp"
       }
     },
     {
@@ -85,7 +92,8 @@
         "figuren": [
           "noor",
           "meisje"
-        ]
+        ],
+        "beeld": "de-sjaal-voor-twee-8.webp"
       }
     }
   ]

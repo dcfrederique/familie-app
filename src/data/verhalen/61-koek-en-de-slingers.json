@@ -13,7 +13,8 @@
           "pip",
           "pipmama",
           "doos"
-        ]
+        ],
+        "beeld": "koek-en-de-slingers-1.webp"
       }
     },
     {
@@ -25,7 +26,8 @@
           "koek",
           "doos",
           "pipmama"
-        ]
+        ],
+        "beeld": "koek-en-de-slingers-2.webp"
       }
     },
     {
@@ -36,7 +38,8 @@
           "pip",
           "koek",
           "pipmama"
-        ]
+        ],
+        "beeld": "koek-en-de-slingers-3.webp"
       }
     },
     {
@@ -47,7 +50,8 @@
           "pip",
           "koek",
           "schoen"
-        ]
+        ],
+        "beeld": "koek-en-de-slingers-4.webp"
       }
     }
   ]

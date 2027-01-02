@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { plaatsFiguren } from './verhaalPrent.tsx'
 import { figuren } from './verhaalFiguren.tsx'
@@ -25,6 +26,12 @@ describe('verhalen', () => {
       const naam = f.split('@')[0].split('*')[0].split(':')[0]
       expect(figuren[naam], `${v.titel}: ${naam}`).toBeDefined()
     }
+  })
+
+  it('verwijzen naar een geschilderde prent die bestaat', () => {
+    for (const v of verhalen) v.bladzijden.forEach((b, i) => {
+      if (b.prent.beeld) expect(existsSync(`public/prenten/${b.prent.beeld}`), `${v.titel}, bladzijde ${i + 1}`).toBe(true)
+    })
   })
 
   it('laten Dirk, Mo en Pip in meerdere verhalen terugkomen', () => {

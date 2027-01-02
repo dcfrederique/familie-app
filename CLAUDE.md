@@ -50,6 +50,7 @@ Wij zijn met 6: twee ouders, Luca, Yuna, Feline en **Maxim** (anderhalf jaar). M
 - `docs/winkel.md`: sterren inwisselen voor spelletjes en stukken van het figuurtje, en sterren uit spelletjes zonder goedkeuring.
 - `docs/winkelaanbod.md`: de ouders geven spelletjes en stukken vrij voor de winkel (in fases) en kiezen per kind wat het ziet.
 - `docs/dagelijks-hoera.md`: de eerste keer per dag een hoera-melding voor het kind: nieuw vrijgegeven spelletjes en een gratis cadeautje uit de winkel (figuurtje of huis).
+- `docs/prenten.md`: de geschilderde prenten van de verhalen; nieuwe teken je met code in `scripts/schilder/prenten` (geen betaalde beelden).
 - `docs/nieuwjaar.md`: het nieuwjaarsscherm met een cadeau (1 tot en met 6 januari 2027), en wat er moet veranderen voor een volgend jaar of een ander feest.
 - `docs/tablet-per-kind.md`: tablet vastzetten op één kind en het welkomstpad (figuurtje, verjaardag, thema, welkomstbonus).
 - `prototypes/thema-subschermen.html`: mockup van het kinderthema (race, kasteel, tuin; voetbal kwam er later bij) in de subschermen; zit in de app via `src/data/themaPrenten.ts`, `src/schermen/ThemaDelen.tsx` en `src/schermen/thema-schermen.css`.

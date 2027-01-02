@@ -12,7 +12,8 @@
         "figuren": [
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "drie-potjes-verf-1.webp"
       }
     },
     {
@@ -22,7 +23,8 @@
         "figuren": [
           "opa",
           "noor"
-        ]
+        ],
+        "beeld": "drie-potjes-verf-2.webp"
       }
     },
     {
@@ -32,7 +34,8 @@
         "figuren": [
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "drie-potjes-verf-3.webp"
       }
     },
     {
@@ -43,7 +46,8 @@
           "daan",
           "opa",
           "noor"
-        ]
+        ],
+        "beeld": "drie-potjes-verf-4.webp"
       }
     },
     {
@@ -52,7 +56,8 @@
         "decor": "keuken",
         "figuren": [
           "noor"
-        ]
+        ],
+        "beeld": "drie-potjes-verf-5.webp"
       }
     },
     {
@@ -62,7 +67,8 @@
         "figuren": [
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "drie-potjes-verf-6.webp"
       }
     },
     {
@@ -73,7 +79,8 @@
           "noor",
           "opa",
           "daan"
-        ]
+        ],
+        "beeld": "drie-potjes-verf-7.webp"
       }
     }
   ]

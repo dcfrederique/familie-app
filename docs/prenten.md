@@ -2,6 +2,16 @@
 
 De nieuwe Dirk-prenten staan als WebP in `public/prenten`. Het veld `prent.beeld` in het verhaal wijst naar de bestandsnaam. Verhalen en puzzels gebruiken dezelfde illustratie. Een kleurplaat kan met `inktPrent` een transparante lijntekening tonen boven haar aantikbare vlakken. De app bewaart de WebP-bestanden ook voor offline gebruik. Met `puzzelBladzijde` kan een verhaal een specifieke prent voor de puzzel kiezen.
 
+## Een prent voor een verhaal tekenen
+
+Alle 89 verhalen hebben geschilderde prenten. Die van verhaal 45 tot en met 89 (309 stuks, 2 januari 2027) zijn getekend met code, zonder betaalde beelden (Frederique: "Zelf tekenen"). Alles staat in `scripts/schilder/prenten`:
+
+- `penseel.js` (verf, lijnen, papier, nachtlicht), `mensen.js`, `dieren.js`, `spullen.js`, `decors.js`: de bouwstenen. Wie er vast uitziet (Noor, Daan, opa, buurvrouw, Pip, Mo, mama, de Sint) staat daar één keer.
+- `scenes0.js`: korte hulpjes voor de scènes. `scenesNN.js`: één functie per bladzijde, sleutel `'<nr>-<bladzijde>'`, in een vlak van 400 × 250.
+- `NODE_PATH=$(npm root -g) node scripts/schilder/prenten/maak.cjs 90 --proef /tmp/proef --blad` tekent verhaal 90 als proef met een overzicht. Zonder `--proef` gaan de prenten naar `public/prenten/<verhaal>-<bladzijde>.webp` (768 × 480, gemiddeld 53 KB).
+
+Nieuw verhaal: schrijf per bladzijde een scène, bekijk de proef, teken ze echt en zet `prent.beeld` in het verhaal. Zonder `beeld` toont de app de oude tekening.
+
 ## Eerdere aanpak met Azure OpenAI
 
 **Beslist 24 oktober 2026: geen Azure OpenAI.** Het aanmaken van het beeldmodel liep vast op quotum en was te omslachtig. Claude tekent de prenten zelf als SVG in een rijkere stijl (goedgekeurd door Frederique op 24 oktober): vlak, twee à drie tinten per kleur, wangetjes en glans in de ogen, wolken, graspollen en bloempjes. Dirk, Mo en Pip staan in die stijl in `src/data/verhaalFiguren.tsx`, de details in `src/data/verhaalPrent.tsx`. Kost niets, geen Azure, alles in de repo.

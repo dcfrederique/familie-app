@@ -13,7 +13,8 @@
           "daan",
           "schoen",
           "doos"
-        ]
+        ],
+        "beeld": "de-puzzel-in-de-schoen-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "daan",
           "doos"
-        ]
+        ],
+        "beeld": "de-puzzel-in-de-schoen-2.webp"
       }
     },
     {
@@ -32,7 +34,8 @@
         "decor": "kamer",
         "figuren": [
           "daan"
-        ]
+        ],
+        "beeld": "de-puzzel-in-de-schoen-3.webp"
       }
     },
     {
@@ -42,7 +45,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-puzzel-in-de-schoen-4.webp"
       }
     },
     {
@@ -52,7 +56,8 @@
         "figuren": [
           "daan",
           "doos"
-        ]
+        ],
+        "beeld": "de-puzzel-in-de-schoen-5.webp"
       }
     },
     {
@@ -62,7 +67,8 @@
         "figuren": [
           "daan",
           "hond"
-        ]
+        ],
+        "beeld": "de-puzzel-in-de-schoen-6.webp"
       }
     },
     {
@@ -73,7 +79,8 @@
           "daan",
           "noor",
           "doos"
-        ]
+        ],
+        "beeld": "de-puzzel-in-de-schoen-7.webp"
       }
     },
     {
@@ -84,7 +91,8 @@
           "daan",
           "noor",
           "doos"
-        ]
+        ],
+        "beeld": "de-puzzel-in-de-schoen-8.webp"
       }
     }
   ]

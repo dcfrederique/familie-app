@@ -13,7 +13,8 @@
           "pip",
           "mo",
           "juf"
-        ]
+        ],
+        "beeld": "pip-zingt-voor-de-sint-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "pip",
           "mo"
-        ]
+        ],
+        "beeld": "pip-zingt-voor-de-sint-2.webp"
       }
     },
     {
@@ -34,7 +36,8 @@
           "pip",
           "mo",
           "pipmama"
-        ]
+        ],
+        "beeld": "pip-zingt-voor-de-sint-3.webp"
       }
     },
     {
@@ -44,7 +47,8 @@
         "figuren": [
           "pip",
           "pipmama"
-        ]
+        ],
+        "beeld": "pip-zingt-voor-de-sint-4.webp"
       }
     },
     {
@@ -54,7 +58,8 @@
         "figuren": [
           "pip",
           "mo"
-        ]
+        ],
+        "beeld": "pip-zingt-voor-de-sint-5.webp"
       }
     },
     {
@@ -65,7 +70,8 @@
           "pip",
           "mo",
           "juf"
-        ]
+        ],
+        "beeld": "pip-zingt-voor-de-sint-6.webp"
       }
     },
     {
@@ -76,7 +82,8 @@
           "pip",
           "mo",
           "juf"
-        ]
+        ],
+        "beeld": "pip-zingt-voor-de-sint-7.webp"
       }
     },
     {
@@ -86,7 +93,8 @@
         "figuren": [
           "pip",
           "pipmama"
-        ]
+        ],
+        "beeld": "pip-zingt-voor-de-sint-8.webp"
       }
     }
   ]

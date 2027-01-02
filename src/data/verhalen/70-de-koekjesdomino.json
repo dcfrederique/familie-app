@@ -13,7 +13,8 @@
           "pip",
           "mo",
           "pipmama"
-        ]
+        ],
+        "beeld": "de-koekjesdomino-1.webp"
       }
     },
     {
@@ -24,7 +25,8 @@
           "pip",
           "mo",
           "koek"
-        ]
+        ],
+        "beeld": "de-koekjesdomino-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
           "pip",
           "mo",
           "pipmama"
-        ]
+        ],
+        "beeld": "de-koekjesdomino-3.webp"
       }
     },
     {
@@ -47,7 +50,8 @@
           "mo",
           "pipmama",
           "koek"
-        ]
+        ],
+        "beeld": "de-koekjesdomino-4.webp"
       }
     }
   ]

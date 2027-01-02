@@ -13,7 +13,8 @@
           "pip",
           "mo",
           "pipmama"
-        ]
+        ],
+        "beeld": "het-huis-in-een-lijn-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "pipmama",
           "pip"
-        ]
+        ],
+        "beeld": "het-huis-in-een-lijn-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
         "figuren": [
           "pip",
           "pipmama"
-        ]
+        ],
+        "beeld": "het-huis-in-een-lijn-3.webp"
       }
     },
     {
@@ -44,7 +47,8 @@
           "pip",
           "mo",
           "koek"
-        ]
+        ],
+        "beeld": "het-huis-in-een-lijn-4.webp"
       }
     }
   ]

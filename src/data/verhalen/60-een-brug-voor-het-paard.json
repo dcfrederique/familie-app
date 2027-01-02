@@ -12,7 +12,8 @@
         "figuren": [
           "pip",
           "mo"
-        ]
+        ],
+        "beeld": "een-brug-voor-het-paard-1.webp"
       }
     },
     {
@@ -24,7 +25,8 @@
           "mo",
           "paard",
           "opa"
-        ]
+        ],
+        "beeld": "een-brug-voor-het-paard-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
           "pip",
           "mo",
           "tekening"
-        ]
+        ],
+        "beeld": "een-brug-voor-het-paard-3.webp"
       }
     },
     {
@@ -46,7 +49,8 @@
           "mo",
           "opa",
           "tekening"
-        ]
+        ],
+        "beeld": "een-brug-voor-het-paard-4.webp"
       }
     },
     {
@@ -59,7 +63,8 @@
           "opa",
           "pipmama",
           "planken"
-        ]
+        ],
+        "beeld": "een-brug-voor-het-paard-5.webp"
       }
     },
     {
@@ -70,7 +75,8 @@
           "pip",
           "opa",
           "planken"
-        ]
+        ],
+        "beeld": "een-brug-voor-het-paard-6.webp"
       }
     },
     {
@@ -83,7 +89,8 @@
           "opa",
           "pipmama",
           "koek"
-        ]
+        ],
+        "beeld": "een-brug-voor-het-paard-7.webp"
       }
     },
     {
@@ -94,7 +101,8 @@
           "pip",
           "mo",
           "schoen"
-        ]
+        ],
+        "beeld": "een-brug-voor-het-paard-8.webp"
       }
     }
   ]

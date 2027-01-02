@@ -13,7 +13,8 @@
           "pip",
           "pipmama",
           "doos"
-        ]
+        ],
+        "beeld": "het-kleinste-pakje-1.webp"
       }
     },
     {
@@ -24,7 +25,8 @@
           "pip",
           "doos",
           "tekening"
-        ]
+        ],
+        "beeld": "het-kleinste-pakje-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
           "pip",
           "pipmama",
           "doos"
-        ]
+        ],
+        "beeld": "het-kleinste-pakje-3.webp"
       }
     },
     {
@@ -46,7 +49,8 @@
           "pip",
           "noor",
           "doos"
-        ]
+        ],
+        "beeld": "het-kleinste-pakje-4.webp"
       }
     },
     {
@@ -57,7 +61,8 @@
           "pip",
           "noor",
           "doos"
-        ]
+        ],
+        "beeld": "het-kleinste-pakje-5.webp"
       }
     },
     {
@@ -68,7 +73,8 @@
           "noor",
           "pip",
           "tekening"
-        ]
+        ],
+        "beeld": "het-kleinste-pakje-6.webp"
       }
     },
     {
@@ -79,7 +85,8 @@
           "pip",
           "schoen",
           "ster"
-        ]
+        ],
+        "beeld": "het-kleinste-pakje-7.webp"
       }
     }
   ]

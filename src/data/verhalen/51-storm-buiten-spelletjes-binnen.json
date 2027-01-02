@@ -13,7 +13,8 @@
           "noor",
           "opa",
           "regen"
-        ]
+        ],
+        "beeld": "storm-buiten-spelletjes-binnen-1.webp"
       }
     },
     {
@@ -24,7 +25,8 @@
           "noor",
           "opa",
           "kast"
-        ]
+        ],
+        "beeld": "storm-buiten-spelletjes-binnen-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
           "noor",
           "opa",
           "koek"
-        ]
+        ],
+        "beeld": "storm-buiten-spelletjes-binnen-3.webp"
       }
     },
     {
@@ -45,7 +48,8 @@
         "figuren": [
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "storm-buiten-spelletjes-binnen-4.webp"
       }
     },
     {
@@ -55,7 +59,8 @@
         "figuren": [
           "eekhoorn",
           "noot"
-        ]
+        ],
+        "beeld": "storm-buiten-spelletjes-binnen-5.webp"
       }
     },
     {
@@ -66,7 +71,8 @@
           "noor",
           "opa",
           "koek"
-        ]
+        ],
+        "beeld": "storm-buiten-spelletjes-binnen-6.webp"
       }
     },
     {
@@ -76,7 +82,8 @@
         "figuren": [
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "storm-buiten-spelletjes-binnen-7.webp"
       }
     },
     {
@@ -88,7 +95,8 @@
           "opa",
           "regenboog",
           "eekhoorn"
-        ]
+        ],
+        "beeld": "storm-buiten-spelletjes-binnen-8.webp"
       }
     }
   ]

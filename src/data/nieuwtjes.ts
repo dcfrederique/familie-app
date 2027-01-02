@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.212',
+    datum: '2027-01-02',
+    titel: 'Alle verhalen hebben geschilderde prenten',
+    tekst: 'De 45 verhalen die nog de oude tekeningen hadden, zijn volledig geschilderd: elke bladzijde heeft een eigen prent in dezelfde stijl als de andere verhalen. Noor, Daan, opa, Pip en Mo zien er overal hetzelfde uit. De prenten werken ook zonder internet. Je vindt ze gewoon bij Verhalen op de tablet.',
+  },
+  {
     versie: '0.211',
     datum: '2027-01-01',
     titel: 'Springland: een tweede wereld, de Dinovallei',

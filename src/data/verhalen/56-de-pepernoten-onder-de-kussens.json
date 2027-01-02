@@ -13,7 +13,8 @@
           "noor",
           "daan",
           "tekening"
-        ]
+        ],
+        "beeld": "de-pepernoten-onder-de-kussens-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "de-pepernoten-onder-de-kussens-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-pepernoten-onder-de-kussens-3.webp"
       }
     },
     {
@@ -42,7 +45,8 @@
         "decor": "kamer",
         "figuren": [
           "noor"
-        ]
+        ],
+        "beeld": "de-pepernoten-onder-de-kussens-4.webp"
       }
     },
     {
@@ -52,7 +56,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-pepernoten-onder-de-kussens-5.webp"
       }
     },
     {
@@ -63,7 +68,8 @@
           "noor",
           "daan",
           "hond"
-        ]
+        ],
+        "beeld": "de-pepernoten-onder-de-kussens-6.webp"
       }
     },
     {
@@ -74,7 +80,8 @@
           "daan",
           "noor",
           "koek"
-        ]
+        ],
+        "beeld": "de-pepernoten-onder-de-kussens-7.webp"
       }
     },
     {
@@ -86,7 +93,8 @@
           "noor",
           "hond",
           "koek"
-        ]
+        ],
+        "beeld": "de-pepernoten-onder-de-kussens-8.webp"
       }
     }
   ]
