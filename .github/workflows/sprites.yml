@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          for m in prototypes/springland-sprites/bron prototypes/startscherm/bron prototypes/verhalen/bron; do [ -d "$m" ] && git add "$m"; done
+          for m in prototypes/springland-sprites/bron prototypes/startscherm/bron; do [ -d "$m" ] && git add "$m"; done
           if git diff --cached --quiet; then echo "Niets nieuws"; exit 0; fi
           git commit -m "Tekeningen: ${{ inputs.opdracht }} (${{ inputs.model }}) [skip ci]"
           git push origin HEAD:${{ github.ref_name }}

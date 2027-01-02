@@ -322,10 +322,6 @@ Object.assign(OPDRACHTEN, {
   }
 });
 
-// De prenten bij de verhalen: één blad van 3 × 3 vakken per verhaal (docs/prenten.md). MAP=prototypes/verhalen/bron, opdracht = 'verhaal-45'.
-const { BLADEN, bladPrompt } = await import('./verhalen.mjs');
-for (const [naam, blad] of Object.entries(BLADEN)) OPDRACHTEN[naam] = { soort: 'bewerk', voorbeeld: blad.voorbeeld, size: '2304x1440', background: 'opaque', prompt: bladPrompt(blad) };
-
 async function bestaat(p) { try { await access(p); return true; } catch { return false; } }
 
 async function vraag(pad, lichaam) {
