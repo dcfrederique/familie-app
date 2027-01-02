@@ -369,12 +369,18 @@ export interface WeekmenuInstellingen {
 /** weekdag: 0 = elke dag, 1 tot 7 = maandag tot zondag; een vaste weekdag wint van elke dag. */
 export interface Standaardmaaltijd { moment: Exclude<Moment, 'avond'>; weekdag: number; gerecht: string }
 
+/** Hoeveel een ouder beweegt, voor de dagbehoefte (docs/dieetassistent.md). */
+export type Activiteitsniveau = 'weinig' | 'gewoon' | 'veel'
+
 /** Profiel van een ouder voor Gezondheid → Gewicht (docs/gewicht.md); privé. */
 export interface GezondheidProfiel {
   /** 'JJJJ-MM-DD' */
   geboortedatum: string | null
   lengte_cm: number | null
   doelgewicht_kg: number | null
+  /** Enkel voor het rekenwerk van de dieetassistent. */
+  geslacht: 'vrouw' | 'man' | null
+  activiteit: Activiteitsniveau | null
 }
 
 export interface Spelregels {

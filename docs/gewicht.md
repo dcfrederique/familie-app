@@ -10,7 +10,7 @@ Gebouwd op 24 oktober 2026, op vraag van Frederique. Onderdeel van het ouderdeel
   - **BMI** met de klasse (ondergewicht, gezond gewicht, overgewicht, obesitas), een balk met de zones, de leeftijd, de lengte en het gezonde gewicht voor die lengte.
   - **Grafiek** van alle wegingen (3 maanden, 1 jaar of alles), met een stippellijn voor het doelgewicht en een groene band voor het gezonde gewicht. Aanraken of erover bewegen toont gewicht en datum.
   - Lijst van de wegingen, met verwijderen.
-  - Een grijze kaart **Dieetassistent, komt later** als plaats voor een latere AI-assistent.
+  - Een kaart met een link naar de **Dieetassistent** (`docs/dieetassistent.md`).
 - **Mijn profiel** (`/ouder/profiel`, `src/schermen/MijnProfiel.tsx`): geboortedatum, lengte, gewicht van vandaag (wordt een weging) en doelgewicht.
 
 ## Regels
@@ -29,5 +29,4 @@ Migratie `20261024001000_gewicht.sql`: tabellen `gezondheid_profielen` (één ri
 
 ## Later
 
-- Dieetassistent: een AI-bot om te raadplegen over eten en het doel, met de wegingen en het weekmenu als context. Nog niet beslist welk model of welke dienst (Azure OpenAI of Claude).
 - Eventueel delen met de partner (schakelaar), zoals bij Notities.

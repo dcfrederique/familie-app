@@ -114,6 +114,7 @@ import Voorraad from './schermen/Voorraad.tsx'
 import Recepten from './schermen/Recepten.tsx'
 import Uitgaven from './schermen/Uitgaven.tsx'
 import Gewicht from './schermen/Gewicht.tsx'
+import Dieet from './schermen/Dieet.tsx'
 import MijnProfiel from './schermen/MijnProfiel.tsx'
 import Treinrennen from './schermen/Treinrennen.tsx'
 import Touwspringen from './schermen/Touwspringen.tsx'
@@ -283,6 +284,7 @@ export default function App() {
       <Route path="/ouder/recepten" element={<Recepten />} />
       <Route path="/ouder/uitgaven" element={<Uitgaven />} />
       <Route path="/ouder/gewicht" element={<Gewicht />} />
+      <Route path="/ouder/dieet" element={<Dieet />} />
       <Route path="/ouder/profiel" element={<MijnProfiel />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

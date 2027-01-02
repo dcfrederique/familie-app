@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { leeftijd, vandaag } from '../lib/datum.ts'
 import { useGegevens } from '../lib/gegevens.ts'
 import { kgTekst, leesGetal } from '../lib/gewicht.ts'
+import type { GezondheidProfiel } from '../lib/bron/types.ts'
 import { useSessie } from '../lib/sessie.tsx'
 import { zonderGewichtMigratie } from './Gewicht.tsx'
 import OuderKader from './OuderKader.tsx'
@@ -22,6 +23,8 @@ export default function MijnProfiel() {
   const [lengte, setLengte] = useState('')
   const [gewicht, setGewicht] = useState('')
   const [doel, setDoel] = useState('')
+  const [geslacht, setGeslacht] = useState<GezondheidProfiel['geslacht']>(null)
+  const [activiteit, setActiviteit] = useState<GezondheidProfiel['activiteit']>(null)
   const [geladen, setGeladen] = useState(false)
   const [melding, setMelding] = useState('')
 
@@ -32,6 +35,8 @@ export default function MijnProfiel() {
     setGeboortedatum(p?.geboortedatum ?? '')
     setLengte(tekst(p?.lengte_cm ?? null))
     setDoel(tekst(p?.doelgewicht_kg ?? null))
+    setGeslacht(p?.geslacht ?? null)
+    setActiviteit(p?.activiteit ?? null)
     setGeladen(true)
   }, [data, geladen])
 
@@ -61,6 +66,7 @@ export default function MijnProfiel() {
         geboortedatum: geboortedatum || null,
         lengte_cm: l === null ? null : Math.round(l * 10) / 10,
         doelgewicht_kg: d === null ? null : Math.round(d * 10) / 10,
+        geslacht, activiteit,
       })
       if (g !== null) await bron!.wegingOpslaan(vandaag(), Math.round(g * 10) / 10)
       naar('/ouder/gewicht')
@@ -87,6 +93,20 @@ export default function MijnProfiel() {
         </label>
         <label className="veld"><span>Doelgewicht (kg)</span>
           <input inputMode="decimal" autoComplete="off" placeholder="bv. 65" value={doel} onChange={(e) => setDoel(e.target.value)} />
+        </label>
+        <label className="veld"><span>Geslacht</span>
+          <select value={geslacht ?? ''} onChange={(e) => setGeslacht((e.target.value || null) as typeof geslacht)}>
+            <option value="">Niet ingevuld</option><option value="vrouw">Vrouw</option><option value="man">Man</option>
+          </select>
+          <small>Enkel voor de berekening in de dieetassistent.</small>
+        </label>
+        <label className="veld"><span>Hoeveel beweeg je?</span>
+          <select value={activiteit ?? ''} onChange={(e) => setActiviteit((e.target.value || null) as typeof activiteit)}>
+            <option value="">Niet ingevuld</option>
+            <option value="weinig">Weinig: ik zit het grootste deel van de dag</option>
+            <option value="gewoon">Gewoon: ik sta en stap ook geregeld</option>
+            <option value="veel">Veel: zwaar werk of bijna elke dag sport</option>
+          </select>
         </label>
         {fouten.map((f) => <p key={f} className="fout" role="alert">{f}</p>)}
         {(fout || melding) && <p className="fout" role="alert">{zonderGewichtMigratie(melding || fout)}</p>}
