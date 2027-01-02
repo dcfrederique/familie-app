@@ -18,19 +18,28 @@ export interface KamerGegevens {
   sterren: number
   eigen: ReadonlySet<string>
   aanbod: Aanbod
+  /** Oefening van vandaag (docs/oefening.md): null als ze uit staat. */
+  oefening: 'te_doen' | 'gedaan' | null
   /** Minuten extra tijd waarop een ouder nog moet antwoorden. */
   tijdGevraagd: number
   eten?: Maaltijd
   berichten: number | null
   huisdier: boolean; dagboek: boolean; wensen: boolean; pot: boolean; film: boolean
 }
-export const leegGegevens: KamerGegevens = { taken: [], sterren: 0, eigen: new Set(), aanbod: leegAanbod, tijdGevraagd: 0, berichten: null, huisdier: false, dagboek: false, wensen: false, pot: false, film: false }
+export const leegGegevens: KamerGegevens = { taken: [], sterren: 0, oefening: null, eigen: new Set(), aanbod: leegAanbod, tijdGevraagd: 0, berichten: null, huisdier: false, dagboek: false, wensen: false, pot: false, film: false }
 
 /** Alle taken op één bord, in een vaste volgorde: een kaartje blijft hangen waar het hangt als het klaar is. */
-export function kaartjes(taken: KamerGegevens['taken']): KaartInfo[] {
-  const blijft = taken.length > MAX_KAARTJES ? new Set(taken.slice(0, MAX_KAARTJES).map((t) => t.taak.id)) : null
+export function kaartjes(taken: KamerGegevens['taken'], max = MAX_KAARTJES): KaartInfo[] {
+  const blijft = taken.length > max ? new Set(taken.slice(0, max).map((t) => t.taak.id)) : null
   return taken.filter((t) => !blijft || blijft.has(t.taak.id)).sort((a, b) => a.taak.titel.localeCompare(b.taak.titel, 'nl'))
     .map(({ taak, status }) => ({ id: taak.id, titel: taak.titel, prent: taakStuk(taak.prentje), sterren: taak.sterren, stand: status }))
+}
+
+/** Het kaartje van de oefening hangt achteraan: geen taak, dus het telt niet mee en rijdt niet mee met de trein. */
+export const OEFENKAART = 'oefening'
+function metOefening(g: KamerGegevens): KaartInfo[] {
+  if (!g.oefening) return kaartjes(g.taken)
+  return [...kaartjes(g.taken, MAX_KAARTJES - 1), { id: OEFENKAART, titel: 'Oefening van vandaag', prent: 'bord', sterren: 5, stand: g.oefening, geenTaak: true }]
 }
 
 const leren: DingInfo[] = [
@@ -65,7 +74,7 @@ export function eigenSpullen(g: KamerGegevens): KaartInfo[] {
 export function kamerStaat(kind: Gebruiker, gegevens: KamerGegevens | null): KamerStaat {
   const g = gegevens ?? leegGegevens
   return {
-    naam: kind.naam, leest: kind.kan_lezen, figuurtje: figuurtjeVan(kind), uitzicht: kind.thema ? themaIllustratie(kind.thema) : null, geladen: !!gegevens, sterren: g.sterren, taken: kaartjes(g.taken),
+    naam: kind.naam, leest: kind.kan_lezen, figuurtje: figuurtjeVan(kind), uitzicht: kind.thema ? themaIllustratie(kind.thema) : null, geladen: !!gegevens, sterren: g.sterren, taken: metOefening(g),
     leren, spelen: speelkamer(kind, g), eigen: [{ id: 'winkel', naam: 'Winkel', prent: 'kraam', hoog: 250 }], spullen: eigenSpullen(g),
     berichten: g.berichten, eten: !!g.eten,
   }

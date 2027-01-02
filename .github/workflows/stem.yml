@@ -14,6 +14,7 @@ on:
       - src/data/huisdieren.ts
       - src/data/recepten.ts
       - src/data/treinrennen.ts
+      - src/data/oefening.ts
       - src/lib/stem.ts
       - scripts/maak-stem.ts
 

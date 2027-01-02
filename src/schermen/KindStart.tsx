@@ -29,6 +29,7 @@ import './chat.css'
 import Bladzijden from './Bladzijden.tsx'
 import KindBalk from './KindBalk.tsx'
 import HuisdierChip from './HuisdierChip.tsx'
+import OefenChip from './OefenChip.tsx'
 import PotChip from './PotChip.tsx'
 
 const TAAK_MAAT = { breed: 230, hoog: 240, gap: 14, maxHoog: 290 }
@@ -130,7 +131,8 @@ function StartLezer({ kind, lijst, geladen, vrij, eten, kies }: {
             </div>
             <div className="banner-rij">
               <SterrenNaarWinkel kindId={kind.id} aantal={vrij} metWoord />
-              <PotChip kind={kind} />
+              <OefenChip kind={kind} />
+          <PotChip kind={kind} />
               <HuisdierChip kind={kind} />
               {eten && <Vanavond eten={eten} />}
             </div>
@@ -144,6 +146,7 @@ function StartLezer({ kind, lijst, geladen, vrij, eten, kies }: {
             {geladen && lijst.length > 0 && <p className="kop-sub">Al {gedaan} van de {lijst.length} taken gedaan vandaag</p>}
           </div>
           {eten && <Vanavond eten={eten} />}
+          <OefenChip kind={kind} />
           <PotChip kind={kind} />
           <HuisdierChip kind={kind} />
           <SterrenNaarWinkel kindId={kind.id} aantal={vrij} metWoord />
@@ -229,13 +232,13 @@ function StartPrenten({ kind, lijst, geladen, eten, kies }: {
         <header className={`banner banner-${banner} kop-groot`}>
           <Banner soort={banner} />
           <div className="banner-inhoud">
-            <div className="kop">{avatar}{titel}{voorlees}{vanavond}</div>
+            <div className="kop">{avatar}{titel}{voorlees}{vanavond}<OefenChip kind={kind} /></div>
             {voortgang}
           </div>
         </header>
       ) : (
         <header className="kop kop-groot">
-          {avatar}{titel}{voorlees}{vanavond}
+          {avatar}{titel}{voorlees}{vanavond}<OefenChip kind={kind} />
           <span style={{ flexGrow: 1 }} />
           {voortgang}
         </header>

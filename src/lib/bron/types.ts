@@ -1,4 +1,6 @@
 // Gemeenschappelijke vorm van de gegevens, voor Supabase en voor de demo zonder Supabase.
+import type { OefenNiveau } from '../../data/oefening.ts'
+import type { Terugkomer, Trappen } from '../oefening/plan.ts'
 import type { Aanbod } from '../../data/aanbod.ts'
 import type { Figuurtje } from '../../data/figuurtje.ts'
 import type { Huis } from '../../data/huis.ts'
@@ -384,8 +386,22 @@ export interface Spelregels {
   activiteit_sterren_per_dag: number
 }
 
+/** Wat een ouder per kind kiest voor de oefening van vandaag; niveau null = vanzelf. */
+export interface OefenInstelling { aan: boolean; niveau: OefenNiveau | null; uit: string[] }
+/** Een eerste antwoord op een vraag; trap 0 = een herhaling. */
+export interface OefenAntwoord { sleutel: string; trap: number; goed: boolean }
+export interface OefeningStand extends OefenInstelling {
+  trappen: Trappen
+  /** Wat fout ging en nog terugkomt. */
+  fouten: Terugkomer[]
+  /** De dagen van de laatste twee weken waarop de oefening klaar was. */
+  dagen: string[]
+  /** De antwoorden van de laatste dertig dagen. */
+  antwoorden: (OefenAntwoord & { dag: string })[]
+}
+
 /** Lerende activiteiten die sterren opleveren en waarvoor de ouders een daglimiet kunnen instellen. */
-export type LimietActiviteit = 'rekenen' | 'verhaal' | 'zelf_gelezen' | 'kleurplaat' | 'schrijven'
+export type LimietActiviteit = 'rekenen' | 'verhaal' | 'zelf_gelezen' | 'kleurplaat' | 'schrijven' | 'oefening'
 
 /** Hoeveel sterren een spelletje per dag hoogstens oplevert; kind_id null = voor alle kinderen (docs/sterrenlimiet.md). */
 export interface ActiviteitLimiet {
@@ -500,6 +516,15 @@ export interface Bron {
   /** Een ouder zet de status van een wens. */
   verlanglijstStatus(wensId: string, status: WensStatus): Promise<void>
   verlanglijstInstellen(kindId: string, aan: boolean, pin: string | null): Promise<OuderUitkomst>
+  /** Oefening van vandaag (docs/oefening.md): voor het startscherm, staat ze aan en is ze vandaag al klaar; null als de migratie ontbreekt. */
+  oefeningVandaag(kindId: string): Promise<{ aan: boolean; klaar: boolean } | null>
+  /** Alles over de oefening van één kind: instellingen, trappen, wat terugkomt en de laatste antwoorden. */
+  oefening(kindId: string): Promise<OefeningStand>
+  /** Bewaart de oefening van vandaag (één keer per dag) en geeft de sterren terug die erbij kwamen. */
+  oefeningOpslaan(kindId: string, antwoorden: OefenAntwoord[], trappen: Trappen, duurSeconden: number): Promise<number>
+  /** Sommen die elders fout gingen (Rekenen): ze komen terug in de oefening. */
+  oefeningFouten(kindId: string, sleutels: string[]): Promise<void>
+  oefeningInstellen(kindId: string, inst: OefenInstelling, pin: string | null): Promise<OuderUitkomst>
   /** Filmstudio (docs/filmstudio.md): per kind aan of uit; leeg als de migratie ontbreekt. De films zelf blijven op de tablet. */
   filmstudio(): Promise<Record<string, boolean>>
   filmstudioInstellen(kindId: string, aan: boolean, pin: string | null): Promise<OuderUitkomst>

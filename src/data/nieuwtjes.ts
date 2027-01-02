@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.213',
+    datum: '2027-01-02',
+    titel: 'Oefening van vandaag',
+    tekst: 'Elke dag hangt er op het prikbord van elk kind een kaartje met een korte oefening op maat. Luca krijgt er tien op het niveau van het derde leerjaar: tafels, rekenen tot 1000, delen met rest, klok, geld, maten, breuken en vraagstukken. Yuna krijgt er acht van het eerste leerjaar en Feline vijf zonder lezen. Wat fout gaat, komt de volgende dag terug, en na een goed antwoord nog eens na 3 en na 7 dagen. Ook foute sommen uit Rekenen komen zo terug. Lukt een soort goed, dan worden de vragen moeilijker. Wie de oefening afwerkt, krijgt één keer per dag 5 sterren, ook met fouten. Bij Kinderen → Oefening van vandaag zie je wat lukt en wat nog terugkomt, en kies je per kind het niveau en de soorten, of zet je de oefening uit.',
+  },
+  {
     versie: '0.212',
     datum: '2027-01-02',
     titel: 'Alle verhalen hebben geschilderde prenten',

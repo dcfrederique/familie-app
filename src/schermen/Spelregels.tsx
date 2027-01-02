@@ -67,6 +67,7 @@ function SpelregelsFormulier({ regels }: { regels: Regels }) {
 }
 
 const limietSpelletjes: { sleutel: LimietActiviteit; naam: string; perKeer: string }[] = [
+  { sleutel: 'oefening', naam: 'Oefening van vandaag', perKeer: '5 per dag' },
   { sleutel: 'rekenen', naam: 'Rekenen', perKeer: 'tot 5 per rondje' },
   { sleutel: 'verhaal', naam: 'Verhaal luisteren', perKeer: '5 per verhaal' },
   { sleutel: 'zelf_gelezen', naam: 'Zelf gelezen', perKeer: '5 per verhaal' },

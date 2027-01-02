@@ -1,6 +1,7 @@
 // Vaste zinnen die de app voorleest aan wie (nog) niet leest. scripts/maak-stem.ts spreekt ze vooraf in met
 // de Vlaamse stemmen; leesVoor() speelt dan de opname. Teksten met een naam of taaktitel blijven op de tabletstem.
 import { huisdieren, versieringen } from './huisdieren.ts'
+import { oefenZinnen } from './oefening.ts'
 import { ingredienten, recepten } from './recepten.ts'
 import { treinZinnen } from './treinrennen.ts'
 
@@ -195,6 +196,7 @@ export const vasteZinnen: string[] = [...new Set([
   ...Object.values(recepten).flatMap((r) => [r.naam, r.zeg]),
   ...Object.values(ingredienten).map((i) => i.naam),
   ...treinZinnen,
+  ...oefenZinnen,
   // Touwspringen telt hardop tot 20.
   ...Array.from({ length: 20 }, (_, i) => String(i + 1)),
 ])]

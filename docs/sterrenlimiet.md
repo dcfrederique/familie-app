@@ -2,7 +2,7 @@
 
 Gevraagd door de ouders op 25 oktober 2026: de limiet voor het aantal sterren dat een kind per spelletje kan verdienen, instelbaar.
 
-- Gaat over de lerende activiteiten die sterren opleveren: `rekenen`, `verhaal`, `zelf_gelezen`, `kleurplaat`, `schrijven`.
+- Gaat over de lerende activiteiten die sterren opleveren: `rekenen`, `verhaal`, `zelf_gelezen`, `kleurplaat`, `schrijven` en sinds 2 januari 2027 `oefening`.
 - Een limiet is het hoogste aantal sterren per dag voor dat spelletje (0 tot 120). Geen rij = geen eigen limiet.
 - Tabel `activiteit_limiet` (migratie 20261025000800): `kind_id` null geldt voor het hele gezin; een rij voor één kind gaat voor.
 - Instellen: ouder-account, Spelregels → Sterren per spelletje per dag; RPC `activiteit_limiet_zetten(kind, activiteit, max)` (max null wist).

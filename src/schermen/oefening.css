@@ -1,0 +1,55 @@
+/* Oefening van vandaag: dezelfde opmaak als Rekenen (.reken), met een tekening, een zin of een som op de kaart. */
+.oefening .reken-kaart { min-width: 0; justify-content: center; }
+.oef-terug { padding: 4px 16px; border-radius: 16px; background: var(--gold-bg); color: var(--gold-ink); font-weight: 800; font-size: clamp(15px, 2.3dvh, 20px); }
+.oef-vraag { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 18px; font-size: clamp(26px, 4.6dvh, 42px); line-height: 1.15; text-align: center; }
+.oef-vraag.verhaaltje { font-size: clamp(21px, 4.1dvh, 36px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.oef-vraag.verhaaltje > span:first-child { flex: 1 1 100%; }
+.oef-vraag .antwoord { font-size: clamp(40px, 7.4dvh, 64px); line-height: 1; }
+.oefening .terugkoppeling { text-align: center; font-size: clamp(17px, 2.7dvh, 23px); line-height: 1.25; text-wrap: balance; }
+.oefening .som.lang { font-size: clamp(36px, 5vw, 60px); }
+
+.oef-klok { width: min(100%, 34dvh); aspect-ratio: 1; min-height: 0; filter: drop-shadow(0 6px 5px rgb(60 25 10 / .35)); }
+.oef-cijfer { text-anchor: middle; dominant-baseline: central; font: 800 21px 'Baloo 2', Nunito, sans-serif; fill: #4A2414; }
+.oef-prent { width: min(80%, 300px); height: 30dvh; filter: drop-shadow(0 6px 5px rgb(60 25 10 / .35)); }
+/* Alle sterren even groot, ook als de ene groep er meer heeft dan de andere. */
+.oef-groepen { --gat: clamp(14px, 4dvh, 40px); display: flex; align-items: center; justify-content: center; gap: var(--gat); width: 100%; }
+.oef-groepen .oef-sterren { flex: none; width: calc(var(--n) * min(15dvh, (100% - var(--gat)) / var(--k))); }
+.oefening .keuze .oef-sterren { display: block; width: calc(var(--n) * 16%); height: auto; }
+
+.oef-munten { --v: clamp(58px, 12dvh, 104px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.oef-munt, .oef-biljet { display: grid; place-items: center; align-content: center; font: 800 calc(var(--v) * .36 * var(--m, 1)) / .9 'Baloo 2', Nunito, sans-serif; color: #4A2414; box-shadow: 0 5px 5px rgb(60 25 10 / .35); }
+.oef-munt small, .oef-biljet small { font-size: .48em; }
+.oef-munt { width: calc(var(--v) * var(--m)); height: calc(var(--v) * var(--m)); border-radius: 50%; }
+.oef-munt.m-euro { background: radial-gradient(circle, #F4D27A 0 58%, #C9C4BA 60%); }
+.oef-munt.m-cent { background: radial-gradient(circle, #F2C95E 0 74%, #D9A63A 76%); }
+.oef-biljet { width: calc(var(--v) * 1.7); height: calc(var(--v) * .9); border-radius: 8px; background: linear-gradient(120deg, #D8DCD0, #B9C4B4); --m: 1.1; }
+
+.oefening .oef-woorden .keuze { font-size: clamp(26px, 4.4dvh, 38px); line-height: 1.05; padding-inline: 8px; }
+.oefening .keuze { display: grid; place-items: center; padding-block: 0; line-height: 1; }
+.oefening .oef-beelden .keuze { height: clamp(104px, 20dvh, 180px); }
+/* Wie niet leest, heeft enkel de stem: dan is de knop groot. */
+.kamer-scherm .oefening .rond.oef-luister { width: clamp(104px, 19dvh, 160px); height: clamp(84px, 15dvh, 124px); }
+.oef-luister .ic { width: 50%; height: 50%; }
+.oef-verder { align-items: stretch; }
+.oef-verder .groot-knop { flex: 0 0 auto; }
+
+.oef-klaar { position: relative; text-align: center; }
+.oef-klaar > * { position: relative; }
+.oef-grote-ster { height: 24dvh; }
+.oef-week { display: flex; gap: clamp(8px, 1.6vw, 20px); font-weight: 800; }
+.oef-week > span { display: grid; justify-items: center; gap: 2px; color: var(--muted); }
+.oef-week img, .oef-week i { width: clamp(34px, 6.6dvh, 54px); height: clamp(34px, 6.6dvh, 54px); object-fit: contain; }
+.oef-week i { border-radius: 50%; border: 4px dashed var(--line); }
+.oef-week .nu { color: var(--ink); }
+.oef-klaar .knoppen-rij { width: min(360px, 100%); }
+
+@media (orientation: portrait) and (min-width: 600px) { .oef-verder { flex-wrap: wrap; } .oefening .oef-verder .groot-knop { flex: 1 1 0; } }
+@media (orientation: landscape) and (max-height: 520px) {
+  .oef-klok { width: 36dvh; } .oef-prent { height: 32dvh; } .oef-munten { --v: 54px; gap: 6px; }
+  .oef-vraag { font-size: 22px; gap: 4px 10px; } .oef-vraag.verhaaltje { font-size: 18px; line-height: 1.25; } .oef-vraag .antwoord { font-size: 30px; }
+  .oefening .terugkoppeling { font-size: 15px; line-height: 1.15; } .oefening .som.lang { font-size: 30px; }
+  .oef-terug { padding: 0 12px; font-size: 13px; } .oef-vraag .rond { width: 48px; height: 44px; }
+  .oefening .oef-beelden .keuze { height: 96px; } .kamer-scherm .oefening .rond.oef-luister { width: 84px; height: 62px; }
+  .oefening .oef-woorden .keuze { font-size: 21px; } .oef-klaar .klaar-titel { font-size: 28px; } .oef-klaar .klaar-uitleg { font-size: 15px; }
+  .oef-klaar .groot-knop { min-height: 46px; } .oef-klaar .verdiend { padding: 4px 16px; font-size: 18px; } .oef-week { font-size: 13px; }
+}

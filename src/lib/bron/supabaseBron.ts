@@ -1,10 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Aanbod } from '../../data/aanbod.ts'
+import { dagVan } from '../datum.ts'
 import { inKeuze } from '../../data/spelletjes.ts'
 import { leegHuisdieren, type Huisdieren } from '../../data/huisdier.ts'
 import { maakWeergave, type WereldWeergave } from '../wereld/weergave.ts'
 import { leesOpgeslagen, type Opgeslagen as WereldKaart } from '../wereld/gebieden.ts'
-import type { VerlanglijstOverzicht, Wens, WensStatus, DagboekOverzicht, DagboekDag, Gevoel, ActiviteitLimiet, ActiviteitRegel, Bericht, Boodschap, Bron, Categorie, ChatOverzicht, GezondheidProfiel, SpraakToken, Inzending, LogRegel, Maaltijd, NieuweNotitie, NieuweOuderTaak, NieuweTaak, Notitie, OuderTaak, OuderUitkomst, Saldo, Sterrenpot, Gezinspot, Potten, Spelregels, Taak, Tijdverzoek, Winkel, VoorraadArtikel, VoorraadLogRegel, VoorraadOverzicht, Recept, Moment, WeekmenuInstellingen } from './types.ts'
+import type { OefeningStand, VerlanglijstOverzicht, Wens, WensStatus, DagboekOverzicht, DagboekDag, Gevoel, ActiviteitLimiet, ActiviteitRegel, Bericht, Boodschap, Bron, Categorie, ChatOverzicht, GezondheidProfiel, SpraakToken, Inzending, LogRegel, Maaltijd, NieuweNotitie, NieuweOuderTaak, NieuweTaak, Notitie, OuderTaak, OuderUitkomst, Saldo, Sterrenpot, Gezinspot, Potten, Spelregels, Taak, Tijdverzoek, Winkel, VoorraadArtikel, VoorraadLogRegel, VoorraadOverzicht, Recept, Moment, WeekmenuInstellingen } from './types.ts'
 
 // Postgres numeric komt als tekst of getal binnen.
 const getal = (w: unknown) => (w === null || w === undefined ? null : Number(w))
@@ -302,6 +303,39 @@ export function supabaseBron(sb: SupabaseClient, gezinId: string): Bron {
     },
     async dagboekGezien(kindId, dag) {
       fout((await sb.rpc('dagboek_gezien', { p_kind: kindId, p_dag: dag })).error)
+    },
+    async oefeningVandaag(kindId) {
+      const [inst, dag] = await Promise.all([
+        sb.from('oefening_instelling').select('aan').eq('kind_id', kindId).maybeSingle(),
+        sb.from('oefening_dag').select('dag').eq('kind_id', kindId).eq('dag', dagVan(new Date())).maybeSingle(),
+      ])
+      if (inst.error || dag.error) return null
+      return { aan: inst.data?.aan ?? true, klaar: !!dag.data }
+    },
+    async oefening(kindId) {
+      const terug = (n: number) => dagVan(new Date(Date.now() - n * 86400_000))
+      const [inst, fouten, dagen, antwoorden] = await Promise.all([
+        sb.from('oefening_instelling').select('aan, niveau, uit, trappen').eq('kind_id', kindId).maybeSingle(),
+        sb.from('oefening_fout').select('sleutel, doos, terug_op').eq('kind_id', kindId).order('terug_op').limit(200),
+        sb.from('oefening_dag').select('dag').eq('kind_id', kindId).gte('dag', terug(14)).order('dag'),
+        sb.from('oefening_antwoord').select('dag, sleutel, trap, goed').eq('kind_id', kindId).gte('dag', terug(30)).order('id'),
+      ])
+      for (const r of [inst, fouten, dagen, antwoorden]) fout(r.error)
+      const i = inst.data
+      return { aan: i?.aan ?? true, niveau: i?.niveau ?? null, uit: i?.uit ?? [], trappen: i?.trappen ?? {}, fouten: fouten.data ?? [], dagen: (dagen.data ?? []).map((d) => d.dag), antwoorden: antwoorden.data ?? [] } as OefeningStand
+    },
+    async oefeningOpslaan(kindId, antwoorden, trappen, duurSeconden) {
+      const { data, error } = await sb.rpc('oefening_opslaan', { p_kind: kindId, p_antwoorden: antwoorden, p_trappen: trappen, p_duur_seconden: Math.round(duurSeconden) })
+      fout(error)
+      return data as number
+    },
+    async oefeningFouten(kindId, sleutels) {
+      fout((await sb.rpc('oefening_fouten', { p_kind: kindId, p_sleutels: sleutels })).error)
+    },
+    async oefeningInstellen(kindId, inst, pin) {
+      const { data, error } = await sb.rpc('oefening_instellen', { p_kind: kindId, p_aan: inst.aan, p_niveau: inst.niveau, p_uit: inst.uit, p_pin: pin })
+      fout(error)
+      return data as OuderUitkomst
     },
     async filmstudio() {
       const { data, error } = await sb.from('filmstudio_instelling').select('kind_id, aan')

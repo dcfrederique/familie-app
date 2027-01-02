@@ -57,7 +57,7 @@ export function limietVoor(limieten: { kind_id: string | null; activiteit: strin
 }
 
 export type Activiteit = 'memory' | 'penalty_schieten' | 'penalty_keepen' | 'rekenen' | 'verhaal' | 'kleurplaat' | 'tekenen'
-  | 'racen' | 'basket' | 'koken' | 'touwspringen' | 'huisdier' | 'puzzel' | 'pompoen' | 'bladeren' | 'ketting' | 'schoen' | 'weg' | 'lichtjes' | 'schaduw' | 'verkleed' | 'doolhof' | 'winterslaap' | 'kastanjes' | 'pakjesschuiven' | 'stippen' | 'inpakken' | 'daken' | 'delen' | 'lantaarns' | 'kistslot' | 'buizen' | 'verschillen' | 'vieropeenrij' | 'weegschaal' | 'torens' | 'rooster' | 'snoeppotjes' | 'nim' | 'glijden' | 'verfmengen' | 'eenlijn' | 'raadselprent' | 'pijltjes' | 'domino' | 'eikels' | 'knikkers' | 'klok' | 'lampionlied' | 'piramide' | 'patroon' | 'kalaha' | 'spiegel' | 'slingers' | 'bruggen' | 'schuif' | 'vlek' | 'hekjes' | 'zoeken' | 'geheim' | 'sets' | 'bezorgen' | 'karvrij' | 'snoepruilen' | 'lichtstraal' | 'ontwarren' | 'pakjesrij' | 'gelijkplaatje' | 'linten' | 'omsluiten' | 'dammen' | 'middernacht' | 'treinrennen' | 'springen' | 'zelf_gelezen' | 'schrijven'
+  | 'racen' | 'basket' | 'koken' | 'touwspringen' | 'huisdier' | 'puzzel' | 'pompoen' | 'bladeren' | 'ketting' | 'schoen' | 'weg' | 'lichtjes' | 'schaduw' | 'verkleed' | 'doolhof' | 'winterslaap' | 'kastanjes' | 'pakjesschuiven' | 'stippen' | 'inpakken' | 'daken' | 'delen' | 'lantaarns' | 'kistslot' | 'buizen' | 'verschillen' | 'vieropeenrij' | 'weegschaal' | 'torens' | 'rooster' | 'snoeppotjes' | 'nim' | 'glijden' | 'verfmengen' | 'eenlijn' | 'raadselprent' | 'pijltjes' | 'domino' | 'eikels' | 'knikkers' | 'klok' | 'lampionlied' | 'piramide' | 'patroon' | 'kalaha' | 'spiegel' | 'slingers' | 'bruggen' | 'schuif' | 'vlek' | 'hekjes' | 'zoeken' | 'geheim' | 'sets' | 'bezorgen' | 'karvrij' | 'snoepruilen' | 'lichtstraal' | 'ontwarren' | 'pakjesrij' | 'gelijkplaatje' | 'linten' | 'omsluiten' | 'dammen' | 'middernacht' | 'treinrennen' | 'springen' | 'zelf_gelezen' | 'schrijven' | 'oefening'
 
 /**
  * Sterren voor een afgewerkte activiteit (docs/spec.md, Activiteiten), nog vóór het dagplafond.
@@ -68,6 +68,8 @@ export function activiteitSterren(activiteit: Activiteit, inhoud: { goed?: numbe
   if (activiteit === 'verhaal' || activiteit === 'zelf_gelezen') return 5
   if (activiteit === 'kleurplaat') return 3
   if (activiteit === 'schrijven') return (inhoud.items ?? 0) >= 5 ? 3 : 0
+  // één keer per dag; dat controleert de server (en de demo)
+  if (activiteit === 'oefening') return 5
   return 0
 }
 
@@ -80,6 +82,7 @@ export function activiteitOmschrijving({ activiteit, inhoud }: { activiteit: Act
       + (inhoud.goed !== undefined && inhoud.woorden !== undefined ? ` (${inhoud.goed} van ${inhoud.woorden} woorden)` : '')
     case 'kleurplaat': return `Kleurplaat: ${inhoud.titel ?? 'afgewerkt'}`
     case 'schrijven': return 'Schrijven'
+    case 'oefening': return `Oefening van vandaag: ${inhoud.goed ?? 0} van ${inhoud.sommen ?? 0} in één keer goed`
     case 'memory': return 'Memory'
     case 'penalty_schieten': return "Penalty's schieten"
     case 'penalty_keepen': return "Penalty's keepen"

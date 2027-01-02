@@ -9,6 +9,7 @@ import './proberen.css'
 // Het opent de gewone kindschermen beeldvullend zonder ouderkader (ProefPoort); er wordt niets voor het kind bewaard (lib/proef.tsx).
 
 const LEERDELEN = [
+  { sleutel: 'oefening', naam: 'Oefening van vandaag', uitleg: 'Korte oefening op maat, telkens andere vragen', icoon: 'M3.5 4.5h17v12h-17zM7 10.5h4M9 8.5v4M13.5 10.5h4M8 16.5l-1.5 4M16 16.5l1.5 4' },
   { sleutel: 'verhalen', naam: 'Verhalen', uitleg: 'Lezen of laten voorlezen', icoon: 'M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM8 8h7M8 12h7' },
   { sleutel: 'kleurplaten', naam: 'Kleurplaten', uitleg: 'Inkleuren', icoon: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4' },
   { sleutel: 'tekenen', naam: 'Zelf tekenen', uitleg: 'Vrij tekenen', icoon: 'M3 17c3-6 5 2 8-4s5 1 10-5' },
