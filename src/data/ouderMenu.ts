@@ -2,7 +2,7 @@
 
 export type MenuIcoon =
   | 'vandaag' | 'goedkeuren' | 'taken' | 'kinderen' | 'spelregels'
-  | 'onzetaken' | 'boodschappen' | 'notities' | 'gewicht' | 'profiel' | 'fitness'
+  | 'onzetaken' | 'boodschappen' | 'notities' | 'gewicht' | 'dieet' | 'profiel' | 'fitness'
   | 'chat' | 'weekmenu' | 'toestellen' | 'pincode' | 'winkels' | 'uitgaven' | 'nieuw' | 'aanbod' | 'melding' | 'proberen' | 'springland' | 'wereld' | 'voorraad' | 'recepten' | 'dagboek' | 'huisdier' | 'verlanglijst' | 'filmstudio' | 'oefening'
 
 export interface MenuItem {
@@ -65,6 +65,7 @@ export const ouderMenu: MenuGroep[] = [
   ] },
   { naam: 'Gezondheid', sleutel: 'gezondheid', alleenOuderGsm: true, items: [
     { naam: 'Gewicht', icoon: 'gewicht', pad: '/ouder/gewicht' },
+    { naam: 'Dieetassistent', icoon: 'dieet', pad: '/ouder/dieet' },
   ] },
   { naam: 'Instellingen', sleutel: 'instellingen', items: [
     { naam: 'Spelregels', icoon: 'spelregels', pad: '/ouder/spelregels' },

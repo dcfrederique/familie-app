@@ -166,7 +166,7 @@ function nieuweToestand(kinderen: Gebruiker[]): Toestand {
       })),
     ],
     // Een paar maanden wegingen, zodat Gewicht meteen een grafiek toont.
-    profiel: { geboortedatum: '1988-05-12', lengte_cm: 168, doelgewicht_kg: 64 },
+    profiel: { geboortedatum: '1988-05-12', lengte_cm: 168, doelgewicht_kg: 64, geslacht: 'vrouw', activiteit: 'gewoon' },
     wegingen: Array.from({ length: 16 }, (_, i) => ({
       id: `we-${i + 1}`,
       dag: dagVan(new Date(Date.now() - (105 - i * 7) * 86400_000)),

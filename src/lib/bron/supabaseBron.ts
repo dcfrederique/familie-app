@@ -239,7 +239,7 @@ export function supabaseBron(sb: SupabaseClient, gezinId: string): Bron {
       return (data ?? []).map((r) => ({ ...r, verschil: Number(r.verschil), nieuw_aantal: Number(r.nieuw_aantal) })) as VoorraadLogRegel[]
     },
     async gezondheidProfiel() {
-      const { data, error } = await sb.from('gezondheid_profielen').select('geboortedatum, lengte_cm, doelgewicht_kg').maybeSingle()
+      const { data, error } = await sb.from('gezondheid_profielen').select('geboortedatum, lengte_cm, doelgewicht_kg, geslacht, activiteit').maybeSingle()
       fout(error)
       return data && { ...data, lengte_cm: getal(data.lengte_cm), doelgewicht_kg: getal(data.doelgewicht_kg) } as GezondheidProfiel
     },
@@ -734,8 +734,8 @@ export function supabaseBron(sb: SupabaseClient, gezinId: string): Bron {
     async categorieVerwijderen(id) {
       fout((await sb.from('categorieen').delete().eq('id', id)).error)
     },
-    async gezondheidProfielOpslaan({ geboortedatum, lengte_cm, doelgewicht_kg }) {
-      const rij = { geboortedatum, lengte_cm, doelgewicht_kg, bijgewerkt_op: new Date().toISOString() }
+    async gezondheidProfielOpslaan({ geboortedatum, lengte_cm, doelgewicht_kg, geslacht, activiteit }) {
+      const rij = { geboortedatum, lengte_cm, doelgewicht_kg, geslacht, activiteit, bijgewerkt_op: new Date().toISOString() }
       const { data, error } = await sb.from('gezondheid_profielen').update(rij).not('ouder_id', 'is', null).select('ouder_id')
       fout(error)
       if (data?.length) return

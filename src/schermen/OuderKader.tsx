@@ -39,6 +39,7 @@ const iconen: Record<MenuIcoon | 'menu' | 'bel' | 'terug', ReactNode> = {
   boodschappen: <><path d="M3 4h2l2.4 11h10.2L20 7H6.2" /><circle cx="9.5" cy="19" r="1.5" /><circle cx="16.5" cy="19" r="1.5" /></>,
   notities: <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" />,
   // Weegschaal: plateau met een wijzerplaat en een naald.
+  dieet: <><path d="M12 8c-1.5-1.3-3-1.5-4.3-1C5.5 7.8 4.5 10 4.5 12.5c0 4 2.5 8 5 8 1 0 1.5-.5 2.5-.5s1.5.5 2.5.5c2.5 0 5-4 5-8 0-2.5-1-4.7-3.2-5.5-1.3-.5-2.8-.3-4.3 1z" /><path d="M12 8c0-2.5 1-4 3-4.5" /></>,
   gewicht: <><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M7 11.5a5 5 0 0 1 10 0z" /><path d="M12 11.5l2-3" /><path d="M8.5 16.5h7" /></>,
   profiel: <><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" /></>,
   fitness: <path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11" />,

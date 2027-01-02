@@ -532,3 +532,20 @@ a.knop { display: inline-flex; align-items: center; justify-content: center; tex
 .mij-kop h2 { margin: 0; }
 .mij-lijst { border: 1px solid var(--line); background: var(--surface); }
 .mij-lijst .menu-item + .menu-item { border-top: 1px solid var(--line); }
+
+/* Dieetassistent (docs/dieetassistent.md) */
+.dieet-kaart { display: grid; gap: 8px; align-content: start; }
+.dieet-menu { list-style: none; margin: 0; padding: 0; }
+.dieet-menu li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.dieet-menu li:last-child { border-bottom: 0; }
+.dieet-menu small { color: var(--muted); font-size: 13px; }
+.dieet-menu small::first-letter { text-transform: uppercase; }
+.dieet-menu b { font-weight: 600; }
+.ouder .dieet-week { padding-left: 10px; border-left: 3px solid var(--accent); }
+.dieet-vraag { border-bottom: 1px solid var(--line); }
+.dieet-vraag:last-child { border-bottom: 0; }
+.dieet-vraag summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; font-weight: 500; }
+.dieet-vraag summary::-webkit-details-marker { display: none; }
+.dieet-vraag summary::after { content: '+'; color: var(--accent); font-size: 20px; }
+.dieet-vraag[open] summary::after { content: '−'; }
+.ouder .dieet-vraag p { margin: 0 0 10px; }

@@ -116,9 +116,9 @@ export default function Gewicht() {
         </section>
       )}
 
-      <section className="kaart is-later-kaart" aria-disabled="true">
-        <h2>Dieetassistent <span className="later-label">komt later</span></h2>
-        <p>Later kun je hier vragen stellen over eten en je doel, op basis van je wegingen en het weekmenu.</p>
+      <section className="kaart">
+        <h2>Dieetassistent</h2>
+        <p>Je dagdoel, tips bij het weekmenu en antwoorden op veelgestelde vragen. <Link to="/ouder/dieet">Naar de dieetassistent</Link></p>
       </section>
 
       <p className="tip kaart-breed">Alleen jij ziet je gewicht. Je partner en de tablets van de kinderen niet. <Link to="/ouder/profiel">Profiel aanpassen</Link></p>

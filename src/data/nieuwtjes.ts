@@ -19,6 +19,12 @@ export interface Nieuwtje {
 
 export const nieuwtjes: Nieuwtje[] = [
   {
+    versie: '0.214',
+    datum: '2027-01-02',
+    titel: 'Dieetassistent voor de ouders',
+    tekst: 'Bij Gezondheid → Dieetassistent zie je hoeveel je per dag ongeveer kunt eten voor je doelgewicht, krijg je bij elke avond van het weekmenu een tip voor je eigen bord, en vind je antwoorden op vragen zoals "Gaat het snel genoeg?" en "Ik heb honger tussendoor". Vul eerst in Mijn profiel je geslacht in en hoeveel je beweegt. Alles wordt op je eigen gsm berekend, zonder AI, en alleen jij ziet het. Het zijn algemene tips voor volwassenen, geen medisch advies, en ze gelden niet voor de kinderen.',
+  },
+  {
     versie: '0.213',
     datum: '2027-01-02',
     titel: 'Oefening van vandaag',
