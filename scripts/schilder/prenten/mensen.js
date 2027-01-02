@@ -21,7 +21,7 @@ const WIE = {
 }
 const K = { kind: { kop: -77, kr: 0.98, sch: -59, sx: 10.5, heup: -32, arm: [14, 13], dik: 7.2, hand: 3.7 }, groot: { kop: -127, kr: 0.9, sch: -106, sx: 16, heup: -60, arm: [23, 21], dik: 10.5, hand: 4.9 } }
 // Waar een hand heen gaat, per kant (x naar buiten), in maten van het kind.
-const HAND = { neer: [13.5, -31.5], op: [34, -84], wijs: [32, -66], wijsop: [34, -84], kin: [6, -61.5], wang: [18, -66], mond: [5, -66], heup: [12, -38], voor: [5, -44], vooruit: [20, -50], klap: [1.5, -54], uit: [32, -60], oog: [12, -80], haar: [15, -88], tafel: [11, -35], hart: [2, -51], schouder: [27, -58], rug: [9, -42] }
+const HAND = { neer: [13.5, -31.5], op: [34, -84], wijs: [32, -66], wijsop: [34, -84], kin: [6, -61.5], wang: [20, -61.5], mond: [5, -66], heup: [12, -38], voor: [5, -44], vooruit: [20, -50], klap: [1.5, -54], uit: [32, -60], oog: [12, -80], haar: [15, -88], tafel: [11, -35], hart: [2, -51], schouder: [27, -58], rug: [9, -42] }
 
 function kleurMond(p, soort, x, y, s = 1) {
   const L = '#6B2A2A', c = p

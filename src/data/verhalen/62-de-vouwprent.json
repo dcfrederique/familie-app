@@ -12,7 +12,8 @@
         "figuren": [
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "de-vouwprent-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
           "noor",
           "daan",
           "opa"
-        ]
+        ],
+        "beeld": "de-vouwprent-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
           "daan",
           "opa",
           "tekening"
-        ]
+        ],
+        "beeld": "de-vouwprent-3.webp"
       }
     },
     {
@@ -47,7 +50,8 @@
           "opa",
           "tekening",
           "noor"
-        ]
+        ],
+        "beeld": "de-vouwprent-4.webp"
       }
     },
     {
@@ -58,7 +62,8 @@
           "daan",
           "opa",
           "tekening"
-        ]
+        ],
+        "beeld": "de-vouwprent-5.webp"
       }
     },
     {
@@ -69,7 +74,8 @@
           "noor",
           "daan",
           "tekening"
-        ]
+        ],
+        "beeld": "de-vouwprent-6.webp"
       }
     },
     {
@@ -81,7 +87,8 @@
           "tekening",
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "de-vouwprent-7.webp"
       }
     },
     {
@@ -93,7 +100,8 @@
           "daan",
           "schoen",
           "tekening"
-        ]
+        ],
+        "beeld": "de-vouwprent-8.webp"
       }
     }
   ]

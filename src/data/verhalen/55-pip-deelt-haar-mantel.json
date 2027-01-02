@@ -13,7 +13,8 @@
           "pip",
           "pipmama",
           "lampion"
-        ]
+        ],
+        "beeld": "pip-deelt-haar-mantel-1.webp"
       }
     },
     {
@@ -25,7 +26,8 @@
           "lampion",
           "sterren",
           "mo"
-        ]
+        ],
+        "beeld": "pip-deelt-haar-mantel-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
         "figuren": [
           "pip",
           "mo"
-        ]
+        ],
+        "beeld": "pip-deelt-haar-mantel-3.webp"
       }
     },
     {
@@ -48,7 +51,8 @@
           "pipmama",
           "lampion",
           "koek"
-        ]
+        ],
+        "beeld": "pip-deelt-haar-mantel-4.webp"
       }
     }
   ]

@@ -13,7 +13,8 @@
           "noor",
           "daan",
           "opa"
-        ]
+        ],
+        "beeld": "het-weitje-van-de-pony-1.webp"
       }
     },
     {
@@ -24,7 +25,8 @@
           "opa",
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "het-weitje-van-de-pony-2.webp"
       }
     },
     {
@@ -34,7 +36,8 @@
         "figuren": [
           "opa",
           "planken"
-        ]
+        ],
+        "beeld": "het-weitje-van-de-pony-3.webp"
       }
     },
     {
@@ -46,7 +49,8 @@
           "daan",
           "opa",
           "planken"
-        ]
+        ],
+        "beeld": "het-weitje-van-de-pony-4.webp"
       }
     },
     {
@@ -56,7 +60,8 @@
         "figuren": [
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "het-weitje-van-de-pony-5.webp"
       }
     },
     {
@@ -68,7 +73,8 @@
           "daan",
           "kip",
           "schaap"
-        ]
+        ],
+        "beeld": "het-weitje-van-de-pony-6.webp"
       }
     },
     {
@@ -78,7 +84,8 @@
         "figuren": [
           "noor",
           "paard"
-        ]
+        ],
+        "beeld": "het-weitje-van-de-pony-7.webp"
       }
     },
     {
@@ -90,7 +97,8 @@
           "noor",
           "daan",
           "opa"
-        ]
+        ],
+        "beeld": "het-weitje-van-de-pony-8.webp"
       }
     }
   ]

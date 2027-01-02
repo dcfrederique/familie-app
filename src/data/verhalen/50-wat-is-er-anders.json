@@ -13,7 +13,8 @@
           "pip",
           "schoen",
           "wortel"
-        ]
+        ],
+        "beeld": "wat-is-er-anders-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "pip",
           "schoen"
-        ]
+        ],
+        "beeld": "wat-is-er-anders-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
           "schoen",
           "doos",
           "koek"
-        ]
+        ],
+        "beeld": "wat-is-er-anders-3.webp"
       }
     },
     {
@@ -46,7 +49,8 @@
           "pip",
           "konijn",
           "koek"
-        ]
+        ],
+        "beeld": "wat-is-er-anders-4.webp"
       }
     }
   ]

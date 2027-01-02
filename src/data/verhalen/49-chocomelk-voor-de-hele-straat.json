@@ -12,7 +12,8 @@
         "figuren": [
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "chocomelk-voor-de-hele-straat-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
           "noor",
           "opa",
           "beker"
-        ]
+        ],
+        "beeld": "chocomelk-voor-de-hele-straat-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
         "figuren": [
           "buurvrouw",
           "daan"
-        ]
+        ],
+        "beeld": "chocomelk-voor-de-hele-straat-3.webp"
       }
     },
     {
@@ -44,7 +47,8 @@
           "noor",
           "opa",
           "beker*2"
-        ]
+        ],
+        "beeld": "chocomelk-voor-de-hele-straat-4.webp"
       }
     },
     {
@@ -55,7 +59,8 @@
           "noor",
           "buurvrouw",
           "beker"
-        ]
+        ],
+        "beeld": "chocomelk-voor-de-hele-straat-5.webp"
       }
     },
     {
@@ -68,7 +73,8 @@
           "opa",
           "buurvrouw",
           "beker"
-        ]
+        ],
+        "beeld": "chocomelk-voor-de-hele-straat-6.webp"
       }
     },
     {
@@ -78,7 +84,8 @@
         "figuren": [
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "chocomelk-voor-de-hele-straat-7.webp"
       }
     },
     {
@@ -89,7 +96,8 @@
           "noor",
           "opa",
           "beker"
-        ]
+        ],
+        "beeld": "chocomelk-voor-de-hele-straat-8.webp"
       }
     }
   ]

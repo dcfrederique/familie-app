@@ -16,3 +16,5 @@ const gloed = (p, x, y, r, a = 0.35, kl = '#FFC860') => p.vlek(x, y, r, r, kl, a
 const stofkonijn = (p, x, y, s = 1, kl = '#E7B8C4') => p.op(x, y, s, () => { for (const q of [-1, 1]) { p.v(buis([[q * 3, -20], [q * 7, -30], [q * 9, -37]], [5, 6, 4]), kl); p.v(rond(q * 5, -2, 5, 3.6), kl) } p.v(rond(0, -8, 8, 9), kl); p.v(rond(0, -19, 7.6, 7), kl); p.vul(rond(-2.6, -20, 1.1) + rond(2.6, -20, 1.1), '#2A1518'); p.l('M-1.6 -17l1.6 1.4l1.6 -1.4', '#8E4A58', 0.9); strikje(p, 0, -12, 0.55, BLAUW) })
 const vel = (p, x, y, b, h, kl, hoek = 0) => p.op(x, y, 1, () => p.v(bol([[-b, 0], [-b * 0.5, -h], [b * 0.1, -h * 0.5], [b * 0.7, -h], [b, -h * 0.1], [b * 0.4, h * 0.5], [-b * 0.4, h * 0.4]]), kl), hoek)
 const KL4 = [ROOD, BLAUW, GROEN, GEEL]
+const getal = (p, x, y, t, r = 12, kl = '#4A2A18') => { const c = p.c; c.save(); c.font = `bold ${r}px "Trebuchet MS", "DejaVu Sans", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = kl; c.fillText(t, x, y); c.restore() }
+const noot = (p, x, y, s = 1, kl = '#7E55A0') => p.op(x, y, s, () => { p.l('M4 0V-16q6 3 7 8', kl, 2); p.v(rond(0, 0, 4.6, 3.6), kl, { lijn: 0.5 }) })

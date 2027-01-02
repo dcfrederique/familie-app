@@ -12,7 +12,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-pakjestoren-1.webp"
       }
     },
     {
@@ -21,7 +22,8 @@
         "decor": "kamer",
         "figuren": [
           "noor"
-        ]
+        ],
+        "beeld": "de-pakjestoren-2.webp"
       }
     },
     {
@@ -30,7 +32,8 @@
         "decor": "kamer",
         "figuren": [
           "daan"
-        ]
+        ],
+        "beeld": "de-pakjestoren-3.webp"
       }
     },
     {
@@ -40,7 +43,8 @@
         "figuren": [
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "de-pakjestoren-4.webp"
       }
     },
     {
@@ -51,7 +55,8 @@
           "daan",
           "noor",
           "hond"
-        ]
+        ],
+        "beeld": "de-pakjestoren-5.webp"
       }
     },
     {
@@ -60,7 +65,8 @@
         "decor": "kamer",
         "figuren": [
           "noor"
-        ]
+        ],
+        "beeld": "de-pakjestoren-6.webp"
       }
     },
     {
@@ -70,7 +76,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-pakjestoren-7.webp"
       }
     },
     {
@@ -81,7 +88,8 @@
           "daan",
           "noor",
           "hond"
-        ]
+        ],
+        "beeld": "de-pakjestoren-8.webp"
       }
     }
   ]

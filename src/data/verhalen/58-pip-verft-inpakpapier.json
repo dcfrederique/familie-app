@@ -13,7 +13,8 @@
           "pip",
           "pipmama",
           "tekening"
-        ]
+        ],
+        "beeld": "pip-verft-inpakpapier-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "pip",
           "pipmama"
-        ]
+        ],
+        "beeld": "pip-verft-inpakpapier-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
         "figuren": [
           "pip",
           "pipmama"
-        ]
+        ],
+        "beeld": "pip-verft-inpakpapier-3.webp"
       }
     },
     {
@@ -44,7 +47,8 @@
           "pip",
           "pipmama",
           "doos"
-        ]
+        ],
+        "beeld": "pip-verft-inpakpapier-4.webp"
       }
     }
   ]

@@ -13,7 +13,8 @@
           "daan",
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "het-paardje-op-het-dak-1.webp"
       }
     },
     {
@@ -24,7 +25,8 @@
           "opa",
           "daan",
           "doos"
-        ]
+        ],
+        "beeld": "het-paardje-op-het-dak-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
           "noor",
           "daan",
           "opa"
-        ]
+        ],
+        "beeld": "het-paardje-op-het-dak-3.webp"
       }
     },
     {
@@ -45,7 +48,8 @@
         "figuren": [
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "het-paardje-op-het-dak-4.webp"
       }
     },
     {
@@ -57,7 +61,8 @@
           "noor",
           "opa",
           "doos"
-        ]
+        ],
+        "beeld": "het-paardje-op-het-dak-5.webp"
       }
     },
     {
@@ -67,7 +72,8 @@
         "figuren": [
           "opa",
           "daan"
-        ]
+        ],
+        "beeld": "het-paardje-op-het-dak-6.webp"
       }
     },
     {
@@ -79,7 +85,8 @@
           "daan",
           "opa",
           "doos"
-        ]
+        ],
+        "beeld": "het-paardje-op-het-dak-7.webp"
       }
     },
     {
@@ -89,7 +96,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "het-paardje-op-het-dak-8.webp"
       }
     }
   ]

@@ -9,7 +9,18 @@ function lucht(p, tijd = 'dag', h = 190) { p.verloop(0, h, LUCHT[tijd]); p.strij
 function regen(p, n = 110) { for (let i = 0; i < n; i++) { const x = tv(-10, 410), y = tv(-10, 250), l = tv(7, 15); p.l(`M${x} ${y}l${-l * 0.28} ${l}`, '#E3EFF6', tv(0.7, 1.4), { alfa: tv(0.25, 0.6) }) } }
 function vlokken(p, n = 60) { for (let i = 0; i < n; i++) { const r = tv(0.9, 2.6); p.vlek(tv(0, 400), tv(0, 240), r * 1.5, r * 1.5, '#FFFFFF', tv(0.6, 1)) } }
 const blaadjes = (p, n, y0 = 200, y1 = 248) => { for (let i = 0; i < n; i++) { const x = tv(0, 400), y = tv(y0, y1), a = tv(0, 360); p.op(x, y, tv(0.5, 1), () => { p.v(bol([[-5, 0], [0, -3], [6, 0], [0, 3]]), HERFST[i % 4], { lijn: 0.5 }); p.l('M-6 0h9', '#7A3A20', 0.6) }, a) } }
+// Bomen en struiken kosten veel rekentijd (duizenden haartjes): één keer groot schilderen en daarna als stempel gebruiken
+const STEMPELS = {}
+function stempel(p, sleutel, x, y, s, groot, f) {
+  const S = p.s
+  if (!STEMPELS[sleutel]) { const d = Object.assign(document.createElement('canvas'), { width: BR * S, height: HO * S }), c = p.c, z = zaad; zaad = [...sleutel].reduce((a, q) => (a * 31 + q.charCodeAt(0)) % 2147483646, 7) + 1; p.c = d.getContext('2d'); p.c.setTransform(S, 0, 0, S, 0, 0); p.op(200, 240, groot, f); p.c = c; zaad = z; STEMPELS[sleutel] = d }
+  p.op(x, y, s / groot, () => { p.c.imageSmoothingQuality = 'high'; p.c.drawImage(STEMPELS[sleutel], -200, -240, BR, HO) })
+}
 function boom(p, x, y, s = 1, { kl = HERFST[0], kaal, vorst, dennen } = {}) {
+  if (!kaal) return stempel(p, `boom${kl}${dennen ? 'd' : ''}${vorst ? 'v' : ''}`, x, y, s, 1.75, () => boomvorm(p, 0, 0, 1, { kl, vorst, dennen }))
+  boomvorm(p, x, y, s, { kl, kaal, vorst })
+}
+function boomvorm(p, x, y, s, { kl, kaal, vorst, dennen }) {
   p.op(x, y, s, () => {
     if (dennen) { p.v(vak(-4, -14, 8, 14), DHOUT, { tex: 'hout' }); for (const [w, a, b] of [[26, -10, -46], [21, -34, -70], [14, -58, -94]]) p.v(veel([0, b], [w, a], [0, a + 4], [-w, a]), vorst ? '#8FA9A4' : '#3E6E4A', { haar: 2 }); return }
     p.v(bol([[-9, 2], [-5, -30], [-7, -58], [7, -58], [5, -30], [10, 2]]), '#7A5236', { tex: 'hout' }); for (const [a, b, c, d] of [[-3, -44, -24, -74], [3, -48, 25, -78], [0, -54, 3, -92]]) p.v(buis([[a, b], [(a + c) / 2 + 2, (b + d) / 2], [c, d]], [7, 5, 2]), '#7A5236', { tex: 'hout' })
@@ -17,7 +28,7 @@ function boom(p, x, y, s = 1, { kl = HERFST[0], kaal, vorst, dennen } = {}) {
     for (const [a, b, r, q] of [[0, -102, 27, 0.2], [-27, -82, 24, 0], [27, -84, 24, -0.14], [-8, -74, 23, 0.05], [13, -70, 20, -0.06]]) p.v(Array.from({ length: 9 }, (_, i) => rond(a + Math.cos(i * 0.7) * r * 0.72, b + Math.sin(i * 0.7) * r * 0.66, r * 0.42)).join('') + rond(a, b, r * 0.8), q > 0 ? licht(kl, q) : donker(kl, -q), { lijn: 0.7, haar: 1.6 })
   })
 }
-const struik = (p, x, y, s = 1, kl = '#6F8A45') => p.v([[-16, -8, 11], [0, -14, 14], [15, -8, 12]].map(([a, b, r]) => rond(x + a * s, y + b * s, r * s)).join(''), kl, { haar: 2, lijn: 0.7 })
+const struik = (p, x, y, s = 1, kl = '#6F8A45') => stempel(p, `struik${kl}`, x, y, s, 2.2, () => p.v([[-16, -8, 11], [0, -14, 14], [15, -8, 12]].map(([a, b, r]) => rond(a, b, r)).join(''), kl, { haar: 0.9, lijn: 0.35 }))
 const gras = (p, y, kl = '#8DA450', { vorst } = {}) => { const k = vorst ? meng(kl, '#F2F5F8', 0.72) : kl; p.v(`M-10 ${y}Q100 ${y - 7} 210 ${y}T410 ${y - 3}V260H-10z`, k, { lijn: 0.5, diep: 0.5 }); for (let i = 0; i < 70; i++) { const x = tv(0, 400), yy = tv(y + 6, 250), q = (yy - y) / 50 + 0.5; p.l(`M${x - 3 * q} ${yy}q1 ${-5 * q} 0 ${-7 * q}M${x} ${yy}v${-8 * q}M${x + 3 * q} ${yy}q0 ${-5 * q} 2 ${-7 * q}`, i % 2 ? donker(k, 0.3) : licht(k, 0.35), 0.9, { alfa: 0.7 }) } }
 function raam(p, x, y, b, h, tijd = 'dag', { gordijn = '#B5533E', vorst, buiten, kruis = 1 } = {}) {
   p.v(vak(x - 7, y - 7, b + 14, h + 14, 2), '#E9DCC2', { tex: 'hout' }); p.c.save(); p.c.clip(new Path2D(vak(x, y, b, h))); const g = p.c.createLinearGradient(0, y, 0, y + h); LUCHT[tijd].forEach((k, i) => g.addColorStop(i / 2, k)); p.c.fillStyle = g; p.c.fillRect(x, y, b, h); p.strijk('kruis', 0.5, x, y, b, h)

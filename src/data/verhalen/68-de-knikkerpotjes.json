@@ -13,7 +13,8 @@
           "daan",
           "opa",
           "doos"
-        ]
+        ],
+        "beeld": "de-knikkerpotjes-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "daan",
           "opa"
-        ]
+        ],
+        "beeld": "de-knikkerpotjes-2.webp"
       }
     },
     {
@@ -32,7 +34,8 @@
         "decor": "keuken",
         "figuren": [
           "daan"
-        ]
+        ],
+        "beeld": "de-knikkerpotjes-3.webp"
       }
     },
     {
@@ -42,7 +45,8 @@
         "figuren": [
           "daan",
           "opa"
-        ]
+        ],
+        "beeld": "de-knikkerpotjes-4.webp"
       }
     },
     {
@@ -51,7 +55,8 @@
         "decor": "keuken",
         "figuren": [
           "daan"
-        ]
+        ],
+        "beeld": "de-knikkerpotjes-5.webp"
       }
     },
     {
@@ -62,7 +67,8 @@
           "daan",
           "opa",
           "koek"
-        ]
+        ],
+        "beeld": "de-knikkerpotjes-6.webp"
       }
     },
     {
@@ -72,7 +78,8 @@
         "figuren": [
           "daan",
           "opa"
-        ]
+        ],
+        "beeld": "de-knikkerpotjes-7.webp"
       }
     },
     {
@@ -82,7 +89,8 @@
         "figuren": [
           "daan",
           "opa"
-        ]
+        ],
+        "beeld": "de-knikkerpotjes-8.webp"
       }
     }
   ]

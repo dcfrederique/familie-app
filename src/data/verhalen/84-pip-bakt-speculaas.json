@@ -14,7 +14,8 @@
           "pipmama",
           "mo",
           "koek"
-        ]
+        ],
+        "beeld": "pip-bakt-speculaas-1.webp"
       }
     },
     {
@@ -25,7 +26,8 @@
           "pipmama",
           "pip",
           "mo"
-        ]
+        ],
+        "beeld": "pip-bakt-speculaas-2.webp"
       }
     },
     {
@@ -36,7 +38,8 @@
           "pip",
           "koek",
           "mo"
-        ]
+        ],
+        "beeld": "pip-bakt-speculaas-3.webp"
       }
     },
     {
@@ -49,7 +52,8 @@
           "mo",
           "schoen",
           "wortel"
-        ]
+        ],
+        "beeld": "pip-bakt-speculaas-4.webp"
       }
     }
   ]

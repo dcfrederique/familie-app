@@ -12,7 +12,8 @@
         "figuren": [
           "pip",
           "pipmama"
-        ]
+        ],
+        "beeld": "pip-en-de-klok-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
           "pip",
           "mo",
           "koek"
-        ]
+        ],
+        "beeld": "pip-en-de-klok-2.webp"
       }
     },
     {
@@ -34,7 +36,8 @@
           "pip",
           "mo",
           "pipmama"
-        ]
+        ],
+        "beeld": "pip-en-de-klok-3.webp"
       }
     },
     {
@@ -45,7 +48,8 @@
           "pip",
           "pipmama",
           "maan"
-        ]
+        ],
+        "beeld": "pip-en-de-klok-4.webp"
       }
     }
   ]

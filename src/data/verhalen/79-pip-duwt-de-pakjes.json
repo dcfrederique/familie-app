@@ -13,7 +13,8 @@
           "pip",
           "mo",
           "doos"
-        ]
+        ],
+        "beeld": "pip-duwt-de-pakjes-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "pip",
           "doos"
-        ]
+        ],
+        "beeld": "pip-duwt-de-pakjes-2.webp"
       }
     },
     {
@@ -34,7 +36,8 @@
           "pip",
           "mo",
           "doos"
-        ]
+        ],
+        "beeld": "pip-duwt-de-pakjes-3.webp"
       }
     },
     {
@@ -46,7 +49,8 @@
           "mo",
           "pipmama",
           "doos"
-        ]
+        ],
+        "beeld": "pip-duwt-de-pakjes-4.webp"
       }
     }
   ]

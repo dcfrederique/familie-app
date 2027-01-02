@@ -28,7 +28,7 @@ Object.assign(SCENE, {
   '56-8': (p) => { kamer(p, { n: 5 }); A(p, 'mama', 300, { t: -0.3, mond: 'lach', L: [28, -46], hl: (p, x, y) => zakje(p, x, y + 10, 0.8), oog: 'blij' }); A(p, 'noor', 190, { t: 0.3, mond: 'lach', R: [24, -48], hr: (p, x, y) => zakje(p, x, y + 10, 0.9), kijk: [1, -0.4] }); A(p, 'daan', 84, { ...BL, L: [20, -44], hl: (p, x, y) => zakje(p, x, y + 10, 0.9), R: [20, -44], hr: (p, x, y) => zakje(p, x, y + 10, 0.9) }); hond(p, { x: 372, y: 244, s: 1.2, spiegel: 1, mond: 'dicht', oog: 'blij' }) },
 })
 // Weitje met paaltjes en planken; vakken naast elkaar
-const pony = (p, x, y, s = 1, o = {}) => paard(p, { x, y, s, kleur: '#9A6238', manen: '#4A2C1E', bles: 1, zadel: 0, ...o })
+const pony = (p, x, y, s = 1, o = {}) => paard(p, { x, y, s, kleur: '#9A6238', manen: '#4A2C1E', bles: 1, zadel: 0, teugel: 0, ...o })
 const paal = (p, x, y, s = 1) => p.v(vak(x - 5 * s, y - 50 * s, 10 * s, 52 * s, 2), '#8A5C34', { tex: 'hout' })
 const plankstapel = (p, x, y, n = 4, b = 90) => { for (let i = 0; i < n; i++) plank(p, x - b / 2 + (i % 2) * 6, y - i * 8, x + b / 2 + (i % 2) * 6, y - i * 8, 8, i % 2 ? '#C08A50' : '#B07A42') }
 const herfstboerderij = (p, tijd = 'dag') => { boerderij(p, { tijd }); blaadjes(p, 16, 196, 246) }

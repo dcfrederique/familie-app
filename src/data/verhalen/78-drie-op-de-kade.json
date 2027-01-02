@@ -13,7 +13,8 @@
           "daan",
           "noor",
           "doos"
-        ]
+        ],
+        "beeld": "drie-op-de-kade-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "noor",
           "doos"
-        ]
+        ],
+        "beeld": "drie-op-de-kade-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
         "figuren": [
           "daan",
           "doos"
-        ]
+        ],
+        "beeld": "drie-op-de-kade-3.webp"
       }
     },
     {
@@ -43,7 +46,8 @@
         "figuren": [
           "noor",
           "doos"
-        ]
+        ],
+        "beeld": "drie-op-de-kade-4.webp"
       }
     },
     {
@@ -54,7 +58,8 @@
           "daan",
           "hond",
           "doos"
-        ]
+        ],
+        "beeld": "drie-op-de-kade-5.webp"
       }
     },
     {
@@ -65,7 +70,8 @@
           "noor",
           "daan",
           "hond"
-        ]
+        ],
+        "beeld": "drie-op-de-kade-6.webp"
       }
     },
     {
@@ -76,7 +82,8 @@
           "noor",
           "daan",
           "boot"
-        ]
+        ],
+        "beeld": "drie-op-de-kade-7.webp"
       }
     },
     {
@@ -88,7 +95,8 @@
           "noor",
           "hond",
           "boot"
-        ]
+        ],
+        "beeld": "drie-op-de-kade-8.webp"
       }
     }
   ]

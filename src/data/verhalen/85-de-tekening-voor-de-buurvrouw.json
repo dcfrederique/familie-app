@@ -13,7 +13,8 @@
           "pip",
           "pipmama",
           "tekening"
-        ]
+        ],
+        "beeld": "de-tekening-voor-de-buurvrouw-1.webp"
       }
     },
     {
@@ -24,7 +25,8 @@
           "pip",
           "pipmama",
           "buurvrouw"
-        ]
+        ],
+        "beeld": "de-tekening-voor-de-buurvrouw-2.webp"
       }
     },
     {
@@ -35,7 +37,8 @@
           "pip",
           "pipmama",
           "buurvrouw"
-        ]
+        ],
+        "beeld": "de-tekening-voor-de-buurvrouw-3.webp"
       }
     },
     {
@@ -45,7 +48,8 @@
         "figuren": [
           "pip",
           "tekening"
-        ]
+        ],
+        "beeld": "de-tekening-voor-de-buurvrouw-4.webp"
       }
     },
     {
@@ -56,7 +60,8 @@
           "pip",
           "buurvrouw",
           "tekening"
-        ]
+        ],
+        "beeld": "de-tekening-voor-de-buurvrouw-5.webp"
       }
     },
     {
@@ -66,7 +71,8 @@
         "figuren": [
           "buurvrouw",
           "pip"
-        ]
+        ],
+        "beeld": "de-tekening-voor-de-buurvrouw-6.webp"
       }
     },
     {
@@ -77,7 +83,8 @@
           "pip",
           "schoen",
           "ster"
-        ]
+        ],
+        "beeld": "de-tekening-voor-de-buurvrouw-7.webp"
       }
     }
   ]

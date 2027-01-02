@@ -13,7 +13,8 @@
           "bakker",
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "de-snoeppotjes-van-de-bakker-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-snoeppotjes-van-de-bakker-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
         "figuren": [
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "de-snoeppotjes-van-de-bakker-3.webp"
       }
     },
     {
@@ -43,7 +46,8 @@
         "figuren": [
           "daan",
           "noor"
-        ]
+        ],
+        "beeld": "de-snoeppotjes-van-de-bakker-4.webp"
       }
     },
     {
@@ -53,7 +57,8 @@
         "figuren": [
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "de-snoeppotjes-van-de-bakker-5.webp"
       }
     },
     {
@@ -63,7 +68,8 @@
         "figuren": [
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "de-snoeppotjes-van-de-bakker-6.webp"
       }
     },
     {
@@ -74,7 +80,8 @@
           "bakker",
           "noor",
           "daan"
-        ]
+        ],
+        "beeld": "de-snoeppotjes-van-de-bakker-7.webp"
       }
     },
     {
@@ -85,7 +92,8 @@
           "noor",
           "daan",
           "koek"
-        ]
+        ],
+        "beeld": "de-snoeppotjes-van-de-bakker-8.webp"
       }
     }
   ]

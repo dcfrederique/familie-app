@@ -32,8 +32,9 @@ function buis(p, w, plat) {
 
 class Penseel {
   constructor(s) {
-    this.s = s; this.doek = Object.assign(document.createElement('canvas'), { width: BR * s, height: HO * s }); this.c = this.doek.getContext('2d'); this.c.scale(s, s); this.c.lineCap = this.c.lineJoin = 'round'
-    this.klad = document.createElement('canvas'); this.klad.width = BR * s + 200; this.klad.height = HO * s + 200; this.k = this.klad.getContext('2d')
+    this.s = s; this.doek = Object.assign(document.createElement('canvas'), { width: BR * s, height: HO * s }); this.c = this.doek.getContext('2d', { willReadFrequently: true }); this.c.scale(s, s); this.c.lineCap = this.c.lineJoin = 'round'
+    // Kladblokken in vier maten: een grote kladcanvas kopiëren voor een klein vormpje is traag
+    this.kladden = [90, 220, 560, 0].map((m) => { const d = Object.assign(document.createElement('canvas'), { width: m || BR * s + 200, height: m || HO * s + 200 }); return [d, d.getContext('2d', { willReadFrequently: true })] })
     this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'path'); const b = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); b.appendChild(this.svg); document.body.appendChild(b)
     this.kas = new Map(); if (!Penseel.tex) Penseel.tex = Penseel.maakTex()
   }
@@ -56,13 +57,16 @@ class Penseel {
     const hk = [[i.x, i.y], [i.x + i.w, i.y], [i.x, i.y + i.h], [i.x + i.w, i.y + i.h]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f])
     const X0 = Math.max(-60, Math.floor(Math.min(...hk.map((h) => h[0])) - pad)), Y0 = Math.max(-60, Math.floor(Math.min(...hk.map((h) => h[1])) - pad)), X1 = Math.min(BR * S + 60, Math.ceil(Math.max(...hk.map((h) => h[0])) + pad)), Y1 = Math.min(HO * S + 60, Math.ceil(Math.max(...hk.map((h) => h[1])) + pad)), W = X1 - X0, H = Y1 - Y0
     if (W <= 0 || H <= 0) return this
-    const k = this.k; k.setTransform(1, 0, 0, 1, 0, 0); k.globalCompositeOperation = 'source-over'; k.globalAlpha = 1; k.filter = 'none'; k.clearRect(0, 0, W + 2, H + 2)
+    const [klad, k] = this.kladden.find(([d]) => W + 2 <= d.width && H + 2 <= d.height) ?? this.kladden[3]; k.setTransform(1, 0, 0, 1, 0, 0); k.globalCompositeOperation = 'source-over'; k.globalAlpha = 1; k.filter = 'none'; k.clearRect(0, 0, W + 2, H + 2)
     const T = () => k.setTransform(m.a, m.b, m.c, m.d, m.e - X0, m.f - Y0), g = Math.min(i.w, i.h); T(); k.lineCap = k.lineJoin = 'round'
     const L = lijn * S / sc, rk = rand ?? donker(kleur, 0.62)
     let haren
     if (haar) {
-      this.svg.setAttribute('d', d); const len = this.svg.getTotalLength(), n = Math.round(len / Math.max(0.5, 1.5 * S / sc / 2)); haren = []
-      for (let j = 0; j < n; j++) { const a = this.svg.getPointAtLength(j / n * len), b = this.svg.getPointAtLength(Math.min(len, j / n * len + 0.4)); let nx = b.y - a.y, ny = a.x - b.x; const q = Math.hypot(nx, ny); if (!q) continue; nx /= q; ny /= q; const h = haar * tv(0.35, 1.15); const sg = this.buiten ?? 1; haren.push([a.x - nx * sg * 0.8, a.y - ny * sg * 0.8, a.x + nx * sg * h + tv(-0.5, 0.5) * haar, a.y + ny * sg * h + haar * 0.35]) }
+      haren = [] // per deelvorm: getPointAtLength wordt traag op lange samengestelde vormen
+      for (const deel of d.split(/(?=M)/)) {
+        this.svg.setAttribute('d', deel); const len = this.svg.getTotalLength(), n = Math.round(len / Math.max(0.5, 1.5 * S / sc / 2)), pt = Array.from({ length: n + 1 }, (_, j) => this.svg.getPointAtLength(j / n * len))
+        for (let j = 0; j < n; j++) { const a = pt[j], b = pt[j + 1]; let nx = b.y - a.y, ny = a.x - b.x; const q = Math.hypot(nx, ny); if (!q) continue; nx /= q; ny /= q; const h = haar * tv(0.35, 1.15); const sg = this.buiten ?? 1; haren.push([a.x - nx * sg * 0.8, a.y - ny * sg * 0.8, a.x + nx * sg * h + tv(-0.5, 0.5) * haar, a.y + ny * sg * h + haar * 0.35]) }
+      }
     }
     const haal = () => { k.beginPath(); for (const h of haren) { k.moveTo(h[0], h[1]); k.lineTo(h[2], h[3]) } k.stroke() }
     if (L) { k.strokeStyle = rk; k.lineWidth = L * 2; k.stroke(i.p); if (haar) { k.lineWidth = L * 1.3 + 0.9 * S / sc; haal() } }
@@ -79,8 +83,8 @@ class Penseel {
     if (tex === 'hout') { strijk('plat', 0.55); strijk('platl', 0.3) }
     if (tex === 'wol') { const u = sc / S * 0.5; strijk('wold', 0.6, Math.max(0.35, Math.min(0.8, u))); strijk('woll', 0.5, Math.max(0.35, Math.min(0.8, u))); strijk('donker', 0.3) }
     if (tex === 'glad') { strijk('licht', 0.2) }
-    if (haar) { T(); k.lineWidth = 0.5 * S / sc; const n = Math.min(2500, Math.round(i.w * i.h * (sc / S) ** 2 / 2.2)), mx = i.x + i.w / 2, my = i.y + i.h * 0.3; for (let j = 0; j < n; j++) { const x = i.x + tv() * i.w, y = i.y + tv() * i.h, a = Math.atan2((y - my) + i.h * 0.25, (x - mx) * 0.8) + tv(-0.6, 0.6), q = haar * tv(0.5, 1.3), o = tv(); k.globalAlpha = 0.34; k.strokeStyle = o < 0.5 ? donker(kleur, 0.35) : licht(kleur, 0.55); k.beginPath(); k.moveTo(x, y); k.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); k.stroke() } k.globalAlpha = 1 }
-    c.save(); if (knip) c.clip(this.info(knip).p); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = alfa; c.drawImage(this.klad, 0, 0, W, H, X0, Y0, W, H); c.restore(); return this
+    if (haar) { T(); k.lineWidth = 0.5 * S / sc; const n = Math.min(2500, Math.round(i.w * i.h * (sc / S) ** 2 / 2.2)), mx = i.x + i.w / 2, my = i.y + i.h * 0.3; k.globalAlpha = 0.34; const groep = Array.from({ length: 8 }, () => new Path2D()); for (let j = 0; j < n; j++) { const x = i.x + tv() * i.w, y = i.y + tv() * i.h, a = Math.atan2((y - my) + i.h * 0.25, (x - mx) * 0.8) + tv(-0.6, 0.6), q = haar * tv(0.5, 1.3), g = groep[j % 8]; g.moveTo(x, y); g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q) } groep.forEach((g, j) => { k.strokeStyle = j % 2 ? donker(kleur, 0.35) : licht(kleur, 0.55); k.stroke(g) }); k.globalAlpha = 1 }
+    c.save(); if (knip) c.clip(this.info(knip).p); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = alfa; c.drawImage(klad, 0, 0, W, H, X0, Y0, W, H); c.restore(); return this
   }
   /** Een potloodlijn, dikte in maten van de prent. */
   l(d, kleur, dik = 1, { alfa = 1, streep } = {}) { const c = this.c, m = c.getTransform(), sc = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)); c.save(); c.globalAlpha = alfa; c.strokeStyle = kleur; c.lineWidth = dik * this.s / sc; if (streep) c.setLineDash(streep); c.stroke(new Path2D(d)); c.restore(); return this }

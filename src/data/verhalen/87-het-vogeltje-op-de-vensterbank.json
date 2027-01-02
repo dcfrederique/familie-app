@@ -13,7 +13,8 @@
           "pip",
           "pipmama",
           "mees"
-        ]
+        ],
+        "beeld": "het-vogeltje-op-de-vensterbank-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
         "figuren": [
           "pipmama",
           "pip"
-        ]
+        ],
+        "beeld": "het-vogeltje-op-de-vensterbank-2.webp"
       }
     },
     {
@@ -34,7 +36,8 @@
           "pip",
           "pipmama",
           "struik"
-        ]
+        ],
+        "beeld": "het-vogeltje-op-de-vensterbank-3.webp"
       }
     },
     {
@@ -45,7 +48,8 @@
           "pip",
           "pipmama",
           "mees"
-        ]
+        ],
+        "beeld": "het-vogeltje-op-de-vensterbank-4.webp"
       }
     }
   ]

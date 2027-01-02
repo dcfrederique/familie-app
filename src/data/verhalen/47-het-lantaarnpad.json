@@ -12,7 +12,8 @@
         "figuren": [
           "noor",
           "opa"
-        ]
+        ],
+        "beeld": "het-lantaarnpad-1.webp"
       }
     },
     {
@@ -23,7 +24,8 @@
           "noor",
           "opa",
           "lantaarn*3"
-        ]
+        ],
+        "beeld": "het-lantaarnpad-2.webp"
       }
     },
     {
@@ -33,7 +35,8 @@
         "figuren": [
           "noor",
           "lantaarn"
-        ]
+        ],
+        "beeld": "het-lantaarnpad-3.webp"
       }
     },
     {
@@ -44,7 +47,8 @@
           "noor",
           "opa",
           "steen"
-        ]
+        ],
+        "beeld": "het-lantaarnpad-4.webp"
       }
     },
     {
@@ -54,7 +58,8 @@
         "figuren": [
           "eekhoorn",
           "konijn"
-        ]
+        ],
+        "beeld": "het-lantaarnpad-5.webp"
       }
     },
     {
@@ -65,7 +70,8 @@
           "daan",
           "noor",
           "lampion"
-        ]
+        ],
+        "beeld": "het-lantaarnpad-6.webp"
       }
     },
     {
@@ -77,7 +83,8 @@
           "daan",
           "opa",
           "lantaarn*2"
-        ]
+        ],
+        "beeld": "het-lantaarnpad-7.webp"
       }
     },
     {
@@ -89,7 +96,8 @@
           "daan",
           "opa",
           "sterren"
-        ]
+        ],
+        "beeld": "het-lantaarnpad-8.webp"
       }
     }
   ]
